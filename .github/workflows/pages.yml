@@ -24,6 +24,8 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
       - run: python3 build.py --report-base-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/blob/$GITHUB_SHA"
+      - name: Include Radar snapshot
+        run: cp content/live-signals.json dist/live-signals.json
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
