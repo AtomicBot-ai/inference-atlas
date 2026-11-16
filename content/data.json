@@ -2355,6 +2355,25 @@
       ],
       "url": "https://github.com/vllm-project/vllm-omni",
       "description": "Omni-modal serving для vision, audio и генеративных архитектур."
+    },
+    {
+      "id": "kiln",
+      "name": "Kiln",
+      "category": "edge",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 0,
+      "signal": "emerging",
+      "platforms": [
+        "WebGPU"
+      ],
+      "tags": [
+        "Whisper",
+        "WGSL",
+        "Speech-to-text"
+      ],
+      "url": "https://github.com/anshitsinha/kiln",
+      "description": "Движок на WebGPU запускает Whisper для распознавания речи прямо в браузере. Вычисления выполняют WGSL-ядра."
     }
   ]
 }
