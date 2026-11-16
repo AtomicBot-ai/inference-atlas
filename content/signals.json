@@ -1,0 +1,611 @@
+{
+  "as_of": "2026-11-16",
+  "sample_window": "2026-10-17 to 2026-11-16 (UTC)",
+  "notes": {
+    "stars": "Point-in-time GitHub REST counts; checked 2026-11-16",
+    "velocity": "Historical 7/30-day observations from GitTrend, available only for projects with verified history. Never inferred from total stars.",
+    "commits": "Last ≤50 commits filtered to 30-day period. Values of 50 mean AT LEAST 50, not full counts. Actor counts represent only this capped sample.",
+    "external_pr": "Distinct authors with non-OWNER/MEMBER/COLLABORATOR association among newest 40 CLOSED PRs; merged in last 30d. Underestimate possible, not all true outsiders.",
+    "releases": "Last ≤6 GitHub Releases, published in 90d; 6 means AT LEAST 6. Nightlies and prereleases are included.",
+    "social": "Human-curated linked community evidence, NOT an exhaustive Reddit/HN mention count."
+  },
+  "by_project": {
+    "llama-cpp": {
+      "repo": "ggml-org/llama.cpp",
+      "stars": 135314,
+      "forks": 25648,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/ggml-org/llama.cpp",
+      "commits30_sample": 50,
+      "commits30_at_least": true,
+      "commit_authors_sample": 28,
+      "external_pr_authors_sample": 11,
+      "releases90_sample": 6,
+      "releases90_at_least": true,
+      "release_latest": "2026-11-16",
+      "activity_source": "https://github.com/ggml-org/llama.cpp/commits",
+      "prs_source": "https://github.com/ggml-org/llama.cpp/pulls?q=is%3Apr+is%3Aclosed",
+      "releases_source": "https://github.com/ggml-org/llama.cpp/releases",
+      "community": [
+        {
+          "kind": "discussion",
+          "title": "Community engine selection and comparisons",
+          "date": "2026-11-04",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xnztmc/"
+        }
+      ]
+    },
+    "ik-llama-cpp": {
+      "repo": "ikawrakow/ik_llama.cpp",
+      "stars": 3399,
+      "forks": 515,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/ikawrakow/ik_llama.cpp",
+      "community": []
+    },
+    "ggml": {
+      "repo": "ggml-org/ggml",
+      "stars": 16082,
+      "forks": 2070,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/ggml-org/ggml",
+      "community": []
+    },
+    "mlx": {
+      "repo": "ml-explore/mlx",
+      "stars": 29184,
+      "forks": 2433,
+      "pushed": "2026-11-13",
+      "source": "https://api.github.com/repos/ml-explore/mlx",
+      "commits30_sample": 50,
+      "commits30_at_least": true,
+      "commit_authors_sample": 31,
+      "external_pr_authors_sample": 19,
+      "releases90_sample": 4,
+      "releases90_at_least": false,
+      "release_latest": "2026-10-14",
+      "activity_source": "https://github.com/ml-explore/mlx/commits",
+      "prs_source": "https://github.com/ml-explore/mlx/pulls?q=is%3Apr+is%3Aclosed",
+      "releases_source": "https://github.com/ml-explore/mlx/releases",
+      "community": []
+    },
+    "mlx-lm": {
+      "repo": "ml-explore/mlx-lm",
+      "stars": 7669,
+      "forks": 1193,
+      "pushed": "2026-11-06",
+      "source": "https://api.github.com/repos/ml-explore/mlx-lm",
+      "community": []
+    },
+    "exllamav3": {
+      "repo": "turboderp-org/exllamav3",
+      "stars": 1834,
+      "forks": 306,
+      "pushed": "2026-11-15",
+      "source": "https://api.github.com/repos/turboderp-org/exllamav3",
+      "commits30_sample": 50,
+      "commits30_at_least": true,
+      "commit_authors_sample": 11,
+      "external_pr_authors_sample": 22,
+      "releases90_sample": 6,
+      "releases90_at_least": true,
+      "release_latest": "2026-11-13",
+      "activity_source": "https://github.com/turboderp-org/exllamav3/commits",
+      "prs_source": "https://github.com/turboderp-org/exllamav3/pulls?q=is%3Apr+is%3Aclosed",
+      "releases_source": "https://github.com/turboderp-org/exllamav3/releases",
+      "community": []
+    },
+    "fastllm": {
+      "repo": "ztxz16/fastllm",
+      "stars": 5128,
+      "forks": 505,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/ztxz16/fastllm",
+      "community": []
+    },
+    "ollama": {
+      "repo": "ollama/ollama",
+      "stars": 187241,
+      "forks": 19114,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/ollama/ollama",
+      "commits30_sample": 50,
+      "commits30_at_least": true,
+      "commit_authors_sample": 10,
+      "external_pr_authors_sample": 6,
+      "releases90_sample": 6,
+      "releases90_at_least": true,
+      "release_latest": "2026-11-10",
+      "activity_source": "https://github.com/ollama/ollama/commits",
+      "prs_source": "https://github.com/ollama/ollama/pulls?q=is%3Apr+is%3Aclosed",
+      "releases_source": "https://github.com/ollama/ollama/releases",
+      "community": []
+    },
+    "koboldcpp": {
+      "repo": "LostRuins/koboldcpp",
+      "stars": 12331,
+      "forks": 826,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/LostRuins/koboldcpp",
+      "community": []
+    },
+    "localai": {
+      "repo": "mudler/LocalAI",
+      "stars": 50392,
+      "forks": 4611,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/mudler/LocalAI",
+      "community": []
+    },
+    "uzu": {
+      "repo": "trymirai/uzu",
+      "stars": 3355,
+      "forks": 241,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/trymirai/uzu",
+      "community": []
+    },
+    "mlc-llm": {
+      "repo": "mlc-ai/mlc-llm",
+      "stars": 23365,
+      "forks": 2184,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/mlc-ai/mlc-llm",
+      "community": []
+    },
+    "vllm-metal": {
+      "repo": "vllm-project/vllm-metal",
+      "stars": 1998,
+      "forks": 359,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/vllm-project/vllm-metal",
+      "community": []
+    },
+    "vllm": {
+      "repo": "vllm-project/vllm",
+      "stars": 97044,
+      "forks": 24902,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/vllm-project/vllm",
+      "commits30_sample": 50,
+      "commits30_at_least": true,
+      "commit_authors_sample": 35,
+      "external_pr_authors_sample": 12,
+      "releases90_sample": 6,
+      "releases90_at_least": true,
+      "release_latest": "2026-11-02",
+      "activity_source": "https://github.com/vllm-project/vllm/commits",
+      "prs_source": "https://github.com/vllm-project/vllm/pulls?q=is%3Apr+is%3Aclosed",
+      "releases_source": "https://github.com/vllm-project/vllm/releases",
+      "community": []
+    },
+    "sglang": {
+      "repo": "sgl-project/sglang",
+      "stars": 38945,
+      "forks": 10538,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/sgl-project/sglang",
+      "commits30_sample": 50,
+      "commits30_at_least": true,
+      "commit_authors_sample": 34,
+      "external_pr_authors_sample": 5,
+      "releases90_sample": 6,
+      "releases90_at_least": true,
+      "release_latest": "2026-11-02",
+      "activity_source": "https://github.com/sgl-project/sglang/commits",
+      "prs_source": "https://github.com/sgl-project/sglang/pulls?q=is%3Apr+is%3Aclosed",
+      "releases_source": "https://github.com/sgl-project/sglang/releases",
+      "community": []
+    },
+    "tensorrt-llm": {
+      "repo": "NVIDIA/TensorRT-LLM",
+      "stars": 15084,
+      "forks": 2938,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/NVIDIA/TensorRT-LLM",
+      "community": []
+    },
+    "nvidia-dynamo": {
+      "repo": "ai-dynamo/dynamo",
+      "stars": 8503,
+      "forks": 1867,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/ai-dynamo/dynamo",
+      "community": []
+    },
+    "deepinfer": {
+      "repo": "deepseek-ai/DeepInfer",
+      "stars": 26110,
+      "forks": 3211,
+      "pushed": "2026-11-03",
+      "source": "https://api.github.com/repos/deepseek-ai/DeepInfer",
+      "commits30_sample": 6,
+      "commits30_at_least": false,
+      "commit_authors_sample": 5,
+      "external_pr_authors_sample": 1,
+      "releases90_sample": 0,
+      "releases90_at_least": false,
+      "release_latest": null,
+      "activity_source": "https://github.com/deepseek-ai/DeepInfer/commits",
+      "prs_source": "https://github.com/deepseek-ai/DeepInfer/pulls?q=is%3Apr+is%3Aclosed",
+      "releases_source": "https://github.com/deepseek-ai/DeepInfer/releases",
+      "community": []
+    },
+    "strata": {
+      "repo": "Niko1221/Strata",
+      "stars": 44884,
+      "forks": 4960,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/Niko1221/Strata",
+      "commits30_sample": 50,
+      "commits30_at_least": true,
+      "commit_authors_sample": 1,
+      "external_pr_authors_sample": 0,
+      "releases90_sample": 6,
+      "releases90_at_least": true,
+      "release_latest": "2026-11-16",
+      "activity_source": "https://github.com/Niko1221/Strata/commits",
+      "prs_source": "https://github.com/Niko1221/Strata/pulls?q=is%3Apr+is%3Aclosed",
+      "releases_source": "https://github.com/Niko1221/Strata/releases",
+      "stars7": 2162,
+      "stars30": 18000,
+      "velocity_as_of": "2026-11-16",
+      "velocity_source": "https://gittrend.io/repo/Niko1221/Strata",
+      "community": [
+        {
+          "kind": "hn",
+          "title": "Hacker News: consumer RTX 4090 / 125B model discussion (940 points, 420 comments at review)",
+          "date": "2026-10-06",
+          "url": "https://news.ycombinator.com/item?id=49953495"
+        },
+        {
+          "kind": "reproduction",
+          "title": "Independent week of DevOps tasks, 28 cases; model-quality testing, not engine speed A/B",
+          "date": "2026-10-15",
+          "url": "https://www.reddit.com/r/LocalLLM/comments/1x6so0t/"
+        },
+        {
+          "kind": "reproduction",
+          "title": "Basalt (Strata fork) vs Strata: community prefill, decode and cache-hit comparisons",
+          "date": "2026-10-29",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xi9sfl/"
+        },
+        {
+          "kind": "caution",
+          "title": "User reports recent OOM crashes and re-prefill in Strata",
+          "date": "2026-11-16",
+          "url": "https://www.reddit.com/r/LocalLLM/comments/1xxnvrl/"
+        }
+      ]
+    },
+    "edge0": {
+      "repo": "Edge0-AI/Edge0",
+      "stars": 11940,
+      "forks": 1861,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/Edge0-AI/Edge0",
+      "commits30_sample": 50,
+      "commits30_at_least": true,
+      "commit_authors_sample": 10,
+      "external_pr_authors_sample": 7,
+      "releases90_sample": 3,
+      "releases90_at_least": false,
+      "release_latest": "2026-11-11",
+      "activity_source": "https://github.com/Edge0-AI/Edge0/commits",
+      "prs_source": "https://github.com/Edge0-AI/Edge0/pulls?q=is%3Apr+is%3Aclosed",
+      "releases_source": "https://github.com/Edge0-AI/Edge0/releases",
+      "stars7": 2500,
+      "stars30": 6200,
+      "velocity_as_of": "2026-11-16",
+      "velocity_source": "https://gittrend.io/repo/Edge0-AI/Edge0",
+      "community": [
+        {
+          "kind": "discussion",
+          "title": "Edge0-145B: Reddit / LocalLLaMA discussion and model provenance",
+          "date": "2026-11-13",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xuuq0b/"
+        },
+        {
+          "kind": "reproduction",
+          "title": "User-published RTX 3090 comparison vs Qwen on Strata: 56.2 vs 75.6 tok/s; different models",
+          "date": "2026-11-13",
+          "url": "https://www.reddit.com/r/LocalLLM/comments/1xuuqh7/"
+        }
+      ]
+    },
+    "splash": {
+      "repo": "incoai/splash",
+      "stars": 2323,
+      "forks": 231,
+      "pushed": "2026-11-11",
+      "source": "https://api.github.com/repos/incoai/splash",
+      "commits30_sample": 50,
+      "commits30_at_least": true,
+      "commit_authors_sample": 4,
+      "external_pr_authors_sample": 3,
+      "releases90_sample": 6,
+      "releases90_at_least": true,
+      "release_latest": "2026-11-11",
+      "activity_source": "https://github.com/incoai/splash/commits",
+      "prs_source": "https://github.com/incoai/splash/pulls?q=is%3Apr+is%3Aclosed",
+      "releases_source": "https://github.com/incoai/splash/releases",
+      "stars7": 127,
+      "stars30": 816,
+      "velocity_as_of": "2026-11-11",
+      "velocity_source": "https://gittrend.io/repo/incoai/splash",
+      "community": [
+        {
+          "kind": "reproduction",
+          "title": "Independent five-engine comparison, M3 Max 36GB; includes Splash, oMLX, Kapitsa",
+          "date": "2026-10-24",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xe3fug/"
+        }
+      ]
+    },
+    "kapitsa": {
+      "repo": "nace-ai/kapitsa",
+      "stars": 810,
+      "forks": 110,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/nace-ai/kapitsa",
+      "commits30_sample": 50,
+      "commits30_at_least": true,
+      "commit_authors_sample": 7,
+      "external_pr_authors_sample": 5,
+      "releases90_sample": 6,
+      "releases90_at_least": true,
+      "release_latest": "2026-11-15",
+      "activity_source": "https://github.com/nace-ai/kapitsa/commits",
+      "prs_source": "https://github.com/nace-ai/kapitsa/pulls?q=is%3Apr+is%3Aclosed",
+      "releases_source": "https://github.com/nace-ai/kapitsa/releases",
+      "community": [
+        {
+          "kind": "reproduction",
+          "title": "Independent M3 Max 36GB: dense and MoE side-by-side with Splash/oMLX",
+          "date": "2026-10-24",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xe3fug/"
+        }
+      ]
+    },
+    "freetoken": {
+      "repo": "FlashML-org/FreeToken",
+      "stars": 17247,
+      "forks": 1710,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/FlashML-org/FreeToken",
+      "commits30_sample": 50,
+      "commits30_at_least": true,
+      "commit_authors_sample": 12,
+      "external_pr_authors_sample": 7,
+      "releases90_sample": 6,
+      "releases90_at_least": true,
+      "release_latest": "2026-09-09",
+      "activity_source": "https://github.com/FlashML-org/FreeToken/commits",
+      "prs_source": "https://github.com/FlashML-org/FreeToken/pulls?q=is%3Apr+is%3Aclosed",
+      "releases_source": "https://github.com/FlashML-org/FreeToken/releases",
+      "community": []
+    },
+    "tandem-cpp": {
+      "repo": "ewhacc/tandem.cpp",
+      "stars": 78,
+      "forks": 14,
+      "pushed": "2026-11-15",
+      "source": "https://api.github.com/repos/ewhacc/tandem.cpp",
+      "community": []
+    },
+    "inferssd": {
+      "repo": "wici-ai/inferssd",
+      "stars": 1199,
+      "forks": 103,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/wici-ai/inferssd",
+      "commits30_sample": 50,
+      "commits30_at_least": true,
+      "commit_authors_sample": 4,
+      "external_pr_authors_sample": 0,
+      "releases90_sample": 5,
+      "releases90_at_least": false,
+      "release_latest": "2026-11-09",
+      "activity_source": "https://github.com/wici-ai/inferssd/commits",
+      "prs_source": "https://github.com/wici-ai/inferssd/pulls?q=is%3Apr+is%3Aclosed",
+      "releases_source": "https://github.com/wici-ai/inferssd/releases",
+      "community": []
+    },
+    "dwarfstar-ds4": {
+      "repo": "antirez/ds4",
+      "stars": 24378,
+      "forks": 2376,
+      "pushed": "2026-11-08",
+      "source": "https://api.github.com/repos/antirez/ds4",
+      "community": []
+    },
+    "ktransformers": {
+      "repo": "kvcache-ai/ktransformers",
+      "stars": 19678,
+      "forks": 1603,
+      "pushed": "2026-11-13",
+      "source": "https://api.github.com/repos/kvcache-ai/ktransformers",
+      "commits30_sample": 7,
+      "commits30_at_least": false,
+      "commit_authors_sample": 5,
+      "external_pr_authors_sample": 4,
+      "releases90_sample": 3,
+      "releases90_at_least": false,
+      "release_latest": "2026-10-15",
+      "activity_source": "https://github.com/kvcache-ai/ktransformers/commits",
+      "prs_source": "https://github.com/kvcache-ai/ktransformers/pulls?q=is%3Apr+is%3Aclosed",
+      "releases_source": "https://github.com/kvcache-ai/ktransformers/releases",
+      "community": []
+    },
+    "colibri": {
+      "repo": "JustVugg/colibri",
+      "stars": 51549,
+      "forks": 6235,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/JustVugg/colibri",
+      "commits30_sample": 50,
+      "commits30_at_least": true,
+      "commit_authors_sample": 3,
+      "external_pr_authors_sample": 8,
+      "releases90_sample": 6,
+      "releases90_at_least": true,
+      "release_latest": "2026-10-31",
+      "activity_source": "https://github.com/JustVugg/colibri/commits",
+      "prs_source": "https://github.com/JustVugg/colibri/pulls?q=is%3Apr+is%3Aclosed",
+      "releases_source": "https://github.com/JustVugg/colibri/releases",
+      "community": [
+        {
+          "kind": "hn",
+          "title": "Show HN: Getting GLM 5.2 running on my slow computer (937 points, 240 comments in captured thread)",
+          "date": "2026-08",
+          "url": "https://news.ycombinator.com/item?id=48842459"
+        },
+        {
+          "kind": "discussion",
+          "title": "Community tracks Colibri among newly emerged engines",
+          "date": "2026-11-04",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xnanyh/"
+        }
+      ]
+    },
+    "fastflowlm": {
+      "repo": "ROCm/FastFlowLM",
+      "stars": 2053,
+      "forks": 179,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/ROCm/FastFlowLM",
+      "commits30_sample": 50,
+      "commits30_at_least": true,
+      "commit_authors_sample": 11,
+      "external_pr_authors_sample": 2,
+      "releases90_sample": 6,
+      "releases90_at_least": true,
+      "release_latest": "2026-11-13",
+      "activity_source": "https://github.com/ROCm/FastFlowLM/commits",
+      "prs_source": "https://github.com/ROCm/FastFlowLM/pulls?q=is%3Apr+is%3Aclosed",
+      "releases_source": "https://github.com/ROCm/FastFlowLM/releases",
+      "community": [
+        {
+          "kind": "reproduction",
+          "title": "Independent Strix Halo Ryzen AI MAX+ 395 NPU test; Linux configs and throughput",
+          "date": "2026-05-06",
+          "url": "https://www.reddit.com/r/StrixHalo/comments/1t5603a/"
+        },
+        {
+          "kind": "discussion",
+          "title": "Community XDNA2 NPU test on Ryzen AI 7 350 / 32GB",
+          "date": "2026-03-25",
+          "url": "https://www.reddit.com/r/LocalLLaMA/comments/1s3eb4v/"
+        }
+      ]
+    },
+    "openvino-genai": {
+      "repo": "openvinotoolkit/openvino.genai",
+      "stars": 619,
+      "forks": 517,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/openvinotoolkit/openvino.genai",
+      "community": []
+    },
+    "anemll": {
+      "repo": "Anemll/anemll",
+      "stars": 1709,
+      "forks": 90,
+      "pushed": "2026-10-31",
+      "source": "https://api.github.com/repos/Anemll/anemll",
+      "community": []
+    },
+    "tt-metalium": {
+      "repo": "tenstorrent/tt-metal",
+      "stars": 127,
+      "forks": 51,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/tenstorrent/tt-metal",
+      "community": []
+    },
+    "onnx-runtime": {
+      "repo": "microsoft/onnxruntime",
+      "stars": 22327,
+      "forks": 4451,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/microsoft/onnxruntime",
+      "community": []
+    },
+    "onnx-runtime-genai": {
+      "repo": "microsoft/onnxruntime-genai",
+      "stars": 1158,
+      "forks": 388,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/microsoft/onnxruntime-genai",
+      "community": []
+    },
+    "flashinfer": {
+      "repo": "flashinfer-ai/flashinfer",
+      "stars": 6940,
+      "forks": 1762,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/flashinfer-ai/flashinfer",
+      "community": []
+    },
+    "flashattention": {
+      "repo": "Dao-AILab/flash-attention",
+      "stars": 25306,
+      "forks": 3233,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/Dao-AILab/flash-attention",
+      "community": []
+    },
+    "mooncake": {
+      "repo": "kvcache-ai/Mooncake",
+      "stars": 7053,
+      "forks": 1489,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/kvcache-ai/Mooncake",
+      "community": []
+    },
+    "llama-cpp-rpc": {
+      "repo": "ggml-org/llama.cpp",
+      "stars": 135314,
+      "forks": 25648,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/ggml-org/llama.cpp",
+      "commits30_sample": 50,
+      "commits30_at_least": true,
+      "commit_authors_sample": 28,
+      "external_pr_authors_sample": 11,
+      "releases90_sample": 6,
+      "releases90_at_least": true,
+      "release_latest": "2026-11-16",
+      "activity_source": "https://github.com/ggml-org/llama.cpp/commits",
+      "prs_source": "https://github.com/ggml-org/llama.cpp/pulls?q=is%3Apr+is%3Aclosed",
+      "releases_source": "https://github.com/ggml-org/llama.cpp/releases",
+      "community": []
+    },
+    "executorch": {
+      "repo": "pytorch/executorch",
+      "stars": 5180,
+      "forks": 1250,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/pytorch/executorch",
+      "community": []
+    },
+    "sglang-diffusion": {
+      "repo": "sgl-project/sglang",
+      "stars": 38945,
+      "forks": 10538,
+      "pushed": "2026-11-16",
+      "source": "https://api.github.com/repos/sgl-project/sglang",
+      "commits30_sample": 50,
+      "commits30_at_least": true,
+      "commit_authors_sample": 34,
+      "external_pr_authors_sample": 5,
+      "releases90_sample": 6,
+      "releases90_at_least": true,
+      "release_latest": "2026-11-02",
+      "activity_source": "https://github.com/sgl-project/sglang/commits",
+      "prs_source": "https://github.com/sgl-project/sglang/pulls?q=is%3Apr+is%3Aclosed",
+      "releases_source": "https://github.com/sgl-project/sglang/releases",
+      "community": []
+    }
+  }
+}

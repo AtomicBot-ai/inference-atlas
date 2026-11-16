@@ -1,0 +1,61 @@
+{
+  "title": {
+    "en": "How inference evolved",
+    "ru": "Как развивался инференс"
+  },
+  "lead": {
+    "en": "From getting access to model weights to deciding where each part of a request should run.",
+    "ru": "От доступа к весам модели до выбора, где запускать каждую часть запроса."
+  },
+  "entries": [
+    {
+      "id": "staged-weights",
+      "period": "2019",
+      "en": ["GPT-2 was released in stages", "OpenAI initially held back the largest GPT-2 [[model weights]], citing possible misuse. It released smaller versions first and eventually published the full weights. Release policy determined who could run the model and when."],
+      "ru": ["GPT-2 выпускали поэтапно", "OpenAI сначала не опубликовала [[model weights]] самой крупной версии GPT-2 из-за риска злоупотреблений. Сначала вышли меньшие модели, затем полные веса. От решения о публикации зависело, кто и когда сможет запустить модель."],
+      "refs": [["OpenAI on the staged release", "https://openai.com/index/better-language-models-and-their-implications/"], ["Full GPT-2 release", "https://openai.com/index/gpt-2-1-5b-release/"]]
+    },
+    {
+      "id": "hosted-access",
+      "period": "2020",
+      "en": ["GPT-3 made hosted access a path of its own", "Developers could call GPT-3 through a hosted [[API]] while the [[model weights]] stayed with the provider. An application could use the model without operating its own [[inference]] infrastructure."],
+      "ru": ["GPT-3 закрепила модель доступа через облако", "Разработчики могли вызывать GPT-3 через облачный [[API]], а [[model weights]] оставались у провайдера. Приложению больше не требовалась собственная инфраструктура для [[inference]]."],
+      "refs": [["OpenAI on GPT-3 distribution", "https://openai.com/global-affairs/openai-s-comment-to-the-ntia-on-open-model-weights/"]]
+    },
+    {
+      "id": "llama-local",
+      "period": "2023",
+      "en": ["Downloadable weights built demand for local tools", "Meta granted access to the first LLaMA for research under a noncommercial license. Llama 2 shipped weights under a community license that allowed many commercial uses. With models available to run on your own machine, tools like llama.cpp made [[quantization]] and CPU/GPU execution accessible on more hardware."],
+      "ru": ["Скачиваемые веса создали спрос на локальные инструменты", "Meta выдавала доступ к первой LLaMA для исследований по некоммерческой лицензии. Веса Llama 2 вышли под лицензией, допускавшей многие коммерческие сценарии. Когда модели стало можно запускать на своей машине, инструменты вроде llama.cpp сделали [[quantization]] и запуск на CPU и GPU доступнее на разном железе."],
+      "refs": [["Original LLaMA release", "https://ai.meta.com/blog/large-language-model-llama-meta-ai/"], ["Llama 2 license", "https://ai.meta.com/llama/license"], ["llama.cpp", "https://github.com/ggml-org/llama.cpp"]]
+    },
+    {
+      "id": "serving-memory",
+      "period": "2023–2025",
+      "en": ["Serving many users turned memory into infrastructure", "vLLM's [[PagedAttention]] managed the [[KV cache]] in small blocks so more requests could share accelerator memory. Systems such as LMCache and Mooncake then turned reusing and moving that state into infrastructure of its own. The prompt-processing stage ([[prefill]]) and response generation ([[decode]]) could be placed on different workers."],
+      "ru": ["Обслуживание многих пользователей превратило память в инфраструктуру", "[[PagedAttention]] в vLLM разбивал [[KV cache]] на небольшие блоки, чтобы память ускорителя можно было делить между большим числом запросов. LMCache и Mooncake выделили перенос и переиспользование этого состояния в отдельную инфраструктуру. Обработку запроса ([[prefill]]) и генерацию ответа ([[decode]]) стало возможно выполнять на разных узлах."],
+      "refs": [["vLLM / PagedAttention paper", "https://arxiv.org/abs/2309.06180"], ["LMCache", "https://github.com/LMCache/LMCache"], ["Mooncake", "https://github.com/kvcache-ai/Mooncake"], ["Master landscape report", "research/master_report.txt"]]
+    },
+    {
+      "id": "weight-placement",
+      "period": "2024–2026",
+      "en": ["Large open-weight models made placement matter", "DeepSeek-V3 illustrated a feature of [[MoE]] models: only some [[expert]] blocks are active for a given [[token]], but all weights need a home. Engines started caching frequently used experts near the processor and using [[offload]] for the rest. A model can fit across [[VRAM]], [[RAM]] and [[SSD]] while still waiting on transfers at every step."],
+      "ru": ["Крупные модели с открытыми весами обострили вопрос размещения", "DeepSeek-V3 показала особенность [[MoE]]: для одного [[token]] активны только некоторые [[expert]], а хранить нужно все веса. Движки начали держать востребованных экспертов ближе к вычислителю и применять [[offload]] для остальных. Модель может поместиться в [[VRAM]], [[RAM]] и [[SSD]], но тратить время на перенос данных на каждом шаге."],
+      "refs": [["DeepSeek-V3 release", "https://deepseek.com/en/news/deepseek-v3/"], ["SSD and MoE research", "research/SSD_MOE.md"]]
+    },
+    {
+      "id": "heterogeneous-hardware",
+      "period": "2025–2026",
+      "en": ["Different hardware exposed different bottlenecks", "Dedicated [[NPU]] backends opened another way to run models on laptops. The hardware study found that the [[compiler]], supported model format and cost of moving data determine which stages benefit. A hybrid runtime can send [[prefill]] to one device and keep [[decode]] on another."],
+      "ru": ["На разном железе узкие места оказались разными", "Специализированные [[NPU]]-бэкенды открыли ещё один способ запуска моделей на ноутбуках. Исследование железа показывает, что выигрыш на каждом этапе зависит от [[compiler]], поддерживаемого формата и стоимости переноса данных. Гибридный движок может отправить [[prefill]] на один чип, а [[decode]] выполнять на другом."],
+      "refs": [["GPU and NPU research", "research/AMD_NPU.md"], ["FastFlowLM", "https://github.com/ROCm/FastFlowLM"]]
+    },
+    {
+      "id": "shared-budget",
+      "period": "2026",
+      "en": ["The open problem is sharing resources under changing load", "The reports identify a gap: a [[scheduler]] that manages [[model weights]], the [[expert cache]] and the [[KV cache]] under one memory budget. It would free memory as other applications need it and recover performance when that memory becomes available again."],
+      "ru": ["Открытая задача — делить ресурсы при меняющейся нагрузке", "В отчётах выделен пробел: [[scheduler]], который управляет [[model weights]], [[expert cache]] и [[KV cache]] в рамках общего лимита памяти. Он мог бы освобождать память, когда она нужна другим приложениям, и возвращать производительность, когда она снова доступна."],
+      "refs": [["Master landscape report", "research/master_report.txt"], ["SSD and MoE research", "research/SSD_MOE.md"], ["GPU and NPU research", "research/AMD_NPU.md"]]
+    }
+  ]
+}

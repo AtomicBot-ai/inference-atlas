@@ -1,0 +1,1284 @@
+Мастер-отчёт: рынок локального и self-hosted
+GenAI inference по состоянию на ноябрь 2026
+Карта рынка: что на самом деле является «inference engine»
+Главная ошибка первых двух исследований была методологической: рынок был разрезан по двум
+заметным проблемам — offload и NPU. В действительности inference-рынок развивается
+одновременно как минимум по десяти ортогональным осям: управление памятью, планирование
+запросов, распределение вычислений, компиляция, специализированные kernels, квантование,
+speculative execution, KV-cache infrastructure, аппаратная специализация и архитектурный co-design
+моделей.
+
+
+Поэтому Strata, FastFlowLM и vLLM — не прямые конкуренты. Они решают задачи на разных этажах
+стека.
+
+
+Удобнее представлять современный inference stack так:
+
+
+
+                            Application / API
+                                 │
+           ┌────────────────────┴────────────────────┐
+           │                                          │
+     Local / Desktop                            Cluster Serving
+   Ollama / LocalAI                         vLLM / SGLang / Dynamo
+   LM Studio / KoboldCpp                TensorRT-LLM / LMDeploy
+           │                                          │
+           └──────────────────┬──────────────────────┘
+                               │
+                       Runtime / Scheduler
+                               │
+        ┌─────────────┬───────┼────────┬──────────────┐
+        │              │       │        │               │
+   Speculation     KV/cache    MoE   Quantization   Multimodal
+   EAGLE/MTP      LMCache     DeepEP   GPTQ/AWQ     Diffusion
+   DFlash         Mooncake    Strata   GGUF/EXL3        │
+        │              │       │        │               │
+        └─────────────┴───────┼────────┴──────────────┘
+                               │
+                     Kernel / Compiler layer
+         FlashInfer / Triton / CUTLASS / DeepGEMM
+          TVM / IREE / MLIR / XLA / OpenVINO
+                               │
+
+
+
+
+                                                 1
+                ┌───────────────┼──────────────────┐
+                │               │                  │
+               CPU               GPU               NPU/ASIC
+          AVX/AMX/NEON      CUDA/ROCm/Metal     XDNA/ANE/HTP
+                             Vulkan/SYCL
+                                  │
+                       RAM / VRAM / SSD / Network
+
+
+Это не просто концептуальная схема. Современные serving-системы уже позволяют независимо
+масштабировать prefill и decode, перемещать KV между GPU, использовать отдельные expert-parallel
+communication libraries и подменять kernel implementation в зависимости от архитектуры GPU. vLLM,
+SGLang, TensorRT-LLM и NVIDIA Dynamo поддерживают различные формы prefill/decode
+disaggregation; vLLM, например, имеет отдельные KV-connectors, включая NIXL и LMCache. 1
+
+
+Одновременно локальный сегмент становится намного богаче, чем «llama.cpp плюс обёртки»:
+появились отдельные Metal/MLX runtimes, C++-аналоги production schedulers, NPU-first engines,
+WebGPU engines и распределённые consumer-device runtimes. Актуальный трекер локальных движков
+в ноябре 2026 отдельно перечисляет llama.cpp, Ollama, vLLM, SGLang, KoboldCpp, llamafile, LocalAI,
+MLC-LLM, exo, Magnitude, ExLlamaV3 и другие активные проекты. 2
+
+
+Широкая таксономия проектов
+
+Ниже не рейтинг, а карта. Некоторые проекты занимают несколько категорий одновременно.
+
+
+ Категория                 Реальные проекты и стеки
+
+ Универсальный local       llama.cpp, ggml, ik_llama.cpp, vllm.cpp, Ollama, KoboldCpp, llamafile,
+ inference                 LocalAI, LM Studio, MLX-LM, Uzu, ExLlamaV3, MLC-LLM, FastLLM, PowerInfer
+
+                           vLLM, SGLang, TensorRT-LLM, LMDeploy, Aphrodite Engine, TGI, DeepSpeed-
+ Production serving
+                           Inference/MII, NVIDIA Dynamo, Triton Inference Server, Modular MAX
+
+ CPU-first                 llama.cpp, ik_llama.cpp, ggml, MNN, OpenVINO, ONNX Runtime, PowerInfer
+
+                           TensorRT-LLM, vLLM, SGLang, ExLlamaV3, FlashInfer, CUTLASS, Triton,
+ NVIDIA GPU
+                           DeepGEMM, TensorRT-Edge-LLM
+
+                           llama.cpp HIP/Vulkan, vLLM ROCm, SGLang ROCm, ROCm/HIP, MIGraphX,
+ AMD GPU
+                           Triton ROCm
+
+ Intel GPU/CPU/NPU         OpenVINO, OpenVINO GenAI, oneDNN, SYCL, llama.cpp SYCL
+
+ AMD NPU                   FastFlowLM, ONNX Runtime GenAI + Ryzen AI EP, IRON/XDNA
+
+ Qualcomm                  GenieX, QAIRT/QNN, llama.cpp/GGML Qualcomm paths
+
+ Apple                     Metal llama.cpp, MLX, MLX-LM, ANEMLL, Core ML/Core AI
+
+ Mobile                    ExecuTorch, MNN, ncnn, LiteRT/LiteRT-LM, MLC-LLM, GenieX
+
+
+
+
+                                                  2
+ Категория                 Реальные проекты и стеки
+
+ Browser                   WebLLM, Transformers.js, ONNX Runtime Web, wllama, SwarmLLM
+
+ KV infrastructure         LMCache, Mooncake, NIXL, native vLLM/SGLang/TRT KV managers
+
+ Distributed consumer
+                           exo, Petals, llama.cpp RPC, distributed-llama, SwarmLLM
+ inference
+
+                           Strata, Edge0, Splash, Kapitsa, tandem.cpp, InferSSD, ds4, FreeToken,
+ MoE/offload
+                           KTransformers, MoE-Infinity, PowerInfer
+
+                           FlashInfer, Triton, CUTLASS, DeepGEMM, DeepEP, FlashAttention, xFormers,
+ GPU kernel stacks
+                           BitBLAS
+
+                           GPTQModel, HQQ, bitsandbytes, torchao, AWQ family, Marlin, Machete,
+ Quantization engines
+                           EXL3, GGUF IQ/K-quants, AQLM, VPTQ
+
+ Diffusion / image /
+                           ComfyUI, Diffusers, SGLang Diffusion, Nunchaku, stable-diffusion.cpp
+ video
+
+                           whisper.cpp, faster-whisper, MLX-Audio, LocalAI backends, vLLM-Omni
+ Speech / omni
+                           family
+
+                           TVM, IREE, XLA, MLIR, ONNX Runtime, OpenVINO, TensorRT, MIGraphX,
+ Compiler stacks
+                           Modular MAX
+
+Это уже больше 80 отдельных проектов, библиотек и runtime families без искусственного добивания
+списка малозначимыми GitHub-репозиториями. Показательно, что LocalAI в 2026 году сам
+позиционируется как агрегатор более чем 60 backends для текста, изображения, аудио и видео — то
+есть даже один оркестратор сегодня пересекается с десятками независимых execution stacks. 3
+
+
+Основные архитектурные войны рынка
+
+Универсальность против specialization
+
+llama.cpp остаётся главным примером portability-first архитектуры. В одном runtime поддерживаются
+x86 AVX/AVX2/AVX-512/AMX, ARM, RISC-V, Metal, CUDA, HIP, Vulkan и SYCL; есть CPU+GPU hybrid inference
+и собственная система low-bit GGUF quantization. Это фундаментально другой подход, чем TensorRT-
+LLM или FastFlowLM: максимальная совместимость и control plane вместо жёсткой специализации под
+одну платформу. 4
+
+
+ik_llama.cpp показывает другую ветку эволюции GGML: aggressive model-specific и quantization-
+specific optimization. В ноябре 2026 проект уже имеет специализированные AVX-512 paths, новые IQ/
+KT/TQ formats, MoE kernels, sparse attention и оптимизации под конкретные современные
+архитектуры моделей. Это важный сигнал: универсальный runtime всё чаще дополняется model-
+family-specific fast paths. 5
+
+
+ExLlamaV3 представляет противоположный конец спектра: гораздо более узкий hardware target —
+consumer NVIDIA GPUs — позволяет глубже оптимизировать low-bit execution. В 2026 этот сегмент уже
+
+
+
+
+                                                  3
+рассматривается не только как «формат квантования», а как связка checkpoint representation +
+packing + kernels + runtime. GPTQModel, например, различает отдельные backends Marlin, Machete,
+Swordfish, BitBLAS, ExLlama и другие в зависимости от GPU architecture и checkpoint format. 6
+
+
+Отсюда важный вывод: единого лучшего inference engine не существует даже теоретически. Чем
+шире hardware/model compatibility, тем сложнее догнать специализированные kernels на каждом
+конкретном сочетании модель × формат × ускоритель.
+
+
+Scheduler становится таким же важным, как GEMM
+
+vLLM изначально сделал известной идею paged KV memory, но к 2026 production serving ушёл
+намного дальше простого batching. Modern serving stack включает continuous batching, prefix reuse,
+chunked prefill, speculative decoding, expert parallelism, prefill/decode disaggregation и KV transfer между
+workers. 7
+
+
+SGLang развивается в сходную сторону, но исторически сильнее ориентирован на prefix reuse и
+сложные multi-turn/agentic workloads. Его PD-disaggregation уже поддерживает Mooncake и NIXL, а
+документация прямо описывает проблему allocation KV slots на decode side и heterogeneous TP
+layouts. 8
+
+
+Это особенно важно для будущего рынка: agentic inference меняет workload. Вместо одного prompt
+→ одного completion появляются длинные деревья tool calls, repeated prefixes, parallel branches и
+миграция сессий между workers. Интеграция Mooncake с vLLM как раз ориентирована на reusable/
+distributed KV для таких workloads; опубликованные разработчиками результаты показывают
+существенное снижение TTFT на их agentic traces, хотя эти числа нужно считать vendor/project
+benchmark, а не универсальной гарантией. 9
+
+
+Prefill и decode фактически становятся разными workloads
+
+Prefill обычно гораздо более compute-heavy, decode — гораздо более memory-bandwidth/latency
+sensitive. Поэтому рынок постепенно перестаёт считать их одной задачей.
+
+
+NVIDIA Dynamo прямо рекомендует disaggregation тогда, когда две стадии требуют разной формы
+ресурсов; документация одновременно предупреждает, что для коротких prompts и низкой
+concurrency split может оказаться хуже из-за transfer overhead. 10
+
+
+TensorRT-LLM позволяет использовать разные TP/PP layouts на context и generation workers и
+выполняет layout transformation KV cache во время передачи. 11
+
+
+SGLang работает с той же проблемой и уже имеет GPU staging buffer для случаев, когда prefill и
+decode используют различные tensor-parallel layouts. 8
+
+
+AMD делает похожее уже внутри одного consumer SoC: для Ryzen AI hybrid models документация
+прямо указывает режим, где prefill выполняется на NPU, а decode — на GPU. 12
+
+
+
+
+                                                     4
+Это одна из самых важных тенденций всего исследования: heterogeneous inference — это не только
+«слои на разных устройствах». Всё чаще фазы inference получают разные hardware placement
+policies.
+
+
+Технологии, которые сейчас сильнее всего меняют inference
+
+Speculative decoding превратился в семейство технологий
+
+В 2023–2024 speculative decoding часто означал «маленькая draft model предлагает несколько
+токенов». В 2026 этого определения уже недостаточно.
+
+
+vLLM поддерживает несколько разных speculative methods, включая MTP, EAGLE3, DFlash и DSpark.
+ 13
+
+
+
+
+TensorRT-Edge-LLM перечисляет MTP, EAGLE3, DFlash, DFlash2, DSpark и JetSpec.   14
+
+
+
+
+TensorRT-LLM имеет собственную EAGLE-3 integration, включая tree-based drafting.     15
+
+
+
+
+OpenVINO GenAI к сентябрю 2026 добавил MTP speculative decoding и DFlash acceleration для части
+Qwen-моделей. 16
+
+
+Здесь уже можно выделить несколько классов:
+
+
+  Подход                    Идея
+
+  Draft model               Маленькая модель генерирует кандидатов, большая проверяет
+
+  MTP                       Сама target model обучена предсказывать несколько будущих токенов
+
+  Medusa-like               Дополнительные prediction heads
+
+  EAGLE                     Drafting по intermediate/hidden representations
+
+  DFlash / DFlash2          Block-style parallel drafting
+
+  Prompt lookup / n-gram    Кандидаты берутся из уже известного текста
+
+  Tree drafting             Верифицируется дерево candidate continuations
+
+Рыночный сдвиг здесь особенно важен: speculative decoding становится частью architecture/
+runtime contract модели. Новая модель может специально поставляться с MTP или companion
+drafter. Это уже не внешняя optimisation trick.
+
+
+KV cache превращается в отдельный storage tier
+
+KV раньше был временным буфером процесса. Сейчас формируется отдельный рынок KV
+infrastructure.
+
+
+
+
+                                                    5
+LMCache позволяет хранить KV в GPU memory, host RAM, SSD и remote/distributed stores, включая
+Redis/Valkey, Mooncake, S3-compatible storage, NIXL и GDS. 17
+
+
+Mooncake развивается как distributed KV/cache-transfer infrastructure и в 2026 интегрирован с vLLM и
+TensorRT-LLM. 18
+
+
+vLLM уже рассматривает KV Connector как отдельную abstraction boundary для disaggregated prefill.
+ 19
+
+
+
+
+Таким образом, KV cache постепенно становится аналогом memory hierarchy / distributed object
+store для inference state.
+
+
+Это принципиально отличается от SSD weight offload:
+
+
+
+  Weight tiering:
+  SSD → RAM → VRAM → ALU
+
+  KV tiering:
+  Remote store / SSD / RAM → VRAM
+                           ↑
+                  repeated sessions
+                  RAG prefixes
+                  agent branches
+
+
+Обе задачи используют memory hierarchy, но экономика reuse совершенно разная.
+
+
+Kernel stack становится самостоятельным рынком
+
+Нельзя оценивать vLLM или SGLang только по scheduler: значительная доля performance приходит из
+внешнего kernel ecosystem.
+
+
+FlashInfer — отдельная kernel library для LLM serving, включающая prefill/decode attention, paged
+attention, sparse/MLA paths и model-specific kernels. В актуальном коде уже есть отдельные paths для
+sparse attention, NVFP4 cache и hybrid architectures. 20
+
+
+DeepGEMM к 2026 перестал быть просто FP8 GEMM library: в нём появились FP4, fused MoE, scoring/
+indexer kernels и JIT compilation. 21
+
+
+DeepEP решает отдельную задачу communication для expert parallelism: dispatch/combine, low-latency/
+high-throughput paths и redundant-expert weight movement. 22
+
+
+Иными словами:
+
+
+
+
+                                                  6
+  vLLM / SGLang
+           │
+      scheduler
+           │
+      FlashInfer / Triton / custom kernels
+           │
+      CUTLASS / CUDA / ROCm
+
+
+Инновация на одном уровне часто независимо переносима в другой engine.
+
+
+Quantization всё меньше похожа на «просто 4-bit»
+
+В экосистеме одновременно существуют GPTQ, AWQ, HQQ, bitsandbytes, torchao, GGUF-family quants,
+EXL3, VPTQ, AQLM и hardware-native FP8/FP4 representations. Hugging Face в актуальной документации
+отдельно рассматривает GPTQModel/AWQ, HQQ, SINQ, torchao, bitsandbytes, FP8 и sub-4-bit approaches
+и прямо рекомендует benchmark на конкретном workload/hardware, поскольку memory saving не
+гарантирует speedup. 23
+
+
+Это важная ловушка для сравнений. Формат может:
+
+
+       • уменьшить model size;
+       • уменьшить memory bandwidth;
+       • и одновременно замедлить вычисления, если hardware не умеет эффективно выполнять
+         соответствующий packed format.
+
+Поэтому metric «bits per weight» практически бессмысленна без kernel support.
+
+
+Для diffusion аналогичная революция идёт отдельно. Nunchaku/SVDQuant, например, использует low-
+rank branch для изоляции outliers и специальные fused W4A4 kernels. Это не LLM quantization, но
+архитектурно очень показательно: quantization algorithm и runtime kernel разрабатываются вместе.
+ 24
+
+
+
+
+Новая архитектура моделей начинает диктовать runtime
+
+Старый inference engine мог рассчитывать, что почти любая decoder-only Transformer model сводится
+к:
+
+
+
+  RMSNorm
+  Attention
+  MLP
+
+
+В 2026 этого уже недостаточно. Runtime должен учитывать MLA, sliding-window attention, sparse
+attention, state-space/recurrent layers, MoE, MTP heads, multimodal towers и model-specific routing/
+indexers.
+
+
+
+
+                                                    7
+FlashInfer, например, уже содержит отдельные paths для sparse MLA, Mamba-like recurrent states и
+model-specific sparse-attention variants. 25
+
+
+ik_llama.cpp аналогично добавляет family-specific sparse attention и replay optimizations.   26
+
+
+
+
+Поэтому architecture coverage становится одним из главных competitive moats inference engines.
+
+
+Offload, MoE и memory hierarchy в общей картине
+Теперь SSD/MoE-направление можно поставить на правильное место: это один большой класс
+оптимизаций внутри более общего memory placement problem.
+
+
+Что делают основные проекты
+
+tandem.cpp держит наиболее полезных MoE experts на GPU, а остальные вычисляет на CPU; проект
+прямо ориентирован на single-user decode на consumer GPUs. Он сравнивает себя и с llama.cpp, и со
+Strata, причём отдельно подчёркивает различие exact routing против approximate expert skipping. Это
+хороший пример того, почему любые TPS-таблицы MoE нужно читать вместе с quality/algorithm
+settings. 27
+
+
+InferSSD потоково читает MoE experts с SSD, сохраняя стандартный GGUF interface и llama.cpp base.
+ 28
+
+
+
+
+PowerInfer использует activation locality и CPU/GPU heterogeneous execution для sparse models, то есть
+решает близкую проблему через predictability активных neuron/expert pathways, а не просто storage
+streaming. 29
+
+
+В эту же архитектурную группу попадают Strata, Edge0, Splash, Kapitsa, FreeToken, ds4, KTransformers и
+MoE-Infinity из первых двух исследований, но технически внутри группы существуют разные
+стратегии:
+
+
+             Стратегия                 Что оптимизируется
+
+             SSD streaming             Не держать все experts в DRAM
+
+             RAM→GPU cache             Держать hot experts в VRAM
+
+             CPU/GPU co-execution      CPU вычисляет cold experts
+
+             Expert prediction         Начать prefetch до окончательного router decision
+
+             Expert skipping           Не вычислять часть low-score routes
+
+             Expert replication        Копировать hot experts для балансировки
+
+             Expert parallelism        Разнести experts между GPUs
+
+             Quantized expert store    Уменьшить bandwidth/storage footprint
+
+
+
+
+                                                    8
+Ключевой вывод после третьего исследования: MoE expert placement — частный случай
+динамического placement engine.
+
+
+Более общая задача выглядит так:
+
+
+
+  Object types:
+  weights
+  experts
+  KV
+  draft model
+  vision encoder
+  LoRA
+  embeddings
+  recurrent state
+
+  Possible locations:
+  SSD
+  RAM
+  VRAM
+  NPU SRAM / accelerator memory
+  remote node
+
+  Decision:
+  what × where × when × for how long
+
+
+Именно здесь появляется гораздо более широкий research space, чем «как быстро читать experts с
+NVMe».
+
+
+Почему SSD-offload не исчезает
+
+SSD streaming не становится бесполезным. Наоборот, новые MoE-модели усиливают потребность в
+нём. Но standalone SSD streaming engine имеет ограниченный moat, если scheduler не учитывает:
+
+
+     • expert popularity;
+     • prefetch confidence;
+     • RAM pressure;
+     • NUMA;
+     • PCIe bandwidth;
+     • GPU residency;
+     • concurrent requests;
+     • SSD queue depth;
+     • model switching;
+     • KV footprint.
+
+Поэтому наиболее интересная эволюция — не более быстрый fread, а unified residency scheduler.
+
+
+
+
+                                                9
+NPU, edge, browser и необычные направления, которых не
+хватало раньше
+
+AMD XDNA: отдельный runtime мир
+
+Ryzen AI Software официально разделяет CPU, GPU, NPU-only и hybrid NPU+iGPU execution. Для Ryzen
+AI 300 hybrid mode используется через ONNX Runtime GenAI, а FastFlowLM является отдельным NPU-
+first runtime. 30
+
+
+AMD указывает, что hybrid models могут выполнять prefill на NPU и decode на GPU.     31
+
+
+
+
+FastFlowLM уже не выглядит экспериментальной демонстрацией: репозиторий заявляет поддержку
+XDNA2 chips, vision/audio/embedding/MoE, а релиз ноября 2026 добавил speculative decoding и
+memory reductions. Все performance claims FastFlowLM следует считать project/vendor claims, пока
+они не воспроизведены на одинаковых моделях и настройках независимым benchmark. 32
+
+
+Это важный пример новой категории: accelerator-native runtime, где модель предварительно
+преобразуется под hardware constraints.
+
+
+Intel: compiler-first подход
+
+OpenVINO не просто backend для Intel CPU. Современный OpenVINO GenAI включает NPU, CPU и GPU
+paths, speculative decoding и model compression. В release notes 2026.4 Intel указывает MTP support и
+DFlash preview для определённых моделей. 16
+
+
+Однако ограничения NPU пока заметны: OpenVINO Model Server NPU demo, например, допускает
+concurrent requests, но обрабатывает их последовательно, без обычного continuous batching. 33
+
+
+Это хороший пример различия между:
+
+
+«модель запускается на NPU»
+
+
+и
+
+
+«NPU runtime конкурентоспособен с зрелым GPU serving stack».
+
+
+Это далеко не одно и то же.
+
+
+Qualcomm: fallback + optimized path
+
+GenieX очень интересен архитектурно: один продукт даёт два пути.
+
+
+Community GGUF может идти через llama.cpp/GGML, а специально подготовленные модели — через
+QAIRT с Hexagon NPU acceleration. Также доступны GPU и CPU paths. 34
+
+
+
+
+                                                  10
+Вероятно, именно эта модель станет распространённой на PC/edge:
+
+
+
+  generic portable model
+          │
+          ├── fast enough → generic backend
+          │
+          └── supported model → hardware-compiled path
+
+
+То есть вместо попытки сделать каждый GGUF «магически NPU-compatible» система предоставляет
+portable fallback + optimized artifacts.
+
+
+Apple: unified memory и ANE — две разные темы
+
+На Apple Silicon часто смешивают MLX и ANE. Это неправильно.
+
+
+MLX/MLX-LM в основном используют CPU/GPU и unified memory. ANE требует другой compilation/
+runtime path.
+
+
+ANEMLL показывает практический pipeline преобразования Hugging Face моделей в Core ML/ANE-
+oriented artifacts, а ANEMLL Forge в 2026 экспериментирует уже с гораздо более крупными моделями
+и специализированным low-bit representation. 35
+
+
+Из этого следует, что ANE сегодня скорее похож на NPU ecosystem AMD/Qualcomm, чем на Metal GPU
+backend: выигрыш требует значительно большей model specialization.
+
+
+Browser inference перестал быть игрушкой
+
+WebLLM выполняет LLM полностью в браузере через WebGPU и предоставляет OpenAI-compatible API.
+ 36
+
+
+
+
+Transformers.js использует ONNX Runtime и может переключаться между WASM CPU и WebGPU.       37
+
+
+
+
+wllama переносит llama.cpp/GGUF в browser environment, а ONNX Runtime Web предоставляет WASM/
+WebGPU/WebNN execution paths. 38
+
+
+Но наиболее необычный новый класс — distributed browser inference. SwarmLLM распределяет слои
+одной модели между браузерными устройствами и передаёт activations через WebRTC. Это пока
+гораздо менее зрелая категория, но она показывает, что distributed local inference необязательно
+требует CUDA cluster. 39
+
+
+Consumer-device clusters
+
+exo строит topology-aware кластер из consumer devices и поддерживает MLX-based distributed
+execution, tensor parallelism и RDMA over Thunderbolt. 40
+
+
+
+
+                                                11
+Petals представляет более старую, но концептуально важную P2P pipeline-parallel архитектуру, где
+каждый участник хранит часть модели. 41
+
+
+Это отдельный рынок, не сводимый ни к GPU serving, ни к SSD offload: использовать aggregate
+memory многих дешёвых устройств вместо одного большого accelerator.
+
+
+Generative AI шире LLM: multimodal, diffusion, speech
+Если действительно исследовать generative AI inference, а не только text LLM, обнаруживается ещё
+один большой слой рынка.
+
+
+SGLang Diffusion стал отдельным image/video inference engine внутри SGLang с batching и serving-
+oriented execution; есть интеграция с ComfyUI. 42
+
+
+ComfyUI фактически стал dominant local graph/runtime ecosystem для diffusion workflows, хотя его
+заявления о «самом быстром» engine следует воспринимать как claim проекта, а не независимый
+benchmark. 43
+
+
+Nunchaku представляет специализированный low-bit diffusion engine; его отличие не в UI или
+scheduler, а в совместном дизайне SVDQuant + fused GPU kernels. 24
+
+
+LocalAI интересен с другой стороны: он унифицирует LLM, vision, speech, image/video generation и
+множество backend runtimes за одним API. Это скорее orchestration/runtime federation, чем
+самостоятельный compute engine. 44
+
+
+Появляется и отдельный класс omni-serving. Например, проекты семейства vLLM-Omni/MLX variants
+пытаются обслуживать text, image, audio и speech через общий serving surface. 45
+
+
+Это важно потому, что future local runtime должен думать не только о «весах LLM». Мультимодальная
+сессия может одновременно иметь:
+
+
+
+  vision encoder
+  LLM
+  audio encoder
+  TTS decoder
+  KV cache
+  draft model
+  LoRA
+  embedding/reranker
+
+
+И все эти компоненты конкурируют за одну и ту же RAM/VRAM.
+
+
+Что реально является frontier, а что уже commodity
+После объединения трёх исследований рынок можно разделить примерно так.
+
+
+
+                                                 12
+    Технология                         Состояние в 2026           Потенциал дифференциации
+
+    Базовый GGUF loading               Commodity                  Низкий
+
+    Простое GPU layer offload          Commodity                  Низкий
+
+    OpenAI-compatible server           Commodity                  Очень низкий
+
+    4-bit quantization                 Commodity как идея         Средний в kernels/quality
+
+    SSD model loading                  Commodity                  Низкий
+
+    SSD expert scheduling              Активная гонка             Средний
+
+    Continuous batching                Production standard        Средний
+
+    Paged KV                           Production standard        Средний
+
+    Prefix reuse                       Production standard        Средний
+
+    Distributed KV cache               Быстро развивающийся       Высокий
+
+    PD disaggregation                  Production frontier        Высокий
+
+    MTP/EAGLE/DFlash                   Быстро развивающийся       Высокий
+
+    Sparse/MLA kernels                 Model-specific frontier    Очень высокий
+
+    CPU/GPU/NPU co-execution           Ранний рынок               Очень высокий
+
+    Dynamic memory elasticity          Слабо решён                Очень высокий
+
+    Consumer distributed inference     Emerging                   Высокий
+
+    Cross-vendor model portability     Слабо решён                Очень высокий
+
+    Multi-model residency              Решён частично             Высокий
+
+    Agent-aware KV scheduling          Emerging                   Очень высокий
+
+    Automatic cost-based placement     Практически research gap   Очень высокий
+
+
+Самый большой сдвиг
+
+В 2024 главным вопросом local inference было:
+
+
+      «Как поместить модель в память?»
+
+
+В 2026 всё чаще вопрос выглядит так:
+
+
+      «Как правильно распределить десятки видов state и computation между несколькими
+      memory tiers и accelerators при изменяющейся нагрузке?»
+
+
+То есть задача превращается из loader problem в resource orchestration problem.
+
+
+
+
+                                                  13
+Где остаются реальные research gaps
+
+Самым недооценённым gap выглядит unified scheduling.
+
+
+Сегодня большинство систем оптимизируют один объект:
+
+
+     • vLLM — requests/KV/GPU;
+     • LMCache — KV;
+     • Strata/tandem — experts;
+     • FastFlowLM — NPU execution;
+     • exo — nodes;
+     • TensorRT-LLM — NVIDIA execution;
+     • llama.cpp — portable local execution.
+
+Практически нет зрелого runtime, который одновременно рассматривает:
+
+
+
+  weights
+  experts
+  KV
+  draft state
+  LoRA
+  vision/audio towers
+  RAM pressure
+  VRAM pressure
+  NPU availability
+  SSD bandwidth
+  model switching
+  power budget
+
+
+как одну scheduling problem.
+
+
+Это уже мой вывод из архитектур рассмотренных систем, а не заявление какого-то отдельного
+проекта. Поддерживающие факты — специализация vLLM на KV/serving, LMCache на cache hierarchy,
+AMD на NPU/GPU execution и tandem.cpp на expert placement. 46
+
+
+Ещё один gap — portable specialization.
+
+
+У нас есть универсальные formats вроде GGUF и ONNX, и есть hardware-optimal artifacts TensorRT/Core
+ML/QAIRT/XDNA. Но практически отсутствует единый model package, где одна logical model содержит
+несколько оптимизированных representations и runtime сам выбирает нужную.
+
+
+Третий gap — feedback-driven runtime. Большинство policy фиксируется flags/configs. Интересная
+следующая ступень — runtime, который измеряет реальные bandwidth, acceptance rate speculative
+decoder, cache hit rate, SSD latency и memory pressure и автоматически меняет placement strategy.
+
+
+
+
+                                                 14
+Приложение: что из этого действительно имеет смысл для
+Atomic Turbine
+Для Turbine теперь имеет смысл изменить формулировку продукта.
+
+
+Не:
+
+
+        «llama.cpp с хорошим SSD offload».
+
+
+И даже не:
+
+
+        «llama.cpp, который умеет NPU».
+
+
+А потенциально:
+
+
+        heterogeneous local inference runtime с динамическим управлением compute и
+        memory residency.
+
+
+Но это долгосрочное направление. Не стоит сразу писать абстрактный «универсальный scheduler
+всего».
+
+
+Архитектура, которую стоит иметь в виду
+
+
+                          Atomic Turbine
+                                │
+                      Unified Resource Graph
+                                │
+               ┌────────────────┼────────────────┐
+               │                │                  │
+          Compute planner   Memory planner     Request planner
+               │                │                  │
+      CPU / GPU / NPU     SSD / RAM / VRAM     batch / prefix
+               │                │               speculate
+               └────────────────┼────────────────┘
+                                │
+                          Backend layer
+           ┌──────────┬─────────┼───────────┬─────────┐
+           │          │         │            │          │
+      llama.cpp     Metal     ROCm       CUDA        NPU
+          │           │         │            │          │
+        GGUF        M4 Max    Radeon       RTX        XDNA2
+
+
+Для имеющегося железа получается почти идеальный тестовый стенд
+
+M4 Max 48 GiB позволяет исследовать unified-memory pressure, Metal, MLX и потенциально ANE paths.
+
+
+
+                                               15
+Ryzen AI 7 PRO 350 / Radeon 860M / XDNA2 / 32 GiB даёт редкую возможность исследовать
+CPU+iGPU+NPU placement. AMD официально поддерживает hybrid NPU/GPU execution на Ryzen AI 300,
+так что это не purely speculative направление. 47
+
+
+RTX 4070 Max-Q Linux нужен как обычный CUDA reference point: именно там проще всего сравнивать
+llama.cpp, ExLlama, vLLM, FlashInfer-style ideas и специализированные CUDA kernels.
+
+
+Я бы изменил roadmap Turbine следующим образом
+
+Первый слой — измеримость.
+
+
+До следующей optimisation feature Turbine нужен единый benchmark harness:
+
+
+
+  TTFT
+  prefill tok/s
+  decode tok/s
+  p50/p95 ITL
+  RAM
+  VRAM
+  SSD read bandwidth
+  cache hit ratio
+  energy
+  speculative acceptance
+  quality delta
+  memory reclaim latency
+  memory restore latency
+
+
+Без этого легко получить «3× faster», которое на самом деле сравнивает разные routing/quantization/
+context conditions — tandem.cpp прямо демонстрирует, насколько настройка approximate expert
+skipping меняет comparison со Strata. 27
+
+
+Второй слой — generalized residency manager.
+
+
+Не expert_cache , а:
+
+
+
+  ResidencyManager
+      WeightObject
+      ExpertObject
+      KVObject
+      AdapterObject
+      DraftObject
+
+
+Каждый object имеет:
+
+
+
+
+                                                 16
+  size
+  priority
+  reuse probability
+  reload cost
+  compute affinity
+  current location
+  eviction cost
+
+
+Тогда SSD expert cache становится одной policy, а multi-model residency — другой.
+
+
+Третий слой — adaptive memory elasticity.
+
+
+Это всё ещё очень сильная потенциальная дифференциация Turbine. В зрелых системах много
+sophisticated cache management, но user-facing runtime, способный автоматически уменьшать
+footprint при RAM pressure и возвращать performance при освобождении памяти, остаётся гораздо
+менее стандартизированным.
+
+
+Четвёртый слой — speculation framework.
+
+
+Не встраивать одну конкретную MTP implementation. Сделать abstraction:
+
+
+
+  DraftProvider
+   ├─ MTP
+   ├─ prompt lookup
+   ├─ small model
+   ├─ EAGLE-like
+   └─ DFlash-like
+
+
+Потому что рынок явно движется к coexistence нескольких speculation methods, а не к одному
+победителю. Это видно одновременно в vLLM, TensorRT-LLM, OpenVINO и TensorRT-Edge-LLM. 48
+
+
+Пятый слой — heterogeneous execution experiments.
+
+
+Здесь не надо начинать с arbitrary per-op scheduling. Сначала проверить четыре простые схемы:
+
+
+
+  CPU + GPU expert split
+  NPU prefill + GPU decode
+  small NPU draft + GPU target
+  GPU target + SSD/RAM expert hierarchy
+
+
+Если ни одна схема не окупает synchronization/transfer cost, строить универсальный heterogeneous
+scheduler преждевременно.
+
+
+
+
+                                                  17
+Что я бы не пытался делать
+
+Не стоит сейчас конкурировать напрямую с vLLM/SGLang в high-concurrency datacenter serving. Там
+главный moat уже состоит из scheduler, distributed KV, communication libraries и огромного количества
+hardware-specific kernels. 49
+
+
+Не стоит писать собственный CUDA GEMM stack вместо использования существующего ecosystem.
+
+
+Не стоит делать собственный универсальный model format вместо расширения GGUF metadata /
+sidecar artifacts.
+
+
+Не стоит считать NPU TOPS показателем LLM performance. Реальный performance зависит от
+supported graph, quantization, memory traffic, context handling и compile path; ограничения OpenVINO
+NPU serving и AMD's split between preoptimized models and generic GPU paths хорошо это показывают.
+ 50
+
+
+
+
+И не стоит считать SSD-offload уже «решённой темой». Решён только сам факт возможности
+streaming; optimal placement policy всё ещё открыт.
+
+
+Итоговая позиция Turbine относительно рынка
+
+После третьего независимого исследования исходные два направления занимают правильные
+места:
+
+
+
+                          GLOBAL INFERENCE MARKET
+
+           Serving                      Local runtime
+             │                              │
+      vLLM / SGLang                 llama.cpp / MLX
+             │                              │
+           KV/cache                      portability
+             │                              │
+      Mooncake / LMCache         CPU/GPU/NPU backends
+             │                              │
+             └──────────────┬─────────────┘
+                             │
+                  Resource orchestration
+                             │
+                    ┌────────┴────────┐
+                    │                 │
+               MoE/offload        Heterogeneous
+                    │              compute
+            Strata / tandem       NPU/GPU/CPU
+                    │                 │
+                    └────────┬────────┘
+
+
+
+
+                                                 18
+                                 │
+                        potential Turbine niche
+
+
+То есть SSD offload и NPU — не рынок и даже не две половины рынка. Это две ветви
+значительно более крупной задачи: heterogeneous resource management for inference.
+
+
+Самые сильные направления рынка на ноябрь 2026 я бы ранжировал не по конкретным продуктам, а
+по фундаментальному влиянию:
+
+
+      1. Speculative / multi-token inference — MTP, EAGLE, DFlash и новые block drafters.
+      2. Disaggregated inference — разделение prefill/decode и distributed KV.
+      3. KV as infrastructure — reusable/persistent/tiered cache для agentic workloads.
+      4. Model-specific kernels — MLA, sparse attention, MoE, recurrent/hybrid models.
+      5. Low-bit compute, а не просто low-bit storage.
+      6. Heterogeneous accelerators — GPU/NPU/CPU и phase-specific placement.
+      7. MoE memory hierarchy — experts между VRAM/RAM/SSD/network.
+      8. Consumer distributed inference — несколько Mac/PC/mobile/browser devices.
+      9. Portable compilation — TVM/IREE/ONNX/OpenVINO versus hardware-native compilers.
+     10. Unified resource scheduling — пока наименее зрелая и, возможно, самая интересная область.
+
+Последний пункт — именно то место, где три исследования наконец сходятся не искусственно, а
+архитектурно. SSD expert streaming, dynamic RAM limits, KV caching, model hot-swapping, NPU/GPU
+execution и multi-model residency оказываются разными manifestations одной и той же проблемы:
+runtime должен решать, какой state где находится и где его выгоднее вычислять в данный
+момент. Это не доказательство, что Atomic Turbine должен обязательно идти именно туда, но из
+рассмотренных направлений это один из немногих крупных gaps, который пока не выглядит уже
+захваченным одним зрелым универсальным engine. 51
+
+
+
+ 1   7    49   Expert Parallel Deployment - vLLM
+https://docs.vllm.ai/en/latest/serving/expert_parallel_deployment/?utm_source=chatgpt.com
+
+ 2   Local LLM Engines and Tools: Release Tracker | Local Model Watch
+https://localmodelwatch.tsuchitsuchi.com/en/engines-en/?utm_source=chatgpt.com
+
+ 3   44 GitHub - Cleverautomation/localai: LocalAI is the open-source AI engine. Run any model - LLMs,
+vision, voice, image, video - on any hardware. No GPU required. · GitHub
+https://github.com/Cleverautomation/localai?utm_source=chatgpt.com
+
+ 4   GitHub - ggml-org/llama.cpp: LLM inference in C/C++ · GitHub
+https://github.com/ggml-org/llama.cpp?utm_source=chatgpt.com
+
+ 5   ik_llama.cpp/docs/build.md at main · ikawrakow/ik_llama.cpp · GitHub
+https://github.com/ikawrakow/ik_llama.cpp/blob/main/docs/build.md?utm_source=chatgpt.com
+
+ 6   Inference Backends · ModelCloud/GPTQModel Wiki · GitHub
+https://github.com/ModelCloud/GPTQModel/wiki/Inference-Backends?utm_source=chatgpt.com
+
+
+
+
+                                                            19
+ 8   sglang/docs/docs/advanced_features/pd_disaggregation.mdx at main · sgl-project/sglang · GitHub
+https://github.com/sgl-project/sglang/blob/main/docs/docs/advanced_features/pd_disaggregation.mdx?
+utm_source=chatgpt.com
+
+ 9   Serving Agentic Workloads at Scale with vLLM x Mooncake | vLLM Blog
+https://vllm.ai/blog/2026-05-06-mooncake-store?utm_source=chatgpt.com
+
+10   Disaggregated Serving | NVIDIA Dynamo Documentation
+https://docs.nvidia.com/dynamo/dev/kubernetes/disaggregated-serving/overview?utm_source=chatgpt.com
+
+11   Disaggregated Serving — TensorRT LLM
+https://nvidia.github.io/TensorRT-LLM/features/disagg-serving.html?utm_source=chatgpt.com
+
+12   50   OnnxRuntime GenAI (OGA) Flow — Ryzen AI Software 1.8.0 documentation
+https://ryzenai.docs.amd.com/en/main/hybrid_oga.html?utm_source=chatgpt.com
+
+13   48   Exploring Speculative Decoding in vLLM on AMD GPUs | vLLM Blog
+https://vllm-project.github.io/2026/08/23/speculative-decoding-amd-gpus.html?utm_source=chatgpt.com
+
+ 14 TensorRT-Edge-LLM/docs/source/user_guide/examples/speculative-decoding.md at main · NVIDIA/
+
+TensorRT-Edge-LLM · GitHub
+https://github.com/NVIDIA/TensorRT-Edge-LLM/blob/main/docs/source/user_guide/examples/speculative-decoding.md?
+utm_source=chatgpt.com
+
+15   TensorRT-LLM/docs/source/features/speculative-decoding.md at main · NVIDIA/TensorRT-LLM · GitHub
+https://github.com/NVIDIA/TensorRT-LLM/blob/main/docs/source/features/speculative-decoding.md?utm_source=chatgpt.com
+
+16   OpenVINO Release Notes — OpenVINO™ documentation
+https://docs.openvino.ai/nightly/about-openvino/release-notes-openvino.html?utm_source=chatgpt.com
+
+17   51   GitHub - LMCache/LMCache: LMCache: Supercharge Your LLM with the Fastest KV Cache Layer ·
+GitHub
+https://github.com/LMCache/LMCache?utm_source=chatgpt.com
+
+18 GitHub - kvcache-ai/Mooncake: Mooncake is the serving platform for Kimi, a leading LLM service
+
+provided by Moonshot AI. · GitHub
+https://github.com/kvcache-ai/Mooncake/?utm_source=chatgpt.com
+
+19   46   Disaggregated Prefilling (experimental) - vLLM
+https://docs.vllm.ai/en/latest/features/disagg_prefill/?utm_source=chatgpt.com
+
+20   GitHub - flashinfer-ai/flashinfer: FlashInfer: Kernel Library for LLM Serving · GitHub
+https://github.com/flashinfer-ai/flashinfer?utm_source=chatgpt.com
+
+21   DeepSeek · GitHub
+https://github.com/DeepSeek-ai?utm_source=chatgpt.com
+
+22   GitHub - deepseek-ai/DeepEP: DeepEP: an efficient expert-parallel communication library · GitHub
+https://github.com/DeepSeek-ai/DeepEP?utm_source=chatgpt.com
+
+23   transformers/docs/source/en/quantization/selecting.md at main · huggingface/transformers · GitHub
+https://github.com/huggingface/transformers/blob/main/docs/source/en/quantization/selecting.md?utm_source=chatgpt.com
+
+24GitHub - nunchux-ai/nunchaku: [ICLR2025 Spotlight] SVDQuant: Absorbing Outliers by Low-Rank
+Components for 4-Bit Diffusion Models · GitHub
+https://github.com/nunchux-ai/nunchaku?utm_source=chatgpt.com
+
+
+
+
+                                                              20
+25   Releases · flashinfer-ai/flashinfer · GitHub
+https://github.com/flashinfer-ai/flashinfer/releases?utm_source=chatgpt.com
+
+26   ik_llama.cpp/README.md at main · ikawrakow/ik_llama.cpp · GitHub
+https://github.com/ikawrakow/ik_llama.cpp/blob/main/README.md?utm_source=chatgpt.com
+
+27 GitHub - ewhacc/tandem.cpp: llama.cpp patch: faster MoE offload for models that don't fit in VRAM ·
+GitHub
+https://github.com/ewhacc/tandem.cpp?utm_source=chatgpt.com
+
+28 GitHub - wici-ai/inferssd: Run models larger than your RAM or VRAM by streaming MoE experts from
+SSD. Built on llama.cpp. · GitHub
+https://github.com/wici-ai/inferssd?utm_source=chatgpt.com
+
+29   GitHub - icnthink/powerinfer: High-speed Large Language Model Serving for Local Deployment · GitHub
+https://github.com/icnthink/powerinfer?utm_source=chatgpt.com
+
+30   47   LLM Deployment Overview — Ryzen AI Software 1.8.0 documentation
+https://ryzenai.docs.amd.com/en/latest/llm/overview.html?utm_source=chatgpt.com
+
+31   1.8 LLM-based Model List — Ryzen AI Software 1.8.0 documentation
+https://ryzenai.docs.amd.com/en/main/llm_list.html?utm_source=chatgpt.com
+
+32 GitHub - ROCm/FastFlowLM: Run LLMs on AMD Ryzen™ AI NPUs in minutes; purpose-built and deeply
+
+optimized for the AMD NPUs. · GitHub
+https://github.com/ROCm/FastFlowLM?utm_source=chatgpt.com
+
+33   Text generation serving with NPU acceleration — OpenVINO™ documentation
+https://docs.openvino.ai/2026/model-server/ovms_demos_llm_npu.html?utm_source=chatgpt.com
+
+34   GenieX - Qualcomm AI Hub
+https://aihub.qualcomm.com/geniex?utm_source=chatgpt.com
+
+35   GitHub - Anemll/anemll-forge · GitHub
+https://github.com/Anemll/anemll-forge?utm_source=chatgpt.com
+
+36   GitHub - mlc-ai/web-llm: High-performance In-browser LLM Inference Engine · GitHub
+https://github.com/mlc-ai/web-llm?pubDate=20260614&utm_source=chatgpt.com
+
+37 GitHub - huggingface/transformers.js: State-of-the-art Machine Learning for the web. Run 🤗
+Transformers directly in your browser, with no need for a server! · GitHub
+https://github.com/huggingface/transformers.js?utm_source=chatgpt.com
+
+38   XIV. Edge, Mobile & Browser · Inference Engineering
+https://0xmsu.github.io/awesome-inference-engineering/sections/edge/?utm_source=chatgpt.com
+
+39 GitHub - Pendia/SwarmLLM-P2P-AI: Every device brings a slice. Together they run the whole model.
+Peer-to-peer LLM inference across browser tabs: a from-scratch WebGPU engine and a WebRTC runtime
+that split a 27B model over the devices in a room. · GitHub
+https://github.com/Pendia/SwarmLLM-P2P-AI?utm_source=chatgpt.com
+
+40   GitHub - exo-explore/exo: Run frontier AI locally. · GitHub
+https://github.com/exo-explore/exo?utm_source=chatgpt.com
+
+
+
+
+                                                             21
+41 GitHub - bigscience-workshop/petals: 🌸 Run LLMs at home, BitTorrent-style. Fine-tuning and inference
+
+up to 10x faster than offloading · GitHub
+https://github.com/bigscience-workshop/petals?utm_source=chatgpt.com
+
+42   SGLang Diffusion - SGLang Documentation
+https://sgl-project.github.io/diffusion/?utm_source=chatgpt.com
+
+43 GitHub - Comfy-Org/ComfyUI: The most powerful and modular diffusion model GUI, api and backend
+
+with a graph/nodes interface. The fastest local inference engine in the world. · GitHub
+https://github.com/Comfy-Org/ComfyUI?utm_source=chatgpt.com
+
+45GitHub - InferMatrixLab/vllm-omni-mlx: High-performance OpenAI and Anthropic compatible omni-
+modality model inference server for Apple Silicon. · GitHub
+https://github.com/InferMatrixLab/vllm-omni-mlx?utm_source=chatgpt.com
+
+
+
+
+                                                              22
+

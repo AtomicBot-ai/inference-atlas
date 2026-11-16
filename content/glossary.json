@@ -1,0 +1,673 @@
+{
+  "inference": {
+    "definitions": {
+      "ru": "Инференс — запуск уже обученной модели для получения ответа.",
+      "en": "Inference runs a trained model to produce an answer.",
+      "fr": "L’inférence exécute un modèle déjà entraîné pour produire une réponse.",
+      "es": "La inferencia usa un modelo ya entrenado para producir una respuesta.",
+      "de": "Inferenz nutzt ein trainiertes Modell, um eine Antwort zu erzeugen."
+    },
+    "aliases": [
+      "инференс",
+      "инференса"
+    ]
+  },
+  "runtime": {
+    "definitions": {
+      "ru": "Программа, которая загружает модель и управляет генерацией токенов.",
+      "en": "Software that loads a model and runs token generation.",
+      "fr": "Logiciel qui charge le modèle et génère les tokens.",
+      "es": "Programa que carga el modelo y genera tokens.",
+      "de": "Software, die ein Modell lädt und Tokens erzeugt."
+    },
+    "aliases": [
+      "runtimes"
+    ]
+  },
+  "kernel": {
+    "definitions": {
+      "ru": "Маленькая, очень оптимизированная операция: умножение матриц, attention и т.п.",
+      "en": "A small, highly optimized compute operation, such as matrix multiplication.",
+      "fr": "Une opération de calcul très optimisée, comme la multiplication de matrices.",
+      "es": "Una operación optimizada, como multiplicar matrices.",
+      "de": "Eine kleine, hochoptimierte Rechenoperation, etwa Matrixmultiplikation."
+    },
+    "aliases": [
+      "kernels",
+      "ядра вычислений"
+    ]
+  },
+  "compiler": {
+    "definitions": {
+      "ru": "Преобразует модель и её операции в код, который хорошо исполняется на нужном чипе.",
+      "en": "Converts a model’s operations into code optimized for a particular chip.",
+      "fr": "Transforme les opérations du modèle en code optimisé pour une puce.",
+      "es": "Traduce operaciones del modelo en código optimizado para un chip.",
+      "de": "Übersetzt Modelloperationen in für einen Chip optimierten Code."
+    },
+    "aliases": [
+      "compilers",
+      "компилятор",
+      "компиляторы"
+    ]
+  },
+  "serving": {
+    "definitions": {
+      "ru": "Слой, который одновременно обслуживает много запросов: очереди, пакеты, кеши, серверный API.",
+      "en": "Infrastructure handling many requests: queues, batching, caches and APIs.",
+      "fr": "Infrastructure gérant les requêtes : files, regroupement, caches et API.",
+      "es": "Infraestructura que gestiona solicitudes, lotes, cachés y API.",
+      "de": "Infrastruktur für Anfragen: Warteschlangen, Batches, Caches und APIs."
+    }
+  },
+  "backend": {
+    "definitions": {
+      "ru": "Часть движка, которая исполняет вычисления на конкретном устройстве или API.",
+      "en": "The part of an engine that executes computation on a specific device or API.",
+      "fr": "Partie du moteur qui exécute le calcul sur un appareil ou une API.",
+      "es": "Parte del motor que ejecuta cálculos en un dispositivo o API.",
+      "de": "Engine-Teil, der Berechnungen auf einem Gerät oder einer API ausführt."
+    },
+    "aliases": [
+      "backends",
+      "бэкенд",
+      "бэкенды"
+    ]
+  },
+  "GPU": {
+    "definitions": {
+      "ru": "Видеочип, способный параллельно выполнять множество числовых операций.",
+      "en": "A graphics processor that can execute many mathematical operations in parallel.",
+      "fr": "Processeur graphique capable de nombreux calculs parallèles.",
+      "es": "Procesador gráfico capaz de muchos cálculos paralelos.",
+      "de": "Grafikprozessor für viele parallele Rechenoperationen."
+    }
+  },
+  "NPU": {
+    "definitions": {
+      "ru": "Отдельный нейроускоритель с высокой энергоэффективностью; не эквивалентен видеокарте.",
+      "en": "A dedicated neural-network accelerator optimized for power efficiency, not a GPU.",
+      "fr": "Accélérateur neuronal dédié, efficace en énergie, distinct d’un GPU.",
+      "es": "Acelerador neuronal dedicado y eficiente, distinto de una GPU.",
+      "de": "Spezieller, effizienter Neuralprozessor; keine gewöhnliche GPU."
+    }
+  },
+  "ASIC": {
+    "definitions": {
+      "ru": "Чип, сделанный под ограниченный класс задач; может быть очень быстрым, но менее универсальным.",
+      "en": "A chip purpose-built for a narrower class of workloads.",
+      "fr": "Puce conçue pour des calculs précis, moins polyvalente.",
+      "es": "Chip diseñado para un conjunto específico de tareas.",
+      "de": "Chip für einen engen Anwendungsbereich, weniger flexibel."
+    }
+  },
+  "attention": {
+    "definitions": {
+      "ru": "Механизм модели, который выбирает, какие части контекста учитывать при генерации.",
+      "en": "A model mechanism determining which context pieces to use for each token.",
+      "fr": "Mécanisme choisissant les parties du contexte utiles à chaque token.",
+      "es": "Mecanismo que pondera qué partes del contexto importan.",
+      "de": "Mechanismus, der wichtige Kontextteile für jedes Token auswählt."
+    }
+  },
+  "MoE": {
+    "definitions": {
+      "ru": "Mixture of Experts: множество специализированных блоков, но на каждый токен работают лишь некоторые.",
+      "en": "Mixture of Experts: many specialized blocks, only a few run per token.",
+      "fr": "Mélange d’experts : seuls certains blocs spécialisés s’activent par token.",
+      "es": "Mezcla de expertos: solo algunos bloques se usan por token.",
+      "de": "Expertenmischung: pro Token sind nur wenige spezialisierte Blöcke aktiv."
+    }
+  },
+  "expert": {
+    "definitions": {
+      "ru": "Один из специализированных блоков MoE-модели; выбирается маршрутизатором при обработке токена.",
+      "en": "A specialized subnetwork activated by the MoE router for certain tokens.",
+      "fr": "Sous-réseau spécialisé activé selon le token.",
+      "es": "Subred especializada activada para ciertos tokens.",
+      "de": "Spezialisiertes Teilnetz, das für bestimmte Tokens aktiviert wird."
+    },
+    "aliases": [
+      "experts",
+      "эксперт",
+      "эксперты"
+    ]
+  },
+  "offload": {
+    "definitions": {
+      "ru": "Хранить или выполнять часть модели в более медленной памяти/на другом устройстве.",
+      "en": "Keeping or executing parts of a model outside the fastest accelerator memory.",
+      "fr": "Conserver ou calculer des parties du modèle hors de la mémoire la plus rapide.",
+      "es": "Guardar o ejecutar partes del modelo fuera de la memoria rápida.",
+      "de": "Modellteile außerhalb des schnellsten Speichers ablegen oder ausführen."
+    },
+    "aliases": [
+      "offloading",
+      "выгрузка"
+    ]
+  },
+  "RAM": {
+    "definitions": {
+      "ru": "Оперативная память компьютера, обычно больше и медленнее видеопамяти.",
+      "en": "Main system memory; typically larger but slower than dedicated video memory.",
+      "fr": "Mémoire vive principale, souvent plus grande et moins rapide que la VRAM.",
+      "es": "Memoria principal, normalmente mayor y más lenta que VRAM.",
+      "de": "Arbeitsspeicher, meist größer und langsamer als VRAM."
+    }
+  },
+  "VRAM": {
+    "definitions": {
+      "ru": "Память видеокарты для весов модели и промежуточных вычислений.",
+      "en": "Graphics memory storing model weights and working state.",
+      "fr": "Mémoire vidéo stockant poids et états de calcul.",
+      "es": "Memoria gráfica para pesos y estados de cálculo.",
+      "de": "Grafikspeicher für Gewichte und Zwischenzustände."
+    }
+  },
+  "SSD": {
+    "definitions": {
+      "ru": "Быстрый накопитель; заметно медленнее RAM, но гораздо вместительнее и дешевле.",
+      "en": "Solid-state storage: typically much larger but slower than RAM.",
+      "fr": "Stockage flash : plus grand mais moins rapide que la RAM.",
+      "es": "Almacenamiento de estado sólido: más grande y lento que RAM.",
+      "de": "Flash-Speicher: größer, aber langsamer als RAM."
+    }
+  },
+  "KV cache": {
+    "definitions": {
+      "ru": "Промежуточная память внимания для уже прочитанного текста; позволяет не пересчитывать весь контекст заново.",
+      "en": "Saved attention state for past tokens, avoiding recomputation of the entire prompt.",
+      "fr": "État d’attention conservé pour éviter de recalculer l’ancien contexte.",
+      "es": "Estado de atención guardado para no recalcular todo el contexto.",
+      "de": "Gespeicherter Attention-Zustand, um alten Kontext nicht neu zu berechnen."
+    },
+    "aliases": [
+      "KV-cache",
+      "KV caching",
+      "кеш KV",
+      "KV-кеш"
+    ]
+  },
+  "prefix caching": {
+    "definitions": {
+      "ru": "Повторно использовать уже вычисленное начало запроса между обращениями к модели.",
+      "en": "Reusing previously computed shared prompt prefixes between requests.",
+      "fr": "Réutiliser les débuts de prompts déjà calculés.",
+      "es": "Reutilizar inicios de prompts ya procesados.",
+      "de": "Bereits berechnete gemeinsame Prompt-Anfänge wiederverwenden."
+    },
+    "aliases": [
+      "prefix cache"
+    ]
+  },
+  "prefill": {
+    "definitions": {
+      "ru": "Этап, когда модель обрабатывает весь входной текст, прежде чем ответить.",
+      "en": "The phase in which a model processes the input prompt before output.",
+      "fr": "Phase où le modèle lit la demande avant de répondre.",
+      "es": "Fase en la que el modelo procesa la entrada antes de responder.",
+      "de": "Phase, in der das Modell die Eingabe vor der Antwort verarbeitet."
+    }
+  },
+  "decode": {
+    "definitions": {
+      "ru": "Этап, когда модель выдаёт новые токены ответа один за другим.",
+      "en": "The phase in which the model generates output tokens.",
+      "fr": "Phase où le modèle produit les tokens de réponse.",
+      "es": "Fase en que el modelo genera los tokens de respuesta.",
+      "de": "Phase, in der das Modell Antwort-Tokens erzeugt."
+    }
+  },
+  "speculative decoding": {
+    "definitions": {
+      "ru": "Маленькая модель предлагает сразу несколько токенов, а большая быстро проверяет их за один проход.",
+      "en": "A small model drafts tokens; the main model verifies several in one pass.",
+      "fr": "Un petit modèle propose des tokens, le grand les vérifie par lots.",
+      "es": "Un modelo pequeño propone tokens y uno grande los valida juntos.",
+      "de": "Ein kleines Modell schlägt Tokens vor, das Hauptmodell prüft sie gemeinsam."
+    }
+  },
+  "MTP": {
+    "definitions": {
+      "ru": "Multi-Token Prediction: предсказание нескольких следующих токенов, а не одного.",
+      "en": "Multi-token prediction: proposing multiple future tokens per computation.",
+      "fr": "Prédiction de plusieurs tokens futurs par calcul.",
+      "es": "Predicción de varios tokens futuros a la vez.",
+      "de": "Vorhersage mehrerer künftiger Tokens pro Berechnung."
+    }
+  },
+  "quantization": {
+    "definitions": {
+      "ru": "Хранить веса модели меньшим количеством бит; экономит память, иногда снижает качество.",
+      "en": "Reducing the bits used to store model weights, saving memory with possible quality loss.",
+      "fr": "Réduire les bits des poids pour économiser la mémoire, parfois au prix de qualité.",
+      "es": "Usar menos bits para pesos: ahorra memoria y puede reducir calidad.",
+      "de": "Weniger Bits pro Modellgewicht sparen Speicher, können Qualität kosten."
+    },
+    "aliases": [
+      "quant",
+      "квантование",
+      "квантования",
+      "low-bit"
+    ]
+  },
+  "GGUF": {
+    "definitions": {
+      "ru": "Распространённый формат файлов моделей для экосистемы llama.cpp, часто с квантованными весами.",
+      "en": "A common model-file format used by llama.cpp, often containing quantized weights.",
+      "fr": "Format de fichiers de modèles courant dans llama.cpp.",
+      "es": "Formato de archivo de modelos habitual en llama.cpp.",
+      "de": "Verbreitetes Modellformat im llama.cpp-Ökosystem."
+    }
+  },
+  "benchmark": {
+    "definitions": {
+      "ru": "Стандартизированный тест скорости или качества; результат зависит от конкретных условий.",
+      "en": "A repeatable test of performance or quality, meaningful only with its conditions.",
+      "fr": "Test répété de vitesse ou de qualité, lié à ses conditions.",
+      "es": "Prueba repetible de calidad o velocidad, dependiente del entorno.",
+      "de": "Wiederholbarer Leistungs- oder Qualitätstest unter bestimmten Bedingungen."
+    },
+    "aliases": [
+      "benchmarks",
+      "бенчмарк",
+      "бенчмарки"
+    ]
+  },
+  "throughput": {
+    "definitions": {
+      "ru": "Сколько токенов или запросов система обрабатывает за секунду.",
+      "en": "How many tokens or requests the system processes per second.",
+      "fr": "Nombre de tokens ou requêtes traités par seconde.",
+      "es": "Cantidad de tokens o solicitudes procesadas por segundo.",
+      "de": "Verarbeitete Tokens oder Anfragen pro Sekunde."
+    }
+  },
+  "TTFT": {
+    "definitions": {
+      "ru": "Time to First Token: сколько ждём первый токен ответа после отправки запроса.",
+      "en": "Time To First Token: delay from request to the first generated token.",
+      "fr": "Délai entre la requête et le premier token généré.",
+      "es": "Tiempo desde la petición hasta el primer token.",
+      "de": "Wartezeit bis zum ersten ausgegebenen Token."
+    }
+  },
+  "batching": {
+    "definitions": {
+      "ru": "Объединять несколько запросов в одну партию вычислений для большей загрузки железа.",
+      "en": "Grouping multiple requests to keep accelerators efficiently utilized.",
+      "fr": "Regrouper des demandes pour mieux utiliser le matériel.",
+      "es": "Agrupar solicitudes para aprovechar mejor el hardware.",
+      "de": "Mehrere Anfragen bündeln, um Hardware besser auszulasten."
+    }
+  },
+  "scheduler": {
+    "definitions": {
+      "ru": "Логика, которая решает, какой запрос или операция выполняется следующим и где.",
+      "en": "Logic deciding which request or operation runs where and when.",
+      "fr": "Logique qui décide quelle opération s’exécute, quand et où.",
+      "es": "Lógica que decide qué tarea se ejecuta, cuándo y dónde.",
+      "de": "Logik, die entscheidet, was wann und wo ausgeführt wird."
+    }
+  },
+  "WebGPU": {
+    "definitions": {
+      "ru": "Браузерный интерфейс вычислений на GPU; позволяет запускать некоторые модели без установки приложения.",
+      "en": "A browser API for GPU computation, enabling local models in a webpage.",
+      "fr": "API navigateur donnant accès au GPU pour calculer localement.",
+      "es": "API del navegador para cálculo en GPU sin instalar una app.",
+      "de": "Browser-API für GPU-Berechnungen direkt auf Webseiten."
+    }
+  },
+  "CUDA": {
+    "definitions": {
+      "ru": "Программная платформа NVIDIA для вычислений на GPU.",
+      "en": "NVIDIA’s compute platform for GPUs.",
+      "fr": "Plateforme de calcul GPU de NVIDIA.",
+      "es": "Plataforma de cálculo en GPU de NVIDIA.",
+      "de": "NVIDIAs Plattform für GPU-Berechnungen."
+    }
+  },
+  "ROCm": {
+    "definitions": {
+      "ru": "Стек AMD для GPU-вычислений, включая компиляцию и запуск kernels.",
+      "en": "AMD’s software stack for GPU compute.",
+      "fr": "Pile logicielle AMD pour le calcul GPU.",
+      "es": "Stack de AMD para cálculo en GPU.",
+      "de": "AMDs Software-Stack für GPU-Rechnen."
+    }
+  },
+  "Metal": {
+    "definitions": {
+      "ru": "Apple API для высокопроизводительных вычислений на GPU Mac/iPhone.",
+      "en": "Apple’s GPU programming API for high-performance computation.",
+      "fr": "API GPU d’Apple pour les calculs intensifs.",
+      "es": "API de Apple para cálculo acelerado en GPU.",
+      "de": "Apples Programmierschnittstelle für GPU-Rechnen."
+    }
+  },
+  "Vulkan": {
+    "definitions": {
+      "ru": "Кроссплатформенный API GPU, применимый не только для графики, но и вычислений.",
+      "en": "Cross-platform GPU API used for graphics and compute.",
+      "fr": "API GPU multiplateforme pour graphisme et calcul.",
+      "es": "API GPU multiplataforma para gráficos y cómputo.",
+      "de": "Plattformübergreifende GPU-API für Grafik und Berechnungen."
+    }
+  },
+  "LoRA": {
+    "definitions": {
+      "ru": "Компактная надстройка обученных весов, позволяющая адаптировать модель без полного переобучения.",
+      "en": "A small set of trainable adapter weights that changes a model’s behavior.",
+      "fr": "Petits poids adaptateurs ajustant un modèle sans le réentraîner entièrement.",
+      "es": "Pesos adaptadores que cambian un modelo sin reentrenarlo por completo.",
+      "de": "Kleine Adaptergewichte, die ein Modell günstig anpassen."
+    }
+  },
+  "NVMe": {
+    "definitions": {
+      "ru": "Стандарт быстрого подключения SSD к компьютеру через PCIe.",
+      "en": "A fast interface for SSD storage over PCIe.",
+      "fr": "Interface rapide pour les SSD reliés en PCIe.",
+      "es": "Interfaz rápida para discos SSD por PCIe.",
+      "de": "Schnelle SSD-Schnittstelle über PCIe."
+    }
+  },
+  "token": {
+    "definitions": {
+      "ru": "Небольшой фрагмент текста (слово, часть слова или знак), который обрабатывает модель.",
+      "en": "A small chunk of text — often part of a word — processed by the model.",
+      "fr": "Petit fragment de texte traité par un modèle.",
+      "es": "Pequeño fragmento de texto que procesa el modelo.",
+      "de": "Kleines Textstück, das ein Modell verarbeitet."
+    },
+    "aliases": [
+      "tokens",
+      "токен",
+      "токены",
+      "токенов"
+    ]
+  },
+  "model weights": {
+    "definitions": {
+      "en": "Learned numbers that encode a model's behavior. Downloading the weights lets a compatible program load the model and run it locally.",
+      "ru": "Числа, которые модель выучила при обучении. Если веса можно скачать, совместимая программа может загрузить и запустить модель локально."
+    },
+    "aliases": [
+      "weights",
+      "open weights",
+      "open-weight",
+      "веса модели",
+      "веса",
+      "весов"
+    ]
+  },
+  "API": {
+    "definitions": {
+      "en": "A documented interface through which one program calls another, for example by sending a request to a hosted model.",
+      "ru": "Интерфейс, через который одна программа обращается к другой, например отправляет запрос облачной модели."
+    }
+  },
+  "CPU": {
+    "definitions": {
+      "en": "The general-purpose processor that runs the operating system and can also execute models.",
+      "ru": "Универсальный процессор, который исполняет операционную систему и может выполнять вычисления модели."
+    }
+  },
+  "iGPU": {
+    "definitions": {
+      "en": "A graphics processor built into the same chip as the CPU. It typically shares system memory.",
+      "ru": "Графический процессор, встроенный в один чип с CPU. Обычно использует общую оперативную память."
+    }
+  },
+  "LLM": {
+    "definitions": {
+      "en": "Large language model, trained to process text and predict or generate tokens.",
+      "ru": "Большая языковая модель, обученная обрабатывать текст и предсказывать или генерировать токены."
+    },
+    "aliases": [
+      "LLMs"
+    ]
+  },
+  "PagedAttention": {
+    "definitions": {
+      "en": "A way to store attention state in small blocks so requests can share the available memory with less wasted space.",
+      "ru": "Способ хранить состояние внимания небольшими блоками, чтобы запросы делили доступную память с меньшими потерями."
+    },
+    "aliases": [
+      "paged KV"
+    ]
+  },
+  "expert cache": {
+    "definitions": {
+      "en": "Fast memory holding the expert blocks of an MoE model that are likely to be needed again soon.",
+      "ru": "Быстрая память для блоков-экспертов MoE, которые с высокой вероятностью скоро понадобятся снова."
+    },
+    "aliases": [
+      "expert caching",
+      "кеш экспертов",
+      "кеша экспертов"
+    ]
+  },
+  "expert parallelism": {
+    "definitions": {
+      "en": "Places experts on different accelerators and sends each token to the devices hosting its selected experts.",
+      "ru": "Размещает экспертов на разных ускорителях и отправляет каждый токен к выбранным для него экспертам."
+    }
+  },
+  "disaggregated serving": {
+    "definitions": {
+      "en": "Runs different stages of a request on different workers, often splitting prompt processing from response generation.",
+      "ru": "Разносит этапы запроса по разным узлам. Например, обработка запроса идёт отдельно от генерации ответа."
+    },
+    "aliases": [
+      "P/D disaggregation",
+      "disaggregation"
+    ]
+  },
+  "hybrid execution": {
+    "definitions": {
+      "en": "Runs different parts of a workload on different processor types, such as a CPU and GPU.",
+      "ru": "Выполняет разные части задачи на разных типах вычислителей, например на CPU и GPU."
+    }
+  },
+  "prefetch": {
+    "definitions": {
+      "en": "Loads data before it is requested to hide some of the storage or transfer delay.",
+      "ru": "Загружает данные заранее, чтобы сократить ожидание чтения или переноса."
+    },
+    "aliases": [
+      "prefetching"
+    ]
+  },
+  "latency": {
+    "definitions": {
+      "en": "Time spent waiting for an operation or response. For text generation this can mean the first token or the full response.",
+      "ru": "Время ожидания операции или ответа. Для генерации могут измерять задержку до первого токена или до полного ответа."
+    },
+    "aliases": [
+      "задержка"
+    ]
+  },
+  "TPS": {
+    "definitions": {
+      "en": "Tokens per second. The number of text fragments processed or generated per second under the stated test conditions.",
+      "ru": "Токенов в секунду. Скорость обработки или генерации фрагментов текста в указанных условиях теста."
+    },
+    "aliases": [
+      "tok/s",
+      "tokens/sec",
+      "tokens/s"
+    ]
+  },
+  "baseline": {
+    "definitions": {
+      "en": "The system or configuration used as the reference in a comparison.",
+      "ru": "Система или конфигурация, с которой сравнивают результат."
+    }
+  },
+  "RAG": {
+    "definitions": {
+      "en": "Retrieval-augmented generation. The application retrieves relevant material and includes it in the prompt.",
+      "ru": "Генерация с поиском источников. Приложение находит релевантные материалы и добавляет их в запрос к модели."
+    }
+  },
+  "LRU": {
+    "definitions": {
+      "en": "Least recently used. A cache eviction rule that removes whichever item was accessed longest ago.",
+      "ru": "Правило вытеснения из кеша. Убирает объект, к которому обращались давнее всего."
+    }
+  },
+  "LFU": {
+    "definitions": {
+      "en": "Least frequently used. A cache eviction rule that removes items with the fewest accesses.",
+      "ru": "Правило вытеснения из кеша. Убирает объекты, к которым обращались реже всего."
+    }
+  },
+  "FP4": {
+    "definitions": {
+      "en": "A family of four-bit floating-point representations for compact model values.",
+      "ru": "Семейство четырёхбитных форматов с плавающей точкой для компактного хранения чисел модели."
+    }
+  },
+  "FP8": {
+    "definitions": {
+      "en": "A family of eight-bit floating-point representations used to reduce memory and compute costs.",
+      "ru": "Семейство восьмибитных форматов с плавающей точкой, снижающих затраты на память и вычисления."
+    }
+  },
+  "ANE": {
+    "definitions": {
+      "en": "Apple Neural Engine, the neural-network accelerator in Apple chips.",
+      "ru": "Apple Neural Engine, ускоритель нейросетей в чипах Apple."
+    }
+  },
+  "XDNA": {
+    "definitions": {
+      "en": "AMD’s neural accelerator architecture. XDNA2 is its second generation.",
+      "ru": "Архитектура нейроускорителей AMD. XDNA2 — второе поколение."
+    },
+    "aliases": [
+      "XDNA2"
+    ]
+  },
+  "ONNX": {
+    "definitions": {
+      "en": "An exchange format that represents a trained model as a graph of operations.",
+      "ru": "Формат обмена моделями, который описывает обученную модель графом операций."
+    }
+  },
+  "MLIR": {
+    "definitions": {
+      "en": "Compiler infrastructure for expressing and transforming programs at multiple levels of abstraction.",
+      "ru": "Инфраструктура компилятора для описания и преобразования программ на разных уровнях абстракции."
+    }
+  },
+  "AMX": {
+    "definitions": {
+      "en": "Intel CPU instructions that accelerate matrix operations.",
+      "ru": "Инструкции процессоров Intel для ускорения матричных операций."
+    }
+  },
+  "AVX": {
+    "definitions": {
+      "en": "A family of CPU instructions that operate on multiple numbers in parallel.",
+      "ru": "Семейство инструкций CPU для параллельных операций с несколькими числами."
+    },
+    "aliases": [
+      "AVX2",
+      "AVX-512"
+    ]
+  },
+  "ARM": {
+    "definitions": {
+      "en": "A processor instruction-set family common in phones, Apple Silicon, and other devices.",
+      "ru": "Семейство процессорных архитектур, распространённое в телефонах, Apple Silicon и других устройствах."
+    },
+    "aliases": [
+      "ARM64"
+    ]
+  },
+  "GEMM": {
+    "definitions": {
+      "en": "General matrix multiplication, an operation used repeatedly inside neural networks.",
+      "ru": "Умножение матриц общего вида, одна из самых распространённых операций в нейросетях."
+    }
+  },
+  "VLM": {
+    "definitions": {
+      "en": "Vision-language model, which processes images and text together.",
+      "ru": "Визуально-языковая модель, обрабатывающая изображения и текст вместе."
+    },
+    "aliases": [
+      "VLMs"
+    ]
+  },
+  "multimodal": {
+    "definitions": {
+      "en": "Able to handle more than one kind of input or output, such as text, images and audio.",
+      "ru": "Может обрабатывать несколько типов данных, например текст, изображения и звук."
+    },
+    "aliases": [
+      "мультимодальный",
+      "мультимодальные"
+    ]
+  },
+  "diffusion": {
+    "definitions": {
+      "en": "A generative method that gradually turns noise into structured output, often an image.",
+      "ru": "Метод генерации, который постепенно превращает шум в структурированный результат, например изображение."
+    }
+  },
+  "edge": {
+    "definitions": {
+      "en": "Execution close to the user or data source, often directly on a phone, PC or embedded device.",
+      "ru": "Запуск рядом с пользователем или источником данных, часто прямо на телефоне, ПК или встраиваемом устройстве."
+    }
+  },
+  "self-hosted": {
+    "definitions": {
+      "en": "Run on infrastructure operated by the user or organization deploying the software.",
+      "ru": "Запускается на инфраструктуре, которой управляет пользователь или разворачивающая программа организация."
+    },
+    "aliases": [
+      "self-hosting"
+    ]
+  },
+  "GenAI": {
+    "definitions": {
+      "en": "Generative AI, a broad category of models that create text, images, audio or other outputs.",
+      "ru": "Генеративный ИИ. Модели этой категории создают текст, изображения, звук и другие данные."
+    }
+  },
+  "PR": {
+    "definitions": {
+      "en": "Pull request. A proposal to merge changes into a repository.",
+      "ru": "Pull request — предложение внести изменения в репозиторий."
+    },
+    "aliases": [
+      "PRs",
+      "pull request",
+      "pull requests"
+    ]
+  },
+  "commit": {
+    "definitions": {
+      "en": "A recorded change in a version-control repository.",
+      "ru": "Зафиксированное изменение в репозитории системы контроля версий."
+    },
+    "aliases": [
+      "commits",
+      "коммиты"
+    ]
+  },
+  "fork": {
+    "definitions": {
+      "en": "A copy of a repository in another account, often used to develop changes independently.",
+      "ru": "Копия репозитория в другом аккаунте, часто для независимой работы над изменениями."
+    },
+    "aliases": [
+      "forks"
+    ]
+  }
+}

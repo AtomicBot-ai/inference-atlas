@@ -1,0 +1,87 @@
+"""Assemble the static Atlas from its checked-in JSON and web assets."""
+
+import argparse
+from datetime import date
+import json
+from pathlib import Path
+import re
+import shutil
+
+ROOT = Path(__file__).resolve().parent
+OUTPUT = ROOT / "dist"
+CONTENT = ROOT / "content"
+MARKED_TERM = re.compile(r"\[\[([^\]]+)\]\]")
+
+
+def read_json(filename):
+    return json.loads((CONTENT / filename).read_text(encoding="utf-8"))
+
+
+def build(standalone=False):
+    catalog = read_json("data.json")
+    signals = read_json("signals.json")
+    findings = read_json("findings.json")
+    timeline = read_json("timeline.json")
+    glossary = read_json("glossary.json")
+
+    date.fromisoformat(catalog["snapshot"])
+    date.fromisoformat(signals["as_of"])
+    project_ids = {project["id"] for project in catalog["projects"]}
+    if len(project_ids) != len(catalog["projects"]):
+        raise ValueError("Duplicate project IDs in data.json")
+    for project in catalog["projects"]:
+        if project["category"] not in catalog["categories"]:
+            raise ValueError(f"Unknown category for {project['id']}: {project['category']}")
+    for benchmark in catalog["benchmarks"]:
+        if benchmark["project"] not in project_ids:
+            raise ValueError(f"Unknown benchmark project: {benchmark['project']}")
+    for report in catalog["source_reports"]:
+        if not (ROOT / report["url"]).is_file():
+            raise ValueError(f"Missing research report: {report['url']}")
+    for records in (findings, timeline["entries"]):
+        for record in records:
+            for lang, translation in record.items():
+                if len(lang) == 2 and isinstance(translation, list):
+                    for term in MARKED_TERM.findall(translation[1]):
+                        if term not in glossary:
+                            raise ValueError(f"Unknown glossary term {term!r} in {record['id']} ({lang})")
+
+    if OUTPUT.exists():
+        shutil.rmtree(OUTPUT)
+    shutil.copytree(ROOT / "web", OUTPUT)
+    shutil.copytree(ROOT / "research", OUTPUT / "research")
+    for filename in ("data.json", "signals.json"):
+        shutil.copyfile(CONTENT / filename, OUTPUT / filename)
+    values = {
+        "ATLAS_DATA": catalog,
+        "ATLAS_SIGNALS": signals,
+        "ATLAS_EDITORIAL": {"findings": findings, "timeline": timeline, "glossary": glossary},
+    }
+    script = "\n".join(f"window.{name} = {json.dumps(value)};" for name, value in values.items())
+    (OUTPUT / "content.js").write_text(script + "\n", encoding="utf-8")
+    if standalone:
+        build_standalone()
+    print(f"Built Inference Atlas at {OUTPUT}")
+
+
+def build_standalone():
+    page = (OUTPUT / "index.html").read_text(encoding="utf-8")
+    css = (OUTPUT / "styles.css").read_text(encoding="utf-8")
+    page = page.replace('<link rel="stylesheet" href="styles.css">', f"<style>\n{css}\n</style>")
+    scripts = []
+
+    def inline_script(match):
+        source = (OUTPUT / match[1]).read_text(encoding="utf-8")
+        scripts.append("<script>\n" + re.sub(r"</script", r"<\\/script", source, flags=re.I) + "\n</script>")
+        return ""
+
+    page = re.sub(r'<script src="([^"]+\.js)" defer></script>', inline_script, page)
+    page = re.sub(r'^<link [^\n]*https://fonts\.google(?:apis|static)\.com[^\n]*>\n', "", page, flags=re.M)
+    page = page.replace("</body>", "\n".join(scripts) + "\n</body>")
+    (OUTPUT / "inference-atlas.html").write_text(page, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--standalone", action="store_true", help="also create dist/inference-atlas.html")
+    build(parser.parse_args().standalone)

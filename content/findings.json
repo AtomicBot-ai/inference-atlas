@@ -1,0 +1,387 @@
+[
+  {
+    "id": "stack",
+    "year": "2023 → 2026",
+    "tech": [
+      "runtime",
+      "compiler",
+      "serving"
+    ],
+    "refs": [
+      [
+        "vLLM",
+        "https://github.com/vllm-project/vllm"
+      ],
+      [
+        "llama.cpp",
+        "https://github.com/ggml-org/llama.cpp"
+      ]
+    ],
+    "ru": [
+      "«Движок» — теперь несколько разных продуктов",
+      "Раньше локальный [[inference]] часто воспринимали как один [[runtime]]. Теперь рынок разделился: [[kernel]] вычисляет отдельную операцию, [[compiler]] оптимизирует граф, [[runtime]] выполняет генерацию, [[serving]] управляет запросами, а приложение связывает всё вместе. Поэтому сравнивать скорость компилятора и серверного планировщика без уточнения задачи бессмысленно."
+    ],
+    "en": [
+      "An “engine” now means several different things",
+      "Local [[inference]] was once described as a single [[runtime]]. Today [[kernel]] libraries execute operators, [[compiler]] stacks optimize graphs, [[runtime]] systems generate tokens, [[serving]] layers schedule requests, and apps assemble them. Comparing these as direct rivals misses the point."
+    ],
+    "fr": [
+      "Un « moteur » recouvre plusieurs couches",
+      "L’[[inference]] locale ne se réduit plus à un [[runtime]]. Un [[kernel]] effectue une opération, un [[compiler]] optimise le graphe, un [[runtime]] génère les tokens et le [[serving]] répartit les requêtes. Ces solutions ne se comparent pas toujours directement."
+    ],
+    "es": [
+      "Un «motor» ya no es una sola cosa",
+      "La [[inference]] local ya no equivale a un único [[runtime]]. Un [[kernel]] ejecuta una operación, un [[compiler]] optimiza el grafo, el [[runtime]] genera tokens y el [[serving]] gestiona solicitudes. Compararlos directamente puede engañar."
+    ],
+    "de": [
+      "Eine „Engine“ ist heute mehrschichtig",
+      "Lokale [[inference]] ist nicht nur eine [[runtime]]. Ein [[kernel]] führt einzelne Operationen aus, ein [[compiler]] optimiert Graphen, die [[runtime]] erzeugt Tokens und das [[serving]] verteilt Anfragen. Direkte Vergleiche sind oft irreführend."
+    ]
+  },
+  {
+    "id": "fastpaths",
+    "year": "2024 → 2026",
+    "tech": [
+      "GPU",
+      "kernel",
+      "quantization"
+    ],
+    "refs": [
+      [
+        "FlashInfer",
+        "https://github.com/flashinfer-ai/flashinfer"
+      ],
+      [
+        "ExLlamaV3",
+        "https://github.com/turboderp-org/exllamav3"
+      ]
+    ],
+    "ru": [
+      "Гонка сместилась к специализированным быстрым путям",
+      "Универсальные [[backend]] важны для совместимости, но рекордные скорости всё чаще получают специализированные [[kernel]] под конкретные [[GPU]], [[attention]], модель и [[quantization]]. Это объясняет, почему небольшой движок иногда обгоняет зрелую универсальную систему, но не на всех моделях."
+    ],
+    "en": [
+      "Specialized fast paths are winning attention",
+      "General [[backend]] systems maximize compatibility, while optimized [[kernel]] implementations target particular [[GPU]] chips, [[attention]] patterns, model families and [[quantization]] formats. A small engine can win a narrow benchmark and still lose the general case."
+    ],
+    "fr": [
+      "Les chemins spécialisés se multiplient",
+      "Les [[backend]] universels privilégient la compatibilité. Des [[kernel]] optimisés ciblent des [[GPU]], schémas d’[[attention]] et formats de [[quantization]] précis. Un petit moteur peut gagner un test sans être meilleur partout."
+    ],
+    "es": [
+      "Aumentan las rutas especializadas",
+      "Los [[backend]] generales priorizan la compatibilidad; los [[kernel]] especializados optimizan una [[GPU]], un patrón de [[attention]] o formato de [[quantization]] concreto. Ganar un test no significa ganar siempre."
+    ],
+    "de": [
+      "Spezialisierte Ausführungspfade gewinnen",
+      "Allgemeine [[backend]]-Systeme priorisieren Kompatibilität. Optimierte [[kernel]] zielen auf bestimmte [[GPU]]-Chips, [[attention]]-Muster und [[quantization]]-Formate. Ein Benchmark-Sieg gilt nicht automatisch überall."
+    ]
+  },
+  {
+    "id": "state",
+    "year": "2024 → 2026",
+    "tech": [
+      "KV cache",
+      "prefix caching"
+    ],
+    "refs": [
+      [
+        "LMCache",
+        "https://github.com/LMCache/LMCache"
+      ],
+      [
+        "Mooncake",
+        "https://github.com/kvcache-ai/Mooncake"
+      ]
+    ],
+    "ru": [
+      "KV-cache превратился в отдельную инфраструктуру",
+      "[[KV cache]] — это память уже обработанного контекста. С ростом длинных запросов и числа агентов её хранение, передача и [[prefix caching]] стали самостоятельной задачей: LMCache, Mooncake и другие системы позволяют повторно использовать состояние и перемещать его между ускорителями или узлами."
+    ],
+    "en": [
+      "The KV cache has become infrastructure",
+      "[[KV cache]] stores previously processed context. As long prompts and agents become common, storing, transferring and reusing state via [[prefix caching]] has become a separate engineering layer, with systems such as LMCache and Mooncake."
+    ],
+    "fr": [
+      "Le cache KV devient une infrastructure",
+      "Le [[KV cache]] mémorise le contexte déjà traité. Avec les longs prompts, son stockage, son transfert et le [[prefix caching]] sont devenus une couche propre, comme LMCache et Mooncake."
+    ],
+    "es": [
+      "La caché KV se convierte en infraestructura",
+      "La [[KV cache]] almacena el contexto ya procesado. Con prompts largos, mover y reutilizar ese estado mediante [[prefix caching]] es una disciplina propia, como muestran LMCache y Mooncake."
+    ],
+    "de": [
+      "Der KV-Cache wird zur Infrastruktur",
+      "Der [[KV cache]] speichert bereits verarbeiteten Kontext. Lange Prompts machen Speicherung, Transport und [[prefix caching]] zu einer eigenständigen Infrastrukturaufgabe, etwa mit LMCache und Mooncake."
+    ]
+  },
+  {
+    "id": "split",
+    "year": "2025 → 2026",
+    "tech": [
+      "prefill",
+      "decode",
+      "scheduler"
+    ],
+    "refs": [
+      [
+        "NVIDIA Dynamo",
+        "https://github.com/ai-dynamo/dynamo"
+      ],
+      [
+        "vLLM",
+        "https://github.com/vllm-project/vllm"
+      ]
+    ],
+    "ru": [
+      "Prefill и decode перестали считать одной задачей",
+      "[[prefill]] (прочитать запрос) и [[decode]] (генерировать ответ) нагружают железо по-разному. Новые [[serving]]-системы могут разносить эти фазы на разные ускорители и серверы. Это заметный сдвиг от «одна модель, один GPU, один запрос» к самостоятельному управлению этапами."
+    ],
+    "en": [
+      "Prefill and decode are diverging",
+      "[[prefill]] processes the prompt; [[decode]] produces the response. Their compute patterns differ. Advanced [[serving]] systems increasingly separate them across accelerators or machines, moving past the one-model-one-GPU assumption."
+    ],
+    "fr": [
+      "Prefill et decode sont dissociés",
+      "Le [[prefill]] lit la demande, le [[decode]] produit la réponse. Les besoins matériels diffèrent ; le [[serving]] moderne peut exécuter les phases sur des machines distinctes."
+    ],
+    "es": [
+      "Prefill y decode se separan",
+      "El [[prefill]] procesa la petición y el [[decode]] genera la respuesta. Consumen recursos distintos y el [[serving]] moderno puede dividirlos entre aceleradores."
+    ],
+    "de": [
+      "Prefill und Decode werden getrennt",
+      "[[prefill]] verarbeitet die Eingabe, [[decode]] erzeugt die Antwort. Die Hardwarelast unterscheidet sich. Moderne [[serving]]-Systeme verteilen diese Phasen auf unterschiedliche Geräte."
+    ]
+  },
+  {
+    "id": "speculate",
+    "year": "2024 → 2026",
+    "tech": [
+      "speculative decoding",
+      "MTP"
+    ],
+    "refs": [
+      [
+        "SGLang",
+        "https://github.com/sgl-project/sglang"
+      ],
+      [
+        "Splash",
+        "https://github.com/incoai/splash"
+      ]
+    ],
+    "ru": [
+      "Генерация нескольких токенов стала главным ускорителем",
+      "[[speculative decoding]] предлагает несколько следующих токенов, затем большая модель проверяет их вместе; [[MTP]] обучает модель предлагать несколько токенов за проход. Хорошая эффективность зависит от того, сколько предложений принимается, а не только от «токенов в секунду» рекламного теста."
+    ],
+    "en": [
+      "Proposing multiple tokens has become a major speed lever",
+      "[[speculative decoding]] drafts tokens and verifies them with the target model. [[MTP]] predicts multiple tokens within a forward pass. Gains depend on acceptance rate, workload and memory behavior, not one headline throughput number."
+    ],
+    "fr": [
+      "Proposer plusieurs tokens peut accélérer la génération",
+      "Le [[speculative decoding]] propose puis vérifie plusieurs tokens ; le [[MTP]] en prédit plusieurs par passage. Le gain dépend du taux d’acceptation et de la charge réelle."
+    ],
+    "es": [
+      "Proponer varios tokens acelera la generación",
+      "El [[speculative decoding]] propone y verifica varios tokens; [[MTP]] predice varios por pasada. El beneficio depende de cuántos se aceptan y de la carga real."
+    ],
+    "de": [
+      "Mehrere Tokens vorab beschleunigen die Ausgabe",
+      "[[speculative decoding]] entwirft mehrere Tokens und lässt sie prüfen; [[MTP]] erzeugt mehrere Vorhersagen pro Durchlauf. Entscheidend ist die Annahmerate im realen Betrieb."
+    ]
+  },
+  {
+    "id": "moe",
+    "year": "2025 → 2026",
+    "tech": [
+      "MoE",
+      "offload"
+    ],
+    "refs": [
+      [
+        "Strata",
+        "https://github.com/Niko1221/Strata"
+      ],
+      [
+        "FreeToken",
+        "https://github.com/FlashML-org/FreeToken"
+      ]
+    ],
+    "ru": [
+      "MoE-инференс стал задачей перемещения данных",
+      "В [[MoE]] для каждого токена используется только часть [[expert]]-блоков. Поэтому скорость часто определяется не числом операций, а тем, успеет ли [[offload]] подать нужные веса из [[RAM]] или [[SSD]] в [[VRAM]]. Strata, Edge0, FreeToken и другие предлагают разные политики хранения и загрузки."
+    ],
+    "en": [
+      "MoE inference is increasingly about moving data",
+      "In [[MoE]] only a subset of [[expert]] blocks runs per token. Performance can depend more on whether [[offload]] delivers weights from [[RAM]] or [[SSD]] to [[VRAM]] in time than on raw arithmetic throughput."
+    ],
+    "fr": [
+      "MoE devient un problème de transfert de données",
+      "En [[MoE]], seuls certains blocs [[expert]] sont utilisés par token. La vitesse dépend souvent de l’[[offload]] des poids entre [[RAM]], [[SSD]] et [[VRAM]], plutôt que du calcul brut."
+    ],
+    "es": [
+      "MoE depende cada vez más del movimiento de datos",
+      "En [[MoE]], solo se usan algunos bloques [[expert]] por token. El [[offload]] desde [[RAM]] o [[SSD]] hacia [[VRAM]] puede dominar la velocidad más que el cálculo."
+    ],
+    "de": [
+      "MoE wird zum Datentransportproblem",
+      "Bei [[MoE]] werden pro Token nur einige [[expert]]-Blöcke ausgeführt. Oft bestimmt das [[offload]] der Gewichte zwischen [[RAM]], [[SSD]] und [[VRAM]] die Leistung stärker als die Rechenkapazität."
+    ]
+  },
+  {
+    "id": "elasticity",
+    "year": "2026 / OPEN",
+    "tech": [
+      "offload",
+      "scheduler",
+      "VRAM"
+    ],
+    "refs": [
+      [
+        "llama.cpp",
+        "https://github.com/ggml-org/llama.cpp"
+      ],
+      [
+        "FreeToken",
+        "https://github.com/FlashML-org/FreeToken"
+      ]
+    ],
+    "ru": [
+      "Открытый вопрос: память, которая ужимается сама",
+      "Динамическое управление моделью, [[KV cache]] и [[expert]]-кешем внутри общего лимита памяти ОС остаётся плохо стандартизированным. Большинство систем предлагают статическое размещение или отдельные кеши, но не обещают безболезненно освобождать и возвращать память, пока пользователь продолжает работу. Это гипотеза о пробеле рынка, не доказанная уникальность."
+    ],
+    "en": [
+      "Open gap: memory that automatically shrinks and recovers",
+      "Coordinating model weights, [[KV cache]] and [[expert]] residency under a dynamic operating-system-wide memory budget is not standardized. Many systems expose static placement or local caches. Seamless shrink-and-recovery remains a research and product opportunity, not a proven unique invention."
+    ],
+    "fr": [
+      "Question ouverte : libérer et récupérer la mémoire",
+      "La gestion coordonnée des poids, du [[KV cache]] et des blocs [[expert]] sous un budget mémoire dynamique reste peu standardisée. Le rétrécissement et la reprise sans interrompre la session sont encore des objectifs de recherche."
+    ],
+    "es": [
+      "Reto abierto: memoria que se libera y se recupera",
+      "La coordinación de pesos, [[KV cache]] y bloques [[expert]] dentro de un límite dinámico de memoria sigue poco estandarizada. Liberar y recuperar memoria sin interrumpir sesiones es un problema abierto."
+    ],
+    "de": [
+      "Offene Frage: dynamisch freigebbarer Speicher",
+      "Gewichte, [[KV cache]] und [[expert]]-Blöcke unter einem dynamischen Gesamt-Speicherlimit zu steuern ist kaum standardisiert. Nahtloses Freigeben und Zurückholen bleibt eine offene Herausforderung."
+    ]
+  },
+  {
+    "id": "silicon",
+    "year": "2025 → 2026",
+    "tech": [
+      "NPU",
+      "GPU",
+      "compiler"
+    ],
+    "refs": [
+      [
+        "FastFlowLM",
+        "https://github.com/ROCm/FastFlowLM"
+      ],
+      [
+        "OpenVINO",
+        "https://github.com/openvinotoolkit/openvino.genai"
+      ]
+    ],
+    "ru": [
+      "NPU-движки выросли в отдельный рынок",
+      "[[NPU]] у AMD, Intel и Qualcomm уже могут исполнять реальные LLM, но им нужны собственные [[compiler]], модели и [[kernel]]. Обычная поддержка [[GPU]] не означает поддержку NPU. Универсальная стратегия — использовать несколько специализированных [[backend]] с явным fallback."
+    ],
+    "en": [
+      "NPU-first engines are now a separate market",
+      "AMD, Intel and Qualcomm [[NPU]] devices can run real LLM workloads, but often require model-specific [[compiler]] and [[kernel]] paths. [[GPU]] support does not imply NPU support. Hybrid execution needs explicit fallbacks and accurate cost models."
+    ],
+    "fr": [
+      "Les moteurs NPU forment leur propre marché",
+      "Les [[NPU]] AMD, Intel et Qualcomm exécutent des LLM, mais ont besoin de [[compiler]] et [[kernel]] spécifiques. Le support [[GPU]] ne signifie pas support NPU."
+    ],
+    "es": [
+      "Los motores NPU ya son un mercado propio",
+      "Las [[NPU]] de AMD, Intel y Qualcomm ejecutan LLM, pero requieren [[compiler]] y [[kernel]] especializados. Soportar [[GPU]] no equivale a soportar NPU."
+    ],
+    "de": [
+      "NPU-Engines bilden einen eigenen Markt",
+      "[[NPU]] von AMD, Intel und Qualcomm können LLMs ausführen, benötigen aber spezielle [[compiler]]- und [[kernel]]-Pfade. [[GPU]]-Support bedeutet nicht automatisch NPU-Support."
+    ]
+  },
+  {
+    "id": "portable",
+    "year": "2023 → 2026",
+    "tech": [
+      "WebGPU",
+      "runtime"
+    ],
+    "refs": [
+      [
+        "MLC-LLM",
+        "https://github.com/mlc-ai/mlc-llm"
+      ],
+      [
+        "ExecuTorch",
+        "https://github.com/pytorch/executorch"
+      ]
+    ],
+    "ru": [
+      "Edge и браузер — полноценная ветка инференса",
+      "[[WebGPU]], мобильные [[NPU]] и компактные [[runtime]] позволяют выполнять модели на телефонах и прямо в браузере. У них другие ограничения: память, тепловой режим, время загрузки и права доступа. Серверные бенчмарки плохо отражают их полезность."
+    ],
+    "en": [
+      "Edge and browser inference have become their own ecosystems",
+      "[[WebGPU]], mobile [[NPU]] hardware and compact [[runtime]] layers can execute models in browsers and phones. Memory, thermals and startup cost matter more than server-scale peak throughput."
+    ],
+    "fr": [
+      "Le navigateur et les appareils constituent un marché distinct",
+      "[[WebGPU]], les [[NPU]] mobiles et les [[runtime]] compacts exécutent des modèles dans le navigateur. Mémoire, chaleur et temps de démarrage comptent plus que le débit maximal."
+    ],
+    "es": [
+      "El navegador y el edge ya forman su propio ecosistema",
+      "[[WebGPU]], las [[NPU]] móviles y [[runtime]] compactos ejecutan modelos en móviles y navegadores. La memoria, la temperatura y el inicio importan más que el rendimiento máximo."
+    ],
+    "de": [
+      "Edge und Browser sind eine eigene Inferenzwelt",
+      "[[WebGPU]], mobile [[NPU]] und schlanke [[runtime]]-Bibliotheken ermöglichen Modelle im Browser. Speicher, Hitze und Startzeiten sind hier wichtiger als Maximaldurchsatz."
+    ]
+  },
+  {
+    "id": "reality",
+    "year": "2026 / CAUTION",
+    "tech": [
+      "benchmark",
+      "quantization"
+    ],
+    "refs": [
+      [
+        "Strata community tests",
+        "https://www.reddit.com/r/LocalLLaMA/comments/1xl0oqz/"
+      ],
+      [
+        "Kapitsa M3 comparison",
+        "https://www.reddit.com/r/LocalLLaMA/comments/1xe3fug/"
+      ]
+    ],
+    "ru": [
+      "Маркетинговые скорости часто несопоставимы",
+      "[[benchmark]] зависит от модели, [[quantization]], длины [[prefill]], выбранного [[decode]], прогрева и железа. На одном наборе условий специализированный движок может выигрывать вдвое, на другом — проигрывать или быть нестабильным. Нужны независимые воспроизводимые тесты, а не общий «самый быстрый»."
+    ],
+    "en": [
+      "Headline speeds are rarely apples-to-apples",
+      "A [[benchmark]] depends on model, [[quantization]], [[prefill]] length, [[decode]] settings, warmup and hardware. An engine can win a niche setup but lose or fail elsewhere. Independent reproductions matter more than a universal “fastest” claim."
+    ],
+    "fr": [
+      "Les annonces de vitesse sont rarement comparables",
+      "Un [[benchmark]] dépend du modèle, de la [[quantization]], du [[prefill]], du [[decode]] et du matériel. Un moteur peut gagner sur un cas et perdre ailleurs. Les tests indépendants sont essentiels."
+    ],
+    "es": [
+      "Las velocidades anunciadas rara vez son comparables",
+      "Un [[benchmark]] depende del modelo, [[quantization]], [[prefill]], [[decode]] y hardware. Un motor puede ganar una prueba y perder otra. La reproducción independiente es esencial."
+    ],
+    "de": [
+      "Geschwindigkeitsversprechen sind selten direkt vergleichbar",
+      "Ein [[benchmark]] hängt von Modell, [[quantization]], [[prefill]], [[decode]] und Hardware ab. Eine Engine kann in einem Test gewinnen und anderswo scheitern. Unabhängige Nachprüfungen zählen."
+    ]
+  }
+]

@@ -1,0 +1,2549 @@
+{
+  "snapshot": "2026-11-16",
+  "source_reports": [
+    {
+      "name": "Full landscape / master research",
+      "url": "research/master_report.txt",
+      "format": "Text",
+      "id": "master"
+    },
+    {
+      "name": "GPU, NPU and hardware research",
+      "url": "research/AMD_NPU.md",
+      "format": "Markdown",
+      "id": "hardware"
+    },
+    {
+      "name": "SSD / MoE detailed research",
+      "url": "research/SSD_MOE.md",
+      "format": "Markdown",
+      "id": "ssd"
+    }
+  ],
+  "categories": {
+    "local": {
+      "label": "Локальные runtimes",
+      "subtitle": "Desktop / universal inference",
+      "description": "Запускают модель и обеспечивают генерацию токенов на пользовательских компьютерах."
+    },
+    "serving": {
+      "label": "Серверный serving",
+      "subtitle": "Production / request scheduling",
+      "description": "Управляют конкуренцией запросов, batching, KV и кластерами."
+    },
+    "moe": {
+      "label": "MoE и память",
+      "subtitle": "Memory / expert orchestration",
+      "description": "Размещают экспертов и веса между SSD, RAM, VRAM и вычислениями."
+    },
+    "npu": {
+      "label": "NPU и ASIC",
+      "subtitle": "Dedicated accelerators",
+      "description": "Компилируют или исполняют модели на специализированных AI-чипах."
+    },
+    "compiler": {
+      "label": "Компиляторы",
+      "subtitle": "Graph / execution abstraction",
+      "description": "Преобразуют модели и выбирают оптимальные аппаратные представления."
+    },
+    "kernel": {
+      "label": "Kernels и quant",
+      "subtitle": "Low-level operators",
+      "description": "Оптимизируют матричное умножение, attention, quantization и коммуникации."
+    },
+    "kv": {
+      "label": "KV и распределение",
+      "subtitle": "State / transport / networking",
+      "description": "Перемещают model state и KV-cache, разбивают инференс между узлами."
+    },
+    "edge": {
+      "label": "Edge и браузер",
+      "subtitle": "Mobile / WASM / WebGPU",
+      "description": "Запускают инференс на телефонах, embedded и прямо в браузере."
+    },
+    "multimodal": {
+      "label": "Мультимодальные",
+      "subtitle": "Diffusion / speech / omni",
+      "description": "Выполняют генерацию изображений, видео, распознавание и синтез речи."
+    }
+  },
+  "projects": [
+    {
+      "id": "llama-cpp",
+      "name": "llama.cpp",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 0,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "ROCm",
+        "Metal",
+        "Vulkan",
+        "SYCL"
+      ],
+      "tags": [
+        "GGUF",
+        "Quantization",
+        "Hybrid execution"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "description": "Универсальный GGUF runtime: широкий набор архитектур и CPU/GPU backend, гибкое размещение слоёв и экспертов."
+    },
+    {
+      "id": "ik-llama-cpp",
+      "name": "ik_llama.cpp",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 1,
+      "signal": "niche",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "ROCm"
+      ],
+      "tags": [
+        "MoE",
+        "Low-bit",
+        "CPU kernels"
+      ],
+      "url": "https://github.com/ikawrakow/ik_llama.cpp",
+      "description": "Экспериментальная ветка ggml/llama.cpp с низкобитными форматами, CPU kernels и оптимизациями MoE."
+    },
+    {
+      "id": "ggml",
+      "name": "GGML",
+      "category": "local",
+      "layer": 1,
+      "deployment": 1,
+      "specialization": 0,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "Metal",
+        "Vulkan"
+      ],
+      "tags": [
+        "Tensor ops",
+        "Portability"
+      ],
+      "url": "https://github.com/ggml-org/ggml",
+      "description": "Тензорная библиотека под inference, на которой построена экосистема llama.cpp."
+    },
+    {
+      "id": "mlx",
+      "name": "MLX",
+      "category": "local",
+      "layer": 1,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "established",
+      "platforms": [
+        "Apple"
+      ],
+      "tags": [
+        "Unified memory",
+        "Metal"
+      ],
+      "url": "https://github.com/ml-explore/mlx",
+      "description": "Apple Silicon array framework с ленивым execution и unified memory."
+    },
+    {
+      "id": "mlx-lm",
+      "name": "MLX-LM",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "established",
+      "platforms": [
+        "Apple"
+      ],
+      "tags": [
+        "Quantization",
+        "Speculative decoding",
+        "KV cache"
+      ],
+      "url": "https://github.com/ml-explore/mlx-lm",
+      "description": "LLM inference и fine-tuning поверх MLX на Apple Silicon."
+    },
+    {
+      "id": "exllamav3",
+      "name": "ExLlamaV3",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "rising",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "EXL3",
+        "Quantization",
+        "Batching",
+        "Speculative decoding"
+      ],
+      "url": "https://github.com/turboderp-org/exllamav3",
+      "description": "Глубоко оптимизированный CUDA runtime с low-bit квантованием и эффективным decode."
+    },
+    {
+      "id": "fastllm",
+      "name": "FastLLM",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 1,
+      "signal": "niche",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "ROCm"
+      ],
+      "tags": [
+        "MoE",
+        "Hybrid execution"
+      ],
+      "url": "https://github.com/ztxz16/fastllm",
+      "description": "C++ inference с несколькими GPU/CPU, NUMA и размещением слоёв."
+    },
+    {
+      "id": "powerinfer",
+      "name": "PowerInfer",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 1,
+      "signal": "niche",
+      "platforms": [
+        "CPU",
+        "CUDA"
+      ],
+      "tags": [
+        "Neuron sparsity",
+        "Hybrid execution"
+      ],
+      "url": "https://github.com/SJTU-IPADS/PowerInfer",
+      "description": "Размещает часто активные нейроны на GPU, оставшиеся вычисляет на CPU."
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "category": "local",
+      "layer": 5,
+      "deployment": 1,
+      "specialization": 0,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "Metal",
+        "ROCm"
+      ],
+      "tags": [
+        "Model management",
+        "API"
+      ],
+      "url": "https://github.com/ollama/ollama",
+      "description": "Упакованный локальный LLM runtime и менеджер моделей с простым API."
+    },
+    {
+      "id": "lm-studio",
+      "name": "LM Studio",
+      "category": "local",
+      "layer": 5,
+      "deployment": 1,
+      "specialization": 0,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "Metal"
+      ],
+      "tags": [
+        "Desktop UX",
+        "Model management"
+      ],
+      "url": "https://lmstudio.ai/",
+      "description": "Популярный desktop интерфейс и local server для запуска моделей."
+    },
+    {
+      "id": "koboldcpp",
+      "name": "KoboldCpp",
+      "category": "local",
+      "layer": 5,
+      "deployment": 1,
+      "specialization": 0,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "Metal",
+        "Vulkan"
+      ],
+      "tags": [
+        "GGUF",
+        "Desktop UX"
+      ],
+      "url": "https://github.com/LostRuins/koboldcpp",
+      "description": "Локальный inference с UI и мультимодальными возможностями поверх ggml."
+    },
+    {
+      "id": "localai",
+      "name": "LocalAI",
+      "category": "local",
+      "layer": 5,
+      "deployment": 1,
+      "specialization": 0,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "Metal"
+      ],
+      "tags": [
+        "Backend aggregation",
+        "API"
+      ],
+      "url": "https://github.com/mudler/LocalAI",
+      "description": "Единый OpenAI-compatible API поверх множества runtime backend."
+    },
+    {
+      "id": "llamafile",
+      "name": "llamafile",
+      "category": "local",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 0,
+      "signal": "niche",
+      "platforms": [
+        "CPU",
+        "CUDA"
+      ],
+      "tags": [
+        "Portability",
+        "Packaging"
+      ],
+      "url": "https://github.com/Mozilla-Ocho/llamafile",
+      "description": "Дистрибуция inference модели как переносимого исполняемого файла."
+    },
+    {
+      "id": "uzu",
+      "name": "Uzu",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "Apple"
+      ],
+      "tags": [
+        "Rust",
+        "Metal kernels"
+      ],
+      "url": "https://github.com/trymirai/uzu",
+      "description": "Нативный Rust/Metal runtime для Apple Silicon."
+    },
+    {
+      "id": "mlc-llm",
+      "name": "MLC-LLM",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CUDA",
+        "Metal",
+        "Vulkan",
+        "WebGPU"
+      ],
+      "tags": [
+        "TVM",
+        "Model compilation"
+      ],
+      "url": "https://github.com/mlc-ai/mlc-llm",
+      "description": "Compiler-driven inference и deployment на множество аппаратных платформ."
+    },
+    {
+      "id": "omlx",
+      "name": "oMLX",
+      "category": "local",
+      "layer": 4,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "rising",
+      "platforms": [
+        "Apple"
+      ],
+      "tags": [
+        "Batching",
+        "KV cache",
+        "SSD cache"
+      ],
+      "url": "https://github.com/jundot/omlx",
+      "description": "MLX-based локальный serving с concurrency и оптимизацией KV cache."
+    },
+    {
+      "id": "vllm-metal",
+      "name": "vLLM-Metal",
+      "category": "local",
+      "layer": 4,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "Apple"
+      ],
+      "tags": [
+        "Paged KV",
+        "Batching"
+      ],
+      "url": "https://github.com/vllm-project/vllm-metal",
+      "description": "Apple Silicon port экосистемы serving vLLM через Metal/MLX."
+    },
+    {
+      "id": "nano-vllm",
+      "name": "Nano-vLLM",
+      "category": "local",
+      "layer": 4,
+      "deployment": 2,
+      "specialization": 2,
+      "signal": "rising",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "Paged KV",
+        "Educational"
+      ],
+      "url": "https://github.com/GeeeekExplorer/nano-vllm",
+      "description": "Компактная реализация vLLM-подобного scheduler, полезная для изучения."
+    },
+    {
+      "id": "vllm",
+      "name": "vLLM",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 4,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CUDA",
+        "ROCm",
+        "Intel"
+      ],
+      "tags": [
+        "Paged KV",
+        "Batching",
+        "Speculative decoding"
+      ],
+      "url": "https://github.com/vllm-project/vllm",
+      "description": "Production runtime с paged KV, continuous batching и широкой системой backend plugin."
+    },
+    {
+      "id": "sglang",
+      "name": "SGLang",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 4,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CUDA",
+        "ROCm"
+      ],
+      "tags": [
+        "RadixAttention",
+        "Prefix cache",
+        "Speculative decoding"
+      ],
+      "url": "https://github.com/sgl-project/sglang",
+      "description": "Serving stack с быстрым повторным использованием префиксов и structured generation."
+    },
+    {
+      "id": "tensorrt-llm",
+      "name": "TensorRT-LLM",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 4,
+      "specialization": 2,
+      "signal": "established",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "TensorRT",
+        "FP4",
+        "Batching"
+      ],
+      "url": "https://github.com/NVIDIA/TensorRT-LLM",
+      "description": "NVIDIA-оптимизированный serving runtime с собственными kernels и compiler/runtime layer."
+    },
+    {
+      "id": "nvidia-dynamo",
+      "name": "NVIDIA Dynamo",
+      "category": "serving",
+      "layer": 5,
+      "deployment": 4,
+      "specialization": 2,
+      "signal": "rising",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "P/D disaggregation",
+        "Distributed scheduling",
+        "KV cache"
+      ],
+      "url": "https://github.com/ai-dynamo/dynamo",
+      "description": "Кластерная платформа, раздельно масштабирует prefill/decode и KV traffic."
+    },
+    {
+      "id": "lmdeploy",
+      "name": "LMDeploy",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 3,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CUDA",
+        "Ascend"
+      ],
+      "tags": [
+        "TurboMind",
+        "Batching",
+        "Quantization"
+      ],
+      "url": "https://github.com/InternLM/lmdeploy",
+      "description": "Inference toolkit с C++ TurboMind и PyTorch engines."
+    },
+    {
+      "id": "aphrodite-engine",
+      "name": "Aphrodite Engine",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 3,
+      "specialization": 1,
+      "signal": "niche",
+      "platforms": [
+        "CUDA",
+        "ROCm"
+      ],
+      "tags": [
+        "Paged KV",
+        "Batching"
+      ],
+      "url": "https://github.com/PygmalionAI/aphrodite-engine",
+      "description": "vLLM-derived serving для open models и генерации."
+    },
+    {
+      "id": "hugging-face-tgi",
+      "name": "Hugging Face TGI",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 3,
+      "specialization": 1,
+      "signal": "niche",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "Serving",
+        "Quantization"
+      ],
+      "url": "https://github.com/huggingface/text-generation-inference",
+      "description": "Исторически крупный production inference server; важно проверять maintenance status."
+    },
+    {
+      "id": "deepspeed-inference",
+      "name": "DeepSpeed-Inference",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 4,
+      "specialization": 2,
+      "signal": "established",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "Tensor parallelism",
+        "Fused kernels"
+      ],
+      "url": "https://github.com/microsoft/DeepSpeed",
+      "description": "Optimization stack для inference/training, kernel injection и параллелизм."
+    },
+    {
+      "id": "triton-inference-server",
+      "name": "Triton Inference Server",
+      "category": "serving",
+      "layer": 5,
+      "deployment": 4,
+      "specialization": 2,
+      "signal": "established",
+      "platforms": [
+        "CUDA",
+        "CPU"
+      ],
+      "tags": [
+        "Serving",
+        "Model ensembles",
+        "Batching"
+      ],
+      "url": "https://github.com/triton-inference-server/server",
+      "description": "Многоформатный server с batching и ансамблями моделей."
+    },
+    {
+      "id": "modular-max",
+      "name": "Modular MAX",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 3,
+      "specialization": 1,
+      "signal": "rising",
+      "platforms": [
+        "CUDA",
+        "ROCm"
+      ],
+      "tags": [
+        "Graph compilation",
+        "Mojo kernels"
+      ],
+      "url": "https://github.com/modular/modular",
+      "description": "Inference serving поверх графового компилятора и kernel stack Mojo."
+    },
+    {
+      "id": "deepinfer",
+      "name": "DeepInfer",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 4,
+      "specialization": 2,
+      "signal": "rising",
+      "platforms": [
+        "CUDA",
+        "Ascend"
+      ],
+      "tags": [
+        "MoE",
+        "Expert parallelism"
+      ],
+      "url": "https://github.com/deepseek-ai/DeepInfer",
+      "description": "Специализированный high-throughput DeepSeek serving runtime."
+    },
+    {
+      "id": "lightllm",
+      "name": "LightLLM",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "niche",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "Token-level KV",
+        "Batching"
+      ],
+      "url": "https://github.com/ModelTC/lightllm",
+      "description": "Python inference serving с fine-grained управлением KV slots."
+    },
+    {
+      "id": "rtp-llm",
+      "name": "RTP-LLM",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 4,
+      "specialization": 1,
+      "signal": "niche",
+      "platforms": [
+        "CUDA",
+        "Ascend"
+      ],
+      "tags": [
+        "C++ scheduling",
+        "P/D disaggregation"
+      ],
+      "url": "https://github.com/alibaba/rtp-llm",
+      "description": "Кластерный serving Alibaba с C++ scheduler и P/D separation."
+    },
+    {
+      "id": "atom-amd",
+      "name": "ATOM (AMD)",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "ROCm"
+      ],
+      "tags": [
+        "AITER",
+        "Serving"
+      ],
+      "url": "https://github.com/ROCm/ATOM",
+      "description": "AMD-serving engine вокруг AITER kernels; не путать с AMD NPU runtime."
+    },
+    {
+      "id": "fastdeploy",
+      "name": "FastDeploy",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 4,
+      "specialization": 1,
+      "signal": "niche",
+      "platforms": [
+        "CUDA",
+        "Ascend"
+      ],
+      "tags": [
+        "P/D disaggregation",
+        "VLM"
+      ],
+      "url": "https://github.com/PaddlePaddle/FastDeploy",
+      "description": "PaddlePaddle inference server для LLM/VLM и неоднородных ускорителей."
+    },
+    {
+      "id": "chitu",
+      "name": "Chitu",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA",
+        "Ascend"
+      ],
+      "tags": [
+        "Serving",
+        "Hybrid execution"
+      ],
+      "url": "https://github.com/thu-pacman/chitu",
+      "description": "Университетский высокопроизводительный serving stack."
+    },
+    {
+      "id": "strata",
+      "name": "Strata",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "rising",
+      "platforms": [
+        "CUDA",
+        "CPU",
+        "NVMe"
+      ],
+      "tags": [
+        "SSD offload",
+        "MoE",
+        "Expert cache"
+      ],
+      "url": "https://github.com/Niko1221/Strata",
+      "description": "MoE runtime с иерархией VRAM/RAM/SSD и оптимизациями expert residency."
+    },
+    {
+      "id": "edge0",
+      "name": "Edge0",
+      "category": "moe",
+      "layer": 4,
+      "deployment": 1,
+      "specialization": 3,
+      "signal": "rising",
+      "platforms": [
+        "CUDA",
+        "Apple",
+        "CPU"
+      ],
+      "tags": [
+        "Model co-design",
+        "SSD offload",
+        "Prerouting"
+      ],
+      "url": "https://github.com/Edge0-AI/Edge0",
+      "description": "Сочетает специально обученные модели и runtime; для крупных моделей использует Strata-derived backend."
+    },
+    {
+      "id": "splash",
+      "name": "Splash",
+      "category": "moe",
+      "layer": 4,
+      "deployment": 1,
+      "specialization": 3,
+      "signal": "rising",
+      "platforms": [
+        "Apple"
+      ],
+      "tags": [
+        "Metal kernels",
+        "Speculative decoding",
+        "MoE"
+      ],
+      "url": "https://github.com/incoai/splash",
+      "description": "Apple Silicon engine с model-specific acceleration, prefix reuse и memory planning."
+    },
+    {
+      "id": "kapitsa",
+      "name": "Kapitsa",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 3,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA",
+        "Apple"
+      ],
+      "tags": [
+        "KFlash",
+        "Model specialization",
+        "SSD offload"
+      ],
+      "url": "https://github.com/nace-ai/kapitsa",
+      "description": "Экспериментальный inference с собственной model-specific ускоряющей техникой."
+    },
+    {
+      "id": "freetoken",
+      "name": "FreeToken",
+      "category": "moe",
+      "layer": 4,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA",
+        "CPU"
+      ],
+      "tags": [
+        "MoE",
+        "Expert LRU",
+        "Memory elasticity"
+      ],
+      "url": "https://github.com/FlashML-org/FreeToken",
+      "description": "Гибкий expert cache, CPU/GPU co-execution и регулирование использования VRAM."
+    },
+    {
+      "id": "tandem-cpp",
+      "name": "tandem.cpp",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 1,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA",
+        "CPU"
+      ],
+      "tags": [
+        "GGUF",
+        "MoE",
+        "Expert cache"
+      ],
+      "url": "https://github.com/ewhacc/tandem.cpp",
+      "description": "Fork llama.cpp с собственными политиками expert residency и CPU/GPU execution."
+    },
+    {
+      "id": "inferssd",
+      "name": "InferSSD",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "Apple",
+        "CUDA",
+        "NVMe"
+      ],
+      "tags": [
+        "SSD offload",
+        "GGUF",
+        "MoE"
+      ],
+      "url": "https://github.com/wici-ai/inferssd",
+      "description": "SSD-native streaming для GGUF, предназначен для ограниченной RAM."
+    },
+    {
+      "id": "dwarfstar-ds4",
+      "name": "DwarfStar / ds4",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 3,
+      "signal": "rising",
+      "platforms": [
+        "Apple",
+        "CUDA",
+        "ROCm"
+      ],
+      "tags": [
+        "SSD offload",
+        "Model-specific"
+      ],
+      "url": "https://github.com/antirez/ds4",
+      "description": "Специализированный runtime для больших моделей с SSD-подгрузкой."
+    },
+    {
+      "id": "ktransformers",
+      "name": "KTransformers",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 2,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "CUDA"
+      ],
+      "tags": [
+        "CPU kernels",
+        "MoE",
+        "AMX"
+      ],
+      "url": "https://github.com/kvcache-ai/ktransformers",
+      "description": "Heterogeneous MoE inference, интенсивно использует CPU vector и GPU."
+    },
+    {
+      "id": "moe-infinity",
+      "name": "MoE-Infinity",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 2,
+      "specialization": 2,
+      "signal": "niche",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "NVMe"
+      ],
+      "tags": [
+        "Expert tracing",
+        "Prefetch",
+        "MoE"
+      ],
+      "url": "https://github.com/efficientmoe/moe-infinity",
+      "description": "Usage-aware expert caching и prefetch, опирающиеся на маршруты предыдущих запросов."
+    },
+    {
+      "id": "airllm",
+      "name": "AirLLM",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "NVMe"
+      ],
+      "tags": [
+        "Layer streaming",
+        "SSD offload"
+      ],
+      "url": "https://github.com/lyogavin/airllm",
+      "description": "Layer-by-layer и expert-by-expert offload для запуска моделей сверх VRAM."
+    },
+    {
+      "id": "mollm",
+      "name": "mollm",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "Apple",
+        "CPU",
+        "NVMe"
+      ],
+      "tags": [
+        "MoE",
+        "SSD offload"
+      ],
+      "url": "https://github.com/architbhonsle/mollm",
+      "description": "Исследовательский проект локального MoE inference с offload."
+    },
+    {
+      "id": "colibri",
+      "name": "Colibri",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 2,
+      "signal": "rising",
+      "platforms": [
+        "CPU",
+        "NVMe"
+      ],
+      "tags": [
+        "MoE",
+        "Streaming",
+        "Low RAM"
+      ],
+      "url": "https://github.com/JustVugg/colibri",
+      "description": "Небольшой native runtime: большие MoE при ограниченной RAM через SSD/CPU."
+    },
+    {
+      "id": "pulsar",
+      "name": "Pulsar",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA",
+        "CPU",
+        "NVMe"
+      ],
+      "tags": [
+        "Expert cache",
+        "MoE"
+      ],
+      "url": "https://github.com/pulsar-inference/pulsar",
+      "description": "MoE offload и expert execution исследовательской ветки."
+    },
+    {
+      "id": "ssd-llama",
+      "name": "SSD-LLaMA",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 3,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA",
+        "CPU",
+        "NVMe"
+      ],
+      "tags": [
+        "SSD native",
+        "MoE",
+        "Hybrid execution"
+      ],
+      "url": "https://arxiv.org/abs/2609.18110",
+      "description": "Исследовательский SSD→RAM→GPU pipeline для trillion-scale MoE."
+    },
+    {
+      "id": "flashmoe",
+      "name": "FlashMoE",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 3,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA",
+        "CPU",
+        "NVMe"
+      ],
+      "tags": [
+        "Expert cache",
+        "ML replacement policy"
+      ],
+      "url": "https://arxiv.org/abs/2601.17063",
+      "description": "Обучаемая политика замещения кеша экспертов для edge MoE offload."
+    },
+    {
+      "id": "bevy",
+      "name": "Bevy",
+      "category": "moe",
+      "layer": 4,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA",
+        "NVMe"
+      ],
+      "tags": [
+        "Runahead scheduling",
+        "MoE"
+      ],
+      "url": "https://arxiv.org/abs/2611.04794",
+      "description": "Обходит риск ошибочного prefetch через runahead execution готовых запросов."
+    },
+    {
+      "id": "mira",
+      "name": "Mira",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 3,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA",
+        "NVMe"
+      ],
+      "tags": [
+        "Hot/stage tiers",
+        "Expert prediction"
+      ],
+      "url": "https://arxiv.org/abs/2609.38090",
+      "description": "Два отдельных expert tiers для долгосрочно горячих и прогнозируемых экспертов."
+    },
+    {
+      "id": "fastflowlm",
+      "name": "FastFlowLM",
+      "category": "npu",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 3,
+      "signal": "rising",
+      "platforms": [
+        "AMD NPU"
+      ],
+      "tags": [
+        "XDNA2",
+        "GenAI",
+        "NPU"
+      ],
+      "url": "https://github.com/ROCm/FastFlowLM",
+      "description": "Оптимизированный LLM runtime для AMD Ryzen AI XDNA2 NPU."
+    },
+    {
+      "id": "amd-iron",
+      "name": "AMD IRON",
+      "category": "npu",
+      "layer": 2,
+      "deployment": 0,
+      "specialization": 3,
+      "signal": "emerging",
+      "platforms": [
+        "AMD NPU"
+      ],
+      "tags": [
+        "MLIR-AIE",
+        "Compiler",
+        "NPU"
+      ],
+      "url": "https://github.com/amd/IRON",
+      "description": "Низкоуровневый MLIR/Python toolkit для генерации XDNA compute."
+    },
+    {
+      "id": "ryzen-ai-software",
+      "name": "Ryzen AI Software",
+      "category": "npu",
+      "layer": 2,
+      "deployment": 0,
+      "specialization": 3,
+      "signal": "established",
+      "platforms": [
+        "AMD NPU"
+      ],
+      "tags": [
+        "ONNX",
+        "Compiler",
+        "Hybrid execution"
+      ],
+      "url": "https://ryzenai.docs.amd.com/",
+      "description": "Модельные пайплайны и execution на AMD NPU/CPU/iGPU."
+    },
+    {
+      "id": "openvino-genai",
+      "name": "OpenVINO GenAI",
+      "category": "npu",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 2,
+      "signal": "established",
+      "platforms": [
+        "Intel NPU",
+        "Intel GPU",
+        "CPU"
+      ],
+      "tags": [
+        "Graph compiler",
+        "NPU",
+        "GenAI"
+      ],
+      "url": "https://github.com/openvinotoolkit/openvino.genai",
+      "description": "Интеграционный GenAI runtime для Intel NPU/GPU/CPU."
+    },
+    {
+      "id": "intel-openvino",
+      "name": "Intel OpenVINO",
+      "category": "npu",
+      "layer": 2,
+      "deployment": 0,
+      "specialization": 2,
+      "signal": "established",
+      "platforms": [
+        "Intel NPU",
+        "Intel GPU",
+        "CPU"
+      ],
+      "tags": [
+        "Graph compiler",
+        "Quantization"
+      ],
+      "url": "https://github.com/openvinotoolkit/openvino",
+      "description": "Высокоуровневый compiler/runtime для Intel CPU/GPU/NPU."
+    },
+    {
+      "id": "qualcomm-geniex",
+      "name": "Qualcomm GenieX",
+      "category": "npu",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 3,
+      "signal": "rising",
+      "platforms": [
+        "Qualcomm NPU",
+        "CPU",
+        "GPU"
+      ],
+      "tags": [
+        "QNN",
+        "Model compilation",
+        "GenAI"
+      ],
+      "url": "https://aihub.qualcomm.com/geniex",
+      "description": "Гибридный inference с Qualcomm NPU ускорением и portable fallback."
+    },
+    {
+      "id": "qualcomm-qairt-qnn",
+      "name": "Qualcomm QAIRT / QNN",
+      "category": "npu",
+      "layer": 2,
+      "deployment": 0,
+      "specialization": 3,
+      "signal": "established",
+      "platforms": [
+        "Qualcomm NPU"
+      ],
+      "tags": [
+        "Hexagon",
+        "Compiler",
+        "Quantization"
+      ],
+      "url": "https://aihub.qualcomm.com/",
+      "description": "Низкоуровневый Qualcomm AI SDK/runtime для Hexagon NPU."
+    },
+    {
+      "id": "apple-core-ml-core-ai",
+      "name": "Apple Core ML / Core AI",
+      "category": "npu",
+      "layer": 2,
+      "deployment": 0,
+      "specialization": 3,
+      "signal": "established",
+      "platforms": [
+        "Apple NPU",
+        "Apple GPU"
+      ],
+      "tags": [
+        "ANE",
+        "Model compilation"
+      ],
+      "url": "https://developer.apple.com/documentation/coreml",
+      "description": "Аппаратно-специализированный compiler/runtime для Apple Neural Engine и GPU."
+    },
+    {
+      "id": "anemll",
+      "name": "ANEMLL",
+      "category": "npu",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 3,
+      "signal": "emerging",
+      "platforms": [
+        "Apple NPU"
+      ],
+      "tags": [
+        "ANE",
+        "Model compilation",
+        "Low-bit"
+      ],
+      "url": "https://github.com/Anemll/anemll",
+      "description": "Исследовательский inference LLM на Apple Neural Engine с подготовленными артефактами."
+    },
+    {
+      "id": "anemll-forge",
+      "name": "ANEMLL Forge",
+      "category": "npu",
+      "layer": 2,
+      "deployment": 0,
+      "specialization": 3,
+      "signal": "emerging",
+      "platforms": [
+        "Apple NPU"
+      ],
+      "tags": [
+        "ANE",
+        "Quantization",
+        "Model compilation"
+      ],
+      "url": "https://github.com/Anemll/anemll-forge",
+      "description": "Набор инструментов подготовки моделей под ANE."
+    },
+    {
+      "id": "hailort-genai",
+      "name": "HailoRT GenAI",
+      "category": "npu",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 3,
+      "signal": "niche",
+      "platforms": [
+        "Hailo ASIC"
+      ],
+      "tags": [
+        "Edge ASIC",
+        "Compiler"
+      ],
+      "url": "https://github.com/hailo-ai/hailort",
+      "description": "On-device inference стек Hailo включая специализированное GenAI направление."
+    },
+    {
+      "id": "tt-metalium",
+      "name": "TT-Metalium",
+      "category": "npu",
+      "layer": 1,
+      "deployment": 2,
+      "specialization": 3,
+      "signal": "rising",
+      "platforms": [
+        "Tenstorrent ASIC"
+      ],
+      "tags": [
+        "Kernels",
+        "Tiled compute"
+      ],
+      "url": "https://github.com/tenstorrent/tt-metal",
+      "description": "Низкоуровневое управление вычислением и данными на чипах Tenstorrent."
+    },
+    {
+      "id": "rkllm-rknn",
+      "name": "RKLLM / RKNN",
+      "category": "npu",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 3,
+      "signal": "niche",
+      "platforms": [
+        "Rockchip NPU"
+      ],
+      "tags": [
+        "NPU",
+        "Edge"
+      ],
+      "url": "https://github.com/airockchip/rknn-llm",
+      "description": "LLM toolchain для Rockchip NPU и edge SoC."
+    },
+    {
+      "id": "iree",
+      "name": "IREE",
+      "category": "compiler",
+      "layer": 2,
+      "deployment": 2,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "ROCm",
+        "Metal",
+        "Vulkan"
+      ],
+      "tags": [
+        "MLIR",
+        "Compiler",
+        "Portability"
+      ],
+      "url": "https://github.com/iree-org/iree",
+      "description": "Компилятор и runtime для кроссплатформенной deployment ML-графов."
+    },
+    {
+      "id": "tvm",
+      "name": "TVM",
+      "category": "compiler",
+      "layer": 2,
+      "deployment": 2,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "ROCm",
+        "Metal",
+        "Vulkan"
+      ],
+      "tags": [
+        "Tensor compiler",
+        "Kernels"
+      ],
+      "url": "https://github.com/apache/tvm",
+      "description": "Compiler stack для automatic codegen и tuning tensor workloads."
+    },
+    {
+      "id": "mlir",
+      "name": "MLIR",
+      "category": "compiler",
+      "layer": 1,
+      "deployment": 2,
+      "specialization": 0,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "ROCm",
+        "Apple"
+      ],
+      "tags": [
+        "Compiler IR"
+      ],
+      "url": "https://github.com/llvm/llvm-project",
+      "description": "Многоуровневый промежуточный язык и framework для compiler transformations."
+    },
+    {
+      "id": "xla-openxla",
+      "name": "XLA / OpenXLA",
+      "category": "compiler",
+      "layer": 2,
+      "deployment": 3,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "TPU"
+      ],
+      "tags": [
+        "Compiler",
+        "Distributed execution"
+      ],
+      "url": "https://github.com/openxla/xla",
+      "description": "Optimizing compiler для linear algebra с поддержкой accelerator backends."
+    },
+    {
+      "id": "onnx-runtime",
+      "name": "ONNX Runtime",
+      "category": "compiler",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 0,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "ROCm",
+        "Intel NPU",
+        "Qualcomm NPU"
+      ],
+      "tags": [
+        "Execution providers",
+        "Portability"
+      ],
+      "url": "https://github.com/microsoft/onnxruntime",
+      "description": "Runtime execution provider архитектура, позволяющая разные ускорители."
+    },
+    {
+      "id": "onnx-runtime-genai",
+      "name": "ONNX Runtime GenAI",
+      "category": "compiler",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "Intel NPU",
+        "Qualcomm NPU"
+      ],
+      "tags": [
+        "Generation loop",
+        "KV cache"
+      ],
+      "url": "https://github.com/microsoft/onnxruntime-genai",
+      "description": "LLM generation API на базе ONNX Runtime и execution providers."
+    },
+    {
+      "id": "migraphx",
+      "name": "MIGraphX",
+      "category": "compiler",
+      "layer": 2,
+      "deployment": 2,
+      "specialization": 2,
+      "signal": "niche",
+      "platforms": [
+        "ROCm"
+      ],
+      "tags": [
+        "Graph compiler",
+        "AMD GPU"
+      ],
+      "url": "https://github.com/ROCm/AMDMIGraphX",
+      "description": "AMD graph optimizer и compiler для GPU inference."
+    },
+    {
+      "id": "nvidia-tensorrt",
+      "name": "NVIDIA TensorRT",
+      "category": "compiler",
+      "layer": 2,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "established",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "Graph compiler",
+        "FP8"
+      ],
+      "url": "https://github.com/NVIDIA/TensorRT",
+      "description": "Компиляция сетей и графов под NVIDIA Tensor Cores."
+    },
+    {
+      "id": "modular-mojo",
+      "name": "Modular Mojo",
+      "category": "compiler",
+      "layer": 1,
+      "deployment": 2,
+      "specialization": 1,
+      "signal": "rising",
+      "platforms": [
+        "CUDA",
+        "ROCm",
+        "CPU"
+      ],
+      "tags": [
+        "Compiler",
+        "Kernels",
+        "Mojo"
+      ],
+      "url": "https://github.com/modular/modular",
+      "description": "Programming stack для ускоренных kernels и backend optimizations."
+    },
+    {
+      "id": "zml",
+      "name": "ZML",
+      "category": "compiler",
+      "layer": 2,
+      "deployment": 1,
+      "specialization": 1,
+      "signal": "emerging",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "ROCm",
+        "TPU"
+      ],
+      "tags": [
+        "Zig",
+        "MLIR",
+        "Compiler"
+      ],
+      "url": "https://github.com/zml/zml",
+      "description": "Zig-first compiler/runtime поверх MLIR для inference."
+    },
+    {
+      "id": "onednn",
+      "name": "oneDNN",
+      "category": "compiler",
+      "layer": 1,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "Intel GPU"
+      ],
+      "tags": [
+        "CPU kernels",
+        "AMX"
+      ],
+      "url": "https://github.com/uxlfoundation/oneDNN",
+      "description": "Оптимизированные CPU/GPU вычислительные примитивы, особенно Intel."
+    },
+    {
+      "id": "windows-ml",
+      "name": "Windows ML",
+      "category": "compiler",
+      "layer": 5,
+      "deployment": 0,
+      "specialization": 1,
+      "signal": "rising",
+      "platforms": [
+        "Intel NPU",
+        "AMD NPU",
+        "Qualcomm NPU",
+        "CPU",
+        "GPU"
+      ],
+      "tags": [
+        "Execution providers",
+        "NPU"
+      ],
+      "url": "https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview",
+      "description": "Windows abstraction и orchestration execution providers для локального ML."
+    },
+    {
+      "id": "flashinfer",
+      "name": "FlashInfer",
+      "category": "kernel",
+      "layer": 1,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "established",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "Attention",
+        "KV cache",
+        "MoE kernels"
+      ],
+      "url": "https://github.com/flashinfer-ai/flashinfer",
+      "description": "CUDA kernel library для attention, MoE, MLA и serving workloads."
+    },
+    {
+      "id": "flashattention",
+      "name": "FlashAttention",
+      "category": "kernel",
+      "layer": 1,
+      "deployment": 2,
+      "specialization": 2,
+      "signal": "established",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "IO-aware attention",
+        "Prefill"
+      ],
+      "url": "https://github.com/Dao-AILab/flash-attention",
+      "description": "Attention implementation, уменьшающая HBM traffic через tiling."
+    },
+    {
+      "id": "triton-language",
+      "name": "Triton Language",
+      "category": "kernel",
+      "layer": 1,
+      "deployment": 2,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CUDA",
+        "ROCm"
+      ],
+      "tags": [
+        "GPU kernels",
+        "Compiler"
+      ],
+      "url": "https://github.com/triton-lang/triton",
+      "description": "DSL для высокопроизводительных GPU kernels и autotuning."
+    },
+    {
+      "id": "cutlass",
+      "name": "CUTLASS",
+      "category": "kernel",
+      "layer": 1,
+      "deployment": 2,
+      "specialization": 2,
+      "signal": "established",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "GEMM",
+        "FP4",
+        "Tensor Cores"
+      ],
+      "url": "https://github.com/NVIDIA/cutlass",
+      "description": "NVIDIA templates и kernels для GEMM и связанных операций."
+    },
+    {
+      "id": "deepgemm",
+      "name": "DeepGEMM",
+      "category": "kernel",
+      "layer": 1,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "rising",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "FP8",
+        "MoE kernels"
+      ],
+      "url": "https://github.com/deepseek-ai/DeepGEMM",
+      "description": "Специализированные GEMM kernels DeepSeek для NVIDIA GPU."
+    },
+    {
+      "id": "deepep",
+      "name": "DeepEP",
+      "category": "kernel",
+      "layer": 1,
+      "deployment": 4,
+      "specialization": 2,
+      "signal": "rising",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "Expert parallelism",
+        "Communication"
+      ],
+      "url": "https://github.com/deepseek-ai/DeepEP",
+      "description": "Обмен данными экспертов для MoE и distributed execution."
+    },
+    {
+      "id": "bitblas",
+      "name": "BitBLAS",
+      "category": "kernel",
+      "layer": 1,
+      "deployment": 2,
+      "specialization": 1,
+      "signal": "niche",
+      "platforms": [
+        "CUDA",
+        "ROCm"
+      ],
+      "tags": [
+        "Low-bit GEMM",
+        "Auto tuning"
+      ],
+      "url": "https://github.com/microsoft/BitBLAS",
+      "description": "Kernel generation и оптимизация низкобитного матричного умножения."
+    },
+    {
+      "id": "xformers",
+      "name": "xFormers",
+      "category": "kernel",
+      "layer": 1,
+      "deployment": 2,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "Attention kernels",
+        "Memory efficient"
+      ],
+      "url": "https://github.com/facebookresearch/xformers",
+      "description": "Коллекция memory-efficient transformer ops."
+    },
+    {
+      "id": "marlin",
+      "name": "Marlin",
+      "category": "kernel",
+      "layer": 1,
+      "deployment": 2,
+      "specialization": 2,
+      "signal": "niche",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "INT4",
+        "GEMM"
+      ],
+      "url": "https://github.com/IST-DASLab/marlin",
+      "description": "Специализированные low-bit CUDA inference GEMM kernels."
+    },
+    {
+      "id": "gptqmodel",
+      "name": "GPTQModel",
+      "category": "kernel",
+      "layer": 2,
+      "deployment": 2,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CUDA",
+        "ROCm"
+      ],
+      "tags": [
+        "Quantization",
+        "Format backend"
+      ],
+      "url": "https://github.com/ModelCloud/GPTQModel",
+      "description": "Экосистема низкобитного квантования и выбора inference kernels."
+    },
+    {
+      "id": "awq",
+      "name": "AWQ",
+      "category": "kernel",
+      "layer": 2,
+      "deployment": 1,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "Quantization",
+        "Activation-aware"
+      ],
+      "url": "https://github.com/mit-han-lab/llm-awq",
+      "description": "Activation-aware weight quantization для LLM."
+    },
+    {
+      "id": "hqq",
+      "name": "HQQ",
+      "category": "kernel",
+      "layer": 2,
+      "deployment": 1,
+      "specialization": 0,
+      "signal": "niche",
+      "platforms": [
+        "CPU",
+        "CUDA"
+      ],
+      "tags": [
+        "Quantization"
+      ],
+      "url": "https://github.com/mobiusml/hqq",
+      "description": "Half-Quadratic Quantization, универсальные алгоритмы квантования."
+    },
+    {
+      "id": "bitsandbytes",
+      "name": "bitsandbytes",
+      "category": "kernel",
+      "layer": 2,
+      "deployment": 1,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CUDA",
+        "ROCm",
+        "CPU"
+      ],
+      "tags": [
+        "Quantization",
+        "Optimizer"
+      ],
+      "url": "https://github.com/bitsandbytes-foundation/bitsandbytes",
+      "description": "8-bit/4-bit weight formats и low-bit linear layers."
+    },
+    {
+      "id": "torchao",
+      "name": "torchao",
+      "category": "kernel",
+      "layer": 2,
+      "deployment": 2,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "CUDA"
+      ],
+      "tags": [
+        "Quantization",
+        "PyTorch"
+      ],
+      "url": "https://github.com/pytorch/ao",
+      "description": "PyTorch-native low-bit и optimization ecosystem."
+    },
+    {
+      "id": "bitnet-cpp",
+      "name": "BitNet.cpp",
+      "category": "kernel",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 2,
+      "signal": "rising",
+      "platforms": [
+        "CPU"
+      ],
+      "tags": [
+        "1-bit/ternary",
+        "CPU kernels"
+      ],
+      "url": "https://github.com/microsoft/BitNet",
+      "description": "Inference, оптимизированный под 1.58-bit BitNet-like архитектуры."
+    },
+    {
+      "id": "nixl",
+      "name": "NIXL",
+      "category": "kernel",
+      "layer": 1,
+      "deployment": 4,
+      "specialization": 2,
+      "signal": "rising",
+      "platforms": [
+        "CUDA",
+        "RDMA"
+      ],
+      "tags": [
+        "KV transfer",
+        "Network"
+      ],
+      "url": "https://github.com/ai-dynamo/nixl",
+      "description": "Абстракция низкоуровневой передачи inference state/KV между устройствами."
+    },
+    {
+      "id": "lmcache",
+      "name": "LMCache",
+      "category": "kv",
+      "layer": 4,
+      "deployment": 4,
+      "specialization": 1,
+      "signal": "rising",
+      "platforms": [
+        "CUDA",
+        "CPU",
+        "Network"
+      ],
+      "tags": [
+        "KV cache",
+        "Tiering",
+        "Prefix cache"
+      ],
+      "url": "https://github.com/LMCache/LMCache",
+      "description": "KV-cache persistence/reuse и многоуровневое хранение для serving."
+    },
+    {
+      "id": "mooncake",
+      "name": "Mooncake",
+      "category": "kv",
+      "layer": 4,
+      "deployment": 4,
+      "specialization": 1,
+      "signal": "rising",
+      "platforms": [
+        "CUDA",
+        "RDMA",
+        "Network"
+      ],
+      "tags": [
+        "KV cache",
+        "Distributed storage"
+      ],
+      "url": "https://github.com/kvcache-ai/Mooncake",
+      "description": "Дисагрегированное хранение и перенос KV state через RDMA/сетевые механизмы."
+    },
+    {
+      "id": "cacheblend",
+      "name": "CacheBlend",
+      "category": "kv",
+      "layer": 2,
+      "deployment": 4,
+      "specialization": 2,
+      "signal": "niche",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "KV reuse",
+        "RAG",
+        "Prefill"
+      ],
+      "url": "https://arxiv.org/abs/2405.16444",
+      "description": "Композиция кешей различных кусков контекста с частичным пересчётом KV."
+    },
+    {
+      "id": "exo",
+      "name": "exo",
+      "category": "kv",
+      "layer": 4,
+      "deployment": 0,
+      "specialization": 1,
+      "signal": "rising",
+      "platforms": [
+        "Apple",
+        "CUDA",
+        "CPU",
+        "Network"
+      ],
+      "tags": [
+        "Distributed inference",
+        "Peer-to-peer"
+      ],
+      "url": "https://github.com/exo-explore/exo",
+      "description": "Разделение inference между несколькими пользовательскими компьютерами."
+    },
+    {
+      "id": "petals",
+      "name": "Petals",
+      "category": "kv",
+      "layer": 4,
+      "deployment": 4,
+      "specialization": 1,
+      "signal": "niche",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "Network"
+      ],
+      "tags": [
+        "Peer-to-peer",
+        "Layer distribution"
+      ],
+      "url": "https://github.com/bigscience-workshop/petals",
+      "description": "Децентрализованное распределение слоёв больших моделей по участникам сети."
+    },
+    {
+      "id": "llama-cpp-rpc",
+      "name": "llama.cpp RPC",
+      "category": "kv",
+      "layer": 4,
+      "deployment": 2,
+      "specialization": 0,
+      "signal": "niche",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "ROCm",
+        "Network"
+      ],
+      "tags": [
+        "Distributed inference",
+        "GGUF"
+      ],
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "description": "Распределение inference через встроенный RPC backend llama.cpp."
+    },
+    {
+      "id": "distributed-llama",
+      "name": "distributed-llama",
+      "category": "kv",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 1,
+      "signal": "niche",
+      "platforms": [
+        "CPU",
+        "Network"
+      ],
+      "tags": [
+        "Distributed inference"
+      ],
+      "url": "https://github.com/b4rtaz/distributed-llama",
+      "description": "Tensor/layer splitting моделей по нескольким узлам без больших GPU."
+    },
+    {
+      "id": "swarmllm",
+      "name": "SwarmLLM",
+      "category": "kv",
+      "layer": 4,
+      "deployment": 0,
+      "specialization": 1,
+      "signal": "emerging",
+      "platforms": [
+        "WebGPU",
+        "Network"
+      ],
+      "tags": [
+        "Peer-to-peer",
+        "Browser"
+      ],
+      "url": "https://github.com/Pendia/SwarmLLM-P2P-AI",
+      "description": "P2P execution и исследования распределённого inference на пользовательских устройствах."
+    },
+    {
+      "id": "webllm",
+      "name": "WebLLM",
+      "category": "edge",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 2,
+      "signal": "established",
+      "platforms": [
+        "WebGPU"
+      ],
+      "tags": [
+        "Browser",
+        "WebGPU",
+        "KV cache"
+      ],
+      "url": "https://github.com/mlc-ai/web-llm",
+      "description": "LLM inference полностью в браузере с GPU acceleration."
+    },
+    {
+      "id": "transformers-js",
+      "name": "Transformers.js",
+      "category": "edge",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "WebGPU",
+        "CPU"
+      ],
+      "tags": [
+        "Browser",
+        "ONNX"
+      ],
+      "url": "https://github.com/huggingface/transformers.js",
+      "description": "JS inference стэк для моделей в браузере и Node."
+    },
+    {
+      "id": "wllama",
+      "name": "wllama",
+      "category": "edge",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 1,
+      "signal": "niche",
+      "platforms": [
+        "WebAssembly",
+        "CPU"
+      ],
+      "tags": [
+        "Browser",
+        "GGUF"
+      ],
+      "url": "https://github.com/ngxson/wllama",
+      "description": "GGUF inference через WASM в браузере."
+    },
+    {
+      "id": "executorch",
+      "name": "ExecuTorch",
+      "category": "edge",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "Apple",
+        "Qualcomm NPU"
+      ],
+      "tags": [
+        "Mobile",
+        "On-device"
+      ],
+      "url": "https://github.com/pytorch/executorch",
+      "description": "PyTorch edge runtime с backend-плагинами."
+    },
+    {
+      "id": "mnn",
+      "name": "MNN",
+      "category": "edge",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "Metal",
+        "Vulkan"
+      ],
+      "tags": [
+        "Mobile",
+        "Edge"
+      ],
+      "url": "https://github.com/alibaba/MNN",
+      "description": "Кроссплатформенная mobile inference framework."
+    },
+    {
+      "id": "ncnn",
+      "name": "ncnn",
+      "category": "edge",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "Vulkan"
+      ],
+      "tags": [
+        "Mobile",
+        "Edge"
+      ],
+      "url": "https://github.com/Tencent/ncnn",
+      "description": "Лёгкий high-performance mobile inference framework."
+    },
+    {
+      "id": "litert",
+      "name": "LiteRT",
+      "category": "edge",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "Android",
+        "GPU"
+      ],
+      "tags": [
+        "Mobile",
+        "Edge"
+      ],
+      "url": "https://github.com/google-ai-edge/LiteRT",
+      "description": "Android/on-device runtime следующего поколения TensorFlow Lite."
+    },
+    {
+      "id": "gemma-cpp",
+      "name": "gemma.cpp",
+      "category": "edge",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 2,
+      "signal": "niche",
+      "platforms": [
+        "CPU"
+      ],
+      "tags": [
+        "SIMD",
+        "Educational"
+      ],
+      "url": "https://github.com/google/gemma.cpp",
+      "description": "Компактный C++ CPU inference для семейства Gemma."
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "category": "multimodal",
+      "layer": 5,
+      "deployment": 1,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CUDA",
+        "ROCm",
+        "Apple"
+      ],
+      "tags": [
+        "Diffusion",
+        "Node graph"
+      ],
+      "url": "https://github.com/Comfy-Org/ComfyUI",
+      "description": "Графовое выполнение генеративных image/video workflows."
+    },
+    {
+      "id": "diffusers",
+      "name": "Diffusers",
+      "category": "multimodal",
+      "layer": 3,
+      "deployment": 2,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CUDA",
+        "ROCm",
+        "Apple"
+      ],
+      "tags": [
+        "Diffusion",
+        "Model pipelines"
+      ],
+      "url": "https://github.com/huggingface/diffusers",
+      "description": "Библиотека пайплайнов image/video/audio diffusion."
+    },
+    {
+      "id": "nunchaku",
+      "name": "Nunchaku",
+      "category": "multimodal",
+      "layer": 1,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "rising",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "Quantization",
+        "Diffusion kernels"
+      ],
+      "url": "https://github.com/nunchaku-tech/nunchaku",
+      "description": "Низкобитные kernels и runtimes для image diffusion на GPU."
+    },
+    {
+      "id": "sglang-diffusion",
+      "name": "SGLang Diffusion",
+      "category": "multimodal",
+      "layer": 4,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "rising",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "Diffusion",
+        "Batching"
+      ],
+      "url": "https://github.com/sgl-project/sglang",
+      "description": "Serving оптимизации для diffusion/video workloads."
+    },
+    {
+      "id": "stable-diffusion-cpp",
+      "name": "stable-diffusion.cpp",
+      "category": "multimodal",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 0,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "ROCm",
+        "Metal",
+        "Vulkan"
+      ],
+      "tags": [
+        "Diffusion",
+        "GGML"
+      ],
+      "url": "https://github.com/leejet/stable-diffusion.cpp",
+      "description": "Portable CPU/GPU native diffusion inference."
+    },
+    {
+      "id": "whisper-cpp",
+      "name": "whisper.cpp",
+      "category": "multimodal",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 0,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "Metal"
+      ],
+      "tags": [
+        "Speech",
+        "SIMD"
+      ],
+      "url": "https://github.com/ggml-org/whisper.cpp",
+      "description": "Эффективная speech transcription на C/C++."
+    },
+    {
+      "id": "faster-whisper",
+      "name": "faster-whisper",
+      "category": "multimodal",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "CUDA"
+      ],
+      "tags": [
+        "Speech",
+        "CTranslate2"
+      ],
+      "url": "https://github.com/SYSTRAN/faster-whisper",
+      "description": "Accelerated Whisper transcription через CTranslate2."
+    },
+    {
+      "id": "vllm-omni",
+      "name": "vLLM-Omni",
+      "category": "multimodal",
+      "layer": 4,
+      "deployment": 3,
+      "specialization": 1,
+      "signal": "rising",
+      "platforms": [
+        "CUDA",
+        "ROCm"
+      ],
+      "tags": [
+        "VLM",
+        "Speech",
+        "Omni"
+      ],
+      "url": "https://github.com/vllm-project/vllm-omni",
+      "description": "Omni-modal serving для vision, audio и генеративных архитектур."
+    }
+  ],
+  "benchmarks": [
+    {
+      "project": "vllm",
+      "value": "2–4×",
+      "metric": "Throughput",
+      "context": "vLLM / PagedAttention; throughput при сопоставимой latency относительно FasterTransformer и Orca на протестированных конфигурациях.",
+      "evidence": "paper",
+      "source": "https://arxiv.org/abs/2309.06180",
+      "year": 2023,
+      "hardware": "Hardware / models: см. paper",
+      "baseline": "FasterTransformer, Orca",
+      "en": {
+        "context": "vLLM with PagedAttention. Throughput at comparable latency against FasterTransformer and Orca on the tested setups.",
+        "hardware": "Hardware and models documented in the paper"
+      }
+    },
+    {
+      "project": "sglang",
+      "value": "до 6.4×",
+      "metric": "Throughput",
+      "context": "SGLang / RadixAttention и structured programs на наборе LLM/мультимодальных задач.",
+      "evidence": "paper",
+      "source": "https://arxiv.org/abs/2312.07104",
+      "year": 2023,
+      "hardware": "Модели и конфигурации: см. paper",
+      "baseline": "Selected state-of-the-art inference systems",
+      "en": {
+        "context": "SGLang with RadixAttention and structured programs across language and multimodal tasks.",
+        "hardware": "Models and configurations documented in the paper"
+      }
+    },
+    {
+      "project": "ssd-llama",
+      "value": "2.10–15.58×",
+      "metric": "Decode throughput",
+      "context": "SSD-LLaMA с многоуровневым SSD→RAM→VRAM и CPU/GPU hybrid на трёх MoE семействах.",
+      "evidence": "paper",
+      "source": "https://arxiv.org/abs/2609.18110",
+      "year": 2026,
+      "hardware": "RTX 5090, ≤32 GB RAM для trillion-scale demo",
+      "baseline": "Selected evaluated baselines",
+      "en": {
+        "context": "SSD-LLaMA with SSD → RAM → VRAM and hybrid CPU/GPU execution across three MoE families.",
+        "hardware": "RTX 5090, ≤32 GB RAM for the trillion-scale demo"
+      }
+    },
+    {
+      "project": "ssd-llama",
+      "value": "1+ tok/s",
+      "metric": "Decode TPS",
+      "context": "Демонстрация trillion-parameter MoE inference на потребительском ПК; экспериментальный результат авторов.",
+      "evidence": "paper",
+      "source": "https://arxiv.org/abs/2609.18110",
+      "year": 2026,
+      "hardware": "RTX 5090, ≤32 GB RAM",
+      "baseline": "Absolute throughput, model conditions in paper",
+      "en": {
+        "context": "Authors’ demonstration of trillion-parameter MoE inference on a consumer PC.",
+        "hardware": "RTX 5090, ≤32 GB RAM"
+      }
+    },
+    {
+      "project": "bevy",
+      "value": "до 3.46×",
+      "metric": "Decode throughput",
+      "context": "Схема runahead для MoE с expert-offload и параллельными запросами.",
+      "evidence": "paper",
+      "source": "https://arxiv.org/abs/2611.04794",
+      "year": 2026,
+      "hardware": "Две локальные конфигурации, details in paper",
+      "baseline": "llama.cpp",
+      "en": {
+        "context": "Runahead scheduling for MoE with expert offload and concurrent requests.",
+        "hardware": "Two local configurations documented in the paper"
+      }
+    },
+    {
+      "project": "bevy",
+      "value": "до 1.55×",
+      "metric": "Decode throughput",
+      "context": "MoE runahead вместо speculative prefetch.",
+      "evidence": "paper",
+      "source": "https://arxiv.org/abs/2611.04794",
+      "year": 2026,
+      "hardware": "Two local platforms",
+      "baseline": "Fastest prefetch baseline evaluated",
+      "en": {
+        "context": "MoE runahead compared with speculative prefetch.",
+        "hardware": "Two local platforms"
+      }
+    },
+    {
+      "project": "flashmoe",
+      "value": "до 2.6×",
+      "metric": "Inference speedup",
+      "context": "FlashMoE: SSD offload с обучаемой replacement policy; авторские эксперименты.",
+      "evidence": "paper",
+      "source": "https://arxiv.org/abs/2601.17063",
+      "year": 2026,
+      "hardware": "Consumer-grade platform",
+      "baseline": "Selected MoE inference systems",
+      "en": {
+        "context": "Authors’ FlashMoE experiments with SSD offload and a learned cache replacement policy.",
+        "hardware": "Consumer-grade platform"
+      }
+    },
+    {
+      "project": "flashmoe",
+      "value": "до +51%",
+      "metric": "Expert cache hit rate",
+      "context": "ML-based cache replacement; повышение hit rate относительно LRU/LFU.",
+      "evidence": "paper",
+      "source": "https://arxiv.org/abs/2601.17063",
+      "year": 2026,
+      "hardware": "Consumer-grade platform",
+      "baseline": "LRU/LFU cache policies",
+      "en": {
+        "context": "Cache hit rate from a learned replacement policy compared with LRU and LFU.",
+        "hardware": "Consumer-grade platform"
+      }
+    },
+    {
+      "project": "flashattention",
+      "value": "≈2×",
+      "metric": "Attention kernel speedup",
+      "context": "FlashAttention-2, kernel-level ускорение относительно FlashAttention v1; это НЕ end-to-end LLM TPS.",
+      "evidence": "paper",
+      "source": "https://arxiv.org/abs/2307.08691",
+      "year": 2023,
+      "hardware": "NVIDIA A100",
+      "baseline": "FlashAttention v1",
+      "en": {
+        "context": "FlashAttention-2 attention kernel speedup over FlashAttention v1, measured at the kernel level.",
+        "hardware": "NVIDIA A100"
+      }
+    },
+    {
+      "project": "cacheblend",
+      "value": "2.2–3.3×",
+      "metric": "TTFT reduction",
+      "context": "Пересборка KV из повторно используемых RAG chunks вместо полного prefill.",
+      "evidence": "paper",
+      "source": "https://arxiv.org/abs/2405.16444",
+      "year": 2024,
+      "hardware": "3 LLMs / 4 datasets, see paper",
+      "baseline": "Full KV recomputation",
+      "en": {
+        "context": "Reuses the KV cache for retrieved RAG chunks to reduce recomputation during prefill.",
+        "hardware": "3 language models across 4 datasets"
+      }
+    },
+    {
+      "project": "cacheblend",
+      "value": "2.8–5×",
+      "metric": "Throughput",
+      "context": "CacheBlend для повторяющихся фрагментов контекста RAG.",
+      "evidence": "paper",
+      "source": "https://arxiv.org/abs/2405.16444",
+      "year": 2024,
+      "hardware": "3 LLMs / 4 datasets, see paper",
+      "baseline": "Full KV recomputation",
+      "en": {
+        "context": "CacheBlend tested on recurring chunks of retrieved context in RAG workloads.",
+        "hardware": "3 language models across 4 datasets"
+      }
+    },
+    {
+      "project": "fastflowlm",
+      "value": "62 tok/s",
+      "metric": "Decode TPS",
+      "context": "LFM2-1.2B, 1k initial context, FastFlowLM v0.9.30, NPU Performance mode.",
+      "evidence": "vendor",
+      "source": "https://fastflowlm.com/docs/benchmarks/lfm2_results/",
+      "year": 2026,
+      "hardware": "AMD Ryzen AI 7 350, XDNA2, 32GB RAM",
+      "baseline": "Absolute decode TPS"
+    },
+    {
+      "project": "fastflowlm",
+      "value": "19.6 tok/s",
+      "metric": "Decode TPS",
+      "context": "Qwen3-4B, context 1k, FastFlowLM v0.9.31, NPU Performance mode.",
+      "evidence": "vendor",
+      "source": "https://github.com/ROCm/FastFlowLM/blob/main/docs/docs/benchmarks/qwen3_results.md",
+      "year": 2026,
+      "hardware": "AMD Ryzen AI 7 350, XDNA2, 32GB RAM",
+      "baseline": "Absolute decode TPS"
+    }
+  ]
+}
