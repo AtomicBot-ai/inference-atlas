@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 import re
 import shutil
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "dist"
@@ -17,7 +18,7 @@ def read_json(filename):
     return json.loads((CONTENT / filename).read_text(encoding="utf-8"))
 
 
-def build(standalone=False):
+def build(standalone=False, report_base_url=None):
     catalog = read_json("data.json")
     signals = read_json("signals.json")
     findings = read_json("findings.json")
@@ -35,20 +36,33 @@ def build(standalone=False):
     for report in catalog["source_reports"]:
         if not (ROOT / report["url"]).is_file():
             raise ValueError(f"Missing research report: {report['url']}")
-    for records in (findings, timeline["entries"]):
-        for record in records:
-            for lang, translation in record.items():
-                if len(lang) == 2 and isinstance(translation, list):
-                    for term in MARKED_TERM.findall(translation[1]):
-                        if term not in glossary:
-                            raise ValueError(f"Unknown glossary term {term!r} in {record['id']} ({lang})")
+    editorial_records = findings + timeline["entries"]
+    for record in editorial_records:
+        for lang, translation in record.items():
+            if len(lang) == 2 and isinstance(translation, list):
+                for term in MARKED_TERM.findall(translation[1]):
+                    if term not in glossary:
+                        raise ValueError(f"Unknown glossary term {term!r} in {record['id']} ({lang})")
+
+    if report_base_url:
+        def hosted_report(path):
+            return f"{report_base_url.rstrip('/')}/{quote(path)}"
+
+        for report in catalog["source_reports"]:
+            report["url"] = hosted_report(report["url"])
+        for record in editorial_records:
+            record["refs"] = [
+                [label, hosted_report(url) if url.startswith("research/") else url]
+                for label, url in record["refs"]
+            ]
 
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
     shutil.copytree(ROOT / "web", OUTPUT)
-    shutil.copytree(ROOT / "research", OUTPUT / "research")
-    for filename in ("data.json", "signals.json"):
-        shutil.copyfile(CONTENT / filename, OUTPUT / filename)
+    if not report_base_url:
+        shutil.copytree(ROOT / "research", OUTPUT / "research")
+    (OUTPUT / "data.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    shutil.copyfile(CONTENT / "signals.json", OUTPUT / "signals.json")
     values = {
         "ATLAS_DATA": catalog,
         "ATLAS_SIGNALS": signals,
@@ -83,4 +97,6 @@ def build_standalone(source_page, output_page, linked_page, linked_output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--standalone", action="store_true", help="also create two self-contained HTML pages")
-    build(parser.parse_args().standalone)
+    parser.add_argument("--report-base-url", help="link to reports at this URL instead of copying them")
+    args = parser.parse_args()
+    build(args.standalone, args.report_base_url)
