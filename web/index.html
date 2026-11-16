@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="Explore the history, projects and benchmark evidence behind local and self-hosted AI inference.">
+<meta name="description" content="Explore the projects, history and community behind local and self-hosted AI inference.">
 <title>Inference Atlas — the runtime landscape</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@
 <div class="scanlines" aria-hidden="true"></div>
 <header class="bar">
  <div class="brand-group"><span class="led"></span><a class="brand" href="#top">INFERENCE<span class="red">/</span>ATLAS</a><span class="mark">R.03</span></div>
- <nav class="bar-nav" aria-label="Site navigation"><a href="#map">3D ATLAS</a><a href="#taxonomy">TAXONOMY</a><a href="#directory">DIRECTORY</a><a href="#signals">SIGNALS</a><a href="#benchmarks">BENCHMARKS</a><a href="#insights">FINDINGS</a><a href="#method">METHOD</a></nav>
+ <nav class="bar-nav" data-atlas-nav aria-label="Site navigation"><a href="#map">3D ATLAS</a><a href="#taxonomy">TAXONOMY</a><a href="#directory">DIRECTORY</a><a href="#signals">SIGNALS</a><a href="history.html">HISTORY</a><a href="#insights">FINDINGS</a><a href="#method">METHOD</a></nav>
  <div class="bar-right"><span class="live-dot"></span><label class="language-label" for="language-select">LANG</label><select id="language-select" aria-label="Site language"><option value="en">EN</option><option value="ru">RU</option><option value="fr">FR</option><option value="es">ES</option><option value="de">DE</option></select><time class="bar-date" data-snapshot="catalog"></time></div>
 </header>
 <main id="top">
@@ -29,25 +29,20 @@
     <p class="eyebrow">// AN INDEPENDENT FIELD GUIDE TO INFERENCE ENGINEERING</p>
     <h1>THE INFERENCE<br><span class="red">UNIVERSE.</span></h1>
     <p class="lede">Движки, компиляторы, ускорители и идеи, которые двигают локальный и серверный AI. Не рейтинг победителей — <b>карта технических решений</b>, их доказательств и внимания сообщества.</p>
-    <div class="hero-actions"><a class="btn primary" href="#map">EXPLORE THE MAP <span>↗</span></a><a class="btn" href="#benchmarks">EXAMINE EVIDENCE <span>↗</span></a><a class="btn history-link" href="#history">How inference evolved ↓</a></div>
+    <div class="hero-actions"><a class="btn primary" href="#map">EXPLORE THE MAP <span>↗</span></a><a class="btn history-link" href="history.html">How inference evolved ↗</a></div>
    </div>
    <div class="hero-aside">
      <p class="micro-label">// LANDSCAPE TELEM­ETRY</p>
      <div class="hero-number"><span id="count-hero">117</span><small>PROJECTS<br>INDEXED</small></div>
      <div class="hero-number"><span id="count-cats">09</span><small>TECHNOLOGY<br>FAMILIES</small></div>
-     <div class="hero-number"><span id="count-bench">13</span><small>SOURCE-LINKED<br>BENCH RECORDS</small></div>
      <div class="hero-aside-foot"><span class="led small-led"></span> OPEN DATASET · VERSION 01 / RESEARCH, NOT AN AD</div>
    </div>
  </section>
- <div class="ribbon"><div class="ribbon-inner"><span>RUNTIME ARCHITECTURES</span><i></i><span>KERNEL SPECIALIZATION</span><i></i><span>MEMORY HIERARCHIES</span><i></i><span>INFERENCE SCHEDULERS</span><i></i><span>HETEROGENEOUS COMPUTE</span><i></i><span>HYPE VS EVIDENCE</span></div></div>
- <section id="history" class="section shell history-section" aria-labelledby="history-title">
-   <div class="section-title-row"><div><h2 id="history-title">How inference evolved</h2><p class="underhead"></p></div></div>
-   <ol id="timeline" class="timeline"></ol>
- </section>
+ <div class="ribbon"><div class="ribbon-inner"><span>RUNTIME ARCHITECTURES</span><i></i><span>KERNEL SPECIALIZATION</span><i></i><span>MEMORY HIERARCHIES</span><i></i><span>INFERENCE SCHEDULERS</span><i></i><span>HETEROGENEOUS COMPUTE</span><i></i><span>GITHUB ACTIVITY</span></div></div>
  <section id="map" class="map-section shell">
   <div class="section-title-row"><div><p class="eyebrow">FIG. 01 / CLASSIFICATION SPACE</p><h2>MAP THE <span class="red">LANDSCAPE</span></h2><p class="underhead">Три оси — независимые характеристики стека. Каждая точка — реальный проект или исследовательская система.</p></div><div class="section-right"><span class="indicator"></span><b id="visible-counter">117</b> / <span id="total-counter">117</span> <span id="map-count-label">OBJECTS VISIBLE</span></div></div>
   <div class="toolbar">
-   <div class="toolbar-tabs" id="lens-buttons" role="group" aria-label="Map mode"><button data-lens="taxonomy" class="active" aria-pressed="true">TECH MAP</button><button data-lens="hype" aria-pressed="false">HYPE + STARS</button><button data-lens="evidence" aria-pressed="false">EVIDENCE</button></div>
+   <div class="toolbar-tabs" id="lens-buttons" role="group" aria-label="Map mode"><button data-lens="taxonomy" class="active" aria-pressed="true">TECH MAP</button><button data-lens="hype" aria-pressed="false">HYPE + STARS</button></div>
    <div class="toolbar-spacer"></div>
    <div class="views" id="view-buttons" role="group" aria-label="3D view"><button data-view="iso" class="active">ISOMETRIC</button><button data-view="front">STACK</button><button data-view="side">DEPLOYMENT</button><button data-view="top">TOP</button></div>
    <button id="reset-view" class="action-icon" aria-label="Reset view" title="Reset view">↻</button>
@@ -62,7 +57,6 @@
       <div id="family-filters" class="family-filters"></div>
       <label class="micro-label" for="platform">HARDWARE / PLATFORM</label>
       <select id="platform"><option value="all">ALL PLATFORMS</option><option value="CUDA">NVIDIA / CUDA</option><option value="ROCm">AMD / ROCm</option><option value="Metal">APPLE / METAL</option><option value="Apple">APPLE SILICON</option><option value="CPU">CPU</option><option value="AMD NPU">AMD NPU / XDNA</option><option value="Intel NPU">INTEL NPU</option><option value="Qualcomm NPU">QUALCOMM NPU</option><option value="WebGPU">WEBGPU</option><option value="NVMe">SSD / NVME</option></select>
-      <label class="checkrow"><input id="bench-only" type="checkbox"><span>ONLY BENCHMARKED</span><span class="filter-count" id="bench-qty"></span></label>
       <div class="filter-footer"><span>LAYOUT AXES ARE EDITORIAL CATEGORIES, NOT LEARNED EMBEDDINGS.</span></div>
     </div>
    </aside>
@@ -89,32 +83,26 @@
  </section>
  <section id="directory" class="section shell directory-section">
   <div class="section-title-row"><div><p class="eyebrow">FIG. 02B / FULL PROJECT INDEX</p><h2>THE OBJECT <span class="red">DIRECTORY</span></h2><p class="underhead">Все проекты в каталоге: быстрый поиск, фильтрация по семье и ссылка на технический dossier в трёхмерной карте.</p></div><span class="section-number" id="directory-total">117 / INDEXED</span></div>
-  <div class="directory-controls"><input type="search" id="directory-search" placeholder="SEARCH THE CATALOGUE…" aria-label="Search the directory"><select id="directory-family" aria-label="Filter by family"><option value="all">ALL FAMILIES</option></select><select id="directory-attention" aria-label="Filter by attention"><option value="all">ALL ATTENTION</option><option value="established">ESTABLISHED</option><option value="rising">RISING</option><option value="emerging">EMERGING</option><option value="niche">NICHE</option></select><select id="directory-star-tier" aria-label="Filter by GitHub stars"><option value="all">ANY STAR LEVEL</option><option value="100000">100K+ STARS</option><option value="10000">10K–100K STARS</option><option value="1000">1K–10K STARS</option><option value="0">&lt;1K STARS</option><option value="missing">NOT VERIFIED</option></select><select id="directory-sort" aria-label="Sort directory"><option value="name">SORT / NAME</option><option value="layer">SORT / STACK LAYER</option><option value="signal">SORT / ATTENTION SIGNAL</option><option value="family">SORT / FAMILY</option><option value="stars">SORT / GITHUB STARS ↓</option><option value="stars-asc">SORT / GITHUB STARS ↑</option><option value="velocity">SORT / STAR GROWTH 30D</option></select></div>
-  <div class="table-scroll"><table class="directory-table"><thead><tr><th>PROJECT / OPEN DOSSIER</th><th><button id="sort-family-header" type="button" aria-label="Sort by family">FAMILY ↕</button></th><th>EXECUTION TARGETS</th><th>TECH SIGNALS</th><th><button type="button" id="sort-stars-header" title="Sort GitHub stars descending">GITHUB ★ ↕</button></th><th><button id="sort-attention-header" type="button" aria-label="Sort by attention">ATTENTION ↕</button></th></tr></thead><tbody id="directory-body"></tbody></table></div>
+  <div class="directory-controls"><input type="search" id="directory-search" placeholder="SEARCH THE CATALOGUE…" aria-label="Search the directory"><select id="directory-family" aria-label="Filter by family"><option value="all">ALL FAMILIES</option></select><select id="directory-attention" aria-label="Filter by attention"><option value="all">ALL ATTENTION</option><option value="rising">RISING</option><option value="established">ESTABLISHED</option><option value="emerging">EMERGING</option><option value="niche">NICHE</option></select><select id="directory-star-tier" aria-label="Filter by GitHub stars"><option value="all">ANY STAR LEVEL</option><option value="100000">100K+ STARS</option><option value="10000">10K–100K STARS</option><option value="1000">1K–10K STARS</option><option value="0">&lt;1K STARS</option><option value="missing">NOT VERIFIED</option></select><select id="directory-sort" aria-label="Sort directory"><option value="name">SORT / NAME</option><option value="layer">SORT / STACK LAYER</option><option value="signal">SORT / ATTENTION SIGNAL</option><option value="family">SORT / FAMILY</option><option value="stars">SORT / GITHUB STARS ↓</option><option value="stars-asc">SORT / GITHUB STARS ↑</option><option value="velocity">SORT / STAR GROWTH 30D</option></select></div>
+  <div class="table-scroll"><table class="directory-table"><thead><tr><th>PROJECT / OPEN DOSSIER</th><th><button id="sort-family-header" type="button" aria-label="Sort by family">FAMILY ↕</button></th><th>EXECUTION TARGETS</th><th>TECH SIGNALS</th><th><button type="button" id="sort-stars-header" title="Sort GitHub stars descending">GITHUB ★ ↕</button></th><th><button id="cycle-attention-header" type="button">ATTENTION · ALL ↻</button></th></tr></thead><tbody id="directory-body"></tbody></table></div>
   <div class="directory-note" data-i18n="metricNote">GitHub metrics are a one-time source-linked snapshot, not live data.</div><div class="directory-bottom"><span id="directory-range">1–25 OF 117</span><div><button id="directory-prev">← PREV</button><button id="directory-next">NEXT →</button></div></div>
  </section>
  <section id="signals" class="section shell">
-   <div class="section-title-row"><div><p class="eyebrow">FIG. 03 / ATTENTION VS EVIDENCE</p><h2>THE <span class="red">HYPE RADAR</span></h2><p class="underhead">Где появляется интерес сообщества и как отличить реальный технологический сигнал от хорошо поданного запуска.</p></div><span class="section-number" data-i18n="editorialSnapshot">EDITORIAL + MEASURED</span></div>
+   <div class="section-title-row"><div><p class="eyebrow">FIG. 03 / COMMUNITY ATTENTION</p><h2>THE <span class="red">HYPE RADAR</span></h2><p class="underhead">Где появляется интерес сообщества и как отличить реальный технологический сигнал от хорошо поданного запуска.</p></div><span class="section-number" data-i18n="editorialSnapshot">EDITORIAL + MEASURED</span></div>
    <div class="signals-top"><div class="signal-intro"><p class="micro-label">// IMPORTANT DISTINCTION</p><h3>STARS ARE<br>NOT ADOPTION.</h3><p>Пока нет исторического потока GitHub, Reddit, HN и X, мы показываем <b>качественные сигналы</b> по отчётам и обсуждениям, а не придуманные графики роста. Режим HYPE в 3D подчёркивает проекты с заметным вниманием.</p></div><div class="signal-legend"><div><span class="sig-mark high"></span><strong>ESTABLISHED</strong><small>Зрелая экосистема и устойчивое внимание</small></div><div><span class="sig-mark hot"></span><strong>RISING</strong><small>Высокая заметность в текущем цикле</small></div><div><span class="sig-mark med"></span><strong>EMERGING</strong><small>Новые исследования и ранние реализации</small></div><div><span class="sig-mark low"></span><strong>NICHE</strong><small>Важный, но специализированный проект</small></div></div></div>
    <div id="hype-grid" class="hype-grid"></div>
-   <div class="notice"><b>MEASURED, NOT GUESSED.</b> <span data-i18n="hypeExpl">Stars are attention, not adoption. Coverage is partial.</span><br><span data-i18n="metricNote">Measured public data with sampling limits.</span></div><div class="signals-legend-inline"><span id="signals-covered">—</span><span data-snapshot="signals"</span></div><div id="signal-source-note" class="signal-source-note"></div>
- </section>
- <section id="benchmarks" class="section shell">
-   <div class="section-title-row"><div><p class="eyebrow">FIG. 04 / NUMBERS WITH PROVENANCE</p><h2>BENCHMARK <span class="red">EVIDENCE</span></h2><p class="underhead">Сравнения в исходных работах. Каждый результат привязан к модели, baseline, оборудованию и источнику — <b>не общий рейтинг скорости</b>.</p></div><span class="section-number" id="bench-count-label">13 / RECORDS</span></div>
-   <div class="bench-tools"><div class="toolbar-tabs" id="bench-evidence-filters"><button class="active" data-evidence="all">ALL STUDIES</button><button data-evidence="paper">PAPERS</button><button data-evidence="vendor">VENDOR TESTS</button></div><span>FILTER BY EVIDENCE QUALITY</span></div>
-   <div class="table-scroll"><table class="bench-table"><thead><tr><th>PROJECT</th><th>REPORTED RESULT</th><th>METRIC / COMPARISON</th><th>CONDITIONS / HARDWARE</th><th>EVIDENCE</th><th>SOURCE</th></tr></thead><tbody id="bench-body"></tbody></table></div>
-   <div class="bench-foot"><span class="red">↳</span> Нельзя сравнивать 62 tok/s FastFlowLM на LFM2-1.2B и 1+ tok/s SSD-LLaMA на trillion-parameter MoE. Это разные классы моделей, устройств и задач.</div>
+   <div class="notice"><b>MEASURED, NOT GUESSED.</b> <span data-i18n="hypeExpl">Stars are attention, not adoption. Coverage is partial.</span><br><span data-i18n="metricNote">Measured public data with sampling limits.</span></div><div class="signals-legend-inline"><span id="signals-covered">—</span><span data-snapshot="signals"></span></div><div id="signal-source-note" class="signal-source-note"></div>
  </section>
  <section id="insights" class="section shell insights-section">
-  <div class="section-title-row"><div><p class="eyebrow">FIG. 05 / TECHNOLOGY TRAJECTORIES</p><h2>RESEARCH <span class="red">FINDINGS</span></h2><p class="underhead">Where inference technologies developed and where gaps remain.</p></div><span class="section-number"><span id="findings-count"></span> / TRACKS</span></div>
+  <div class="section-title-row"><div><p class="eyebrow">FIG. 04 / TECHNOLOGY TRAJECTORIES</p><h2>RESEARCH <span class="red">FINDINGS</span></h2><p class="underhead">Where inference technologies developed and where gaps remain.</p></div><span class="section-number"><span id="findings-count"></span> / TRACKS</span></div>
   <p class="insight-instruction" data-i18n="pressTerm">Click a highlighted term for its explanation.</p>
   <div id="insights-grid" class="insights-grid"></div>
   <div id="glossary" class="glossary-panel"><div><span class="micro-label">// GLOSSARY</span><h3>PLAIN-LANGUAGE GLOSSARY</h3><p>Click a technical term for a simple explanation.</p></div><div class="term-list"></div></div>
  </section>
  <section id="method" class="section shell">
-  <div class="section-title-row"><div><p class="eyebrow">FIG. 06 / RESEARCH & METHOD</p><h2>HOW TO READ <span class="red">THIS MAP</span></h2></div><span class="section-number">TRANSPARENCY / 01</span></div>
+  <div class="section-title-row"><div><p class="eyebrow">FIG. 05 / RESEARCH & METHOD</p><h2>HOW TO READ <span class="red">THIS MAP</span></h2></div><span class="section-number">TRANSPARENCY / 01</span></div>
   <div class="method-layout">
-   <div class="method-column"><span class="micro-label">01 / METHODOLOGY</span><h3>NO UNIVERSAL<br>LEADERBOARD.</h3><p>3D-координаты назначаются по технологической классификации, а не обучаются из Github-stars или параметров производительности. Поэтому расстояние между точками означает <b>сходство позиций в стеке</b>, а не превосходство одного движка над другим.</p><p>Базовые сигналы внимания качественные; рядом доступны измеренные GitHub-метрики для части проектов. Исследовательские бенчмарки и замеры разработчиков помечены отдельно; независимую сравнительную платформу они не заменяют.</p></div>
+   <div class="method-column"><span class="micro-label">01 / METHODOLOGY</span><h3>NO UNIVERSAL<br>LEADERBOARD.</h3><p>3D-координаты назначаются по технологической классификации, а не обучаются из Github-stars или параметров производительности. Поэтому расстояние между точками означает <b>сходство позиций в стеке</b>, а не превосходство одного движка над другим.</p></div>
    <div class="method-column"><span class="micro-label">02 / SOURCE MATERIAL</span><h3>THREE RESEARCH<br>TRACKS. ONE ATLAS.</h3><div class="source-links"></div></div>
    <div class="method-column"><span class="micro-label">03 / NEXT EVOLUTION</span><h3>FROM MAP<br>TO RADAR.</h3><p>Разовый срез GitHub stars, динамики звёзд (где доступна история), последних коммитов, релизов, внешних PR и опубликованных независимых проверок добавлен в Hype Radar. Указаны источники и пределы выборки.</p><p>Накопление ежедневной истории и автоматические обновления пока не реализованы: это статический срез, а не live-мониторинг.</p><a class="text-link" href="data.json" download>DOWNLOAD STRUCTURED DATA ↗</a> <a class="text-link" href="signals.json" download>DOWNLOAD METRICS SNAPSHOT ↗</a></div>
   </div>

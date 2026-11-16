@@ -34,7 +34,7 @@
   // Apply the same definitions to translated prose whose HTML includes emphasis.
   function annotateProse() {
     const prose = document.querySelectorAll([
-      '.hero .lede', '.underhead', '.finding-strip p', '.method-column p', '.bench-foot'
+      '.hero .lede', '.underhead', '.finding-strip p', '.method-column p'
     ].join(','));
     const template = document.createElement('template');
     for (const element of prose) {
@@ -60,29 +60,31 @@
     )).join('') + '</div>';
   }
 
-  function renderEditorial() {
-    hideTooltip();
+  function renderTimeline(section) {
     const locale = I.lang;
-    const fallback = 'en';
-    const timelineSection = document.querySelector('#history');
-    timelineSection.lang = timeline.title[locale] ? locale : fallback;
+    section.lang = timeline.title[locale] ? locale : 'en';
     const title = timeline.title[locale] || timeline.title.en;
-    timelineSection.querySelector('h2').textContent = title;
-    timelineSection.querySelector('.underhead').textContent = timeline.lead[locale] || timeline.lead.en;
-    const historyLink = document.querySelector('.history-link');
-    historyLink.textContent = title + ' ↓';
-    historyLink.lang = timelineSection.lang;
+    section.querySelector('#history-title').textContent = title;
+    section.querySelector('.underhead').innerHTML = linkTerms(timeline.lead[locale] || timeline.lead.en);
+    document.title = title + ' · Inference Atlas';
     document.querySelector('#timeline').innerHTML = timeline.entries.map(entry => {
       const [heading, text] = entry[locale] || entry.en;
-      return '<li id="history-' + escape(entry.id) + '" lang="' + (entry[locale] ? locale : fallback) + '">' +
-        '<span class="timeline-period">' + escape(entry.period) + '</span><article><h3>' +
-        linkTerms(heading) + '</h3><p>' + linkTerms(text) + '</p>' + referenceLinks(entry) + '</article></li>';
+      return '<li id="history-' + escape(entry.id) + '" lang="' + (entry[locale] ? locale : 'en') + '">' +
+        '<span class="timeline-period">' + escape(entry.period) + '</span><article><h2>' +
+        linkTerms(heading) + '</h2><p>' + linkTerms(text) + '</p>' + referenceLinks(entry) + '</article></li>';
     }).join('');
+  }
+
+  function renderFindings() {
+    const locale = I.lang;
+    const historyLink = document.querySelector('.history-link');
+    historyLink.textContent = (timeline.title[locale] || timeline.title.en) + ' ↗';
+    historyLink.lang = timeline.title[locale] ? locale : 'en';
     document.querySelector('#findings-count').textContent = findings.length;
     document.querySelector('#insights-grid').innerHTML = findings.map(finding => {
       const [heading, text] = finding[locale] || finding.en;
       return '<article class="finding-card" id="finding-' + escape(finding.id) + '" lang="' +
-        (finding[locale] ? locale : fallback) + '"><header><span>' + escape(finding.year) +
+        (finding[locale] ? locale : 'en') + '"><header><span>' + escape(finding.year) +
         '</span></header><h3>' + linkTerms(heading) + '</h3><p>' + linkTerms(text) + '</p>' +
         referenceLinks(finding) + '</article>';
     }).join('');
@@ -91,6 +93,13 @@
     document.querySelector('.term-list').innerHTML = Object.keys(glossary)
       .sort((a, b) => a.localeCompare(b, locale))
       .map(term => termButton(term, term, 'glossary-entry')).join('');
+  }
+
+  function renderEditorial() {
+    hideTooltip();
+    const timelineSection = document.querySelector('#history');
+    if (timelineSection) renderTimeline(timelineSection);
+    else renderFindings();
     dialog.querySelector('.term-dialog-close').textContent = I.t('hide');
   }
 

@@ -32,9 +32,6 @@ def build(standalone=False):
     for project in catalog["projects"]:
         if project["category"] not in catalog["categories"]:
             raise ValueError(f"Unknown category for {project['id']}: {project['category']}")
-    for benchmark in catalog["benchmarks"]:
-        if benchmark["project"] not in project_ids:
-            raise ValueError(f"Unknown benchmark project: {benchmark['project']}")
     for report in catalog["source_reports"]:
         if not (ROOT / report["url"]).is_file():
             raise ValueError(f"Missing research report: {report['url']}")
@@ -60,12 +57,14 @@ def build(standalone=False):
     script = "\n".join(f"window.{name} = {json.dumps(value)};" for name, value in values.items())
     (OUTPUT / "content.js").write_text(script + "\n", encoding="utf-8")
     if standalone:
-        build_standalone()
+        build_standalone("index.html", "inference-atlas.html", "history.html", "inference-history.html")
+        build_standalone("history.html", "inference-history.html", "index.html", "inference-atlas.html")
     print(f"Built Inference Atlas at {OUTPUT}")
 
 
-def build_standalone():
-    page = (OUTPUT / "index.html").read_text(encoding="utf-8")
+def build_standalone(source_page, output_page, linked_page, linked_output):
+    page = (OUTPUT / source_page).read_text(encoding="utf-8")
+    page = page.replace(f'href="{linked_page}"', f'href="{linked_output}"')
     css = (OUTPUT / "styles.css").read_text(encoding="utf-8")
     page = page.replace('<link rel="stylesheet" href="styles.css">', f"<style>\n{css}\n</style>")
     scripts = []
@@ -78,10 +77,10 @@ def build_standalone():
     page = re.sub(r'<script src="([^"]+\.js)" defer></script>', inline_script, page)
     page = re.sub(r'^<link [^\n]*https://fonts\.google(?:apis|static)\.com[^\n]*>\n', "", page, flags=re.M)
     page = page.replace("</body>", "\n".join(scripts) + "\n</body>")
-    (OUTPUT / "inference-atlas.html").write_text(page, encoding="utf-8")
+    (OUTPUT / output_page).write_text(page, encoding="utf-8")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--standalone", action="store_true", help="also create dist/inference-atlas.html")
+    parser.add_argument("--standalone", action="store_true", help="also create two self-contained HTML pages")
     build(parser.parse_args().standalone)

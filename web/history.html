@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="A sourced timeline of local and self-hosted AI inference, from access to model weights to managing accelerators and memory.">
+<title>How inference evolved · Inference Atlas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="i18n.js" defer></script>
+<script src="content.js" defer></script>
+<script src="insights.js" defer></script>
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+<header class="bar">
+ <div class="brand-group"><span class="led"></span><a class="brand" href="index.html">INFERENCE<span class="red">/</span>ATLAS</a><span class="mark">R.03</span></div>
+ <nav class="bar-nav" aria-label="Site navigation"><a href="index.html" data-i18n="backToAtlas">← Back to Atlas</a></nav>
+ <div class="bar-right"><label class="language-label" for="language-select">LANG</label><select id="language-select" aria-label="Site language"><option value="en">EN</option><option value="ru">RU</option><option value="fr">FR</option><option value="es">ES</option><option value="de">DE</option></select></div>
+</header>
+<main class="section shell history-section" id="history" aria-labelledby="history-title">
+ <div class="section-title-row"><div><h1 id="history-title">How inference evolved</h1><p class="underhead"></p></div></div>
+ <ol id="timeline" class="timeline"></ol>
+</main>
+<div id="term-tooltip" class="term-tooltip" aria-hidden="true" hidden></div>
+<dialog id="term-dialog" class="term-dialog" aria-labelledby="term-name"><div class="term-dialog-head"><span class="micro-label">GLOSSARY / PLAIN LANGUAGE</span><button type="button" class="term-dialog-close">CLOSE</button></div><h3 id="term-name" class="term-name"></h3><p class="term-definition"></p></dialog>
+</body>
+</html>
