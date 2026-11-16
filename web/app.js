@@ -14,7 +14,7 @@ const getSig=p=>SIG[p.id]||null;
 const I=()=>window.I18N;
 const T=k=>I()?.t(k)||k;
 const category=p=>I()?.cat(p.category)||CATS[p.category].label;
-const description=p=>I()?.describe(p)||p.description;
+const description=p=>p.evidence_url?p.description:(I()?.describe(p)||p.description);
 const numbers=new Intl.NumberFormat('en-US');
 const fNum=n=>n==null?T('noData'):numbers.format(n);
 const delta=n=>(n>0?'+':'')+fNum(n);
@@ -240,6 +240,25 @@ function discussionContext(item){
 function formatLiveDate(value){
  return new Intl.DateTimeFormat(I()?.lang||'en',{dateStyle:'medium',timeStyle:'short'}).format(new Date(value));
 }
+function addLiveProjects(projects){
+ if(!Array.isArray(projects))return;
+ const hosts=['github.com','www.github.com'];
+ const repoKey=url=>new URL(url).pathname.replace(/\/$/,'').toLowerCase();
+ const repos=new Set(PROJECTS.filter(project=>allowedLink(project.url,hosts)).map(project=>repoKey(project.url)));
+ for(const project of projects){
+  if(!project||!/^github-\d+$/.test(project.id)||byId.has(project.id)||!Object.hasOwn(CATS,project.category)||
+     !allowedLink(project.url,hosts)||!allowedLink(project.evidence_url,hosts)||
+     typeof project.name!=='string'||typeof project.description!=='string'||
+     !layerLabels[project.layer]||!depLabels[project.deployment]||!specLabels[project.specialization])continue;
+  const repo=repoKey(project.url);
+  if(repos.has(repo))continue;
+  const card={...project,platforms:[],tags:[],signal:'emerging',index:PROJECTS.length+1};
+  PROJECTS.push(card);
+  byId.set(card.id,card);
+  repos.add(repo);
+ }
+ $('#count-hero').textContent=PROJECTS.length;
+}
 function mergeLiveSignals(snapshot){
  const merged={...embeddedSignals};
  for(const [id, incoming] of Object.entries(snapshot.by_project)){
@@ -320,6 +339,7 @@ async function loadLiveSignals(){
   if(!snapshot||snapshot.schema_version!==1||!Number.isFinite(Date.parse(snapshot.generated_at))||
      !snapshot.by_project||typeof snapshot.by_project!=='object'||Array.isArray(snapshot.by_project)||
      !Array.isArray(snapshot.discoveries))return;
+  addLiveProjects(snapshot.auto_projects);
   SIG=mergeLiveSignals(snapshot);
   liveSnapshot=snapshot;
   refreshLanguage();
