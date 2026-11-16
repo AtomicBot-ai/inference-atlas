@@ -25,6 +25,12 @@ For a shareable preview with the styles, data and scripts embedded, run `python3
 
 The site shows the date of the catalog and the date of the metrics separately. GitHub stars, growth and activity are point-in-time measurements with partial coverage.
 
+## Live signals
+
+When served over HTTP, Atlas optionally loads a same-origin `live-signals.json`. Radar publishes it after collecting data. The file updates attributed GitHub metrics and threads, displays source freshness, and surfaces newly discovered repositories in a review list. Discussion entries can include a short reading note and a source URL linked by the original post. The embedded signals snapshot supports offline browsing and stays available if the live file cannot be loaded.
+
+On a VPS, serve the live JSON from persistent state alongside the static site. A code rebuild can replace `dist/` independently of the live file. The Radar deployment guide includes systemd units and the Caddy route for the JSON.
+
 ## Publish from the repository
 
 Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The [Pages workflow](.github/workflows/pages.yml) builds and publishes the site on each push to `main`. It can also run manually from Actions. The Pages build serves the Atlas HTML and data. Readers need access to the private GitHub repository to open the full reports.

@@ -127,3 +127,17 @@ html { scroll-padding-top: 70px; }
     padding-inline-end: 8px;
   }
 }
+
+.atlas-live{border-top:1px solid var(--line);padding:20px 0;margin-bottom:18px}
+.atlas-live h3{font-size:18px;margin:16px 0 8px}
+.atlas-live-discussions{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.atlas-live-discussions li{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;font-size:12px;line-height:1.5}
+.atlas-live-discussions button{padding:0;background:transparent;border:0;color:var(--red-bright);font:inherit;text-align:left}
+.atlas-live-discussions span{color:var(--muted);font-size:10px}
+.atlas-live-discussions a,.atlas-live .hype-card h3 a{overflow-wrap:anywhere}
+.atlas-live .hype-grid{margin-top:12px}
+
+.discussion-reason{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+.discussion-primary a{color:var(--red-bright);font-size:10px}
+.atlas-live-discussions .discussion-reason{flex-basis:100%;margin-top:-3px}
+.atlas-live-discussions .discussion-primary{flex-basis:100%}

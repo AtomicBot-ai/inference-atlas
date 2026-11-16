@@ -2,6 +2,7 @@
 (()=>{'use strict';
 const L={
 en:{
+ liveSnapshot:'Radar update',liveDiscussions:'Recent discussions',liveMapLegend:'An amber ring in the attention map marks projects with recent discussion links.',likesEstimate:'likes per Grok',discussionPrimary:'Primary source',liveDiscoveries:'Projects found by Radar',liveDiscoveriesNote:'Candidates for review before adding them to the directory.',liveNoDiscussions:'No matching discussions in the current sample.',observedAt:'GITHUB OBSERVED AT',sourceOk:'updated',sourcePartial:'sample',sourceUnavailable:'unavailable',sourceUnchecked:'unchecked',
  backToAtlas:'← Back to Atlas',
  nav:['MAP','FAMILIES','DIRECTORY','HYPE','HISTORY','FINDINGS','METHOD'],
  hero:'An independent field guide to inference engineering: engines, compilers, accelerators and ideas shaping local and self-hosted AI. Not a winners’ ranking — a map of technology, evidence and community attention.',
@@ -24,6 +25,7 @@ en:{
  cardSummary:['Local model inference/runtime','Request batching and production serving','MoE and memory hierarchy','NPU / ASIC accelerator','Graph compiler or model lowering','Specialized kernels or quantization','KV cache and distributed execution','Edge, mobile or browser inference','Multimodal generation or recognition'], tech:'Technologies', platforms:'Platforms',openSource:'OPEN SOURCE', seeMore:'VIEW FINDINGS', noDetails:'No verified source linked yet.', noteTag:'Summarized from classified attributes; consult the original repository for exact support.',
 },
 ru:{
+ liveSnapshot:'Обновление радара',liveDiscussions:'Недавние обсуждения',liveMapLegend:'Янтарное кольцо в режиме внимания отмечает проекты со свежими ссылками на обсуждения.',likesEstimate:'лайков по данным Grok',discussionPrimary:'Первоисточник',liveDiscoveries:'Радар нашёл новые проекты',liveDiscoveriesNote:'Кандидаты для проверки перед добавлением в каталог.',liveNoDiscussions:'В текущей выборке нет обсуждений этих проектов.',observedAt:'ЗАМЕР GITHUB',sourceOk:'обновлено',sourcePartial:'выборка',sourceUnavailable:'недоступно',sourceUnchecked:'не проверено',
  backToAtlas:'← К Атласу',
  nav:['3D КАРТА','СЕМЕЙСТВА','КАТАЛОГ','ХАЙП','ИСТОРИЯ','ВЫВОДЫ','МЕТОД'],
  hero:'Независимый атлас inference-инженерии: движки, компиляторы, ускорители и идеи для локального и серверного AI. Не рейтинг победителей — карта технологий, доказательств и внимания сообщества.',

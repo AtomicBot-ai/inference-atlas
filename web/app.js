@@ -1,5 +1,5 @@
 /* INFERENCE ATLAS — self-contained 3D canvas renderer + static data explorer.
-   No WebGL dependency, no CDN requirement, no telemetry or external data calls. */
+   Self-contained rendering with an optional same-origin data feed. */
 (()=>{
 'use strict';
 const DB=window.ATLAS_DATA;
@@ -7,7 +7,9 @@ if(!DB){document.body.innerHTML='<p style="color:#fff">Atlas data unavailable.</
 const {projects:PROJECTS, categories:CATS}=DB;
 const byId=new Map(PROJECTS.map((p,i)=>[p.id,{...p,index:i+1}]));
 const SNAP=window.ATLAS_SIGNALS||{by_project:{}};
-const SIG=SNAP.by_project||{};
+const embeddedSignals=SNAP.by_project||{};
+let SIG=embeddedSignals;
+let liveSnapshot=null;
 const getSig=p=>SIG[p.id]||null;
 const I=()=>window.I18N;
 const T=k=>I()?.t(k)||k;
@@ -15,6 +17,7 @@ const category=p=>I()?.cat(p.category)||CATS[p.category].label;
 const description=p=>I()?.describe(p)||p.description;
 const numbers=new Intl.NumberFormat('en-US');
 const fNum=n=>n==null?T('noData'):numbers.format(n);
+const delta=n=>(n>0?'+':'')+fNum(n);
 const glossaryText=window.ATLAS_GLOSSARY.linkTerms;
 function aLink(url,label){return '<a target="_blank" rel="noopener noreferrer" href="'+esc(url)+'">'+esc(label)+' ↗</a>'}
 
@@ -78,6 +81,9 @@ const focusLabels=['llama-cpp','vllm','sglang','strata','edge0','splash','fastfl
 function drawNode(item){const p=item.p,{x,y}=item.pos,s=pointStyle(p);if(x<0||y<0||x>W||y>H)return;
  ctx.save();
  if(s.isSelected){const halo=ctx.createRadialGradient(x,y,1,x,y,26);halo.addColorStop(0,'rgba(229,66,53,.38)');halo.addColorStop(.3,'rgba(229,66,53,.14)');halo.addColorStop(1,'rgba(229,66,53,0)');ctx.fillStyle=halo;ctx.beginPath();ctx.arc(x,y,26,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.strokeStyle='rgba(255,82,64,.76)';ctx.lineWidth=.9;ctx.arc(x,y,13.7,0,Math.PI*2);ctx.stroke()}
+ if(lens==='hype'&&getSig(p)?.liveCommunity?.length&&!s.isSelected){
+  ctx.beginPath();ctx.strokeStyle='#f2ad72';ctx.lineWidth=1.2;ctx.arc(x,y,s.r+3,0,Math.PI*2);ctx.stroke();
+ }
  if(s.isHovered&&!s.isSelected){ctx.beginPath();ctx.strokeStyle='rgba(255,255,250,.72)';ctx.lineWidth=.8;ctx.arc(x,y,s.r+6,0,Math.PI*2);ctx.stroke()}
  ctx.shadowColor=s.color;ctx.shadowBlur=(s.isSelected?15:s.isHovered?9:3);ctx.fillStyle=c2rgba(s.color,s.alpha);ctx.beginPath();ctx.arc(x,y,s.r,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
  ctx.restore();}
@@ -138,11 +144,15 @@ $('#all-filters').addEventListener('click',()=>{family='all';buildFamilyFilters(
 function choose(id,{scroll=false}={}){const p=byId.get(id);if(!p)return;selectedId=id;hoverId=null;moveTip(null);renderDossier();needsRender=true;$('#selection-summary').textContent=T('selected')+' / '+p.name.toUpperCase();if(scroll){family='all';platform='all';query='';$('#search').value='';$('#platform').value='all';buildFamilyFilters();apply();document.querySelector('#map').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}}
 function metricGrid(p){const d=getSig(p);if(!d)return '<p class="detail-hint">'+esc(T('noActivity'))+'</p>';
  const cell=(name,value,suffix='')=>'<div><label>'+esc(T(name))+'</label><strong>'+esc(value)+'</strong>'+suffix+'</div>';
- let parts=[cell('stars',d.stars==null?'—':fNum(d.stars),d.source?' <a target="_blank" rel="noopener noreferrer" href="'+esc(d.source)+'">↗</a>':''),cell('stars30',d.stars30==null?'—':'+'+fNum(d.stars30),d.velocity_source?' <a target="_blank" rel="noopener noreferrer" href="'+esc(d.velocity_source)+'">↗</a>':''),cell('commits30',d.commits30_sample==null?'—':(d.commits30_at_least?'≥':'')+d.commits30_sample),cell('prAuthors',d.external_pr_authors_sample==null?'—':d.external_pr_authors_sample),cell('release90',d.releases90_sample==null?'—':(d.releases90_at_least?'≥':'')+d.releases90_sample)];
+ let parts=[cell('stars',d.stars==null?'—':fNum(d.stars),d.source?' <a target="_blank" rel="noopener noreferrer" href="'+esc(d.source)+'">↗</a>':''),cell('stars30',d.stars30==null?'—':delta(d.stars30),d.velocity_source?' <a target="_blank" rel="noopener noreferrer" href="'+esc(d.velocity_source)+'">↗</a>':''),cell('commits30',d.commits30_sample==null?'—':(d.commits30_at_least?'≥':'')+d.commits30_sample),cell('prAuthors',d.external_pr_authors_sample==null?'—':d.external_pr_authors_sample),cell('release90',d.releases90_sample==null?'—':(d.releases90_at_least?'≥':'')+d.releases90_sample)];
+ if(d.stars_as_of){
+  parts.push(cell('stars7',d.stars7==null?'—':delta(d.stars7)));
+  parts.push(cell('observedAt',formatLiveDate(d.stars_as_of)));
+ }
  return '<div class="dossier-metrics">'+parts.join('')+'</div><p class="detail-hint">'+esc(T('metricNote'))+'</p>';
 }
 function communityBlock(p){const links=getSig(p)?.community||[];if(!links.length)return'<p class="detail-hint">'+esc(T('noDetails'))+'</p>';
- return '<div class="community-links">'+links.slice(0,8).map(x=>'<div><span class="community-kind">'+esc(x.kind||'DISCUSSION')+'</span>'+aLink(x.url,x.title)+'<small>'+esc(x.date||'')+'</small></div>').join('')+'</div>'}
+ return '<div class="community-links">'+links.slice(0,8).map(x=>'<div><span class="community-kind">'+esc(x.kind||'DISCUSSION')+'</span>'+aLink(x.url,x.title)+'<small>'+esc(x.date||'')+'</small>'+discussionContext(x)+'</div>').join('')+'</div>'}
 function renderDossier(){const p=byId.get(selectedId);if(!p)return;
  $('#detail-index').textContent=String(p.index).padStart(3,'0')+' / '+PROJECTS.length;
  $('#dossier').innerHTML='<div class="detail-no"><span>ID · '+String(p.index).padStart(3,'0')+'</span><span class="signal-status">● '+esc(signalLabel(p.signal))+'</span></div><h3>'+esc(p.name)+'</h3><div class="dossier-sub">'+glossaryText(category(p))+'</div><p class="dossier-desc">'+glossaryText(description(p))+'</p>'+
@@ -157,7 +167,7 @@ function buildTaxonomy(){const root=$('#taxonomy-grid');root.innerHTML='';Object
 function buildHype(){const ids=['strata','edge0','colibri','splash','kapitsa','freetoken','inferssd','fastflowlm','vllm','sglang','llama-cpp','ollama','exllamav3','nvidia-dynamo','ktransformers','mooncake'];const root=$('#hype-grid');root.innerHTML='';const covered=PROJECTS.map(getSig).filter(x=>x?.stars!=null).length;
  $('#signals-covered').textContent=covered+' / '+PROJECTS.length+' '+T('stars')+' · '+PROJECTS.map(getSig).filter(x=>x?.stars30!=null).length+' / 30D '+T('stars');
  $('#signal-source-note').innerHTML=esc(T('socialNote'))+' · '+aLink('https://github.com/','GitHub')+' · '+aLink('https://gittrend.io/','GitTrend')+' · '+aLink('https://www.reddit.com/r/LocalLLaMA/','Reddit')+' · '+aLink('https://news.ycombinator.com/','HN');
- ids.map(id=>byId.get(id)).filter(Boolean).forEach((p,i)=>{const d=getSig(p)||{};const b=document.createElement('article');b.className='hype-card';const star=d.stars==null?T('noData'):'★ '+fNum(d.stars);let v=d.stars30!=null?'<span class="hype-growth">+'+fNum(d.stars30)+' / 30D</span>':'<span class="hype-growth quiet">'+esc(T('noHistory'))+'</span>';
+ ids.map(id=>byId.get(id)).filter(Boolean).forEach((p,i)=>{const d=getSig(p)||{};const b=document.createElement('article');b.className='hype-card';const star=d.stars==null?T('noData'):'★ '+fNum(d.stars);let v=d.stars30!=null?'<span class="hype-growth">'+delta(d.stars30)+' / 30D</span>':'<span class="hype-growth quiet">'+esc(T('noHistory'))+'</span>';
  b.innerHTML='<div class="hype-rank"><span>OBJ / '+String(i+1).padStart(2,'0')+'</span><span class="hype-type">'+esc(signalLabel(p.signal))+'</span></div><h3>'+esc(p.name)+'</h3><div class="hype-category">'+esc(category(p)).toUpperCase()+'</div><p>'+glossaryText(description(p))+'</p><div class="hype-stat"><strong>'+esc(star)+'</strong>'+v+'</div><div class="hype-data"><span>'+esc(T('commits30'))+': '+esc(d.commits30_sample==null?'—':(d.commits30_at_least?'≥':'')+d.commits30_sample)+'</span><span>'+esc(T('prAuthors'))+': '+esc(d.external_pr_authors_sample==null?'—':d.external_pr_authors_sample)+'</span><span>'+esc(T('release90'))+': '+esc(d.releases90_sample==null?'—':(d.releases90_at_least?'≥':'')+d.releases90_sample)+'</span></div><div class="hype-links">'+(d.source?aLink(d.source,'GITHUB'):'')+(d.velocity_source?aLink(d.velocity_source,'VELOCITY'):'')+'</div><button type="button" class="hype-open" data-hype-open="'+esc(p.id)+'">'+esc(T('viewDetails'))+' ↗</button>';
  root.appendChild(b)});root.querySelectorAll('[data-hype-open]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.hypeOpen,{scroll:true})))}
 function setDirectoryAttention(value) {
@@ -199,7 +209,7 @@ function renderDirectory(){let all=PROJECTS.filter(p=>{if(dFamily!=='all'&&p.cat
  all.sort(sorted);
  const pageSize=25,maxPage=Math.max(0,Math.ceil(all.length/pageSize)-1);dPage=Math.min(dPage,maxPage);const items=all.slice(dPage*pageSize,(dPage+1)*pageSize);
  $('#directory-total').textContent=all.length+' / MATCHES';$('#directory-range').textContent=all.length?dPage*pageSize+1+'–'+(dPage*pageSize+items.length)+' OF '+all.length:T('noMatch');$('#directory-prev').disabled=dPage===0;$('#directory-next').disabled=dPage>=maxPage;
- $('#directory-body').innerHTML=items.map(p=>{const d=getSig(p);return '<tr><td><button class="project-open" data-open-id="'+esc(p.id)+'">'+esc(p.name)+' ↗</button></td><td>'+glossaryText(category(p))+'</td><td>'+glossaryText(p.platforms.slice(0,4).join(' · '))+'</td><td>'+p.tags.slice(0,4).map(glossaryText).join(' · ')+'</td><td class="row-stars">'+(d?.stars==null?'<span class="stars-missing">—</span>':'<a href="'+esc(d.source)+'" target="_blank" rel="noopener noreferrer">★ '+fNum(d.stars)+' ↗</a>')+'</td><td class="row-signal">'+esc(signalLabel(p.signal))+(d?.stars30!=null?'<small> +'+fNum(d.stars30)+'/30D</small>':'')+'</td></tr>'}).join('');$$('[data-open-id]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.openId,{scroll:true})));$('#sort-stars-header').setAttribute('aria-label',dSort==='stars-asc'?T('sortStarsAsc'):T('sortStars'));$('#sort-family-header').classList.toggle('active',dSort==='family');$('#sort-stars-header').classList.toggle('active',dSort==='stars'||dSort==='stars-asc');
+ $('#directory-body').innerHTML=items.map(p=>{const d=getSig(p);return '<tr><td><button class="project-open" data-open-id="'+esc(p.id)+'">'+esc(p.name)+' ↗</button></td><td>'+glossaryText(category(p))+'</td><td>'+glossaryText(p.platforms.slice(0,4).join(' · '))+'</td><td>'+p.tags.slice(0,4).map(glossaryText).join(' · ')+'</td><td class="row-stars">'+(d?.stars==null?'<span class="stars-missing">—</span>':'<a href="'+esc(d.source)+'" target="_blank" rel="noopener noreferrer">★ '+fNum(d.stars)+' ↗</a>')+'</td><td class="row-signal">'+esc(signalLabel(p.signal))+(d?.stars30!=null?'<small> '+delta(d.stars30)+'/30D</small>':'')+'</td></tr>'}).join('');$$('[data-open-id]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.openId,{scroll:true})));$('#sort-stars-header').setAttribute('aria-label',dSort==='stars-asc'?T('sortStarsAsc'):T('sortStars'));$('#sort-family-header').classList.toggle('active',dSort==='family');$('#sort-stars-header').classList.toggle('active',dSort==='stars'||dSort==='stars-asc');
  const attentionHeader=$('#cycle-attention-header');
  const selected=dAttention==='all'?T('all'):signalLabel(dAttention);
  const next=nextAttention();
@@ -207,6 +217,115 @@ function renderDirectory(){let all=PROJECTS.filter(p=>{if(dFamily!=='all'&&p.cat
  attentionHeader.title=T('attentionColumn')+' → '+(next==='all'?T('all'):signalLabel(next));
  attentionHeader.classList.toggle('active',dAttention!=='all');
 }
+const socialHosts={x:['x.com','www.x.com','twitter.com','www.twitter.com','mobile.twitter.com'],
+ reddit:['reddit.com','www.reddit.com','old.reddit.com']};
+const primaryHosts=['github.com','www.github.com','huggingface.co','arxiv.org','www.arxiv.org',
+ 'developer.nvidia.com','docs.nvidia.com','docs.vllm.ai','docs.sglang.io','tensward.com','www.tensward.com'];
+function allowedLink(value, hosts){
+ if(typeof value!=='string')return false;
+ try{const url=new URL(value);return url.protocol==='https:'&&!url.username&&!url.password&&hosts.includes(url.hostname)}
+ catch{return false}
+}
+function validDiscussion(item){
+ return item&&Object.hasOwn(socialHosts,item.kind)&&allowedLink(item.url,socialHosts[item.kind])&&
+  typeof item.title==='string'&&Number.isFinite(Date.parse(item.date));
+}
+function discussionContext(item){
+ const why=typeof item.why_open==='string'&&item.why_open.trim()
+  ?'<p class="discussion-reason">'+esc(item.why_open.slice(0,230))+'</p>':'';
+ const primary=allowedLink(item.primary_url,primaryHosts)
+  ?'<div class="discussion-primary">'+aLink(item.primary_url,T('discussionPrimary'))+'</div>':'';
+ return why+primary;
+}
+function formatLiveDate(value){
+ return new Intl.DateTimeFormat(I()?.lang||'en',{dateStyle:'medium',timeStyle:'short'}).format(new Date(value));
+}
+function mergeLiveSignals(snapshot){
+ const merged={...embeddedSignals};
+ for(const [id, incoming] of Object.entries(snapshot.by_project)){
+  if(!byId.has(id)||!incoming||typeof incoming!=='object')continue;
+  const existing=embeddedSignals[id]||{};
+  const entry={...existing};
+  if(Number.isSafeInteger(incoming.stars)&&incoming.stars>=0&&Number.isFinite(Date.parse(incoming.stars_as_of))
+     &&allowedLink(incoming.source,['api.github.com'])){
+   entry.stars=incoming.stars;
+   entry.stars_as_of=incoming.stars_as_of;
+   entry.source=incoming.source;
+   entry.stars7=Number.isSafeInteger(incoming.stars7)?incoming.stars7:null;
+   entry.stars30=Number.isSafeInteger(incoming.stars30)?incoming.stars30:null;
+   delete entry.velocity_source;
+  }
+  entry.liveCommunity=Array.isArray(incoming.community)?incoming.community.filter(validDiscussion).slice(0,6):[];
+  const links=new Map();
+  for(const link of [...entry.liveCommunity,...(existing.community||[])])
+   if(!links.has(link.url))links.set(link.url,link);
+  entry.community=[...links.values()];
+  merged[id]=entry;
+ }
+ return merged;
+}
+function renderLiveSignals(){
+ if(!liveSnapshot)return;
+ const section=$('#atlas-live-signals');
+ section.hidden=false;
+ $('#live-snapshot').textContent=T('liveSnapshot')+' · '+formatLiveDate(liveSnapshot.generated_at);
+ const sources=liveSnapshot.sources||{};
+ const names={github:'GitHub',x:'X',reddit:'Reddit'};
+ const states={ok:'sourceOk',partial:'sourcePartial',unavailable:'sourceUnavailable',not_configured:'sourceUnchecked'};
+ $('#live-sources').textContent=Object.keys(names).map(provider=>{
+  const source=sources[provider]||{};
+  const state=T(states[source.status]||'sourceUnchecked');
+  return names[provider]+' · '+state+(Number.isFinite(Date.parse(source.last_success))?' · '+formatLiveDate(source.last_success):'');
+ }).join(' / ');
+ const discussions=[];
+ for(const [id, entry] of Object.entries(SIG)){
+  for(const link of entry.liveCommunity||[])discussions.push({id,link});
+ }
+ discussions.sort((a,b)=>b.link.date.localeCompare(a.link.date));
+ const unique=new Map();
+ for(const item of discussions)if(!unique.has(item.link.url))unique.set(item.link.url,item);
+ if(Array.isArray(liveSnapshot.unmatched_discussions)){
+  for(const link of liveSnapshot.unmatched_discussions.filter(validDiscussion))
+   if(!unique.has(link.url))unique.set(link.url,{id:null,link});
+ }
+ const threadList=Object.keys(socialHosts).flatMap(provider=>{
+  const feed=[...unique.values()].filter(({link})=>link.kind===provider);
+  // Use like estimates only within X. Reddit web search does not supply comparable counts.
+  if(provider==='x')feed.sort((a,b)=>(b.link.likes_reported??-1)-(a.link.likes_reported??-1));
+  return feed.slice(0,4);
+ });
+ const discussionRoot=$('#live-discussions');
+ discussionRoot.innerHTML=threadList.length?threadList.map(({id,link})=>{
+  const estimate=link.kind==='x'&&Number.isSafeInteger(link.likes_reported)&&link.likes_reported>=0
+   ?' · '+fNum(link.likes_reported)+' '+T('likesEstimate'):'';
+  const project=id?'<button type="button" data-live-project="'+esc(id)+'">'+esc(byId.get(id).name)+'</button>':'';
+  return '<li>'+project+'<span>'+esc(names[link.kind]+' · '+link.date+estimate)+'</span>'+
+   aLink(link.url,link.title)+discussionContext(link)+'</li>';
+ }).join(''):
+  '<li>'+esc(T('liveNoDiscussions'))+'</li>';
+ discussionRoot.querySelectorAll('[data-live-project]').forEach(button=>
+  button.addEventListener('click',()=>choose(button.dataset.liveProject,{scroll:true})));
+ const discoveries=liveSnapshot.discoveries.filter(item=>item&&typeof item.name==='string'&&
+   Number.isFinite(Date.parse(item.seen_at))&&allowedLink(item.url,['github.com','www.github.com'])).slice(0,8);
+ $('#atlas-discoveries').hidden=!discoveries.length;
+ $('#live-discoveries').innerHTML=discoveries.map(item=>'<article class="hype-card"><h3>'+aLink(item.url,item.name)+'</h3><p>'+esc(formatLiveDate(item.seen_at))+'</p>'+
+  (allowedLink(item.evidence_url,['github.com','www.github.com'])?'<div class="hype-links">'+aLink(item.evidence_url,T('source'))+'</div>':'')+'</article>').join('');
+}
+async function loadLiveSignals(){
+ if(location.protocol!=='https:'&&location.protocol!=='http:')return;
+ try{
+  const response=await fetch('live-signals.json',{cache:'no-cache'});
+  if(!response.ok)return;
+  const snapshot=await response.json();
+  if(!snapshot||snapshot.schema_version!==1||!Number.isFinite(Date.parse(snapshot.generated_at))||
+     !snapshot.by_project||typeof snapshot.by_project!=='object'||Array.isArray(snapshot.by_project)||
+     !Array.isArray(snapshot.discoveries))return;
+  SIG=mergeLiveSignals(snapshot);
+  liveSnapshot=snapshot;
+  refreshLanguage();
+ }catch(error){console.warn('Atlas live snapshot unavailable',error.name);}
+}
+
 function refreshLanguage(){setupDirectoryOptions();buildFamilyFilters();buildTaxonomy();buildHype();renderDirectory();renderDossier();setLens(lens);apply();
  $('#all-filters').textContent=T('all')+' ↗';$('#search').placeholder=T('search');
  $('#directory-search').placeholder=T('search');
@@ -218,9 +337,11 @@ function refreshLanguage(){setupDirectoryOptions();buildFamilyFilters();buildTax
  catalogDate.dateTime = DB.snapshot;
  catalogDate.textContent = formattedDate(DB.snapshot);
  $('[data-snapshot="signals"]').textContent = T('snapshot')+' · '+formattedDate(SNAP.as_of);
+ renderLiveSignals();
  window.ATLAS_GLOSSARY.annotateProse();
 }
 
 function init(){resize();buildPositions();$('#count-hero').textContent=PROJECTS.length;$('#count-cats').textContent=String(Object.keys(CATS).length).padStart(2,'0');setupDirectory();setupDirectoryOptions();buildFamilyFilters();buildTaxonomy();buildHype();renderDirectory();apply();renderDossier();setLens('taxonomy');I()?.on(refreshLanguage);document.addEventListener('DOMContentLoaded',refreshLanguage);tick()}
 init();
+loadLiveSignals();
 })();
