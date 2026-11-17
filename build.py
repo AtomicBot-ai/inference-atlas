@@ -2,11 +2,13 @@
 
 import argparse
 from datetime import date
+from html import escape
 import json
 from pathlib import Path
 import re
 import shutil
-from urllib.parse import quote
+from string import Template
+from urllib.parse import quote, urlsplit
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "dist"
@@ -24,6 +26,7 @@ def build(standalone=False, report_base_url=None):
     findings = read_json("findings.json")
     timeline = read_json("timeline.json")
     glossary = read_json("glossary.json")
+    dossiers = read_json("dossiers.json")
 
     date.fromisoformat(catalog["snapshot"])
     date.fromisoformat(signals["as_of"])
@@ -61,6 +64,7 @@ def build(standalone=False, report_base_url=None):
     shutil.copytree(ROOT / "web", OUTPUT)
     if not report_base_url:
         shutil.copytree(ROOT / "research", OUTPUT / "research")
+    build_dossiers(catalog, dossiers)
     (OUTPUT / "data.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     shutil.copyfile(CONTENT / "signals.json", OUTPUT / "signals.json")
     values = {
@@ -74,6 +78,46 @@ def build(standalone=False, report_base_url=None):
         build_standalone("index.html", "inference-atlas.html", "history.html", "inference-history.html")
         build_standalone("history.html", "inference-history.html", "index.html", "inference-atlas.html")
     print(f"Built Inference Atlas at {OUTPUT}")
+
+
+def build_dossiers(catalog, dossiers):
+    template = Template((ROOT / "templates/project.html").read_text(encoding="utf-8"))
+    directory = OUTPUT / "projects"
+    directory.mkdir()
+    for project in catalog["projects"]:
+        project_id = project["id"]
+        dossier = dossiers.get(project_id)
+        if dossier is None:
+            continue
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", project_id):
+            raise ValueError(f"Invalid dossier ID: {project_id}")
+        values = {field: escape(dossier[field].strip()) for field in ("summary", "fit")}
+        if not all(values.values()) or not dossier["sources"] or not dossier["decisions"]:
+            raise ValueError(f"Incomplete dossier: {project_id}")
+
+        decisions = []
+        for decision in dossier["decisions"]:
+            title, body = (escape(decision[field].strip()) for field in ("title", "body"))
+            if not title or not body:
+                raise ValueError(f"Incomplete engineering decision: {project_id}")
+            decisions.append(f'<div class="project-decision"><h3>{title}</h3><p>{body}</p></div>')
+
+        links = []
+        for label, url in dossier["sources"]:
+            source = urlsplit(url)
+            if source.scheme != "https" or not source.hostname or source.username or source.password:
+                raise ValueError(f"Invalid source URL in {project_id}: {url}")
+            links.append(f'<li><a href="{escape(url)}" rel="noreferrer">{escape(label)} ↗</a></li>')
+
+        values.update(
+            name=escape(project["name"]),
+            category=escape(catalog["categories"][project["category"]]["subtitle"]),
+            platforms="".join(f"<li>{escape(platform)}</li>" for platform in project["platforms"]),
+            sources="".join(links),
+            decisions="".join(decisions),
+        )
+        (directory / f"{project_id}.html").write_text(template.substitute(values), encoding="utf-8")
+        project["dossier_url"] = f"projects/{project_id}.html"
 
 
 def build_standalone(source_page, output_page, linked_page, linked_output):

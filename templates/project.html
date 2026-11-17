@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="$summary">
+<title>$name · Inference Atlas</title>
+<link rel="stylesheet" href="../styles.css">
+<script src="../i18n.js" defer></script>
+<script src="../content.js" defer></script>
+<script src="../insights.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <div class="brand-group"><span class="led"></span><a class="brand" href="../index.html">INFERENCE<span class="red">/</span>ATLAS</a></div>
+  <nav class="bar-nav" aria-label="Site navigation"><a href="../index.html#directory" data-i18n="backToAtlas">← Back to Atlas</a></nav>
+</header>
+<main class="shell project-dossier" id="project-dossier" lang="en">
+  <article>
+    <header class="project-dossier-head">
+      <p class="eyebrow">$category</p>
+      <h1>$name</h1>
+      <p class="project-dossier-intro">$summary</p>
+      <ul class="project-dossier-platforms" aria-label="Platforms">$platforms</ul>
+    </header>
+    <section class="project-dossier-feature" aria-labelledby="design">
+      <h2 id="design">Engineering decisions</h2>
+      $decisions
+    </section>
+    <div class="project-dossier-details">
+      <section aria-labelledby="fit">
+        <h2 id="fit">Where it fits</h2>
+        <p>$fit</p>
+      </section>
+      <section aria-labelledby="sources">
+        <h2 id="sources">Primary sources</h2>
+        <ul class="project-dossier-sources">$sources</ul>
+      </section>
+    </div>
+  </article>
+</main>
+<div id="term-tooltip" class="term-tooltip" aria-hidden="true" hidden></div>
+<dialog id="term-dialog" class="term-dialog" aria-labelledby="term-name"><div class="term-dialog-head"><span class="micro-label">GLOSSARY / PLAIN LANGUAGE</span><button type="button" class="term-dialog-close">CLOSE</button></div><h3 id="term-name" class="term-name"></h3><p class="term-definition"></p></dialog>
+</body>
+</html>

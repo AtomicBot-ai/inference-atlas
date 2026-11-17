@@ -970,7 +970,7 @@
         "MoE",
         "SSD offload"
       ],
-      "url": "https://github.com/architbhonsle/mollm",
+      "url": "https://github.com/TencentYoutuResearch/Palm-Infra",
       "description": "Исследовательский проект локального MoE inference с offload."
     },
     {
@@ -1010,7 +1010,7 @@
         "Expert cache",
         "MoE"
       ],
-      "url": "https://github.com/pulsar-inference/pulsar",
+      "url": "https://github.com/giannisanni/pulsar",
       "description": "MoE offload и expert execution исследовательской ветки."
     },
     {

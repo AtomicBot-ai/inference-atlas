@@ -13,11 +13,12 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 
 Open [localhost:8080](http://localhost:8080/). After editing JSON, rerun the build and refresh the page. The generated `dist/index.html` also opens directly from disk with its sibling files.
 
-For a shareable preview with the styles, data and scripts embedded, run `python3 build.py --standalone`. Keep `dist/inference-atlas.html` and `dist/inference-history.html` together so the pages can link to each other. Keep the generated `research/` folder alongside them to open the full reports.
+For a shareable preview with the styles, data and scripts embedded, run `python3 build.py --standalone`. Keep `dist/inference-atlas.html` and `dist/inference-history.html` together so the pages can link to each other. Keep the generated `research/` folder alongside them to open the full reports. Keep the full `dist/` directory for the separate project pages and their shared assets.
 
 ## Update content
 
 - [content/data.json](content/data.json) contains the categories, project list and source reports. Keep each project ID stable.
+- [content/dossiers.json](content/dossiers.json) contains the English editorial dossiers keyed by catalog project ID. Each dossier has a summary, one or more engineering decisions, a note about where the project fits, and primary sources. The build generates a shareable page under `projects/<id>.html` and links it from the map and directory. Radar discoveries receive a dossier when they are reviewed and added to the curated catalog.
 - [content/signals.json](content/signals.json) contains dated GitHub metrics and community links, keyed by project ID. Update `as_of`, the sample window and the sources with each snapshot. Keep missing observations absent or `null`. The radar collector in the parent workspace has a different export schema.
 - [content/timeline.json](content/timeline.json) and [content/findings.json](content/findings.json) contain sourced research. Use an `[heading, paragraph]` pair for each locale and add `refs` as `[label, URL]` pairs. Timeline order follows the file. New entries should have English text, which is the fallback for missing translations.
 - [content/glossary.json](content/glossary.json) has definitions by language and optional spelling and phrase aliases. Common spellings are recognized in the prose, project details and the directory. Write `[[canonical term]]` in a timeline entry or finding to mark it explicitly. Terms open a definition on hover or keyboard focus and a dialog on click or tap.

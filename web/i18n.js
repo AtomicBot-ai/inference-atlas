@@ -2,6 +2,7 @@
 (()=>{'use strict';
 const L={
 en:{
+ readDossier:'Read technical dossier',
  liveSnapshot:'Radar update',liveDiscussions:'Recent discussions',liveMapLegend:'An amber ring in the attention map marks projects with recent discussion links.',likesEstimate:'likes per Grok',discussionPrimary:'Primary source',liveDiscoveries:'Projects found by Radar',liveDiscoveriesNote:'Candidates for review before adding them to the directory.',liveNoDiscussions:'No matching discussions in the current sample.',observedAt:'GITHUB OBSERVED AT',sourceOk:'updated',sourcePartial:'sample',sourceUnavailable:'unavailable',sourceUnchecked:'unchecked',
  backToAtlas:'← Back to Atlas',
  nav:['MAP','FAMILIES','DIRECTORY','HYPE','HISTORY','FINDINGS','METHOD'],
@@ -25,6 +26,7 @@ en:{
  cardSummary:['Local model inference/runtime','Request batching and production serving','MoE and memory hierarchy','NPU / ASIC accelerator','Graph compiler or model lowering','Specialized kernels or quantization','KV cache and distributed execution','Edge, mobile or browser inference','Multimodal generation or recognition'], tech:'Technologies', platforms:'Platforms',openSource:'OPEN SOURCE', seeMore:'VIEW FINDINGS', noDetails:'No verified source linked yet.', noteTag:'Summarized from classified attributes; consult the original repository for exact support.',
 },
 ru:{
+ readDossier:'Читать техническое досье',
  liveSnapshot:'Обновление радара',liveDiscussions:'Недавние обсуждения',liveMapLegend:'Янтарное кольцо в режиме внимания отмечает проекты со свежими ссылками на обсуждения.',likesEstimate:'лайков по данным Grok',discussionPrimary:'Первоисточник',liveDiscoveries:'Радар нашёл новые проекты',liveDiscoveriesNote:'Кандидаты для проверки перед добавлением в каталог.',liveNoDiscussions:'В текущей выборке нет обсуждений этих проектов.',observedAt:'ЗАМЕР GITHUB',sourceOk:'обновлено',sourcePartial:'выборка',sourceUnavailable:'недоступно',sourceUnchecked:'не проверено',
  backToAtlas:'← К Атласу',
  nav:['3D КАРТА','СЕМЕЙСТВА','КАТАЛОГ','ХАЙП','ИСТОРИЯ','ВЫВОДЫ','МЕТОД'],
@@ -48,6 +50,7 @@ ru:{
  cardSummary:['Локальный запуск моделей','Серверный инференс и запросы','MoE и управление памятью','Ускорители NPU / ASIC','Компиляция графов моделей','Оптимизированные ядра и квантование','KV cache и распределённое исполнение','Edge, мобильный или браузерный AI','Мультимодальная генерация и распознавание'], tech:'Технологии',platforms:'Платформы',openSource:'ОТКРЫТЫЙ КОД',seeMore:'СМОТРЕТЬ ВЫВОДЫ', noDetails:'Проверенный источник пока не указан.', noteTag:'Краткая справка по классификации: детали поддержки проверяй в репозитории.',
 },
 fr:{
+ readDossier:'Lire le dossier technique',
  backToAtlas:'← Retour à l’atlas',
  nav:['CARTE 3D','FAMILLES','ANNUAIRE','POPULARITÉ','HISTOIRE','CONSTATS','MÉTHODE'],
  hero:'Un atlas indépendant des moteurs, compilateurs, accélérateurs et innovations de l’inférence IA locale et auto-hébergée. Pas un classement : une carte des technologies, des preuves et de l’intérêt des communautés.',
@@ -70,6 +73,7 @@ fr:{
  cardSummary:['Exécution locale de modèles','Inférence et requêtes en production','MoE et hiérarchie mémoire','Accélération NPU / ASIC','Compilation de graphes','Kernels et quantification','Cache KV et exécution distribuée','IA mobile, edge et navigateur','Génération et compréhension multimodales'], tech:'Technologies',platforms:'Plateformes',openSource:'CODE OUVERT',seeMore:'VOIR LES CONSTATS',noDetails:'Aucune source vérifiée.',noteTag:'Résumé des attributs classifiés. Consultez le dépôt pour les détails.',
 },
 es:{
+ readDossier:'Leer el dosier técnico',
  backToAtlas:'← Volver al atlas',
  nav:['MAPA 3D','FAMILIAS','DIRECTORIO','POPULARIDAD','HISTORIA','HALLAZGOS','MÉTODO'],
  hero:'Un atlas independiente de motores, compiladores, aceleradores e ideas que impulsan la inferencia de IA local y autoalojada. No es una clasificación de ganadores: es un mapa de tecnología, evidencia y atención.',
@@ -92,6 +96,7 @@ es:{
  cardSummary:['Ejecución local de modelos','Inferencia y solicitudes en producción','MoE y jerarquía de memoria','Aceleración NPU / ASIC','Compilación de grafos','Kernels y cuantización','Caché KV y ejecución distribuida','IA móvil, edge y navegador','Generación y comprensión multimodal'], tech:'Tecnologías',platforms:'Plataformas',openSource:'CÓDIGO ABIERTO',seeMore:'VER HALLAZGOS',noDetails:'Sin fuente verificada.',noteTag:'Resumen de atributos clasificados. Consulta el repositorio para los detalles.',
 },
 de:{
+ readDossier:'Technisches Dossier lesen',
  backToAtlas:'← Zurück zum Atlas',
  nav:['3D-KARTE','FAMILIEN','VERZEICHNIS','HYPE','GESCHICHTE','ERKENNTNISSE','METHODE'],
  hero:'Ein unabhängiger Atlas der Inferenz-Engines, Compiler, Beschleuniger und Ideen für lokale und selbst gehostete KI. Kein Sieger-Ranking: eine Karte der Technologien, Belege und öffentlichen Aufmerksamkeit.',

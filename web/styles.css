@@ -141,3 +141,33 @@ html { scroll-padding-top: 70px; }
 .discussion-primary a{color:var(--red-bright);font-size:10px}
 .atlas-live-discussions .discussion-reason{flex-basis:100%;margin-top:-3px}
 .atlas-live-discussions .discussion-primary{flex-basis:100%}
+
+.project-dossier { max-width: 960px; padding-top: clamp(40px, 7vw, 94px); padding-bottom: 72px; }
+.project-dossier-head { padding-bottom: 28px; }
+.project-dossier-head h1 {
+  font: 700 clamp(38px, 8vw, 92px)/1 var(--display);
+  letter-spacing: -.04em;
+  overflow-wrap: anywhere;
+  margin: 0 0 22px;
+}
+.project-dossier p { font-size: 14px; line-height: 1.85; color: var(--muted); max-width: 70ch; }
+.project-dossier .eyebrow { color: var(--red-bright); font-size: 10px; }
+.project-dossier .project-dossier-intro { color: var(--ink); font-size: clamp(15px, 2vw, 19px); }
+.project-dossier-platforms { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.project-dossier-platforms li { border: 1px solid var(--line2); padding: 4px 8px; color: var(--muted); font-size: 10px; }
+.project-dossier-feature { background: var(--surface); border: 1px solid var(--line2); border-left: 3px solid var(--red); padding: clamp(16px, 4vw, 32px); }
+.project-dossier h2 { font: 650 clamp(19px, 4vw, 30px)/1.2 var(--display); margin: 8px 0 12px; }
+.project-dossier-feature p { margin-bottom: 0; }
+.project-decision { margin-top: 22px; }
+.project-decision + .project-decision { border-top: 1px solid var(--line2); padding-top: 20px; }
+.project-decision h3 { font: 650 clamp(16px, 3vw, 22px)/1.3 var(--display); margin: 0 0 6px; }
+.project-decision p { margin-top: 0; }
+.project-dossier-details { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(20px, 5vw, 50px); margin-top: 32px; }
+.project-dossier-sources { padding-left: 18px; font-size: 13px; line-height: 1.8; }
+.project-dossier-sources a { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; }
+.project-dossier-link { color: var(--red-bright); font-size: 11px; text-decoration: underline; text-underline-offset: .2em; }
+#dossier > .project-dossier-link { display: inline-block; margin: 0 0 10px; justify-self: start; }
+.directory-table .project-dossier-link { display: block; width: fit-content; margin-top: 4px; }
+@media (max-width: 640px) {
+  .project-dossier-details { grid-template-columns: 1fr; }
+}
