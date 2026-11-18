@@ -723,6 +723,54 @@
       ]
     ]
   },
+  "arcint": {
+    "summary": "An OpenAI-compatible inference server for Intel Arc A770 and Arc Pro B60 GPUs. It runs GGUF models through a pinned version of llama.cpp with additional OpenCL kernels.",
+    "decisions": [
+      {
+        "title": "Experts can span GPU and host memory",
+        "body": "The OpenCL backend caches experts in VRAM and uses host RAM for models that exceed the capacity of the card. The project ships its Intel kernels as patches to llama.cpp."
+      },
+      {
+        "title": "The server can resume from a context checkpoint",
+        "body": "arcint manages chat state around libllama. Its checkpoints allow follow-up requests and edited messages to reuse earlier context. Supported models can also use their own multi-token prediction head for speculative decoding."
+      }
+    ],
+    "fit": "A focused serving option for a single Intel Arc workstation. Check the documented model and card combinations before choosing a GGUF file.",
+    "sources": [
+      [
+        "Project README",
+        "https://github.com/marfrit/arcint#readme"
+      ],
+      [
+        "OpenCL patches",
+        "https://github.com/marfrit/arcint/tree/main/contrib/llama.cpp/patches"
+      ]
+    ]
+  },
+  "legion": {
+    "summary": "A Rust inference engine for mixture-of-experts language models on NVIDIA systems, including DGX Spark and IBM AC922. It can load GGUF files and Hugging Face safetensors checkpoints directly.",
+    "decisions": [
+      {
+        "title": "Both weight formats use the same serving path",
+        "body": "GGUF and safetensors models share the scheduler and KV cache. The serving path supports continuous batching and speculative decoding for supported models."
+      },
+      {
+        "title": "Prefix reuse includes recurrent state",
+        "body": "A radix tree indexes cached prompt prefixes. For supported hybrid architectures, Legion also saves recurrent state so a follow-up request can resume from a cached prefix."
+      }
+    ],
+    "fit": "A candidate for single-machine MoE serving on NVIDIA hardware. Check model architecture and GPU support when choosing a checkpoint.",
+    "sources": [
+      [
+        "Project README",
+        "https://github.com/eelgaev/Legion#readme"
+      ],
+      [
+        "Weight formats and shared serving path",
+        "https://github.com/eelgaev/Legion#gguf-and-safetensors-one-engine"
+      ]
+    ]
+  },
   "strata": {
     "summary": "An inference engine for running large sparse models on machines with smaller GPUs and a larger host-memory or SSD budget.",
     "decisions": [

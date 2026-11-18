@@ -731,6 +731,46 @@
       "description": "Университетский высокопроизводительный serving stack."
     },
     {
+      "id": "arcint",
+      "name": "arcint",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 2,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "Intel",
+        "OpenCL"
+      ],
+      "tags": [
+        "Intel Arc",
+        "GGUF",
+        "Expert cache"
+      ],
+      "url": "https://github.com/marfrit/arcint",
+      "description": "Сервер на базе llama.cpp для Intel Arc A770 и Arc Pro B60. Использует собственные ядра OpenCL и размещает экспертов MoE в видеопамяти и оперативной памяти."
+    },
+    {
+      "id": "legion",
+      "name": "Legion",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 2,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA",
+        "DGX Spark"
+      ],
+      "tags": [
+        "MoE",
+        "Unified memory",
+        "GGUF and safetensors"
+      ],
+      "url": "https://github.com/eelgaev/Legion",
+      "description": "Движок на Rust для MoE-моделей на системах NVIDIA с объединённой памятью. Загружает GGUF и safetensors напрямую и поддерживает непрерывный batching и кэширование префиксов."
+    },
+    {
       "id": "strata",
       "name": "Strata",
       "category": "moe",
