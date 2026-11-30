@@ -1,0 +1,365 @@
+[
+  {
+    "id": "flashattention-paper",
+    "projects": [
+      "flashattention"
+    ],
+    "mechanisms": [
+      "flash-attention"
+    ],
+    "track": "quant",
+    "title": {
+      "en": "Tiled attention keeps row statistics on chip",
+      "ru": "Плиточный attention сохраняет статистики строк на кристалле"
+    },
+    "date": "2022-05",
+    "precision": "month",
+    "kind": "paper",
+    "status": "dossier-only",
+    "source": "https://arxiv.org/abs/2205.14135"
+  },
+  {
+    "id": "awq-paper",
+    "projects": [
+      "awq"
+    ],
+    "mechanisms": [
+      "weight-quantization"
+    ],
+    "track": "quant",
+    "title": {
+      "en": "Activation-aware scaling before weight rounding",
+      "ru": "Масштабирование каналов по активациям перед округлением весов"
+    },
+    "date": "2023-06",
+    "precision": "month",
+    "kind": "paper",
+    "status": "dossier-only",
+    "source": "https://arxiv.org/abs/2306.00978"
+  },
+  {
+    "id": "vllm-paper",
+    "projects": [
+      "vllm"
+    ],
+    "mechanisms": [
+      "paged-kv"
+    ],
+    "track": "memory",
+    "title": {
+      "en": "Block tables separate logical sequences from physical KV",
+      "ru": "Таблицы блоков отделяют логические последовательности от физического KV"
+    },
+    "date": "2023-09",
+    "precision": "month",
+    "kind": "paper",
+    "status": "dossier-only",
+    "source": "https://arxiv.org/abs/2309.06180"
+  },
+  {
+    "id": "sglang-paper",
+    "projects": [
+      "sglang"
+    ],
+    "mechanisms": [
+      "prefix-reuse"
+    ],
+    "track": "memory",
+    "title": {
+      "en": "Radix trees index shared prompt state",
+      "ru": "Префиксное дерево индексирует общее состояние промптов"
+    },
+    "date": "2023-12",
+    "precision": "month",
+    "kind": "paper",
+    "status": "dossier-only",
+    "source": "https://arxiv.org/abs/2312.07104"
+  },
+  {
+    "id": "cacheblend-paper",
+    "projects": [
+      "cacheblend"
+    ],
+    "mechanisms": [
+      "chunk-reuse"
+    ],
+    "track": "memory",
+    "title": {
+      "en": "Reuse cached chunks with selective recomputation",
+      "ru": "Повторное использование фрагментов с выборочным пересчётом"
+    },
+    "date": "2024-05",
+    "precision": "month",
+    "kind": "paper",
+    "status": "dossier-only",
+    "source": "https://arxiv.org/abs/2405.16444"
+  },
+  {
+    "id": "mooncake-paper",
+    "projects": [
+      "mooncake"
+    ],
+    "mechanisms": [
+      "disaggregation"
+    ],
+    "track": "distribution",
+    "title": {
+      "en": "Workers transfer KV between prefill and decode",
+      "ru": "Воркеры передают KV между prefill и decode"
+    },
+    "date": "2024-07",
+    "precision": "month",
+    "kind": "paper",
+    "status": "dossier-only",
+    "source": "https://arxiv.org/abs/2407.00079"
+  },
+  {
+    "id": "nunchaku-paper",
+    "projects": [
+      "nunchaku"
+    ],
+    "mechanisms": [
+      "outlier-path"
+    ],
+    "track": "quant",
+    "title": {
+      "en": "A separate branch carries difficult-to-quantize components",
+      "ru": "Отдельная ветвь сохраняет компоненты, чувствительные к квантизации"
+    },
+    "date": "2024-11",
+    "precision": "month",
+    "kind": "paper",
+    "status": "dossier-only",
+    "source": "https://arxiv.org/abs/2411.05007"
+  },
+  {
+    "id": "flashmoe-paper",
+    "projects": [
+      "flashmoe"
+    ],
+    "mechanisms": [
+      "expert-cache"
+    ],
+    "track": "residency",
+    "title": {
+      "en": "A learned policy selects experts to retain",
+      "ru": "Обученная политика выбирает экспертов для удержания"
+    },
+    "date": "2026-01",
+    "precision": "month",
+    "kind": "paper",
+    "status": "dossier-only",
+    "source": "https://arxiv.org/abs/2601.17063"
+  },
+  {
+    "id": "ssd-llama-paper",
+    "projects": [
+      "ssd-llama"
+    ],
+    "mechanisms": [
+      "expert-streaming"
+    ],
+    "track": "residency",
+    "title": {
+      "en": "Serve every routed expert across memory tiers",
+      "ru": "Вычисление всех выбранных экспертов на нескольких уровнях памяти"
+    },
+    "date": "2026-09",
+    "precision": "month",
+    "kind": "paper",
+    "status": "dossier-only",
+    "source": "https://arxiv.org/abs/2609.18110"
+  },
+  {
+    "id": "edge0-paper",
+    "projects": [
+      "edge0"
+    ],
+    "mechanisms": [
+      "expert-prefetch"
+    ],
+    "track": "residency",
+    "title": {
+      "en": "A trained predictor starts expert reads early",
+      "ru": "Обученный предиктор заранее запускает чтение весов"
+    },
+    "date": "2026-09",
+    "precision": "month",
+    "kind": "paper",
+    "status": "dossier-only",
+    "source": "https://arxiv.org/abs/2609.18063"
+  },
+  {
+    "id": "mira-paper",
+    "projects": [
+      "mira"
+    ],
+    "mechanisms": [
+      "expert-prefetch"
+    ],
+    "track": "residency",
+    "title": {
+      "en": "Per-layer predictors stage future expert weights",
+      "ru": "Послойные предикторы подготавливают веса будущих экспертов"
+    },
+    "date": "2026-09",
+    "precision": "month",
+    "kind": "paper",
+    "status": "dossier-only",
+    "source": "https://arxiv.org/abs/2609.38090"
+  },
+  {
+    "id": "bevy-paper",
+    "projects": [
+      "bevy"
+    ],
+    "mechanisms": [
+      "expert-runahead"
+    ],
+    "track": "scheduling",
+    "title": {
+      "en": "Advance ready requests to reveal future expert fetches",
+      "ru": "Продвижение готовых запросов выявляет будущие чтения экспертов"
+    },
+    "date": "2026-11",
+    "precision": "month",
+    "kind": "paper",
+    "status": "dossier-only",
+    "source": "https://arxiv.org/abs/2611.04794"
+  },
+  {
+    "id": "llama-local",
+    "projects": [
+      "llama-cpp"
+    ],
+    "mechanisms": [
+      "hybrid-placement"
+    ],
+    "track": "distribution",
+    "timeline_id": "llama-local",
+    "date": "2023",
+    "precision": "year",
+    "kind": "context",
+    "status": "editorial"
+  },
+  {
+    "id": "serving-memory",
+    "projects": [
+      "lmcache"
+    ],
+    "mechanisms": [
+      "tiered-kv"
+    ],
+    "track": "memory",
+    "timeline_id": "serving-memory",
+    "date": "2023–2025",
+    "precision": "range",
+    "kind": "context",
+    "status": "editorial"
+  },
+  {
+    "id": "weight-placement",
+    "projects": [
+      "strata"
+    ],
+    "mechanisms": [
+      "expert-cache"
+    ],
+    "track": "residency",
+    "timeline_id": "weight-placement",
+    "date": "2024–2026",
+    "precision": "range",
+    "kind": "context",
+    "status": "editorial"
+  },
+  {
+    "id": "heterogeneous-hardware",
+    "projects": [
+      "fastflowlm"
+    ],
+    "mechanisms": [
+      "npu-kernels"
+    ],
+    "track": "distribution",
+    "timeline_id": "heterogeneous-hardware",
+    "date": "2025–2026",
+    "precision": "range",
+    "kind": "context",
+    "status": "editorial"
+  },
+  {
+    "id": "shared-budget",
+    "projects": [
+      "freetoken"
+    ],
+    "mechanisms": [
+      "buffer-budget"
+    ],
+    "track": "scheduling",
+    "timeline_id": "shared-budget",
+    "date": "2026",
+    "precision": "year",
+    "kind": "context",
+    "status": "editorial"
+  },
+  {
+    "id": "llama-cpp-speculative-decoding",
+    "projects": [
+      "llama-cpp"
+    ],
+    "mechanisms": [
+      "speculative-decoding"
+    ],
+    "track": "decode",
+    "decision_id": "d03",
+    "date": null,
+    "precision": "unknown",
+    "kind": "implementation",
+    "status": "dossier-only",
+    "source": "https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md",
+    "title": {
+      "en": "Verify a draft against the target in one batch",
+      "ru": "Совместная проверка черновых токенов"
+    }
+  },
+  {
+    "id": "vllm-chunked-prefill",
+    "projects": [
+      "vllm"
+    ],
+    "mechanisms": [
+      "chunked-prefill"
+    ],
+    "track": "scheduling",
+    "decision_id": "d03",
+    "date": null,
+    "precision": "unknown",
+    "kind": "implementation",
+    "status": "dossier-only",
+    "source": "https://docs.vllm.ai/en/stable/features/quantization/quantized_kvcache/",
+    "title": {
+      "en": "Spend the remaining token budget on pieces of long prompts",
+      "ru": "Деление длинного промпта по бюджету токенов"
+    }
+  },
+  {
+    "id": "iree-graph-lowering",
+    "projects": [
+      "iree"
+    ],
+    "mechanisms": [
+      "graph-lowering"
+    ],
+    "track": "distribution",
+    "decision_id": "d03",
+    "date": null,
+    "precision": "unknown",
+    "kind": "implementation",
+    "status": "dossier-only",
+    "source": "https://iree.dev/developers/general/developer-tips/",
+    "title": {
+      "en": "Form dispatch regions before generating device code",
+      "ru": "Формирование областей диспетчеризации до генерации кода"
+    }
+  }
+]

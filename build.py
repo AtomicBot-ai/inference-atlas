@@ -10,6 +10,7 @@ import shutil
 from string import Template
 from urllib.parse import quote, urlsplit
 from architecture import diagram_html, validate_architecture
+from evolution import evolution_records
 from graph import derive_graph
 from lecture import validate_lecture, validate_demos
 from learning import decision_anchors, resolve_evidence, validate_learning, project_learning_links
@@ -85,6 +86,8 @@ def build(standalone=False, report_base_url=None):
     build_dossiers(catalog, dossiers, learning, architecture)
     (OUTPUT / "data.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     shutil.copyfile(CONTENT / "signals.json", OUTPUT / "signals.json")
+    evolution = evolution_records(read_json("evolution.json"), timeline, learning, dossiers)
+    (OUTPUT / "evolution-data.js").write_text("window.ATLAS_EVOLUTION = " + json.dumps(evolution) + ";\n", encoding="utf-8")
     graph = derive_graph(catalog, learning)
     (OUTPUT / "graph-data.js").write_text("window.ATLAS_GRAPH = " + json.dumps(graph) + ";\n", encoding="utf-8")
     (OUTPUT / "graph.json").write_text(json.dumps(graph, ensure_ascii=False), encoding="utf-8")
