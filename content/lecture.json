@@ -431,23 +431,9 @@
     },
     "visual_type": "flow",
     "visual": {
-      "en": "prefix P → sample red → P + red → logits",
-      "ru": "префикс P → выбор «красный» → P + «красный» → логиты"
+      "en": "Two request lanes share a batch column. Each output token in lane A still depends on the preceding sample.",
+      "ru": "Две строки запросов делят один столбец batch. В строке A каждый выходной токен зависит от предыдущего выбора."
     },
-    "diagram": [
-      {
-        "en": "prefix P",
-        "ru": "префикс P"
-      },
-      {
-        "en": "sample red",
-        "ru": "выбор «красный»"
-      },
-      {
-        "en": "P + red → logits",
-        "ru": "P + «красный» → логиты"
-      }
-    ],
     "minutes": {
       "full": 0,
       "short": 0,
@@ -457,7 +443,8 @@
       "continuous-batching"
     ],
     "bottleneck": "concurrency",
-    "project": "vllm"
+    "project": "vllm",
+    "figure": "serial-frontier"
   },
   {
     "id": "masked-words",
@@ -475,23 +462,9 @@
     },
     "visual_type": "flow",
     "visual": {
-      "en": "□ □ □ □ → A □ □ D → A B C D",
-      "ru": "□ □ □ □ → A □ □ D → A B C D"
+      "en": "A four-position mask grid. Positions 1 and 4 pass the threshold first, providing context for positions 2 and 3.",
+      "ru": "Окно из четырёх масок. Сначала раскрываются позиции 1 и 4, затем 2 и 3 уточняются с новым контекстом."
     },
-    "diagram": [
-      {
-        "en": "□ □ □ □",
-        "ru": "□ □ □ □"
-      },
-      {
-        "en": "A □ □ D",
-        "ru": "A □ □ D"
-      },
-      {
-        "en": "A B C D",
-        "ru": "A B C D"
-      }
-    ],
     "minutes": {
       "full": 0,
       "short": 0,
@@ -503,7 +476,8 @@
       "block-diffusion"
     ],
     "bottleneck": "compute",
-    "project": "dinfer"
+    "project": "dinfer",
+    "figure": "masked-words"
   },
   {
     "id": "state-stream",
@@ -521,23 +495,9 @@
     },
     "visual_type": "flow",
     "visual": {
-      "en": "A + S₀ → B + S₁ → S₂ → C or D",
-      "ru": "A + S₀ → B + S₁ → S₂ → C или D"
+      "en": "Two successive recurrent updates produce a state snapshot. Two continuations copy the same matrix and evolve separately.",
+      "ru": "Два обновления дают снимок состояния. Две ветви копируют одну матрицу и обновляют её независимо."
     },
-    "diagram": [
-      {
-        "en": "A + S₀",
-        "ru": "A + S₀"
-      },
-      {
-        "en": "B + S₁",
-        "ru": "B + S₁"
-      },
-      {
-        "en": "S₂ → C or D",
-        "ru": "S₂ → C или D"
-      }
-    ],
     "minutes": {
       "full": 0,
       "short": 0,
@@ -548,7 +508,8 @@
       "hybrid-state"
     ],
     "bottleneck": "capacity",
-    "project": "rwkv-cpp"
+    "project": "rwkv-cpp",
+    "figure": "state-stream"
   },
   {
     "id": "context-selection",
@@ -566,23 +527,9 @@
     },
     "visual_type": "flow",
     "visual": {
-      "en": "query × index → clusters 2, 7 → gather KV → attention",
-      "ru": "запрос × индекс → кластеры 2, 7 → сбор KV → внимание"
+      "en": "A query ranks eight clusters. Cluster 2 is resident, cluster 7 crosses from host RAM into the GPU attention buffer.",
+      "ru": "Запрос ранжирует восемь кластеров. Кластер 2 резидентен, кластер 7 копируется из RAM в буфер внимания GPU."
     },
-    "diagram": [
-      {
-        "en": "query × index",
-        "ru": "запрос × индекс"
-      },
-      {
-        "en": "clusters 2, 7",
-        "ru": "кластеры 2, 7"
-      },
-      {
-        "en": "gather KV → attention",
-        "ru": "сбор KV → внимание"
-      }
-    ],
     "minutes": {
       "full": 0,
       "short": 0,
@@ -594,7 +541,8 @@
       "selective-kv"
     ],
     "bottleneck": "bandwidth",
-    "project": "retroinfer"
+    "project": "retroinfer",
+    "figure": "context-selection"
   },
   {
     "id": "latent-history",
@@ -612,23 +560,9 @@
     },
     "visual_type": "flow",
     "visual": {
-      "en": "hidden hₜ → latent cₜ + rotary rₜ → append record t",
-      "ru": "активация hₜ → вектор cₜ + позиция rₜ → добавить запись t"
+      "en": "A learned projection narrows the hidden vector to a latent and a positional term. Each token appends another narrow record.",
+      "ru": "Обученная проекция сужает скрытый вектор до латентной и позиционной частей. Каждый токен добавляет новую узкую запись."
     },
-    "diagram": [
-      {
-        "en": "hidden hₜ",
-        "ru": "активация hₜ"
-      },
-      {
-        "en": "latent cₜ + rotary rₜ",
-        "ru": "вектор cₜ + позиция rₜ"
-      },
-      {
-        "en": "append record t",
-        "ru": "добавить запись t"
-      }
-    ],
     "minutes": {
       "full": 0,
       "short": 0,
@@ -639,7 +573,8 @@
       "kv-quantization"
     ],
     "bottleneck": "capacity",
-    "project": "llama-cpp"
+    "project": "llama-cpp",
+    "figure": "latent-history"
   },
   {
     "id": "virtual-kv",
@@ -657,23 +592,9 @@
     },
     "visual_type": "flow",
     "visual": {
-      "en": "token 5 → virtual page 2 → physical page P",
-      "ru": "токен 5 → виртуальная стр. 2 → физическая стр. P"
+      "en": "Two adjacent virtual KV pages map to nonadjacent physical GPU frames. Token five is the first token of the second virtual page.",
+      "ru": "Две соседние виртуальные страницы KV отображаются в несоседние физические страницы GPU. Пятый токен начинает вторую виртуальную страницу."
     },
-    "diagram": [
-      {
-        "en": "token 5",
-        "ru": "токен 5"
-      },
-      {
-        "en": "virtual page 2",
-        "ru": "виртуальная стр. 2"
-      },
-      {
-        "en": "physical page P",
-        "ru": "физическая стр. P"
-      }
-    ],
     "minutes": {
       "full": 0,
       "short": 0,
@@ -684,7 +605,8 @@
       "paged-kv"
     ],
     "bottleneck": "capacity",
-    "project": "vattention"
+    "project": "vattention",
+    "figure": "virtual-kv"
   },
   {
     "id": "specialized-engines",
@@ -702,23 +624,9 @@
     },
     "visual_type": "flow",
     "visual": {
-      "en": "A: 1 mask; B: prompt → place work → run or transfer KV",
-      "ru": "A: маска; B: промпт → выбор исполнителя → расчёт или передача KV"
+      "en": "Two GPU timelines contrast colocated prefill with a handoff. A transfer occupies time before refinement can resume on the second worker.",
+      "ru": "Две шкалы GPU показывают prefill и передачу KV. До продолжения уточнения на втором исполнителе проходит время на копирование."
     },
-    "diagram": [
-      {
-        "en": "A: 1 mask; B: prompt",
-        "ru": "A: маска; B: промпт"
-      },
-      {
-        "en": "place work",
-        "ru": "выбор исполнителя"
-      },
-      {
-        "en": "run or transfer KV",
-        "ru": "расчёт или передача KV"
-      }
-    ],
     "minutes": {
       "full": 0,
       "short": 0,
@@ -730,6 +638,7 @@
       "preemptive-scheduling"
     ],
     "bottleneck": "concurrency",
-    "project": "sangam"
+    "project": "sangam",
+    "figure": "specialized-engines"
   }
 ]

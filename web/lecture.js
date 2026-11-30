@@ -27,10 +27,11 @@
     $('progress').max = items.length;
     $('progress').value = position + 1;
     $('objective').textContent = loc(scene.objective);
-    if (scene.diagram) {
-      const flow = element('ol', null, 'lecture-state-flow');
-      for (const step of scene.diagram) flow.append(element('li', loc(step)));
-      $('visual').replaceChildren(flow);
+    if (scene.figure) {
+      const figure = element('img', null, 'technical-figure');
+      figure.src = 'figures/' + scene.figure + '.' + (I18N.lang === 'ru' ? 'ru' : 'en') + '.svg';
+      figure.alt = loc(scene.visual);
+      $('visual').replaceChildren(figure);
       $('visual').hidden = false;
     } else {
       $('visual').hidden = !window.LectureDiagrams.render($('visual'),scene.id);

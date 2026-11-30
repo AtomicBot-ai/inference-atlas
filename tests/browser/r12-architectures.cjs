@@ -65,7 +65,7 @@ async function exercise(browser, width, lang) {
     await open('lecture.html#alternative/serial-frontier');
     assert.equal(await page.locator('#scene-index option').count(), 7);
     for (let i = 0; i < 7; i++) {
-      assert.equal(await page.locator('#visual li').count(), 3);
+      await page.locator('#visual img.technical-figure').evaluate(image => image.decode());
       const href = await page.locator('#refs a[href^="projects/"]').getAttribute('href');
       assert.equal((await context.request.get(new URL(href, base).href)).status(), 200);
       if (i < 6) {

@@ -32,14 +32,43 @@ const labels={
 'stack-note':['All catalog projects grouped by existing editorial categories. Real systems span multiple layers.','Все проекты сгруппированы по существующим категориям. Реальные системы охватывают несколько слоёв.'],
 'compare-title':['05 / Evidence matrix','05 / Матрица доказательств'],
 'compare-note':['Documented = linked dossier decision. Unknown = no link in this dataset, not proof of missing support. No speed ranking.','Документировано = есть связь с решением в досье. Неизвестно = нет связи в наборе, а не доказательство отсутствия поддержки. Без рейтинга скорости.']};
-function filter(){const q=$('mechanism-search').value.trim().toLowerCase();let count=0;data.mechanisms.forEach(m=>{const el=$('mechanism-'+m.id);const hay=[...(m.aliases||[]),m.kind,m.title.en,m.title.ru,m.description.en,m.description.ru,...m.implementations.map(r=>projects.get(r.project_id).name+' '+r.decision_title)].join(' ').toLowerCase();el.hidden=!!q&&!hay.includes(q);if(!el.hidden)count++;});$('mechanism-empty').hidden=count>0;}
+function filter() {
+  const query=$('mechanism-search').value.trim().toLowerCase();
+  let total=0;
+  for (const group of data.problem_groups) {
+    let matches=0;
+    for (const id of group.mechanisms) {
+      const m=mechanisms.get(id);
+      const text=[group.title.en,group.title.ru,m.title.en,m.title.ru,m.description.en,m.description.ru,
+        ...(m.aliases||[]),m.kind,...m.implementations.map(r=>projects.get(r.project_id).name+' '+r.decision_title)].join(' ').toLowerCase();
+      const visible=text.includes(query);
+      $('mechanism-'+id).hidden=!visible;
+      if(visible) matches++;
+    }
+    $('problem-'+group.id).hidden=!matches;
+    $('problem-links').querySelector('a[href="#problem-'+group.id+'"]').hidden=!matches;
+    total+=matches;
+  }
+  $('mechanism-empty').hidden=total>0;
+}
 function groupCard(g,i,stage){const a=node('article',null,'learn-card');a.id=(stage?'stage-':'bottleneck-')+g.id;if(stage)a.append(node('span',i<3?'0'+(i+1):tr('CROSS-CUTTING','СКВОЗНОЙ СЛОЙ'),'micro-label'));a.append(node('h3',loc(g.title)),node('p',loc(g.description)),chips(g.mechanisms));a.append(link('graph.html#'+a.id,tr('Explore graph','Открыть граф'),'learn-chip'));return a;}
+function mechanismCard(m){
+ const a=node('article',null,'learn-card');a.id='mechanism-'+m.id;a.append(node('h4',loc(m.title)),node('span', [m.kind,...(m.aliases||[])].filter(Boolean).join(' · '),'micro-label'),node('p',loc(m.description)),node('p',m.prerequisite ? tr('Requires: ','Предпосылки: ')+loc(m.prerequisite) : ''),node('p',tr('Trade-off: ','Компромисс: ')+loc(m.tradeoff),'learn-trade'),node('span',tr('DOSSIER EVIDENCE','СВЯЗИ С ДОСЬЕ'),'micro-label'));const ul=node('ul',null,'learn-evidence');m.implementations.forEach(r=>{const li=node('li');li.append(link(decisionHref(r),projects.get(r.project_id).name),document.createTextNode(' — '+r.decision_title));ul.append(li);});const limits=data.bottlenecks.filter(b=>b.mechanisms.includes(m.id));
+ const barriers=node('div',null,'learn-links');limits.forEach(b=>barriers.append(link('#bottleneck-'+b.id,loc(b.title),'learn-chip')));
+ a.append(ul,barriers,link('graph.html#'+a.id,tr('Explore graph','Открыть граф'),'learn-chip'));return a;
+}
 function renderCards(){
 
  $('bottleneck-list').replaceChildren(...data.bottlenecks.map((g,i)=>groupCard(g,i,false)));
- $('mechanism-list').replaceChildren(...data.mechanisms.map(m=>{const a=node('article',null,'learn-card');a.id='mechanism-'+m.id;a.append(node('h3',loc(m.title)),node('span', [m.kind,...(m.aliases||[])].filter(Boolean).join(' · '),'micro-label'),node('p',loc(m.description)),node('p',m.prerequisite ? tr('Requires: ','Предпосылки: ')+loc(m.prerequisite) : ''),node('p',tr('Trade-off: ','Компромисс: ')+loc(m.tradeoff),'learn-trade'),node('span',tr('DOSSIER EVIDENCE','СВЯЗИ С ДОСЬЕ'),'micro-label'));const ul=node('ul',null,'learn-evidence');m.implementations.forEach(r=>{const li=node('li');li.append(link(decisionHref(r),projects.get(r.project_id).name),document.createTextNode(' — '+r.decision_title));ul.append(li);});const limits=data.bottlenecks.filter(b=>b.mechanisms.includes(m.id));
- const barriers=node('div',null,'learn-links');limits.forEach(b=>barriers.append(link('#bottleneck-'+b.id,loc(b.title),'learn-chip')));
- a.append(ul,barriers,link('graph.html#'+a.id,tr('Explore graph','Открыть граф'),'learn-chip'));return a;}));
+ $('problem-links').replaceChildren(...data.problem_groups.map(g=>link('#problem-'+g.id,loc(g.title),'learn-chip')));
+ $('mechanism-list').replaceChildren(...data.problem_groups.map(group=>{
+   const section=node('section',null,'problem-group');
+   section.id='problem-'+group.id;
+   const grid=node('div',null,'learn-card-grid');
+   grid.append(...group.mechanisms.map(id=>mechanismCard(mechanisms.get(id))));
+   section.append(node('h3',loc(group.title)),grid);
+   return section;
+ }));
  const previouslyOpen=new Set([...$('stack-list').querySelectorAll('details[open]')].map(d=>d.dataset.id));
  $('stack-list').replaceChildren(...data.stack.map(s=>{const d=node('details',null,'learn-stack-row');d.dataset.id=s.id;d.open=previouslyOpen.has(s.id);const ps=catalog.projects.filter(p=>s.categories.includes(p.category));d.append(node('summary',loc(s.title)+' / '+ps.length),node('p',loc(s.description)));const links=node('div',null,'learn-links');ps.forEach(p=>links.append(link(href(p.id),p.name,'learn-chip')));d.append(links);return d;}));filter();}
 function renderSelects(){const sorted=[...catalog.projects].sort((a,b)=>a.name.localeCompare(b.name));$('compare-selects').replaceChildren(...selections.map((id,i)=>{const l=node('label',tr('Project ','Проект ')+(i+1)),s=node('select'),empty=node('option',tr('None','Не выбран'));empty.value='';s.append(empty);sorted.forEach(p=>{const o=node('option',p.name);o.value=p.id;s.append(o);});s.value=id;s.addEventListener('change',()=>{selections[i]=s.value;renderMatrix();});l.append(s);return l;}));}

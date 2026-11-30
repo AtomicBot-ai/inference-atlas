@@ -28,3 +28,14 @@ class ClassificationTests(unittest.TestCase):
         project.pop("maturity_evidence")
         with self.assertRaises(ValueError):
             validate_classification(self.schema, [project])
+
+    def test_reviewed_catalog_and_conditional_paths(self):
+        projects = read_json("data.json")["projects"]
+        by_id = {project["id"]: project["facets"] for project in projects}
+        self.assertEqual(by_id["ggml"]["generation"], ["caller-defined"])
+        self.assertEqual(by_id["layerskip"]["directions"], ["layer-skipping", "speculation"])
+        self.assertIn("expert-offload", by_id["ssd-llama"]["directions"])
+        self.assertNotIn("layer-skipping", by_id["ssd-llama"]["directions"])
+        self.assertIn("expert-pruning", by_id["polystrata"]["directions"])
+        self.assertIn("expert-routing", by_id["deepep"]["directions"])
+        self.assertIn("activation-sparsity", by_id["powerinfer"]["directions"])

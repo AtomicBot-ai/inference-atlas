@@ -6285,5 +6285,162 @@
     "vattention": "mapped",
     "sarathi-serve": "mapped",
     "layerskip": "mapped"
-  }
+  },
+  "problem_groups": [
+    {
+      "id": "generation",
+      "title": {
+        "en": "How are the next tokens proposed, constrained and verified?",
+        "ru": "Как предложить, ограничить и проверить следующие токены?"
+      },
+      "mechanisms": [
+        "speculative-decoding",
+        "multi-token-prediction",
+        "diffusion-decoding",
+        "block-diffusion",
+        "confidence-unmasking",
+        "token-refinement",
+        "early-exit",
+        "adaptive-computation",
+        "constrained-decoding"
+      ]
+    },
+    {
+      "id": "history",
+      "title": {
+        "en": "How much history must each step read?",
+        "ru": "Какую часть истории нужно прочитать на каждом шаге?"
+      },
+      "mechanisms": [
+        "flash-attention",
+        "layout-aware-attention",
+        "grouped-query-attention",
+        "sparse-prefill",
+        "sparse-decode",
+        "kv-index",
+        "retrieval-attention",
+        "selective-kv",
+        "context-prefetch"
+      ]
+    },
+    {
+      "id": "state",
+      "title": {
+        "en": "What state must survive the next step?",
+        "ru": "Какое состояние нужно сохранить для следующего шага?"
+      },
+      "mechanisms": [
+        "recurrent-state",
+        "ssm-execution",
+        "linear-attention",
+        "hybrid-state",
+        "latent-kv",
+        "kv-quantization",
+        "diffusion-cache",
+        "prefix-reuse",
+        "chunk-reuse",
+        "session-hibernation"
+      ]
+    },
+    {
+      "id": "capacity",
+      "title": {
+        "en": "How can the working set fit in memory?",
+        "ru": "Как вместить рабочий набор в память?"
+      },
+      "mechanisms": [
+        "paged-kv",
+        "tiered-kv",
+        "gpu-vmm",
+        "unified-memory",
+        "buffer-budget",
+        "model-eviction",
+        "layer-streaming",
+        "hybrid-placement"
+      ]
+    },
+    {
+      "id": "conditional",
+      "title": {
+        "en": "Which work and weight transfers does this input require?",
+        "ru": "Какие вычисления и переносы весов нужны для данного входа?"
+      },
+      "mechanisms": [
+        "expert-streaming",
+        "expert-cache",
+        "expert-prefetch",
+        "expert-runahead",
+        "expert-communication",
+        "activation-placement",
+        "activation-sparsity",
+        "speech-gating"
+      ]
+    },
+    {
+      "id": "arithmetic",
+      "title": {
+        "en": "How can a device do less arithmetic or move fewer bytes?",
+        "ru": "Как сократить вычисления и трафик внутри устройства?"
+      },
+      "mechanisms": [
+        "weight-quantization",
+        "fused-dequant",
+        "kernel-fusion",
+        "kernel-tiling",
+        "grouped-gemm",
+        "packed-matmul",
+        "outlier-path",
+        "cuda-graph-replay"
+      ]
+    },
+    {
+      "id": "scheduling",
+      "title": {
+        "en": "Which requests can share the next iteration?",
+        "ru": "Какие запросы можно совместить в следующей итерации?"
+      },
+      "mechanisms": [
+        "continuous-batching",
+        "diffusion-batching",
+        "chunked-prefill",
+        "cache-aware-routing",
+        "admission-control",
+        "preemptive-scheduling",
+        "suspend-resume"
+      ]
+    },
+    {
+      "id": "distribution",
+      "title": {
+        "en": "Where should work and data cross devices?",
+        "ru": "Где распределять работу и передавать данные между устройствами?"
+      },
+      "mechanisms": [
+        "disaggregation",
+        "tensor-parallel",
+        "kv-transfer",
+        "pipeline-placement",
+        "registered-transfer",
+        "async-dataflow"
+      ]
+    },
+    {
+      "id": "deployment",
+      "title": {
+        "en": "How does a model become executable on a target?",
+        "ru": "Как превратить модель в программу для устройства?"
+      },
+      "mechanisms": [
+        "graph-lowering",
+        "graph-partition",
+        "npu-kernels",
+        "webgpu",
+        "lazy-evaluation",
+        "backend-dispatch",
+        "model-packaging",
+        "aot-compilation",
+        "workflow-composition"
+      ]
+    }
+  ]
 }

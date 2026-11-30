@@ -16,3 +16,14 @@ class LearningTests(unittest.TestCase):
         bad=copy.deepcopy(self.data);bad['stack'][0]['categories'].append(bad['stack'][1]['categories'][0])
         with self.assertRaises(ValueError):validate_learning(bad,self.cat,self.dos)
     def test_project_link(self):self.assertIn('../learn.html#mechanism-paged-kv',project_learning_links('vllm',self.data))
+
+    def test_problem_group_partition(self):
+        for operation in ("duplicate", "omit"):
+            data = copy.deepcopy(self.data)
+            members = data["problem_groups"][0]["mechanisms"]
+            if operation == "omit":
+                members.pop()
+            else:
+                members.append(data["problem_groups"][1]["mechanisms"][0])
+            with self.subTest(operation=operation), self.assertRaisesRegex(ValueError, "exactly one"):
+                validate_learning(data, self.cat, self.dos)

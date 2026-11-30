@@ -26,7 +26,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const slabel={established:'ESTABLISHED',rising:'RISING',emerging:'EMERGING',niche:'NICHE'};
 const attentionOrder=['all','rising','established','emerging','niche'];
 const signalLabel=key=>key==='unknown'?(I()?.lang==='ru'?'Без оценки':'Unassessed'):T('labels')[Object.keys(slabel).indexOf(key)]||slabel[key];
-const sbars={established:72,rising:90,emerging:42,niche:23}; // editorial ordering, not quantitative hype
+const signalOrder = {rising: 4, established: 3, emerging: 2, niche: 1};
 const categoryColors={local:'#ecece3',serving:'#a5bec2',moe:'#e55b4d',npu:'#d7bd87',compiler:'#adb2bd',kernel:'#c9beb9',kv:'#acc7aa',edge:'#c4c4bd',multimodal:'#cdb7b8'};
 const layerLabels=['Hardware primitives','Kernels','Compilers','Runtimes','Serving','Products'];
 const depLabels=['EDGE / DEVICE','DESKTOP','WORKSTATION','SERVER','CLUSTER'];
@@ -210,7 +210,7 @@ function setupDirectoryOptions(){const old=dFamily;const select=$('#directory-fa
  $('#directory-sort').innerHTML=opts.map(([v,k])=>'<option value="'+v+'">'+esc(T(k))+'</option>').join('');$('#directory-sort').value=dSort;$('#directory-search').placeholder=T('search');}
 function renderDirectory(){let all=PROJECTS.filter(p=>{if(!AtlasFacets.matches(p))return false;if(dFamily!=='all'&&p.category!==dFamily)return false;if(dAttention!=='all'&&p.signal!==dAttention)return false;const stars=getSig(p)?.stars;if(dStarTier==='missing'&&stars!=null)return false;if(dStarTier!=='all'&&dStarTier!=='missing'){if(stars==null)return false;if(dStarTier==='100000'&&stars<100000)return false;if(dStarTier==='10000'&&(stars<10000||stars>=100000))return false;if(dStarTier==='1000'&&(stars<1000||stars>=10000))return false;if(dStarTier==='0'&&stars>=1000)return false;}return !dSearch||[p.name,p.description,description(p),...p.tags,...p.platforms].join(' ').toLowerCase().includes(dSearch)});
  const stable=(a,b)=>a.name.localeCompare(b.name);
- const sorted=(a,b)=>{if(dSort==='layer')return b.layer-a.layer||stable(a,b);if(dSort==='signal')return sbars[b.signal]-sbars[a.signal]||stable(a,b);if(dSort==='family')return category(a).localeCompare(category(b))||stable(a,b);
+ const sorted=(a,b)=>{if(dSort==='layer')return b.layer-a.layer||stable(a,b);if(dSort==='signal')return (signalOrder[b.signal] ?? 0) - (signalOrder[a.signal] ?? 0)||stable(a,b);if(dSort==='family')return category(a).localeCompare(category(b))||stable(a,b);
  if(['stars','stars-asc','velocity'].includes(dSort)){
   const va=(getSig(a)||{})[dSort==='velocity'?'stars30':'stars'];const vb=(getSig(b)||{})[dSort==='velocity'?'stars30':'stars'];
   if(va==null)return vb==null?stable(a,b):1;if(vb==null)return -1;
