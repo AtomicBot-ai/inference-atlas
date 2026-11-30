@@ -150,6 +150,8 @@ select[size="1"]:not([multiple]) {
 }
 .project-dossier p { font-size: 14px; line-height: 1.85; color: var(--muted); max-width: 70ch; }
 .project-dossier .eyebrow { color: var(--red-bright); font-size: 10px; }
+.project-source a { color: var(--ink); text-underline-offset: .2em; overflow-wrap: anywhere; }
+.project-source a + a { margin-inline-start: .7em; white-space: nowrap; }
 .project-dossier .project-dossier-intro { color: var(--ink); font-size: clamp(15px, 2vw, 19px); }
 .project-dossier-platforms { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .project-dossier-platforms li { border: 1px solid var(--line2); padding: 4px 8px; color: var(--muted); font-size: 10px; }
