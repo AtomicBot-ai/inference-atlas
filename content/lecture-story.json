@@ -1,0 +1,170 @@
+{
+  "latency": {
+    "en": [
+      "Anna submits a long prompt. Before she sees the first token, the request must reach the server, be admitted by its scheduler, process the uncached prompt, sample a token and deliver it. The entire client-side delay is time to first token (TTFT). Boris already has an answer streaming; his problem is the gap between consecutive tokens, or inter-token latency (ITL).",
+      "A server can generate more tokens per second in aggregate by batching several requests, even if each user waits longer between steps. For example, four streams at 20 tokens/s produce 80 tokens/s in total; that does not make any single stream an 80-token/s stream. These are illustrative numbers, not a benchmark.",
+      "The purpose of an inference engine is to organize work and memory around these constraints. A local single-user runtime and a concurrent serving engine are solving different latency and capacity problems."
+    ],
+    "ru": [
+      "Анна отправила длинный промпт. Прежде чем она увидит первый токен, запрос должен попасть на сервер, пройти планировщик, обработать незакэшированный вход, выбрать токен и доставить его клиенту. Всё это время называется TTFT — time to first token. Борис уже читает ответ, но замечает паузы между словами: здесь важен интервал между соседними токенами, ITL.",
+      "Сервер может увеличить суммарное число токенов в секунду, объединяя запросы, даже если отдельный пользователь ждёт дольше. Например, четыре потока по 20 токенов/с дают 80 токенов/с суммарно, но ни один пользователь не получает 80 токенов/с. Это условные числа, а не бенчмарк.",
+      "Задача inference engine — организовать вычисления и память с учётом этих ограничений. Локальный движок для одного пользователя и сервер с конкурирующими запросами решают разные задачи задержки и ёмкости."
+    ]
+  },
+  "lifecycle": {
+    "en": [
+      "The tokenizer converts text into integer token IDs. The engine retrieves embeddings, evaluates the model layers and obtains logits: scores over the vocabulary. The sampler selects an output token using the configured policy, and the engine decodes the resulting IDs into text for the client.",
+      "The first forward computation over a causal transformer prompt is prefill. It also constructs the keys and values needed for subsequent attention. The logits at the last prompt position allow the first output token to be sampled. On the following forward pass this sampled token becomes an input; the process repeats until a stopping condition.",
+      "A runtime loads weights, selects kernels, allocates state and coordinates the execution. A scheduler may combine work from independent requests. None of that inherently changes the model's mathematical definition."
+    ],
+    "ru": [
+      "Токенизатор преобразует текст в целочисленные идентификаторы токенов. Движок получает embeddings, исполняет слои модели и вычисляет логиты — оценки для элементов словаря. Сэмплер выбирает выходной токен согласно заданной политике, а движок преобразует идентификаторы обратно в текст.",
+      "Первый проход по промпту в causal transformer — prefill. Он также создаёт ключи и значения, необходимые для последующих операций attention. Логиты последней позиции промпта позволяют выбрать первый выходной токен. На следующем проходе этот токен становится входом; цикл повторяется до условия остановки.",
+      "Runtime загружает веса, выбирает kernels, выделяет память для состояния и координирует исполнение. Планировщик может объединять работу независимых запросов. Само по себе это не меняет математическое определение модели."
+    ]
+  },
+  "prefill": {
+    "en": [
+      "During prefill all prompt tokens are known. Within a transformer layer, operations on many prompt positions can be grouped, while causal attention prevents a position from attending to future positions. Layers still execute in dependency order. A long prompt therefore supplies large matrix operations that can make good use of parallel hardware.",
+      "During ordinary autoregressive decoding, the next input is not known until the previous output is sampled. A single sequence supplies little new work per step while model weights and attention state must be read again. It often becomes memory-bandwidth limited. Batching, context length, sparsity, precision and hardware all affect the actual bottleneck.",
+      "FlashAttention addresses attention memory traffic by tiling computation and retaining normalization statistics on chip instead of writing the whole score matrix to device memory. It does not remove quadratic arithmetic for full attention, and it is not a request scheduler."
+    ],
+    "ru": [
+      "Во время prefill все токены промпта уже известны. Внутри слоя трансформера операции над множеством позиций можно объединять, а причинная маска запрещает позиции обращаться к будущим. Слои по-прежнему исполняются в порядке зависимостей. Поэтому длинный промпт даёт крупные матричные операции, хорошо использующие параллельное железо.",
+      "При обычном авторегрессионном decode следующий вход неизвестен, пока не выбран предыдущий выход. Один запрос даёт мало новой работы за шаг, при этом приходится вновь читать веса и состояние attention. Часто ограничением становится пропускная способность памяти. Batching, длина контекста, разреженность, точность и железо меняют реальное узкое место.",
+      "FlashAttention сокращает трафик attention: вычисляет его блоками, удерживая статистики нормализации на кристалле вместо записи всей матрицы оценок в память устройства. Он не устраняет квадратичную арифметику полного attention и не является планировщиком запросов."
+    ]
+  },
+  "kv-size": {
+    "en": [
+      "Attention projects hidden states into queries, keys and values. A new query needs keys and values from earlier positions. Recomputing all past projections every step is unnecessary; a runtime saves them for future tokens. For a conventional decoder with uniform attention layers and full-history storage, the cache grows with context length and the number of active sequences.",
+      "Bytes per token = 2 × layers × KV heads × head size × bytes per element. Take 32 layers, 8 KV heads, head size 128 and two-byte elements: 131,072 bytes per token, exactly 1 GiB for 8,192 positions in one sequence before overhead. Grouped-query attention shares KV heads among query heads, so the KV head count is the relevant one.",
+      "Paging changes reservation overhead; quantizing KV changes bytes per element; prefix caching avoids recomputing matching state. These are distinct optimizations. Sliding-window attention, recurrent state and other architectures require a different sizing formula."
+    ],
+    "ru": [
+      "Attention проецирует скрытые состояния в queries, keys и values. Новому query нужны ключи и значения предыдущих позиций. Пересчитывать все прошлые проекции на каждом шаге не нужно — движок сохраняет их. Для обычного decoder с одинаковыми attention-слоями и хранением полной истории объём растёт с длиной контекста и числом активных запросов.",
+      "Байт на токен = 2 × слои × головы KV × размер головы × байт на элемент. Возьмём 32 слоя, 8 голов KV, размер головы 128 и два байта на элемент: 131 072 байта на токен, ровно 1 ГиБ на 8192 позиции одного запроса без накладных расходов. В GQA несколько голов query используют одну голову KV, поэтому считаем именно KV-головы.",
+      "Paging меняет накладные расходы резервирования; квантование KV — байты на элемент; prefix caching избавляет от повторного вычисления совпадающего состояния. Это разные оптимизации. Для sliding window, рекуррентного состояния и других архитектур формула будет другой."
+    ]
+  },
+  "memory": {
+    "en": [
+      "A model file that fits on disk says little about its peak memory footprint. Even if weights fit in GPU memory, a growing KV cache and working buffers can exceed the remaining capacity. Prefill may need different workspace from decode. The allocation policy therefore matters as much as the checkpoint size.",
+      "A discrete GPU usually has its own memory pool, and transfers from system RAM cost bandwidth and latency. Apple Silicon exposes shared physical memory to CPU and GPU; some explicit copies become unnecessary, but capacity and bandwidth remain finite. An SSD may extend capacity for cold data at much higher access latency.",
+      "Strata illustrates placement of expert weights across memory tiers. oMLX illustrates another use of storage: persisting reusable prompt state. The first is about delivering weights for computation, the second about avoiding repeated prefill. Do not treat them as one mechanism."
+    ],
+    "ru": [
+      "Размер файла модели на диске мало говорит о пиковом расходе памяти. Даже если веса помещаются в GPU, растущий KV-кэш и рабочие буферы могут превысить оставшийся объём. Prefill и decode могут требовать разных временных буферов. Поэтому политика размещения не менее важна, чем размер чекпойнта.",
+      "У дискретного GPU обычно собственный пул памяти, а передача из RAM стоит пропускной способности и времени. Apple Silicon предоставляет CPU и GPU общую физическую память: некоторые явные копирования становятся ненужными, но ёмкость и пропускная способность остаются конечными. SSD может расширить ёмкость для холодных данных ценой гораздо большей задержки доступа.",
+      "Strata иллюстрирует размещение весов экспертов на разных уровнях памяти. oMLX — другое применение накопителя: сохранение повторно используемого состояния промпта. Первое доставляет веса для вычисления, второе экономит повторный prefill. Это разные механизмы."
+    ]
+  },
+  "pages": {
+    "en": [
+      "Imagine three requests with current lengths five, three and six. If a toy contiguous allocator reserves eight positions for each, 14 positions contain actual KV while 24 are reserved. The unused capacity belongs to individual allocations and is unavailable for another request in this simplified scheme.",
+      "With four positions per page the requests need two, one and two pages: 20 reserved positions. A block table maps the logical sequence of token blocks to physical allocations. A compatible attention kernel follows that mapping. Some unused positions remain at the end of partial pages, but free pages can serve other requests.",
+      "Paging does not reduce bytes per KV element. A separate prefix reuse policy may allow matching blocks to be shared. vLLM documents paged allocation; SGLang organizes reusable prefixes in a radix tree. The implementations should be studied separately."
+    ],
+    "ru": [
+      "Представим три запроса текущей длины пять, три и шесть. Если упрощённый непрерывный аллокатор резервирует по восемь позиций на каждый, фактическое состояние занимает 14 позиций из 24 зарезервированных. Неиспользованная ёмкость принадлежит отдельным выделениям и в этой упрощённой схеме недоступна другому запросу.",
+      "При четырёх позициях на страницу запросам нужны две, одна и две страницы: 20 зарезервированных позиций. Таблица блоков сопоставляет логические блоки токенов физическим выделениям. Совместимый attention kernel следует этому отображению. В неполных страницах остаётся свободное место, но свободные страницы можно выделять другим запросам.",
+      "Paging не уменьшает число байт на элемент KV. Отдельная политика prefix reuse может позволить разделять совпадающие блоки. vLLM описывает страничное выделение, а SGLang организует переиспользуемые префиксы в radix tree. Реализации нужно изучать отдельно."
+    ]
+  },
+  "batch": {
+    "en": [
+      "In a fixed batch, a slot occupied by a finished sequence can remain idle until the entire batch finishes. Continuous batching allows new requests to enter as others retire. This lets a server use accelerator resources more efficiently when requests arrive at different times and have different lengths.",
+      "A long prefill may still monopolize a scheduling iteration. Chunked prefill breaks it into pieces so decode can run between them. The documented vLLM V1 policy prioritizes pending decode tokens, using the remaining token budget for prefill. With a toy ten-token budget and two active decode tokens, at most eight prompt positions fit.",
+      "This can improve the responsiveness of existing streams while making a new prompt wait longer for its first token. A larger batch also consumes more KV memory. Compare TTFT, ITL and total throughput under the same arrival pattern."
+    ],
+    "ru": [
+      "В фиксированном batch место завершившегося запроса может простаивать до окончания всего batch. Continuous batching позволяет новым запросам входить, пока другие завершаются. Сервер эффективнее использует ускоритель, когда запросы приходят в разное время и имеют разную длину.",
+      "Длинный prefill всё ещё может занять весь шаг планирования. Chunked prefill делит его на части, между которыми можно выполнять decode. В описанной политике vLLM V1 сначала планируются ожидающие токены decode, а остаток бюджета идёт на prefill. При условном бюджете десять и двух активных decode-токенах остаётся до восьми позиций промпта.",
+      "Это может улучшить отзывчивость существующих потоков, но увеличить ожидание первого токена нового запроса. Более крупный batch также требует больше KV-памяти. Сравнивайте TTFT, ITL и суммарный throughput при одинаковом потоке запросов."
+    ]
+  },
+  "kernels": {
+    "en": [
+      "Suppose a matrix is stored in INT4. If the runtime expands the entire matrix into FP16 device memory before each multiplication, extra reads, writes and kernel launches can erase much of the benefit. The numerical format and kernel must be designed together, including the packing, scales, instruction set and matrix shape.",
+      "A fused dequantization path loads packed weights and reconstructs just the values needed for the current matrix tile inside the operation, without materializing a full intermediate matrix. Marlin is an example of a kernel built around a specific packing and execution strategy.",
+      "Fusion more generally tries to avoid materializing intermediates or repeatedly launching small operations. It can increase register pressure or restrict supported shapes. Profile memory traffic, launches and utilization separately before attributing an observed speedup to a quantization format."
+    ],
+    "ru": [
+      "Допустим, матрица хранится в INT4. Если движок перед каждым умножением разворачивает её целиком в FP16 в памяти устройства, дополнительные чтения, записи и запуски kernels могут уничтожить значительную часть выигрыша. Числовой формат и ядро нужно проектировать совместно: упаковка, масштабы, набор инструкций и форма матрицы.",
+      "При fused dequantization ядро загружает упакованные веса и восстанавливает только значения текущего блока матрицы внутри самой операции, не материализуя всю промежуточную матрицу. Marlin — пример kernel, построенного вокруг определённой упаковки и стратегии исполнения.",
+      "Fusion в более общем смысле старается избегать материализации промежуточных результатов и повторных запусков мелких операций. Он может увеличить давление на регистры или сузить поддерживаемые формы. Прежде чем приписывать ускорение формату квантования, отдельно измерьте трафик памяти, запуски и загрузку вычислительных блоков."
+    ]
+  },
+  "experts": {
+    "en": [
+      "A mixture-of-experts layer contains several expert networks. A router chooses a subset for a given token. The full checkpoint can be much larger than the weights activated by one token. An engine can exploit this by retaining a working set of experts in fast memory rather than loading every expert into VRAM.",
+      "If the selected expert is resident, execution proceeds. A miss may require fetching weights from RAM or SSD, or executing on a different device when the engine supports that path. Prefetch tries to overlap future reads with current computation; caching chooses which weights stay close to the GPU.",
+      "Strata and InferSSD illustrate on-demand expert delivery. KTransformers explores CPU expert computation. Bevy advances ready concurrent requests to expose actual future expert routes. These approaches target different costs. Compare cold reads, hit rate and decode latency under the same model and routing policy; changing selected experts can also change model quality."
+    ],
+    "ru": [
+      "Слой mixture-of-experts содержит несколько сетей-экспертов. Router выбирает подмножество для конкретного токена. Полный чекпойнт может быть намного больше весов, активируемых одним токеном. Движок использует это, удерживая в быстрой памяти рабочий набор экспертов вместо загрузки всех в VRAM.",
+      "Если выбранный эксперт резидентен, вычисление продолжается. При промахе приходится загружать веса из RAM или SSD либо исполнять их на другом устройстве, если движок поддерживает такой путь. Prefetch старается перекрывать будущие чтения текущими вычислениями; кэширование выбирает веса, которые остаются рядом с GPU.",
+      "Strata и InferSSD иллюстрируют доставку экспертов по требованию. KTransformers использует вычисления экспертов на CPU. Bevy продвигает готовые параллельные запросы, чтобы заранее раскрыть реальные будущие маршруты. Эти подходы воздействуют на разные затраты. Сравнивайте холодные чтения, попадания и decode при одинаковой модели и политике routing; изменение выбора экспертов может менять качество модели."
+    ]
+  },
+  "speculation": {
+    "en": [
+      "Ordinary autoregressive decoding runs the target for each successive token. Speculative decoding aims to amortize a target pass across several output positions. A proposer produces a candidate continuation; the target evaluates those positions together. In greedy decoding the verifier accepts the matching prefix and emits the target choice at the first mismatch.",
+      "For instance, a draft predicts A B C. The target agrees on A B and chooses D next. A and B survive, C is rejected and D is emitted. Correct stochastic speculative sampling uses acceptance and correction probabilities rather than just equality of token IDs.",
+      "The drafter consumes compute and memory. A poor match may slow generation, and a larger verification batch can touch more experts in a MoE model. llama.cpp documents a two-model path; compatible MTP checkpoints provide trained prediction components. Measure accepted tokens per verification and end-to-end speed, not draft speed alone."
+    ],
+    "ru": [
+      "Обычный авторегрессионный decode запускает целевую модель для каждого следующего токена. Speculative decoding старается распределить один проход целевой модели на несколько выходных позиций. Proposer предлагает продолжение, целевая модель вычисляет его позиции совместно. При greedy decode верификатор принимает совпадающий префикс и выдаёт выбор целевой модели в первой несовпавшей позиции.",
+      "Например, черновик предсказывает A B C. Целевая модель совпадает на A B и выбирает D следующим. A и B сохраняются, C отбрасывается, выдаётся D. Корректное стохастическое speculative sampling использует вероятности принятия и коррекции, а не просто равенство идентификаторов.",
+      "Drafter потребляет вычисления и память. Плохое совпадение может замедлить генерацию, а увеличенный batch проверки затронуть больше MoE-экспертов. llama.cpp описывает путь с двумя моделями; совместимые MTP-чекпойнты содержат обученные компоненты предсказания. Измеряйте принятые токены на проверку и итоговую скорость, а не только скорость черновика."
+    ]
+  },
+  "hardware": {
+    "en": [
+      "Tensor parallelism splits work within a layer and communicates partial results. Pipeline placement assigns consecutive groups of layers to different devices. Expert parallelism places MoE experts on different workers and dispatches tokens to them, then combines their outputs.",
+      "Prefill/decode disaggregation instead puts different phases of a request on separate worker pools. The KV state must be transferred between the pools. This allows different provisioning for prompt processing and generation, but introduces communication on the request path.",
+      "More devices do not guarantee linear scaling. Interconnect bandwidth, synchronization latency and load balance matter, especially in decode. exo illustrates device cooperation; DeepEP targets expert communication; Mooncake documents state transfer. They operate at different boundaries."
+    ],
+    "ru": [
+      "Tensor parallelism делит работу внутри слоя и передаёт частичные результаты. Pipeline placement назначает последовательные группы слоёв разным устройствам. Expert parallelism распределяет MoE-экспертов по воркерам, отправляет им токены и объединяет результаты.",
+      "Prefill/decode disaggregation, напротив, разводит разные фазы запроса по пулам воркеров. Между пулами приходится передавать KV-состояние. Это позволяет отдельно подбирать ресурсы для обработки промпта и генерации, но добавляет обмен на пути запроса.",
+      "Больше устройств не гарантируют линейное ускорение. Пропускная способность сети, задержка синхронизации и баланс нагрузки особенно важны в decode. exo иллюстрирует кооперацию устройств, DeepEP оптимизирует коммуникации экспертов, Mooncake описывает перенос состояния. Они работают на разных границах."
+    ]
+  },
+  "architectures": {
+    "en": [
+      "A desktop runtime wants broad model support, low setup cost and effective use of local hardware. A serving system wants predictable latency under concurrent requests and high aggregate throughput. An out-of-core MoE runtime aims to run checkpoints that exceed available fast memory.",
+      "llama.cpp, vLLM and Strata emphasize different parts of this problem space. MLX is an array framework, MLX-LM provides model operations, and oMLX adds serving policies. FlashAttention is an algorithm and kernel family used inside engines, not an equivalent standalone server.",
+      "The engine-family graph distinguishes code origin from similar techniques. Basalt's relationship to Strata is not the same kind of relation as Bevy's relevance to expert offloading. A borrowed kernel is not an entire fork. These distinctions help decide what can actually be reused."
+    ],
+    "ru": [
+      "Настольному runtime нужны широкая поддержка моделей, простой запуск и эффективное использование локального железа. Serving-системе нужны предсказуемые задержки при конкурентных запросах и высокая суммарная производительность. Out-of-core MoE runtime стремится исполнять чекпойнты, превышающие ёмкость быстрой памяти.",
+      "llama.cpp, vLLM и Strata акцентируют разные части этого пространства задач. MLX — фреймворк работы с массивами, MLX-LM добавляет операции модели, oMLX — serving-политики. FlashAttention — алгоритм и семейство kernels внутри движков, а не эквивалентный самостоятельный сервер.",
+      "Граф родства отличает происхождение кода от технологического сходства. Связь Basalt со Strata — не то же самое, что применимость Bevy к expert offloading. Заимствованное ядро — не целый форк. Эти различия помогают понять, что действительно можно перенести."
+    ]
+  },
+  "experiment": {
+    "en": [
+      "Suppose a repeated warm prompt produces its first token much faster than a unique prompt of the same length. Prefix reuse is a plausible explanation, but model residency, OS caching and scheduler state may also affect the result. A benchmark must separate them.",
+      "Fix the model, quantization, runtime version, hardware, context length, concurrency and sampling policy. Compare matching and nonmatching prefixes under a known cache state. Then separately vary concurrency and record TTFT, ITL and aggregate throughput over repeated trials.",
+      "Report the expected mechanism, observed change and conditions where the gain disappears. This is the difference between investigating an engineering decision and collecting disconnected performance numbers."
+    ],
+    "ru": [
+      "Допустим, повторный тёплый промпт выдаёт первый токен намного быстрее уникального промпта той же длины. Prefix reuse — правдоподобное объяснение, но резидентность модели, системный кэш и состояние планировщика тоже влияют. Бенчмарк должен их разделить.",
+      "Зафиксируйте модель, квантование, версию runtime, железо, длину контекста, конкурентность и политику сэмплирования. Сравните совпадающие и несовпадающие префиксы при известном состоянии кэша. Затем отдельно меняйте конкурентность и записывайте TTFT, ITL и суммарный throughput на повторных прогонах.",
+      "Укажите ожидаемый механизм, наблюдаемое изменение и условия, при которых выигрыш исчезает. Это отличие исследования инженерного решения от сбора несвязанных цифр производительности."
+    ]
+  },
+  "questions": {
+    "en": [
+      "If a model does not fit, investigate weight placement, quantization and state capacity. If repeated agent prompts have high TTFT, inspect prefix caching and model residency. If a server has high throughput but poor responsiveness, investigate scheduling, batching and prefill interference.",
+      "For each scenario choose two plausible solutions and identify their costs. Expert offload can increase capacity but introduce I/O. Quantization can reduce bytes but requires compatible kernels and quality checks. Batching can increase total throughput while increasing latency for an individual stream.",
+      "Use the project dossiers to examine actual implementations and the family graph to follow code relationships. Then form a controlled experiment. Absence of a documented link is not proof of missing support."
+    ],
+    "ru": [
+      "Если модель не помещается, изучайте размещение весов, квантование и ёмкость состояния. Если повторные агентные промпты имеют большой TTFT — prefix caching и резидентность модели. Если сервер выдаёт высокий throughput, но плохо реагирует на запросы — планирование, batching и конкуренцию с prefill.",
+      "Для каждого сценария выберите два подхода и определите их цену. Expert offload повышает ёмкость, но добавляет I/O. Квантование сокращает байты, но требует совместимых kernels и проверки качества. Batching увеличивает суммарную пропускную способность, но может увеличить задержку отдельного потока.",
+      "Используйте досье, чтобы изучать реальные реализации, и граф родства — чтобы прослеживать происхождение кода. Затем формулируйте контролируемый эксперимент. Отсутствие документированной связи не доказывает отсутствие поддержки."
+    ]
+  }
+}

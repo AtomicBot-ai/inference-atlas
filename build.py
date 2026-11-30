@@ -9,6 +9,12 @@ import re
 import shutil
 from string import Template
 from urllib.parse import quote, urlsplit
+from comparison import comparison_data
+from architecture import diagram_html, validate_architecture
+from evolution import evolution_records
+from graph import derive_graph
+from lecture import validate_lecture, validate_demos
+from learning import decision_anchors, resolve_evidence, validate_learning, project_learning_links
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "dist"
@@ -27,6 +33,20 @@ def build(standalone=False, report_base_url=None):
     timeline = read_json("timeline.json")
     glossary = read_json("glossary.json")
     dossiers = read_json("dossiers.json")
+    learning = read_json("learning.json")
+    lecture = read_json("lecture.json")
+    demos = read_json("demos.json")
+    validate_demos(demos, lecture, learning, catalog)
+    validate_lecture(lecture, learning, catalog)
+    validate_learning(learning, catalog, dossiers)
+
+    for mechanism in learning["mechanisms"]:
+        for edge in mechanism["implementations"]:
+            decision = resolve_evidence(edge, dossiers[edge["project_id"]])
+            edge["decision_title"] = decision["title"]
+            if "scope" in decision:
+                edge.setdefault("scope", decision["scope"])
+            edge.setdefault("locator", f'projects/{edge["project_id"]}.html#{decision_anchors(decision)[0]}')
 
     date.fromisoformat(catalog["snapshot"])
     date.fromisoformat(signals["as_of"])
@@ -62,25 +82,47 @@ def build(standalone=False, report_base_url=None):
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
     shutil.copytree(ROOT / "web", OUTPUT)
+    (OUTPUT / "history.html").unlink(missing_ok=True)
     if not report_base_url:
         shutil.copytree(ROOT / "research", OUTPUT / "research")
-    build_dossiers(catalog, dossiers)
+    architecture = read_json("architecture.json")
+    validate_architecture(architecture, dossiers)
+    build_dossiers(catalog, dossiers, learning, architecture)
     (OUTPUT / "data.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     shutil.copyfile(CONTENT / "signals.json", OUTPUT / "signals.json")
+    evolution = evolution_records(read_json("evolution.json"), timeline, learning, dossiers)
+    (OUTPUT / "evolution-data.js").write_text("window.ATLAS_EVOLUTION = " + json.dumps(evolution) + ";\n", encoding="utf-8")
+    comparison = comparison_data(read_json("comparison.json"), learning, dossiers, architecture)
+    (OUTPUT / "comparison-data.js").write_text("window.ATLAS_COMPARISON = " + json.dumps(comparison) + ";\n", encoding="utf-8")
+    graph = derive_graph(catalog, learning)
+    (OUTPUT / "graph-data.js").write_text("window.ATLAS_GRAPH = " + json.dumps(graph) + ";\n", encoding="utf-8")
+    (OUTPUT / "graph.json").write_text(json.dumps(graph, ensure_ascii=False), encoding="utf-8")
+    relationships = read_json("relationships.json")
+    from relationships import validate_relationships
+    validate_relationships(relationships, catalog)
+    (OUTPUT / "relationships-data.js").write_text(
+        "window.ATLAS_RELATIONSHIPS = " + json.dumps(relationships) + ";\n", encoding="utf-8")
+    lecture_story = read_json("lecture-story.json")
+    from site_navigation import validate_story, apply_site_navigation
+    validate_story(lecture_story, lecture)
     values = {
+        "ATLAS_LECTURE_STORY": lecture_story,
         "ATLAS_DATA": catalog,
         "ATLAS_SIGNALS": signals,
+        "ATLAS_LEARNING": learning,
+        "ATLAS_LECTURE": lecture,
+        "ATLAS_DEMOS": demos,
         "ATLAS_EDITORIAL": {"findings": findings, "timeline": timeline, "glossary": glossary},
     }
     script = "\n".join(f"window.{name} = {json.dumps(value)};" for name, value in values.items())
     (OUTPUT / "content.js").write_text(script + "\n", encoding="utf-8")
+    apply_site_navigation(OUTPUT)
     if standalone:
-        build_standalone("index.html", "inference-atlas.html", "history.html", "inference-history.html")
-        build_standalone("history.html", "inference-history.html", "index.html", "inference-atlas.html")
+        build_standalone("index.html", "inference-atlas.html")
     print(f"Built Inference Atlas at {OUTPUT}")
 
 
-def build_dossiers(catalog, dossiers):
+def build_dossiers(catalog, dossiers, learning, architecture):
     template = Template((ROOT / "templates/project.html").read_text(encoding="utf-8"))
     directory = OUTPUT / "projects"
     directory.mkdir()
@@ -96,11 +138,17 @@ def build_dossiers(catalog, dossiers):
             raise ValueError(f"Incomplete dossier: {project_id}")
 
         decisions = []
+        anchors = set()
         for decision in dossier["decisions"]:
             title, body = (escape(decision[field].strip()) for field in ("title", "body"))
             if not title or not body:
                 raise ValueError(f"Incomplete engineering decision: {project_id}")
-            decisions.append(f'<div class="project-decision"><h3>{title}</h3><p>{body}</p></div>')
+            anchor, legacy = decision_anchors(decision)
+            alias = f'<span id="{legacy}"></span>' if legacy != anchor else ""
+            if anchor in anchors:
+                raise ValueError(f"Duplicate decision anchor in {project_id}: {anchor}")
+            anchors.add(anchor)
+            decisions.append(f'{alias}<div class="project-decision" id="{anchor}"><h3>{title}</h3><p>{body}</p></div>')
 
         links = []
         for label, url in dossier["sources"]:
@@ -110,21 +158,25 @@ def build_dossiers(catalog, dossiers):
             links.append(f'<li><a href="{escape(url)}" rel="noreferrer">{escape(label)} ↗</a></li>')
 
         values.update(
+            project_id=project_id,
+            diagram=diagram_html(architecture.get(project_id), project['category']),
             name=escape(project["name"]),
             category=escape(catalog["categories"][project["category"]]["subtitle"]),
             platforms="".join(f"<li>{escape(platform)}</li>" for platform in project["platforms"]),
             sources="".join(links),
             decisions="".join(decisions),
+            learning_links=project_learning_links(project_id, learning),
         )
         (directory / f"{project_id}.html").write_text(template.substitute(values), encoding="utf-8")
         project["dossier_url"] = f"projects/{project_id}.html"
 
 
-def build_standalone(source_page, output_page, linked_page, linked_output):
+def build_standalone(source_page, output_page):
     page = (OUTPUT / source_page).read_text(encoding="utf-8")
-    page = page.replace(f'href="{linked_page}"', f'href="{linked_output}"')
-    css = (OUTPUT / "styles.css").read_text(encoding="utf-8")
-    page = page.replace('<link rel="stylesheet" href="styles.css">', f"<style>\n{css}\n</style>")
+    def inline_style(match):
+        css = (OUTPUT / match[1]).read_text(encoding="utf-8")
+        return f"<style>\n{css}\n</style>"
+    page = re.sub(r'<link rel="stylesheet" href="([^"]+\.css)">', inline_style, page)
     scripts = []
 
     def inline_script(match):
@@ -140,7 +192,7 @@ def build_standalone(source_page, output_page, linked_page, linked_output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--standalone", action="store_true", help="also create two self-contained HTML pages")
+    parser.add_argument("--standalone", action="store_true", help="also create the standalone atlas HTML")
     parser.add_argument("--report-base-url", help="link to reports at this URL instead of copying them")
     args = parser.parse_args()
     build(args.standalone, args.report_base_url)

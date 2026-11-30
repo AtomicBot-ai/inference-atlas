@@ -9,32 +9,39 @@
 <link rel="stylesheet" href="../styles.css">
 <script src="../i18n.js" defer></script>
 <script src="../content.js" defer></script>
+<link rel="stylesheet" href="../guide.css"><script src="../guide.js" defer></script><script src="../dossier.js" defer></script>
 <script src="../insights.js" defer></script>
+<link rel="stylesheet" href="../dossier-relations.css"><script src="../relationships-data.js" defer></script><script src="../dossier-relations.js" defer></script><script src="../project-switcher.js" defer></script>
 </head>
 <body>
 <header class="bar">
   <div class="brand-group"><span class="led"></span><a class="brand" href="../index.html">INFERENCE<span class="red">/</span>ATLAS</a></div>
-  <nav class="bar-nav" aria-label="Site navigation"><a href="../index.html#directory" data-i18n="backToAtlas">← Back to Atlas</a></nav>
+  <nav class="bar-nav" aria-label="Site navigation"><a href="../index.html#directory" data-i18n="backToAtlas">← Back to Atlas</a><a href="../learn.html">LEARN</a><a href="../graph.html#project-$project_id"><span data-en="Graph" data-ru="Граф">Graph</span></a><a href="../compare.html#projects=$project_id" data-en="Compare" data-ru="Сравнить">Compare</a><a href="../evolution.html" data-en="Evolution" data-ru="Эволюция">Evolution</a><a href="../history.html" data-en="History" data-ru="История">History</a></nav><div class="bar-right"><select id="language-select" aria-label="Language / Язык"><option>en</option><option>ru</option><option>fr</option><option>es</option><option>de</option></select></div>
 </header>
-<main class="shell project-dossier" id="project-dossier" lang="en">
+<main class="shell project-dossier" id="project-dossier" data-project="$project_id" lang="en">
   <article>
+    <section id="project-switcher" class="project-switcher" aria-label="Browse other projects"></section>
     <header class="project-dossier-head">
-      <p class="eyebrow">$category</p>
+      <p id="locale-note" hidden>Showing English for this locale.</p><p data-en="Dossier and source labels in English" data-ru="Текст досье и названия источников на английском">Dossier and source labels in English</p><p class="eyebrow">$category</p>
       <h1>$name</h1>
       <p class="project-dossier-intro">$summary</p>
       <ul class="project-dossier-platforms" aria-label="Platforms">$platforms</ul>
     </header>
+    <section id="dossier-relations" aria-label="Project ecosystem"></section>
+    $diagram
     <section class="project-dossier-feature" aria-labelledby="design">
-      <h2 id="design">Engineering decisions</h2>
+      <h2 id="design" data-en="Engineering decisions" data-ru="Инженерные решения">Engineering decisions</h2>
       $decisions
     </section>
+    <section class="project-dossier-feature" id="engineering-profile"></section>
+    <noscript>$learning_links</noscript>
     <div class="project-dossier-details">
       <section aria-labelledby="fit">
-        <h2 id="fit">Where it fits</h2>
+        <h2 id="fit" data-en="Where it fits" data-ru="Условия применения">Where it fits</h2>
         <p>$fit</p>
       </section>
       <section aria-labelledby="sources">
-        <h2 id="sources">Primary sources</h2>
+        <h2 id="sources" data-en="Primary sources" data-ru="Первоисточники">Primary sources</h2>
         <ul class="project-dossier-sources">$sources</ul>
       </section>
     </div>

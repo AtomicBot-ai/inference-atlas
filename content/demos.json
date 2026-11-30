@@ -1,0 +1,505 @@
+[
+  {
+    "id": "lifecycle",
+    "title": {
+      "en": "Request lifecycle",
+      "ru": "Жизненный цикл запроса"
+    },
+    "mechanisms": [
+      "continuous-batching"
+    ],
+    "projects": [
+      "vllm"
+    ],
+    "limit": {
+      "en": "Queue → tokenize → prefill → first token → decode → stop",
+      "ru": "Очередь → токенизация → prefill → первый токен → decode → остановка"
+    },
+    "steps": [
+      {
+        "visual": {
+          "en": "Queued",
+          "ru": "В очереди"
+        },
+        "caption": {
+          "en": "Client TTFT starts at submission. Admission can wait.",
+          "ru": "Клиентский TTFT начинается при отправке. Допуск может занять время."
+        }
+      },
+      {
+        "visual": {
+          "en": "Token IDs",
+          "ru": "Индексы токенов"
+        },
+        "caption": {
+          "en": "Tokenization yields the prompt positions.",
+          "ru": "Токенизация даёт позиции промпта."
+        }
+      },
+      {
+        "visual": {
+          "en": "Prefill logits",
+          "ru": "Логиты prefill"
+        },
+        "caption": {
+          "en": "The last prompt position supplies the first-token logits.",
+          "ru": "Последняя позиция промпта даёт логиты первого токена."
+        }
+      },
+      {
+        "visual": {
+          "en": "Token A",
+          "ru": "Токен A"
+        },
+        "caption": {
+          "en": "Sample and deliver A. Client TTFT ends on arrival.",
+          "ru": "Выбираем и доставляем A. При его получении заканчивается клиентский TTFT."
+        }
+      },
+      {
+        "visual": {
+          "en": "Token B",
+          "ru": "Токен B"
+        },
+        "caption": {
+          "en": "Feed A back. The gap from receiving A to B is an ITL sample.",
+          "ru": "Подаём A на вход. Интервал получения A и B — одно наблюдение ITL."
+        }
+      },
+      {
+        "visual": {
+          "en": "Stop",
+          "ru": "Остановка"
+        },
+        "caption": {
+          "en": "A stop condition retires the request. Throughput counts delivered tokens over time across requests.",
+          "ru": "Условие остановки завершает запрос. Пропускная способность учитывает выданные токены всех запросов за интервал."
+        }
+      }
+    ]
+  },
+  {
+    "id": "prefill",
+    "title": {
+      "en": "Prefill and decode",
+      "ru": "Prefill и decode"
+    },
+    "mechanisms": [
+      "flash-attention"
+    ],
+    "projects": [
+      "flashattention"
+    ],
+    "limit": {
+      "en": "One layer at a time; batch shape and hardware affect the limiting resource.",
+      "ru": "Один слой за шаг; ограничивающий ресурс зависит от формы батча и устройства."
+    },
+    "steps": [
+      {
+        "visual": {
+          "en": "P₁ P₂ P₃",
+          "ru": "P₁ P₂ P₃"
+        },
+        "caption": {
+          "en": "A layer reads weights and processes prompt positions together under the causal mask.",
+          "ru": "Слой читает веса и обрабатывает позиции промпта вместе с причинной маской."
+        }
+      },
+      {
+        "visual": {
+          "en": "K₁V₁ · K₂V₂ · K₃V₃",
+          "ru": "K₁V₁ · K₂V₂ · K₃V₃"
+        },
+        "caption": {
+          "en": "Store prompt KV. Sample A from the final prompt logits.",
+          "ru": "Сохраняем KV промпта. Из последних логитов выбираем A."
+        }
+      },
+      {
+        "visual": {
+          "en": "A → K₄V₄ → B",
+          "ru": "A → K₄V₄ → B"
+        },
+        "caption": {
+          "en": "Decode reads weights and prior KV, appends A’s state and predicts B.",
+          "ru": "Decode читает веса и прежний KV, добавляет состояние A и предсказывает B."
+        }
+      },
+      {
+        "visual": {
+          "en": "B → K₅V₅ → C",
+          "ru": "B → K₅V₅ → C"
+        },
+        "caption": {
+          "en": "The next output depends on B. Independent sequences may still share a batch.",
+          "ru": "Следующий токен зависит от B. Независимые запросы могут идти в одном батче."
+        }
+      }
+    ]
+  },
+  {
+    "id": "pages",
+    "title": {
+      "en": "Paged KV and prefix reuse",
+      "ru": "Страницы KV и общий префикс"
+    },
+    "mechanisms": [
+      "paged-kv",
+      "prefix-reuse"
+    ],
+    "projects": [
+      "vllm",
+      "sglang"
+    ],
+    "limit": {
+      "en": "Four slots per page. Share only sealed prefix pages; each writer owns its tail.",
+      "ru": "Четыре слота на страницу. Совместно читается только закрытая страница; хвост принадлежит одному запросу."
+    },
+    "steps": [
+      {
+        "visual": {
+          "en": "A: P0",
+          "ru": "A: P0"
+        },
+        "caption": {
+          "en": "Allocate four prompt positions in page P0.",
+          "ru": "Размещаем четыре позиции промпта на странице P0."
+        }
+      },
+      {
+        "visual": {
+          "en": "A: P0 P1",
+          "ru": "A: P0 P1"
+        },
+        "caption": {
+          "en": "A appends E in a private tail page.",
+          "ru": "A добавляет E в собственную страницу хвоста."
+        }
+      },
+      {
+        "visual": {
+          "en": "B: P0 P2",
+          "ru": "B: P0 P2"
+        },
+        "caption": {
+          "en": "B reuses the complete prefix and writes X to its own tail.",
+          "ru": "B читает готовый префикс и пишет X в свой хвост."
+        }
+      },
+      {
+        "visual": {
+          "en": "A ends",
+          "ru": "A завершён"
+        },
+        "caption": {
+          "en": "Release P1. P0 remains referenced by B.",
+          "ru": "Освобождаем P1. На P0 ещё ссылается B."
+        }
+      },
+      {
+        "visual": {
+          "en": "B ends",
+          "ru": "B завершён"
+        },
+        "caption": {
+          "en": "Release the last references. All three pages are free.",
+          "ru": "Снимаем последние ссылки. Все три страницы свободны."
+        }
+      }
+    ]
+  },
+  {
+    "id": "batch",
+    "title": {
+      "en": "Continuous batching",
+      "ru": "Непрерывный батчинг"
+    },
+    "mechanisms": [
+      "continuous-batching",
+      "chunked-prefill"
+    ],
+    "projects": [
+      "vllm"
+    ],
+    "limit": {
+      "en": "Illustrative decode-first policy, ten slots per iteration. Timing depends on the workload.",
+      "ru": "Учебная политика с приоритетом decode и десятью слотами. Время зависит от нагрузки."
+    },
+    "steps": [
+      {
+        "visual": {
+          "en": "A + B + C",
+          "ru": "A + B + C"
+        },
+        "caption": {
+          "en": "Admit A and B in decode; C has a 17-token prompt.",
+          "ru": "В decode активны A и B; у C промпт длиной 17 токенов."
+        }
+      },
+      {
+        "visual": {
+          "en": "A + B / C",
+          "ru": "A + B / C"
+        },
+        "caption": {
+          "en": "Each reader gets a decode slot. Use the remaining slots for C.",
+          "ru": "Каждый читатель получает слот decode. Остаток занимает C."
+        }
+      },
+      {
+        "visual": {
+          "en": "B / C",
+          "ru": "B / C"
+        },
+        "caption": {
+          "en": "A retires. B continues while C completes prefill and emits its first token.",
+          "ru": "A завершён. B продолжает генерацию, C заканчивает prefill и выдаёт первый токен."
+        }
+      },
+      {
+        "visual": {
+          "en": "B + C",
+          "ru": "B + C"
+        },
+        "caption": {
+          "en": "C joins decode. A larger prefill share could reduce C’s TTFT at the cost of longer iterations for readers.",
+          "ru": "C переходит в decode. Большая доля prefill может сократить TTFT для C ценой более долгих итераций читателей."
+        }
+      }
+    ]
+  },
+  {
+    "id": "speculation",
+    "title": {
+      "en": "Greedy draft verification",
+      "ru": "Жадная проверка черновика"
+    },
+    "mechanisms": [
+      "speculative-decoding"
+    ],
+    "projects": [
+      "llama-cpp"
+    ],
+    "limit": {
+      "en": "Greedy example. Distribution-preserving sampling requires a corresponding acceptance rule.",
+      "ru": "Пример жадного выбора. Для сохранения распределения при сэмплировании нужно соответствующее правило принятия."
+    },
+    "steps": [
+      {
+        "visual": {
+          "en": "Draft A B C",
+          "ru": "Черновик A B C"
+        },
+        "caption": {
+          "en": "A cheap draft proposes three tokens.",
+          "ru": "Черновик предлагает три токена."
+        }
+      },
+      {
+        "visual": {
+          "en": "Target A B D",
+          "ru": "Цель A B D"
+        },
+        "caption": {
+          "en": "The target evaluates the proposed positions with their causal prefixes.",
+          "ru": "Целевая модель вычисляет позиции с их причинными префиксами."
+        }
+      },
+      {
+        "visual": {
+          "en": "A B ✓ / C ✕",
+          "ru": "A B ✓ / C ✕"
+        },
+        "caption": {
+          "en": "Accept the common prefix. At the first mismatch discard the remaining draft.",
+          "ru": "Принимаем общий префикс. С первого расхождения отбрасываем остаток черновика."
+        }
+      },
+      {
+        "visual": {
+          "en": "A B D → …",
+          "ru": "A B D → …"
+        },
+        "caption": {
+          "en": "Commit the target correction D. The next iteration starts from ABD.",
+          "ru": "Фиксируем исправление D. Новая итерация начинается с ABD."
+        }
+      }
+    ]
+  },
+  {
+    "id": "experts",
+    "title": {
+      "en": "MoE routing and residency",
+      "ru": "Маршрутизация и размещение MoE"
+    },
+    "mechanisms": [
+      "expert-streaming",
+      "expert-cache"
+    ],
+    "projects": [
+      "strata",
+      "inferssd"
+    ],
+    "limit": {
+      "en": "Exact top-2 exercise with four routed experts and no shared expert. Transfers depend on residency.",
+      "ru": "Точный выбор двух из четырёх экспертов без общего эксперта. Перенос зависит от размещения."
+    },
+    "steps": [
+      {
+        "visual": {
+          "en": "Router",
+          "ru": "Роутер"
+        },
+        "caption": {
+          "en": "Rank the router scores for this token.",
+          "ru": "Упорядочиваем оценки роутера для токена."
+        }
+      },
+      {
+        "visual": {
+          "en": "Top-2",
+          "ru": "Top-2"
+        },
+        "caption": {
+          "en": "Select the two highest-scoring experts.",
+          "ru": "Выбираем двух экспертов с наибольшими оценками."
+        }
+      },
+      {
+        "visual": {
+          "en": "Cache",
+          "ru": "Кэш"
+        },
+        "caption": {
+          "en": "E1 is already resident. Fetch E3 from backing storage via host memory in this example.",
+          "ru": "E1 уже в памяти ускорителя. В примере E3 загружается с накопителя через RAM."
+        }
+      },
+      {
+        "visual": {
+          "en": "Combine",
+          "ru": "Объединение"
+        },
+        "caption": {
+          "en": "Execute both selected experts and combine their outputs. Substituting a cached expert would change the result.",
+          "ru": "Вычисляем обоих выбранных экспертов и объединяем выходы. Подмена эксперта закэшированным изменила бы результат."
+        }
+      }
+    ]
+  },
+  {
+    "id": "memory",
+    "title": {
+      "en": "Memory hierarchy",
+      "ru": "Иерархия памяти"
+    },
+    "mechanisms": [
+      "unified-memory",
+      "tiered-kv"
+    ],
+    "projects": [
+      "mlx",
+      "lmcache"
+    ],
+    "limit": {
+      "en": "Logical paths, illustrative placements. SSD is optional. No bandwidth values are assumed.",
+      "ru": "Логические пути и примеры размещения. SSD необязателен. Скорости не заданы."
+    },
+    "steps": [
+      {
+        "visual": {
+          "en": "SSD → RAM",
+          "ru": "SSD → RAM"
+        },
+        "caption": {
+          "en": "Example cold load from disk; resident weights skip this step.",
+          "ru": "Пример холодной загрузки с диска; резидентные веса пропускают шаг."
+        }
+      },
+      {
+        "visual": {
+          "en": "RAM → VRAM",
+          "ru": "RAM → VRAM"
+        },
+        "caption": {
+          "en": "A discrete accelerator may copy weights across an interconnect.",
+          "ru": "Дискретный ускоритель может копировать веса по межсоединению."
+        }
+      },
+      {
+        "visual": {
+          "en": "Unified memory",
+          "ru": "Общая память"
+        },
+        "caption": {
+          "en": "Alternative on UMA hardware: processors share physical memory. Visibility and synchronization still matter.",
+          "ru": "Вариант UMA: процессоры разделяют физическую память. Видимость данных и синхронизация сохраняют значение."
+        }
+      },
+      {
+        "visual": {
+          "en": "Tile → on-chip",
+          "ru": "Плитка → на кристалл"
+        },
+        "caption": {
+          "en": "A kernel stages a tile for reuse before writing results back.",
+          "ru": "Ядро размещает плитку для повторного использования и записывает результат."
+        }
+      }
+    ]
+  },
+  {
+    "id": "hardware",
+    "title": {
+      "en": "Distributed execution",
+      "ru": "Распределённое исполнение"
+    },
+    "mechanisms": [
+      "tensor-parallel",
+      "expert-communication",
+      "disaggregation"
+    ],
+    "projects": [
+      "exo",
+      "deepep",
+      "mooncake"
+    ],
+    "limit": {
+      "en": "Three independent layouts. Select a step to compare the communication boundary.",
+      "ru": "Три независимые схемы. Выберите шаг, чтобы сравнить границы обмена."
+    },
+    "steps": [
+      {
+        "visual": {
+          "en": "Shard 1 + shard 2 → collective",
+          "ru": "Часть 1 + часть 2 → collective"
+        },
+        "caption": {
+          "en": "Tensor parallelism splits a layer. A dependent operation waits for the collective result.",
+          "ru": "При тензорном параллелизме слой разделён. Зависимая операция ждёт результата коллективного обмена."
+        }
+      },
+      {
+        "visual": {
+          "en": "Dispatch → experts → combine",
+          "ru": "Dispatch → experts → combine"
+        },
+        "caption": {
+          "en": "Expert parallelism routes token activations to owners, then gathers expert outputs.",
+          "ru": "При параллелизме экспертов активации отправляются владельцам, затем собираются результаты."
+        }
+      },
+      {
+        "visual": {
+          "en": "Prefill → KV → decode",
+          "ru": "Prefill → KV → decode"
+        },
+        "caption": {
+          "en": "Separated workers hand off the request state. Decode needs the relevant KV before consuming it.",
+          "ru": "Раздельные исполнители передают состояние запроса. Для продолжения decode нужен соответствующий KV."
+        }
+      }
+    ]
+  }
+]

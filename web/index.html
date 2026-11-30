@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
-<meta name="description" content="Explore the projects, history and community behind local and self-hosted AI inference.">
+<meta name="description" content="Explore the projects, technology and community behind local and self-hosted AI inference.">
 <title>Inference Atlas — the runtime landscape</title>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Inference Atlas">
 <meta property="og:url" content="https://atomicbot-ai.github.io/inference-atlas/">
 <meta property="og:title" content="Inference Atlas — the runtime landscape">
-<meta property="og:description" content="Explore the projects, history and community behind local and self-hosted AI inference.">
+<meta property="og:description" content="Explore the projects, technology and community behind local and self-hosted AI inference.">
 <meta property="og:image" content="https://atomicbot-ai.github.io/inference-atlas/social-preview.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="700">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="A glowing red network forming ridges on a black background">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Inference Atlas — the runtime landscape">
-<meta name="twitter:description" content="Explore the projects, history and community behind local and self-hosted AI inference.">
+<meta name="twitter:description" content="Explore the projects, technology and community behind local and self-hosted AI inference.">
 <meta name="twitter:image" content="https://atomicbot-ai.github.io/inference-atlas/social-preview.png">
 <meta name="twitter:image:alt" content="A glowing red network forming ridges on a black background">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -34,8 +34,8 @@
 <body>
 <div class="scanlines" aria-hidden="true"></div>
 <header class="bar">
- <div class="brand-group"><span class="led"></span><a class="brand" href="#top">INFERENCE<span class="red">/</span>ATLAS</a><span class="mark">R.03</span></div>
- <nav class="bar-nav" data-atlas-nav aria-label="Site navigation"><a href="#map">3D ATLAS</a><a href="#taxonomy">TAXONOMY</a><a href="#directory">DIRECTORY</a><a href="#signals">SIGNALS</a><a href="history.html">HISTORY</a><a href="#insights">FINDINGS</a><a href="#method">METHOD</a></nav>
+ <div class="brand-group"><span class="led"></span><a class="brand" href="#top">INFERENCE<span class="red">/</span>ATLAS</a><span class="mark">R.11</span></div>
+ <nav class="bar-nav" data-atlas-nav aria-label="Site navigation"><a href="#map">3D ATLAS</a><a href="#taxonomy">TAXONOMY</a><a href="#directory">DIRECTORY</a><a href="#signals">SIGNALS</a><a href="history.html">HISTORY</a><a href="#insights">FINDINGS</a><a href="#method">METHOD</a><a href="study.html">LEARN</a><a href="graph.html">ENGINE FAMILIES</a><a href="compare.html">COMPARE</a></nav>
  <div class="bar-right"><span class="live-dot"></span><label class="language-label" for="language-select">LANG</label><select id="language-select" aria-label="Site language"><option value="en">EN</option><option value="ru">RU</option><option value="fr">FR</option><option value="es">ES</option><option value="de">DE</option></select><time class="bar-date" data-snapshot="catalog"></time></div>
 </header>
 <main id="top">
@@ -44,7 +44,7 @@
     <p class="eyebrow">// AN INDEPENDENT FIELD GUIDE TO INFERENCE ENGINEERING</p>
     <h1>THE INFERENCE<br><span class="red">UNIVERSE.</span></h1>
     <p class="lede">Движки, компиляторы, ускорители и идеи, которые двигают локальный и серверный AI. Не рейтинг победителей — <b>карта технических решений</b>, их доказательств и внимания сообщества.</p>
-    <div class="hero-actions"><a class="btn primary" href="#map">EXPLORE THE MAP <span>↗</span></a><a class="btn history-link" href="history.html">How inference evolved ↗</a></div>
+    <div class="hero-actions"><a class="btn primary" href="#map">EXPLORE THE MAP <span>↗</span></a><a class="btn" href="#directory" data-nav-en="Browse projects" data-nav-ru="Каталог проектов">Browse projects</a><a class="btn" href="graph.html" data-nav-en="Trace engine families" data-nav-ru="Родство движков">Trace engine families</a><a class="btn" href="lecture.html" data-nav-en="Start lecture" data-nav-ru="Открыть лекцию">Start lecture</a></div>
    </div>
    <div class="hero-aside">
      <p class="micro-label">// LANDSCAPE TELEM­ETRY</p>
@@ -54,7 +54,7 @@
    </div>
  </section>
  <div class="ribbon"><div class="ribbon-inner"><span>RUNTIME ARCHITECTURES</span><i></i><span>KERNEL SPECIALIZATION</span><i></i><span>MEMORY HIERARCHIES</span><i></i><span>INFERENCE SCHEDULERS</span><i></i><span>HETEROGENEOUS COMPUTE</span><i></i><span>GITHUB ACTIVITY</span></div></div>
- <section id="map" class="map-section shell">
+ <nav class="shell site-local" aria-label="Explore the atlas"><a href="#directory" data-nav-en="Project catalog" data-nav-ru="Каталог проектов">Project catalog</a><a href="#map" data-nav-en="3D map" data-nav-ru="3D-карта">3D map</a><a href="#taxonomy" data-nav-en="Project categories" data-nav-ru="Категории проектов">Project categories</a><a href="#signals" data-nav-en="Community signals" data-nav-ru="Активность сообщества">Community signals</a><a href="#method" data-nav-en="Sources and method" data-nav-ru="Источники и метод">Sources and method</a></nav><section id="map" class="map-section shell">
   <div class="section-title-row"><div><p class="eyebrow">FIG. 01 / CLASSIFICATION SPACE</p><h2>MAP THE <span class="red">LANDSCAPE</span></h2><p class="underhead">Три оси — независимые характеристики стека. Каждая точка — реальный проект или исследовательская система.</p></div><div class="section-right"><span class="indicator"></span><b id="visible-counter">117</b> / <span id="total-counter">117</span> <span id="map-count-label">OBJECTS VISIBLE</span></div></div>
   <div class="toolbar">
    <div class="toolbar-tabs" id="lens-buttons" role="group" aria-label="Map mode"><button data-lens="taxonomy" class="active" aria-pressed="true">TECH MAP</button><button data-lens="hype" aria-pressed="false">HYPE + STARS</button></div>
@@ -120,12 +120,7 @@
    <div id="hype-grid" class="hype-grid"></div>
    <div class="notice"><b>MEASURED, NOT GUESSED.</b> <span data-i18n="hypeExpl">Stars are attention, not adoption. Coverage is partial.</span><br><span data-i18n="metricNote">Measured public data with sampling limits.</span></div><div class="signals-legend-inline"><span id="signals-covered">—</span><span data-snapshot="signals"></span></div><div id="signal-source-note" class="signal-source-note"></div>
  </section>
- <section id="insights" class="section shell insights-section">
-  <div class="section-title-row"><div><p class="eyebrow">FIG. 04 / TECHNOLOGY TRAJECTORIES</p><h2>RESEARCH <span class="red">FINDINGS</span></h2><p class="underhead">Where inference technologies developed and where gaps remain.</p></div><span class="section-number"><span id="findings-count"></span> / TRACKS</span></div>
-  <p class="insight-instruction" data-i18n="pressTerm">Click a highlighted term for its explanation.</p>
-  <div id="insights-grid" class="insights-grid"></div>
-  <div id="glossary" class="glossary-panel"><div><span class="micro-label">// GLOSSARY</span><h3>PLAIN-LANGUAGE GLOSSARY</h3><p>Click a technical term for a simple explanation.</p></div><div class="term-list"></div></div>
- </section>
+ 
  <section id="method" class="section shell">
   <div class="section-title-row"><div><p class="eyebrow">FIG. 05 / RESEARCH & METHOD</p><h2>HOW TO READ <span class="red">THIS MAP</span></h2></div><span class="section-number">TRANSPARENCY / 01</span></div>
   <div class="method-layout">
@@ -135,7 +130,7 @@
   </div>
  </section>
 </main>
-<footer><div class="shell footer-inner"><a class="brand" href="#top">INFERENCE<span class="red">/</span>ATLAS</a><span>OPEN RESEARCH ATLAS / R.03</span><span>BUILT FROM PRIMARY REPORTS · VERIFY BEFORE CITING</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+<footer><div class="shell footer-inner"><a class="brand" href="#top">INFERENCE<span class="red">/</span>ATLAS</a><span>OPEN RESEARCH ATLAS / R.11</span><span>BUILT FROM PRIMARY REPORTS · VERIFY BEFORE CITING</span><a href="#top">BACK TO TOP ↑</a></div></footer>
 <div id="term-tooltip" class="term-tooltip" aria-hidden="true" hidden></div>
 <dialog id="term-dialog" class="term-dialog" aria-labelledby="term-name"><div class="term-dialog-head"><span class="micro-label">GLOSSARY / PLAIN LANGUAGE</span><button type="button" class="term-dialog-close">CLOSE</button></div><h3 id="term-name" class="term-name"></h3><p class="term-definition"></p></dialog>
 </body>

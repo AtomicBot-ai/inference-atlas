@@ -158,9 +158,13 @@ function dossierLink(project) {
     ? '<a class="project-dossier-link" href="'+esc(project.dossier_url)+'">'+esc(T('readDossier'))+' ↗</a>'
     : '';
 }
+function mechanismLinks(project) {
+ const rows=(window.ATLAS_LEARNING?.mechanisms||[]).filter(m=>m.implementations.some(e=>e.project_id===project.id)).slice(0,2);
+ return rows.map(m=>'<a class="project-dossier-link" href="learn.html#mechanism-'+esc(m.id)+'">'+esc(m.title[I()?.lang==='ru'?'ru':'en'])+'</a>').join('');
+}
 function renderDossier(){const p=byId.get(selectedId);if(!p)return;
  $('#detail-index').textContent=String(p.index).padStart(3,'0')+' / '+PROJECTS.length;
- $('#dossier').innerHTML='<div class="detail-no"><span>ID · '+String(p.index).padStart(3,'0')+'</span><span class="signal-status">● '+esc(signalLabel(p.signal))+'</span></div><h3>'+esc(p.name)+'</h3><div class="dossier-sub">'+glossaryText(category(p))+'</div><p class="dossier-desc">'+glossaryText(description(p))+'</p>'+dossierLink(p)+
+ $('#dossier').innerHTML='<div class="detail-no"><span>ID · '+String(p.index).padStart(3,'0')+'</span><span class="signal-status">● '+esc(signalLabel(p.signal))+'</span></div><h3>'+esc(p.name)+'</h3><div class="dossier-sub">'+glossaryText(category(p))+'</div><p class="dossier-desc">'+glossaryText(description(p))+'</p>'+dossierLink(p)+mechanismLinks(p)+
  '<div class="detail-block"><label>'+esc(T('targets'))+'</label><div class="detail-tags">'+p.platforms.map(t=>'<span class="tag">'+glossaryText(t)+'</span>').join('')+'</div></div>'+
  '<div class="detail-block"><label>'+esc(T('signature'))+'</label><div class="detail-tags">'+p.tags.map(t=>'<span class="tag">'+glossaryText(t)+'</span>').join('')+'</div></div>'+
  '<div class="detail-block"><label>'+esc(T('position'))+'</label><div class="detail-coords"><div><strong>X·'+(p.specialization+1)+'</strong><span>'+esc(specLabels[p.specialization])+'</span></div><div><strong>Y·'+(p.layer+1)+'</strong><span>'+esc(layerLabels[p.layer].toUpperCase())+'</span></div><div><strong>Z·'+(p.deployment+1)+'</strong><span>'+esc(depLabels[p.deployment])+'</span></div><div><strong>'+esc(signalLabel(p.signal))+'</strong><span>'+esc(T('quality'))+'</span></div></div></div>'+
@@ -214,7 +218,7 @@ function renderDirectory(){let all=PROJECTS.filter(p=>{if(dFamily!=='all'&&p.cat
  all.sort(sorted);
  const pageSize=25,maxPage=Math.max(0,Math.ceil(all.length/pageSize)-1);dPage=Math.min(dPage,maxPage);const items=all.slice(dPage*pageSize,(dPage+1)*pageSize);
  $('#directory-total').textContent=all.length+' / MATCHES';$('#directory-range').textContent=all.length?dPage*pageSize+1+'–'+(dPage*pageSize+items.length)+' OF '+all.length:T('noMatch');$('#directory-prev').disabled=dPage===0;$('#directory-next').disabled=dPage>=maxPage;
- $('#directory-body').innerHTML=items.map(p=>{const d=getSig(p);return '<tr><td><button class="project-open" data-open-id="'+esc(p.id)+'">'+esc(p.name)+' ↗</button>'+dossierLink(p)+'</td><td>'+glossaryText(category(p))+'</td><td>'+glossaryText(p.platforms.slice(0,4).join(' · '))+'</td><td>'+p.tags.slice(0,4).map(glossaryText).join(' · ')+'</td><td class="row-stars">'+(d?.stars==null?'<span class="stars-missing">—</span>':'<a href="'+esc(d.source)+'" target="_blank" rel="noopener noreferrer">★ '+fNum(d.stars)+' ↗</a>')+'</td><td class="row-signal">'+esc(signalLabel(p.signal))+(d?.stars30!=null?'<small> '+delta(d.stars30)+'/30D</small>':'')+'</td></tr>'}).join('');$$('[data-open-id]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.openId,{scroll:true})));$('#sort-stars-header').setAttribute('aria-label',dSort==='stars-asc'?T('sortStarsAsc'):T('sortStars'));$('#sort-family-header').classList.toggle('active',dSort==='family');$('#sort-stars-header').classList.toggle('active',dSort==='stars'||dSort==='stars-asc');
+ $('#directory-body').innerHTML=items.map(p=>{const d=getSig(p);return '<tr><td><button class="project-open" data-open-id="'+esc(p.id)+'">'+esc(p.name)+' ↗</button>'+dossierLink(p)+mechanismLinks(p)+'</td><td>'+glossaryText(category(p))+'</td><td>'+glossaryText(p.platforms.slice(0,4).join(' · '))+'</td><td>'+p.tags.slice(0,4).map(glossaryText).join(' · ')+'</td><td class="row-stars">'+(d?.stars==null?'<span class="stars-missing">—</span>':'<a href="'+esc(d.source)+'" target="_blank" rel="noopener noreferrer">★ '+fNum(d.stars)+' ↗</a>')+'</td><td class="row-signal">'+esc(signalLabel(p.signal))+(d?.stars30!=null?'<small> '+delta(d.stars30)+'/30D</small>':'')+'</td></tr>'}).join('');$$('[data-open-id]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.openId,{scroll:true})));$('#sort-stars-header').setAttribute('aria-label',dSort==='stars-asc'?T('sortStarsAsc'):T('sortStars'));$('#sort-family-header').classList.toggle('active',dSort==='family');$('#sort-stars-header').classList.toggle('active',dSort==='stars'||dSort==='stars-asc');
  const attentionHeader=$('#cycle-attention-header');
  const selected=dAttention==='all'?T('all'):signalLabel(dAttention);
  const next=nextAttention();
@@ -359,8 +363,7 @@ function refreshLanguage(){setupDirectoryOptions();buildFamilyFilters();buildTax
  const formatDate = new Intl.DateTimeFormat(I().lang, {dateStyle:'medium', timeZone:'UTC'});
  const formattedDate = value => formatDate.format(new Date(value));
  const catalogDate = $('[data-snapshot="catalog"]');
- catalogDate.dateTime = DB.snapshot;
- catalogDate.textContent = formattedDate(DB.snapshot);
+ if(catalogDate){catalogDate.dateTime = DB.snapshot;catalogDate.textContent = formattedDate(DB.snapshot);}
  $('[data-snapshot="signals"]').textContent = T('snapshot')+' · '+formattedDate(SNAP.as_of);
  renderLiveSignals();
  window.ATLAS_GLOSSARY.annotateProse();
