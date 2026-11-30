@@ -9,6 +9,7 @@ import re
 import shutil
 from string import Template
 from urllib.parse import quote, urlsplit
+from graph import derive_graph
 from lecture import validate_lecture, validate_demos
 from learning import decision_anchors, resolve_evidence, validate_learning, project_learning_links
 
@@ -81,6 +82,9 @@ def build(standalone=False, report_base_url=None):
     build_dossiers(catalog, dossiers, learning)
     (OUTPUT / "data.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     shutil.copyfile(CONTENT / "signals.json", OUTPUT / "signals.json")
+    graph = derive_graph(catalog, learning)
+    (OUTPUT / "graph-data.js").write_text("window.ATLAS_GRAPH = " + json.dumps(graph) + ";\n", encoding="utf-8")
+    (OUTPUT / "graph.json").write_text(json.dumps(graph, ensure_ascii=False), encoding="utf-8")
     values = {
         "ATLAS_DATA": catalog,
         "ATLAS_SIGNALS": signals,
@@ -133,6 +137,7 @@ def build_dossiers(catalog, dossiers, learning):
             links.append(f'<li><a href="{escape(url)}" rel="noreferrer">{escape(label)} ↗</a></li>')
 
         values.update(
+            project_id=project_id,
             name=escape(project["name"]),
             category=escape(catalog["categories"][project["category"]]["subtitle"]),
             platforms="".join(f"<li>{escape(platform)}</li>" for platform in project["platforms"]),
