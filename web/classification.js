@@ -63,4 +63,3 @@ window.AtlasFacets = (() => {
   document.addEventListener('atlas-facets', render);
   return {matches, labels, clear, active: () => Object.keys(selected).length > 0};
 })();
-

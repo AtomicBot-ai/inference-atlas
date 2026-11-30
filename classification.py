@@ -31,4 +31,3 @@ def validate_classification(schema, projects):
             if not evidence.get("url", "").startswith("https://") or not all(
                     evidence.get(lang, "").strip() for lang in ("en", "ru")):
                 raise ValueError(f"Missing maturity evidence for {project['id']}")
-
