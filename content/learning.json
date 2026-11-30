@@ -37,8 +37,8 @@
         "ru": "Страничный KV-cache"
       },
       "description": {
-        "en": "Map logical token positions to physical blocks allocated as sequences grow.",
-        "ru": "Отображать позиции токенов на физические блоки, выделяемые по мере роста последовательности."
+        "en": "With four token slots per page, a five-token request needs two pages. The second has three free slots. Looking up the page table lets attention read both pages in sequence even if their physical addresses are far apart.",
+        "ru": "Если на странице четыре позиции, для пяти токенов нужны две страницы. Во второй остаются три свободных места. По таблице страниц attention читает токены в правильном порядке, даже когда страницы физически далеко друг от друга."
       },
       "tradeoff": {
         "en": "Reduces fragmentation but does not eliminate KV bytes.",
@@ -62,8 +62,8 @@
         "ru": "Повторное использование префикса"
       },
       "description": {
-        "en": "Reuse KV state for matching token prefixes instead of repeating prefill.",
-        "ru": "Повторно использовать KV совпадающих префиксов вместо повторного prefill."
+        "en": "Two requests start with the same tokenized manual and end with different questions. Reuse the KV of the shared beginning and run prefill on each new suffix. Changing the first tokens removes that reuse opportunity downstream.",
+        "ru": "Два запроса начинаются с одной и той же токенизированной инструкции и заканчиваются разными вопросами. KV общего начала можно использовать повторно, а для каждого нового хвоста нужен prefill. Изменение первых токенов лишает общего основания и последующие позиции."
       },
       "tradeoff": {
         "en": "Cache hits, compatibility and retrieval costs govern benefit.",
@@ -124,8 +124,8 @@
         "ru": "Блочный attention"
       },
       "description": {
-        "en": "Compute attention in tiles with online normalization without materializing the full score matrix.",
-        "ru": "Вычислять attention блоками с потоковой нормализацией без материализации всей матрицы оценок."
+        "en": "Process key and value tiles in fast on-chip memory. Each query row carries a running maximum, normalization sum and accumulated output across tiles. This avoids writing and rereading the full score matrix in device memory.",
+        "ru": "Ключи и значения обрабатываются блоками в быстрой памяти на чипе. Для каждой строки запросов ядро переносит между блоками текущий максимум, сумму нормировки и накопленный выход. Полную матрицу оценок не приходится записывать и перечитывать из памяти устройства."
       },
       "tradeoff": {
         "en": "Full attention still has quadratic arithmetic; shapes and hardware matter.",
@@ -383,8 +383,8 @@
         "ru": "Исполнение с общей памятью"
       },
       "description": {
-        "en": "Use a shared CPU/GPU memory pool; frameworks can defer evaluation.",
-        "ru": "Использовать общую память CPU/GPU; фреймворк может откладывать вычисления."
+        "en": "On Apple Silicon, CPU and GPU can operate on arrays backed by the same physical memory. A consumer can use its producer’s array without a round trip through an explicit host-to-device copy.",
+        "ru": "На Apple Silicon CPU и GPU могут обращаться к массивам в одной физической памяти. Следующая операция может прочитать результат предыдущей без явного копирования массива между памятью CPU и GPU."
       },
       "tradeoff": {
         "en": "Capacity and bandwidth remain finite; synchronization matters.",
@@ -417,6 +417,278 @@
           "decision_title": "Run model generation directly on WebGPU"
         }
       ]
+    },
+    {
+      "id": "speculative-decoding",
+      "title": {
+        "en": "Speculative decoding",
+        "ru": "Спекулятивное декодирование"
+      },
+      "description": {
+        "en": "A cheap proposer drafts a continuation. The target checks candidate positions together. In greedy decoding it accepts the matching prefix and supplies the token at the first disagreement.",
+        "ru": "Быстрая модель предлагает продолжение. Основная модель проверяет сразу несколько позиций. При жадном декодировании она принимает совпавшее начало и выдаёт свой токен на первом расхождении."
+      },
+      "tradeoff": {
+        "en": "Count committed output tokens per verification pass. Draft generation, extra state and rejected suffixes all cost time or memory.",
+        "ru": "Считайте токены, вошедшие в ответ за одну проверку. Черновик занимает память и время, а работа над отброшенным хвостом пропадает."
+      },
+      "implementations": [
+        {
+          "project_id": "llama-cpp",
+          "decision_title": "Verify a draft against the target in one batch"
+        },
+        {
+          "project_id": "sglang",
+          "decision_title": "Use a checkpoint’s multi-token predictor as the draft"
+        }
+      ]
+    },
+    {
+      "id": "multi-token-prediction",
+      "title": {
+        "en": "Multi-token prediction (MTP)",
+        "ru": "Предсказание нескольких токенов (MTP)"
+      },
+      "description": {
+        "en": "Some checkpoints contain trained components that propose future tokens from the target model’s own representations. A compatible runtime uses these predictions as drafts and verifies them before committing output.",
+        "ru": "В некоторых чекпойнтах есть обученные компоненты, которые по внутреннему представлению модели предсказывают будущие токены. Совместимый движок использует эти прогнозы как черновик и проверяет их перед выдачей."
+      },
+      "tradeoff": {
+        "en": "The predictor belongs to a particular model family. Its extra computations pay off only if enough candidates are accepted.",
+        "ru": "Предиктор привязан к архитектуре и весам. Его вычисления окупаются, только если проверка принимает достаточно кандидатов."
+      },
+      "implementations": [
+        {
+          "project_id": "sglang",
+          "decision_title": "Use a checkpoint’s multi-token predictor as the draft"
+        }
+      ]
+    },
+    {
+      "id": "chunked-prefill",
+      "title": {
+        "en": "Chunked prefill",
+        "ru": "Обработка промпта по частям"
+      },
+      "description": {
+        "en": "A scheduler spreads a long prompt across iterations and keeps the KV computed so far. Active streams can take a decode step between chunks. In vLLM V1 the remaining per-step token budget determines how much prefill fits.",
+        "ru": "Планировщик разбивает длинный промпт на несколько итераций и сохраняет уже посчитанные K и V. Между частями активные запросы могут получить следующий токен. В vLLM V1 размер очередной части ограничивает остаток бюджета токенов на шаг."
+      },
+      "tradeoff": {
+        "en": "Smaller chunks can shorten pauses in ongoing replies. The new request may wait longer for its first token, and very small chunks reduce batching efficiency.",
+        "ru": "Меньшие части сокращают паузы в текущих ответах. Новый запрос может дольше ждать первого токена, а слишком мелкие части хуже загружают ускоритель."
+      },
+      "implementations": [
+        {
+          "project_id": "vllm",
+          "decision_title": "Spend the remaining token budget on pieces of long prompts"
+        }
+      ]
+    },
+    {
+      "id": "cuda-graph-replay",
+      "title": {
+        "en": "CUDA Graph capture and replay",
+        "ru": "Захват и повторное исполнение CUDA Graph"
+      },
+      "description": {
+        "en": "Record the launches for a recurring GPU step. Later the host updates inputs in buffers at the same addresses and submits the recorded graph. New tokens still flow through the captured operators.",
+        "ru": "Последовательность запусков ядер для повторяющегося шага записывается один раз. Затем CPU обновляет данные в буферах по тем же адресам и отправляет на GPU весь граф. Ядра заново считают результат для новых токенов."
+      },
+      "tradeoff": {
+        "en": "Replay reduces host dispatch overhead. Fixed buffers and shape constraints can require separate captures, padding, or a fallback path.",
+        "ru": "Снижаются накладные расходы CPU на запуск. Фиксированные буферы и ограничения на формы могут потребовать нескольких графов, дополнения batch или обычного запуска."
+      },
+      "implementations": [
+        {
+          "project_id": "flashinfer",
+          "decision_title": "Keep decode buffers stable for CUDA Graph replay"
+        },
+        {
+          "project_id": "nano-vllm",
+          "decision_title": "Reduce repeated launch overhead with CUDA Graphs"
+        }
+      ]
+    },
+    {
+      "id": "expert-cache",
+      "title": {
+        "en": "Caching routed expert weights",
+        "ru": "Кэширование весов экспертов MoE"
+      },
+      "description": {
+        "en": "After the router selects an expert, the executor looks for its weights in a faster memory tier. A hit avoids moving the same weights again. A miss needs a transfer before that expert can process its assigned tokens.",
+        "ru": "После выбора эксперта исполнитель ищет его веса в быстром уровне памяти. При попадании те же веса можно сразу использовать повторно. При промахе эксперт ждёт загрузки, прежде чем обработать назначенные токены."
+      },
+      "tradeoff": {
+        "en": "Locality determines the hit rate. More GPU cache leaves less room for KV and workspace. Report cold and warm behavior separately.",
+        "ru": "Частота попаданий зависит от того, как часто маршрутизатор повторно выбирает экспертов. Большой кэш на GPU оставляет меньше места для KV и рабочих буферов. Холодный и прогретый режимы дают разные результаты."
+      },
+      "implementations": [
+        {
+          "project_id": "strata",
+          "decision_title": "Reserve GPU slots for frequently routed experts"
+        },
+        {
+          "project_id": "inferssd",
+          "decision_title": "Translate a router choice into a byte range"
+        }
+      ]
+    },
+    {
+      "id": "expert-runahead",
+      "title": {
+        "en": "Runahead scheduling for offloaded experts",
+        "ru": "Опережающее исполнение запросов MoE"
+      },
+      "description": {
+        "en": "While one request waits for weights, a ready request can advance to a later layer. Its router reveals an actual future expert, so fetching can overlap useful work. Bevy reunites ready requests at the same layer.",
+        "ru": "Пока один запрос ждёт веса, другой доходит до следующего слоя. Его маршрутизатор уже выбрал следующего эксперта, и чтение можно совместить с полезной работой. В Bevy готовые запросы снова объединяются на одном слое."
+      },
+      "tradeoff": {
+        "en": "Independent progress needs concurrency. Excessive splitting makes the GPU reread shared weights and perform smaller matrix operations.",
+        "ru": "Нужно несколько независимых запросов. Если разделять их слишком часто, GPU повторно читает общие веса и выполняет более мелкие матричные операции."
+      },
+      "implementations": [
+        {
+          "project_id": "bevy",
+          "decision_title": "Group ready requests by layer to recover weight reuse"
+        }
+      ]
+    },
+    {
+      "id": "kernel-fusion",
+      "title": {
+        "en": "Kernel fusion",
+        "ru": "Объединение операций в одно ядро"
+      },
+      "description": {
+        "en": "Run a producer and its consumer in one device invocation. For instance, generation attention can rotate a query and immediately use it, avoiding a separate buffer write and read.",
+        "ru": "Операции, одна из которых потребляет результат другой, выполняются за один запуск. Например, ядро attention может повернуть вектор запроса и сразу использовать его без промежуточной записи и чтения из памяти устройства."
+      },
+      "tradeoff": {
+        "en": "Fusion reduces launches and intermediate traffic. Larger kernels can need more registers. Shapes, operator order and backend support limit legal or profitable combinations.",
+        "ru": "Экономятся запуски и обращения к памяти. Крупному ядру может потребоваться больше регистров. Допустимые и выгодные комбинации зависят от формы тензоров, порядка операций и бэкенда."
+      },
+      "implementations": [
+        {
+          "project_id": "iree",
+          "decision_title": "Form dispatch regions before generating device code"
+        },
+        {
+          "project_id": "tensorrt-llm",
+          "decision_title": "Fuse rotary embeddings into generation attention"
+        },
+        {
+          "project_id": "marlin",
+          "decision_title": "Overlap packed weight loads with tile computation"
+        }
+      ]
+    },
+    {
+      "id": "model-eviction",
+      "title": {
+        "en": "Model eviction and pinning",
+        "ru": "Выгрузка и закрепление моделей"
+      },
+      "description": {
+        "en": "A server stores several models on disk and keeps a subset loaded. When an incoming model needs memory, the engine pool can unload an idle, unpinned model and admit the incoming one.",
+        "ru": "Сервер хранит несколько моделей на диске и держит часть из них в памяти. Чтобы загрузить очередную модель, диспетчер может освободить место, выгрузив простаивающую модель без закрепления."
+      },
+      "tradeoff": {
+        "en": "Eviction increases the range of models the server can serve over time. Alternating large models can turn every request into a cold weight load.",
+        "ru": "В разное время сервер может обслужить больше моделей. Если по очереди запрашивать две крупные модели, перед каждым ответом может потребоваться загрузка весов с диска."
+      },
+      "implementations": [
+        {
+          "project_id": "omlx",
+          "decision_title": "Evict a model when the engine pool needs room"
+        }
+      ]
+    },
+    {
+      "id": "kv-quantization",
+      "title": {
+        "en": "KV cache quantization",
+        "ru": "Квантизация KV-кэша"
+      },
+      "description": {
+        "en": "On supported kernels, store each cached key and value in a lower-precision format with scales. This reduces bytes per cached token across layers. Paged allocation and prefix reuse can operate independently of the chosen precision.",
+        "ru": "Ядро хранит ключи и значения в формате меньшей разрядности с коэффициентами масштаба. Для каждого сохранённого токена требуется меньше байтов во всех слоях. Страничное размещение и повторное использование префикса решают отдельные задачи."
+      },
+      "tradeoff": {
+        "en": "Conversion and scale selection affect both cost and numeric error. A longer cache that fits in memory still has to be read by attention.",
+        "ru": "Преобразование формата и выбор масштаба влияют на стоимость и численную ошибку. Даже если длинный контекст поместился в память, attention по-прежнему должен читать его состояние."
+      },
+      "implementations": [
+        {
+          "project_id": "vllm",
+          "decision_title": "Store cached keys and values at lower precision"
+        }
+      ]
+    },
+    {
+      "id": "lazy-evaluation",
+      "title": {
+        "en": "Lazy evaluation",
+        "ru": "Отложенные вычисления"
+      },
+      "description": {
+        "en": "Array operations construct dependencies. Reading the result or calling eval triggers the computation needed to produce it. MLX can group work until the chosen evaluation boundary.",
+        "ru": "Операции над массивами сначала строят зависимости. Чтение результата или вызов eval запускает необходимые вычисления. MLX может накопить работу до выбранного момента исполнения."
+      },
+      "tradeoff": {
+        "en": "Evaluating each scalar introduces synchronization. Deferring too long grows the graph. Include the final evaluation when timing a decode step.",
+        "ru": "Чтение каждого скаляра вызывает синхронизацию, а слишком долгая отсрочка раздувает граф. При замере шага генерации включайте в интервал вычисление конечного результата."
+      },
+      "implementations": [
+        {
+          "project_id": "mlx",
+          "decision_title": "Evaluate a dependency graph at a deliberate boundary"
+        }
+      ]
+    },
+    {
+      "id": "grouped-query-attention",
+      "title": {
+        "en": "Grouped-query attention (GQA)",
+        "ru": "Групповое внимание (GQA)"
+      },
+      "description": {
+        "en": "Several query heads share one KV head. For a conventional decoder layer the cache holds one key and one value per KV head per token. With eight KV heads and 32 query heads, cache sizing uses eight.",
+        "ru": "Несколько голов запросов используют одну общую голову ключей и значений. В обычном слое декодера на каждый токен хранится по одному ключу и значению на голову KV. При 32 головах запросов и восьми головах KV для расчёта кэша берут восемь."
+      },
+      "tradeoff": {
+        "en": "The checkpoint determines the head grouping. The runtime needs an attention kernel that can consume this layout efficiently.",
+        "ru": "Группировка голов задана архитектурой чекпойнта. Эффект при исполнении зависит от того, насколько эффективно ядро читает такую раскладку."
+      },
+      "implementations": [
+        {
+          "project_id": "tensorrt-llm",
+          "decision_title": "Let multiple query heads reference one KV head"
+        }
+      ]
+    },
+    {
+      "id": "constrained-decoding",
+      "title": {
+        "en": "Grammar-constrained decoding",
+        "ru": "Генерация по грамматике"
+      },
+      "description": {
+        "en": "Track the grammar state while emitting a sequence. At each step allow only tokens that extend a legal prefix. In the SGLang paper, a compressed state machine can also advance through forced character sequences.",
+        "ru": "При генерации движок хранит состояние грамматики и разрешает только токены, продолжающие допустимый префикс. В статье SGLang сжатый автомат также позволяет проходить участки с единственным допустимым продолжением."
+      },
+      "tradeoff": {
+        "en": "Mask construction and tokenizer alignment have a cost. A value may satisfy the schema and still be factually wrong.",
+        "ru": "Построение маски и согласование переходов с токенизатором требуют работы. Значение может соответствовать схеме и при этом быть фактически ошибочным."
+      },
+      "implementations": [
+        {
+          "project_id": "sglang",
+          "decision_title": "Restrict the next token to legal grammar transitions"
+        }
+      ]
     }
   ],
   "stages": [
@@ -427,13 +699,15 @@
         "ru": "Запрос и планирование"
       },
       "description": {
-        "en": "Admission, batching and routing decide when and where sequences run.",
-        "ru": "Admission, batching и routing определяют время и место исполнения."
+        "en": "Two users submit a long report and a short follow-up. The server tokenizes their inputs, admits work and groups it into iterations. Queueing and cache lookup already contribute to time to first token (TTFT).",
+        "ru": "Два пользователя отправили длинный отчёт и короткий вопрос. Сервер токенизирует вход, решает, когда принять каждый запрос, и формирует порции работы. Ожидание в очереди и поиск префикса уже входят во время до первого токена (TTFT)."
       },
       "mechanisms": [
         "continuous-batching",
         "prefix-reuse",
-        "disaggregation"
+        "disaggregation",
+        "chunked-prefill",
+        "model-eviction"
       ]
     },
     {
@@ -443,13 +717,14 @@
         "ru": "Prefill"
       },
       "description": {
-        "en": "Process input tokens and initialize KV state.",
-        "ru": "Обработать входные токены и создать KV."
+        "en": "Process the uncached prompt positions with causal attention. Positions within a layer can be processed together. Each layer produces keys and values for later steps, and the last prompt position supplies logits for the first output token.",
+        "ru": "Движок обрабатывает ещё не закэшированные позиции промпта с причинной маской. Внутри слоя их можно считать совместно. Слои сохраняют ключи и значения для продолжения, а выход последней позиции задаёт распределение для первого токена ответа."
       },
       "mechanisms": [
         "flash-attention",
         "layout-aware-attention",
-        "prefix-reuse"
+        "prefix-reuse",
+        "chunked-prefill"
       ]
     },
     {
@@ -459,15 +734,23 @@
         "ru": "Авторегрессионный decode"
       },
       "description": {
-        "en": "Generate successive tokens by repeatedly invoking the model.",
-        "ru": "Генерировать следующие токены, многократно вызывая модель."
+        "en": "Feed the sampled token back into the model. Its query attends to prior state, the new keys and values extend the cache, and the model produces scores for the next token. Repeat until a stopping condition. Measure the gap between emitted tokens as well as total throughput.",
+        "ru": "Выбранный токен снова поступает в модель. Его запрос обращается к предыдущему состоянию, новые ключи и значения пополняют кэш, а модель выдаёт оценки следующего токена. Цикл повторяется до остановки. Задержку между токенами и суммарную производительность сервера измеряют отдельно."
       },
       "mechanisms": [
         "continuous-batching",
         "layout-aware-attention",
         "expert-streaming",
         "weight-quantization",
-        "fused-dequant"
+        "fused-dequant",
+        "speculative-decoding",
+        "multi-token-prediction",
+        "cuda-graph-replay",
+        "expert-cache",
+        "expert-runahead",
+        "kv-quantization",
+        "grouped-query-attention",
+        "constrained-decoding"
       ]
     },
     {
@@ -486,7 +769,11 @@
         "tiered-kv",
         "hybrid-placement",
         "expert-streaming",
-        "unified-memory"
+        "unified-memory",
+        "expert-cache",
+        "model-eviction",
+        "kv-quantization",
+        "grouped-query-attention"
       ]
     },
     {
@@ -505,7 +792,11 @@
         "tensor-parallel",
         "expert-communication",
         "fused-dequant",
-        "webgpu"
+        "webgpu",
+        "cuda-graph-replay",
+        "expert-runahead",
+        "kernel-fusion",
+        "lazy-evaluation"
       ]
     }
   ],
@@ -525,7 +816,11 @@
         "hybrid-placement",
         "weight-quantization",
         "tiered-kv",
-        "paged-kv"
+        "paged-kv",
+        "expert-cache",
+        "model-eviction",
+        "kv-quantization",
+        "grouped-query-attention"
       ]
     },
     {
@@ -542,7 +837,12 @@
         "weight-quantization",
         "fused-dequant",
         "flash-attention",
-        "layout-aware-attention"
+        "layout-aware-attention",
+        "speculative-decoding",
+        "expert-cache",
+        "expert-runahead",
+        "kernel-fusion",
+        "grouped-query-attention"
       ]
     },
     {
@@ -559,7 +859,13 @@
         "flash-attention",
         "graph-lowering",
         "npu-kernels",
-        "tensor-parallel"
+        "tensor-parallel",
+        "speculative-decoding",
+        "multi-token-prediction",
+        "cuda-graph-replay",
+        "kernel-fusion",
+        "lazy-evaluation",
+        "constrained-decoding"
       ]
     },
     {
@@ -576,7 +882,9 @@
         "paged-kv",
         "prefix-reuse",
         "tiered-kv",
-        "flash-attention"
+        "flash-attention",
+        "kv-quantization",
+        "grouped-query-attention"
       ]
     },
     {
@@ -593,7 +901,10 @@
         "continuous-batching",
         "paged-kv",
         "disaggregation",
-        "layout-aware-attention"
+        "layout-aware-attention",
+        "chunked-prefill",
+        "expert-runahead",
+        "model-eviction"
       ]
     },
     {
