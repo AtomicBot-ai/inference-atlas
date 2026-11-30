@@ -9,7 +9,7 @@ import re
 import shutil
 from string import Template
 from urllib.parse import quote, urlsplit
-from lecture import validate_lecture
+from lecture import validate_lecture, validate_demos
 from learning import validate_learning, project_learning_links
 
 ROOT = Path(__file__).resolve().parent
@@ -31,6 +31,8 @@ def build(standalone=False, report_base_url=None):
     dossiers = read_json("dossiers.json")
     learning = read_json("learning.json")
     lecture = read_json("lecture.json")
+    demos = read_json("demos.json")
+    validate_demos(demos, lecture, learning, catalog)
     validate_lecture(lecture, learning, catalog)
     validate_learning(learning, catalog, dossiers)
 
@@ -78,6 +80,7 @@ def build(standalone=False, report_base_url=None):
         "ATLAS_SIGNALS": signals,
         "ATLAS_LEARNING": learning,
         "ATLAS_LECTURE": lecture,
+        "ATLAS_DEMOS": demos,
         "ATLAS_EDITORIAL": {"findings": findings, "timeline": timeline, "glossary": glossary},
     }
     script = "\n".join(f"window.{name} = {json.dumps(value)};" for name, value in values.items())

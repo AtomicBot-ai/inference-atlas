@@ -2,6 +2,7 @@
   const { $, tr, loc, projects, mechanisms, element, link } = Guide;
   const scenes = window.ATLAS_LECTURE;
   let route, items, position;
+  let mounted, demoId;
   function move(id, nextRoute = route) {
     location.hash = nextRoute + '/' + id;
   }
@@ -12,6 +13,11 @@
     position = Math.max(0, items.findIndex(scene => scene.id === id));
     const scene = items[position];
     if (location.hash !== '#' + route + '/' + scene.id) history.replaceState(null, '', '#' + route + '/' + scene.id);
+    if (demoId !== scene.id) {
+      mounted?.unmount();
+      demoId = scene.id;
+      mounted = Demos.demos.has(demoId) ? Demos.mount($('scene-demo'),demoId) : null;
+    }
     $('route').value = route;
     $('title').textContent = loc(scene.title);
     $('position').textContent = (position + 1) + ' / ' + items.length + ' · ' + scene.minutes[route] + tr(' min',' мин');

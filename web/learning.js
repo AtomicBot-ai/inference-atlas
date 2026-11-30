@@ -33,7 +33,7 @@ const labels={
 'compare-title':['05 / Evidence matrix','05 / Матрица доказательств'],
 'compare-note':['Documented = linked dossier decision. Unknown = no link in this dataset, not proof of missing support. No speed ranking.','Документировано = есть связь с решением в досье. Неизвестно = нет связи в наборе, а не доказательство отсутствия поддержки. Без рейтинга скорости.']};
 function filter(){const q=$('mechanism-search').value.trim().toLowerCase();let count=0;data.mechanisms.forEach(m=>{const el=$('mechanism-'+m.id);const hay=[m.title.en,m.title.ru,m.description.en,m.description.ru,...m.implementations.map(r=>projects.get(r.project_id).name+' '+r.decision_title)].join(' ').toLowerCase();el.hidden=!!q&&!hay.includes(q);if(!el.hidden)count++;});$('mechanism-empty').hidden=count>0;}
-function groupCard(g,i,stage){const a=node('article',null,'learn-card');a.id=(stage?'stage-':'bottleneck-')+g.id;if(stage)a.append(node('span',i<3?'0'+(i+1):tr('CROSS-CUTTING','СКВОЗНОЙ СЛОЙ'),'micro-label'));a.append(node('h3',loc(g.title)),node('p',loc(g.description)),chips(g.mechanisms));return a;}
+function groupCard(g,i,stage){const a=node('article',null,'learn-card');a.id=(stage?'stage-':'bottleneck-')+g.id;if(stage)a.append(node('span',i<3?'0'+(i+1):tr('CROSS-CUTTING','СКВОЗНОЙ СЛОЙ'),'micro-label'));a.append(node('h3',loc(g.title)),node('p',loc(g.description)),chips(g.mechanisms));const demos=ATLAS_DEMOS.filter(d=>d.mechanisms.some(id=>g.mechanisms.includes(id)));demos.forEach(d=>a.append(link('#demo-'+d.id,loc(d.title),'learn-chip')));return a;}
 function renderCards(){
  $('stage-list').replaceChildren(...data.stages.map((g,i)=>groupCard(g,i,true)));
  $('bottleneck-list').replaceChildren(...data.bottlenecks.map((g,i)=>groupCard(g,i,false)));

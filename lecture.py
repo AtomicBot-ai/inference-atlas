@@ -20,3 +20,18 @@ def validate_lecture(scenes, learning, catalog):
     for route, total in (("full", 60), ("short", 20)):
         if sum(scene["minutes"][route] for scene in scenes) != total:
             raise ValueError(f"Invalid {route} route duration")
+
+
+def validate_demos(demos, scenes, learning, catalog):
+    ids = [d["id"] for d in demos]
+    projects = {p["id"] for p in catalog["projects"]}
+    mechanisms = {m["id"] for m in learning["mechanisms"]}
+    if len(set(ids)) != len(ids) or set(ids) - {s["id"] for s in scenes}:
+        raise ValueError("Invalid demo scene references")
+    for demo in demos:
+        if not demo["steps"] or set(demo["projects"]) - projects or set(demo["mechanisms"]) - mechanisms:
+            raise ValueError(f"Invalid demo: {demo['id']}")
+        fields = [demo["title"], demo["limit"]]
+        fields.extend(value for step in demo["steps"] for value in (step["visual"], step["caption"]))
+        if any(not value.get(lang, "").strip() for value in fields for lang in ("en", "ru")):
+            raise ValueError(f"Incomplete demo translation: {demo['id']}")
