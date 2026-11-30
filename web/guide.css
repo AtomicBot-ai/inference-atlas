@@ -5,23 +5,14 @@
 .guide-main {overflow-wrap:anywhere}.guide-bar select {width:auto}
 .guide h1 {font-size:clamp(2rem,5vw,4.4rem);line-height:1.06;letter-spacing:-.025em;margin:.4em 0}
 .guide p {max-width:78ch;line-height:1.55;margin:.8em 0}
-.guide select,.guide input,.guide button,.demo button,.demo select {max-width:100%;background:#191919;color:#eee;border:1px solid #666;padding:.55rem .8rem;font:inherit}
+.guide select,.guide input,.guide button,.demo button,.demo select {max-width:100%;background-color:#191919;color:#eee;border:1px solid #666;padding:.55rem .8rem;font:inherit}
 .guide button,.demo button {cursor:pointer}.guide button:disabled,.demo button:disabled {opacity:.45;cursor:default}
 .guide :focus-visible,.demo :focus-visible {outline:2px solid #ff6159;outline-offset:3px}
 .guide-links a,.guide-main article a,.demo a {text-decoration:underline;text-underline-offset:.22em}
 .guide-links {margin:1em 0}.flow {padding:1.2rem 0;align-items:stretch}
 .flow span {background:#181818;border-top:3px solid #e45149;padding:1rem;font-size:clamp(1.1rem,2.4vw,2rem);overflow-wrap:anywhere}
 .compare-page .compare-nav {display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
-.compare-page select {
-  appearance:none;
-  color-scheme:dark;
-  background-image:var(--select-chevron);
-  background-size:12px 8px;
-  background-repeat:no-repeat;
-  background-position:right 12px center;
-  padding-inline-end:36px;
-  margin:0;
-}
+.compare-page select {color-scheme:dark;margin:0}
 .compare-grid {
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
@@ -46,9 +37,6 @@
 }
 @media(max-width:480px) {
   .compare-grid.filter-grid,.compare-grid.view-grid {grid-template-columns:minmax(0,1fr)}
-}
-@media(forced-colors:active) {
-  .compare-page select {appearance:auto;background-image:none}
 }
 #matrix td,#matrix th {min-width:10rem;max-width:28rem}#matrix a {text-decoration:underline}
 #matrix small {display:block;margin:.4rem 0;color:#aaa}#matrix summary {cursor:pointer}#matrix ul,#matrix ol {padding-left:1.4rem}
