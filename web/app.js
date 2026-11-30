@@ -363,8 +363,7 @@ function refreshLanguage(){setupDirectoryOptions();buildFamilyFilters();buildTax
  const formatDate = new Intl.DateTimeFormat(I().lang, {dateStyle:'medium', timeZone:'UTC'});
  const formattedDate = value => formatDate.format(new Date(value));
  const catalogDate = $('[data-snapshot="catalog"]');
- catalogDate.dateTime = DB.snapshot;
- catalogDate.textContent = formattedDate(DB.snapshot);
+ if(catalogDate){catalogDate.dateTime = DB.snapshot;catalogDate.textContent = formattedDate(DB.snapshot);}
  $('[data-snapshot="signals"]').textContent = T('snapshot')+' · '+formattedDate(SNAP.as_of);
  renderLiveSignals();
  window.ATLAS_GLOSSARY.annotateProse();

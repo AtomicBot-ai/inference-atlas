@@ -34,7 +34,7 @@
   // Apply the same definitions to translated prose whose HTML includes emphasis.
   function annotateProse() {
     const prose = document.querySelectorAll([
-      '.hero .lede', '.underhead', '.finding-strip p', '.method-column p', '.project-dossier p:not(.eyebrow)', '.project-decision h3', '.project-dossier-platforms li'
+      '.hero .lede', '.underhead', '.finding-strip p', '.method-column p', '.project-dossier p:not(.eyebrow):not(#dossier-relations p):not(#project-switcher p)', '.project-decision h3', '.project-dossier-platforms li'
     ].join(','));
     const template = document.createElement('template');
     for (const element of prose) {
@@ -99,8 +99,8 @@
     hideTooltip();
     const timelineSection = document.querySelector('#history');
     if (timelineSection) renderTimeline(timelineSection);
-    else if (document.querySelector('#project-dossier')) annotateProse();
-    else renderFindings();
+    else if (document.querySelector('#insights-grid')) renderFindings();
+    else annotateProse();
     dialog.querySelector('.term-dialog-close').textContent = I.t('hide');
   }
 

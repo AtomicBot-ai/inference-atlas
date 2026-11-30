@@ -11,7 +11,7 @@
 <script src="../content.js" defer></script>
 <link rel="stylesheet" href="../guide.css"><script src="../guide.js" defer></script><script src="../dossier.js" defer></script>
 <script src="../insights.js" defer></script>
-<link rel="stylesheet" href="../dossier-relations.css"><script src="../relationships-data.js" defer></script><script src="../dossier-relations.js" defer></script>
+<link rel="stylesheet" href="../dossier-relations.css"><script src="../relationships-data.js" defer></script><script src="../dossier-relations.js" defer></script><script src="../project-switcher.js" defer></script>
 </head>
 <body>
 <header class="bar">
@@ -20,6 +20,7 @@
 </header>
 <main class="shell project-dossier" id="project-dossier" data-project="$project_id" lang="en">
   <article>
+    <section id="project-switcher" class="project-switcher" aria-label="Browse other projects"></section>
     <header class="project-dossier-head">
       <p id="locale-note" hidden>Showing English for this locale.</p><p data-en="Dossier and source labels in English" data-ru="Текст досье и названия источников на английском">Dossier and source labels in English</p><p class="eyebrow">$category</p>
       <h1>$name</h1>

@@ -16,7 +16,7 @@ def derive_graph(catalog, learning):
     for group, kind, relation in (("bottlenecks","bottleneck","addresses"), ("stages","stage","relevant_to")):
         for row in learning[group]:
             key = kind+"-"+row["id"]
-            nodes.append(dict(id=key, type=kind, title=row["title"], description=row["description"], href="learn.html#"+key))
+            nodes.append(dict(id=key, type=kind, title=row["title"], description=row["description"], href=("lecture.html#full/"+{"request":"lifecycle","prefill":"prefill","decode":"prefill","state":"memory","execution":"hardware"}[row["id"]] if kind=="stage" else "learn.html#"+key)))
             for mechanism in row["mechanisms"]:
                 edges.append(dict(start="mechanism-"+mechanism, end=key, relation=relation))
     return dict(nodes=nodes, edges=edges)

@@ -1,6 +1,6 @@
 # Inference Atlas
 
-A static research explorer for local and self-hosted AI inference. It includes a 3D map, a project directory, a dedicated history page, research findings and an interactive glossary. English is the default for a new visitor. The language switcher remembers the last explicit choice.
+A static research explorer for local and self-hosted AI inference. It includes a 3D map, a project directory, research findings and an interactive glossary. English is the default for a new visitor. The language switcher remembers the last explicit choice.
 
 ## Preview
 
@@ -13,7 +13,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 
 Open [localhost:8080](http://localhost:8080/). After editing JSON, rerun the build and refresh the page. The generated `dist/index.html` also opens directly from disk with its sibling files.
 
-For a shareable preview with the styles, data and scripts embedded, run `python3 build.py --standalone`. Keep `dist/inference-atlas.html` and `dist/inference-history.html` together so the pages can link to each other. Keep the generated `research/` folder alongside them to open the full reports. Keep the full `dist/` directory for the separate project pages and their shared assets.
+For a shareable preview with the styles, data and scripts embedded, run `python3 build.py --standalone`. Keep `dist/inference-atlas.html` and `dist/lecture.html` together so the pages can link to each other. Keep the generated `research/` folder alongside them to open the full reports. Keep the full `dist/` directory for the separate project pages and their shared assets.
 
 ## Lecture and engineering guide
 
@@ -47,3 +47,6 @@ For other static hosts, run `python3 build.py` and serve `dist/`. Commit the JSO
 ## Learning layer (Lecture Edition)
 
 Build with `python3 build.py` and open `dist/learn.html`. The new learning layer uses `content/learning.json`, a bilingual evidence-linked dataset. Check the learning data with `python3 -m unittest discover -s tests -p test_learning.py`. Unknown in the comparison matrix means no linked evidence, not absent support. See [Codex handoff](docs/lecture-content-handoff.md). The standalone Atlas links to a sibling learning page, so distribute the full dist directory for this feature.
+
+## R11 navigation and research
+The generated site shares five navigation destinations: Projects, Engine families, Technologies, Compare and Lecture. History and Findings are no longer public sections; their source data remain in Git. Step-by-step demonstrations live in `lecture.html` only. `learn.html` is the mechanism reference. `study.html` is an illustrated reading chapter. Dossiers include a searchable project selector with persistent category, platform and mechanism filters. See [content research brief](docs/project-research-brief.md) for editorial work.
