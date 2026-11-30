@@ -88,6 +88,17 @@
           "https://github.com/ggml-org/llama.cpp/blob/8d0323c8562a01918574af3e78bc79432ba7b45c/src/models/qwen3next.cpp"
         ],
         "evidence_kind": "code"
+      },
+      {
+        "id": "slot-snapshot",
+        "title": "Session hibernation",
+        "title_ru": "Гибернация сессии",
+        "body": "The server handles explicit slot save, restore and erase tasks. Save writes sequence state and tokens to a file. Restore loads that state into a slot before the client continues. The application chooses the file and the lifecycle of its conversation.",
+        "body_ru": "Сервер обрабатывает явные операции сохранения, восстановления и очистки слота. Состояние последовательности и токены записываются в файл. При продолжении файл загружается в слот. Жизненным циклом диалога и именем файла управляет приложение.",
+        "source_urls": [
+          "https://github.com/ggml-org/llama.cpp/blob/8d0323c8562a01918574af3e78bc79432ba7b45c/tools/server/server-context.cpp#L3190-L3297"
+        ],
+        "evidence_kind": "code"
       }
     ],
     "fit": "A runnable local baseline with a CLI and HTTP server. First check the model architecture and GGUF tensor types against the chosen backend. For two-model decoding, budget both models and their state. Compare against ordinary decode on the same prompt, sampling policy and offload configuration.",
@@ -155,6 +166,10 @@
       [
         "qwen3next.cpp",
         "https://github.com/ggml-org/llama.cpp/blob/8d0323c8562a01918574af3e78bc79432ba7b45c/src/models/qwen3next.cpp"
+      ],
+      [
+        "server-context.cpp#L3190-L3297",
+        "https://github.com/ggml-org/llama.cpp/blob/8d0323c8562a01918574af3e78bc79432ba7b45c/tools/server/server-context.cpp#L3190-L3297"
       ]
     ],
     "source_review": {
@@ -11301,6 +11316,58 @@
       [
         "OSDI paper",
         "https://www.usenix.org/conference/osdi24/presentation/agrawal"
+      ]
+    ]
+  },
+  "layerskip": {
+    "summary": "LayerSkip uses a shallow pass through the same language model to draft tokens. Later layers verify a group of proposals, so the runtime can reuse both weights and intermediate activations.",
+    "summary_ru": "LayerSkip получает черновые токены неглубоким проходом той же языковой модели. Старшие слои проверяют группу кандидатов, поэтому исполнитель переиспользует и веса, и промежуточные активации.",
+    "fit": "Run torchrun generate.py with facebook/layerskip-llama2-7B, --generation_strategy self_speculative, --exit_layer and --num_speculations. The published checkpoints were trained for intermediate exits. The GPU research driver follows one sequence; acceptance and verifier work determine whether it saves time. Compare the draft-and-verify path in llama.cpp.",
+    "fit_ru": "Команда torchrun generate.py принимает facebook/layerskip-llama2-7B, --generation_strategy self_speculative, --exit_layer и --num_speculations. Опубликованные веса обучены промежуточным выходам. Исследовательский GPU-драйвер работает с одной последовательностью, выигрыш зависит от доли принятых токенов и стоимости проверки. Сравните с черновиком и проверкой в llama.cpp.",
+    "decisions": [
+      {
+        "id": "d01",
+        "title": "Read logits before the final layer",
+        "title_ru": "Логиты до последнего слоя",
+        "body": "forward_early runs layers[:exit_layer], accumulates the boundary activations in exit_query_cache and applies the model norm and LM head. Draft proposals omit the upper layers. The exit depth is an explicit parameter.",
+        "body_ru": "forward_early выполняет layers[:exit_layer], сохраняет граничные активации в exit_query_cache и применяет нормализацию и LM head. Черновые предложения обходят старшие слои. Глубина выхода задаётся явно.",
+        "source_urls": [
+          "https://github.com/facebookresearch/LayerSkip/blob/494752e5fbb0a82989f6cb384841684b1c2ef5c3/self_speculation/llama_model_utils.py"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "id": "d02",
+        "title": "Verify drafts and trim rejected state",
+        "title_ru": "Проверка черновика и усечение состояния",
+        "body": "The generation loop calls forward_remainder on a group of draft tokens. It retains accepted progress and crops past_key_values to the accepted boundary. A rejection changes how many output positions advance on this cycle. Transformers supplies model layers and logit processing; the research code controls the two passes.",
+        "body_ru": "Цикл вызывает forward_remainder для группы черновых токенов. Он сохраняет принятые позиции и обрезает past_key_values на подтверждённой границе. Отказ меняет число выходных позиций, пройденных за цикл. Transformers предоставляет слои и обработку логитов, исследовательский код управляет двумя проходами.",
+        "source_urls": [
+          "https://github.com/facebookresearch/LayerSkip/blob/494752e5fbb0a82989f6cb384841684b1c2ef5c3/self_speculation/self_speculation_generator.py"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "sources": [
+      [
+        "Repository",
+        "https://github.com/facebookresearch/LayerSkip"
+      ],
+      [
+        "Usage",
+        "https://github.com/facebookresearch/LayerSkip/blob/494752e5fbb0a82989f6cb384841684b1c2ef5c3/README.md"
+      ],
+      [
+        "Model path",
+        "https://github.com/facebookresearch/LayerSkip/blob/494752e5fbb0a82989f6cb384841684b1c2ef5c3/self_speculation/llama_model_utils.py"
+      ],
+      [
+        "Generation loop",
+        "https://github.com/facebookresearch/LayerSkip/blob/494752e5fbb0a82989f6cb384841684b1c2ef5c3/self_speculation/self_speculation_generator.py"
+      ],
+      [
+        "LayerSkip paper",
+        "https://arxiv.org/abs/2404.16710"
       ]
     ]
   }

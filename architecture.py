@@ -23,11 +23,17 @@ def diagram_html(record, category):
         return ""
     nodes = {n["id"]: n for n in record["components"]}
     flows = []
+    def text(row, key):
+        label = escape(row[key])
+        if key + "_ru" in row:
+            return f'<span data-en="{label}" data-ru="{escape(row[key + "_ru"])}">{label}</span>'
+        return label
+
     for flow in record["flows"]:
         start, end = (nodes[flow[k]] for k in ("start","end"))
-        flows.append(f'<li><strong>{escape(start["label"])}</strong> → {escape(flow["action"])} → <strong>{escape(end["label"])}</strong></li>')
+        flows.append(f'<li><strong>{text(start,"label")}</strong> → {text(flow,"action")} → <strong>{text(end,"label")}</strong></li>')
     title = {"kernel":("Kernel data flow","Поток данных ядра"), "compiler":("Compilation path","Путь компиляции")}.get(category,("Execution path","Путь исполнения"))
     return (f'<section class="project-dossier-feature"><h2 data-en="{title[0]}" data-ru="{title[1]}">{title[0]}</h2>'
-            f'<ol class="architecture-flow" lang="en">{"".join(flows)}</ol>'
+            f'<ol class="architecture-flow">{"".join(flows)}</ol>'
             f'<a href="#decision-{escape(record["decision_id"])}" data-en="Engineering decision" data-ru="Инженерное решение">Engineering decision</a> · '
             f'<a href="{escape(record["source"])}" data-en="Source ↗" data-ru="Источник ↗">Source ↗</a></section>')

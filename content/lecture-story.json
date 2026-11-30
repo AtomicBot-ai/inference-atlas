@@ -169,72 +169,72 @@
   },
   "serial-frontier": {
     "en": [
-      "Suppose A has sampled “red” and B is still waiting for its first word. The scheduler can place both in the next batch. A's following token can now depend on “red”. Its subsequent token must still wait for the next sample.",
-      "Distinguish time between tokens for A from aggregate tokens per second across A and B. Raising concurrency can improve the second while the first gets worse."
+      "For a causal decoder the next input is partly unknown until sampling finishes. Batching can keep a GPU busy without shortening this dependency for one reader.",
+      "Suppose A has sampled “red” and B is still waiting for its first word. The scheduler can place both in the next batch. A's following token can now depend on “red”. Its subsequent token must still wait for the next sample."
     ],
     "ru": [
-      "Пусть запрос A уже выдал «красный», а B ждёт первого слова. Планировщик может поместить оба в следующий batch. Теперь следующее слово A может зависеть от «красный». Ещё одно слово появится только после очередного выбора.",
-      "Различайте интервал между токенами A и число токенов в секунду суммарно для A и B. При росте конкурентности второй показатель может улучшиться, а первый ухудшиться."
+      "В причинном декодере часть следующего входа неизвестна до окончания семплирования. Пакетная обработка загружает GPU, но у одного читателя зависимость между шагами сохраняется.",
+      "Пусть запрос A уже выдал «красный», а B ждёт первого слова. Планировщик может поместить оба в следующий batch. Теперь следующее слово A может зависеть от «красный». Ещё одно слово появится только после очередного выбора."
     ]
   },
   "masked-words": {
     "en": [
-      "In a four-position window, suppose positions 1 and 4 clear the confidence threshold. Commit those two words and score positions 2 and 3 again with both visible. When the window is complete a blockwise decoder may advance. This is a toy trace, independent of tokenization.",
-      "Count model evaluations as well as emitted tokens. Relaxing the threshold can buy parallelism at the price of committing mutually inconsistent guesses."
+      "A diffusion language model sees the visible context and a set of missing positions. One forward pass yields a distribution at each open position. The decoding policy decides how many proposed words become context for the next pass.",
+      "In a four-position window, suppose positions 1 and 4 clear the confidence threshold. Commit those two words and score positions 2 and 3 again with both visible. When the window is complete a blockwise decoder may advance. This is a toy trace, independent of tokenization."
     ],
     "ru": [
-      "Пусть в окне из четырёх позиций порог уверенности преодолели первая и четвёртая. Зафиксируем оба слова и вновь оценим вторую и третью позиции с учётом уже видимых слов. Заполнив окно, блочный декодер может перейти дальше. Это условный пример без привязки к токенизации.",
-      "Считайте проходы модели и выданные токены отдельно. Снижение порога увеличивает параллелизм, но позволяет зафиксировать несовместимые предсказания."
+      "Диффузионная языковая модель видит контекст и набор пропусков. За один проход она оценивает словарь для каждой открытой позиции. Правило декодирования определяет, какие слова станут контекстом для следующего прохода.",
+      "Пусть в окне из четырёх позиций порог уверенности преодолели первая и четвёртая. Зафиксируем оба слова и вновь оценим вторую и третью позиции с учётом уже видимых слов. Заполнив окно, блочный декодер может перейти дальше. Это условный пример без привязки к токенизации."
     ]
   },
   "state-stream": {
     "en": [
-      "After tokens A and B, save S₂. To try either C or D next, copy S₂ and update each branch separately. If only S₃ remains, returning to the boundary after B generally requires replay. In a hybrid model, full-attention layers also need their KV at that boundary.",
-      "Memory saved by recurrent layers changes which interactions are explicitly addressable. The checkpoint must be trained for that update rule."
+      "Full attention can address an earlier token's stored key and value. A pure RWKV decoder carries the result of a sequence of state updates. At a fixed model size its active state has a fixed shape, even when the conversation grows.",
+      "After tokens A and B, save S₂. To try either C or D next, copy S₂ and update each branch separately. If only S₃ remains, returning to the boundary after B generally requires replay. In a hybrid model, full-attention layers also need their KV at that boundary."
     ],
     "ru": [
-      "После A и B сохраните S₂. Чтобы попробовать C и D, скопируйте S₂ и обновите каждую ветвь отдельно. Если осталось лишь S₃, возврат к позиции после B обычно требует пересчёта. В гибридной модели слоям полного внимания также нужен KV на этой границе.",
-      "Экономия памяти меняет то, к каким прошлым взаимодействиям можно обратиться напрямую. Чекпойнт должен быть обучен соответствующему правилу обновления."
+      "Полное внимание может обратиться к сохранённым ключу и значению раннего токена. Чистый декодер RWKV переносит результат последовательных обновлений. Для заданной модели форма активного состояния фиксирована даже при росте диалога.",
+      "После A и B сохраните S₂. Чтобы попробовать C и D, скопируйте S₂ и обновите каждую ветвь отдельно. Если осталось лишь S₃, возврат к позиции после B обычно требует пересчёта. В гибридной модели слоям полного внимания также нужен KV на этой границе."
     ]
   },
   "context-selection": {
     "en": [
-      "Imagine eight history clusters. For this word the query ranks clusters 2 and 7 highest. A resident cluster supplies an immediate hit, a host-only cluster triggers a transfer. In RetroInfer the steady region and optionally estimates of other clusters also contribute to the output.",
-      "Fewer KV bytes cross the bus, but ranking adds latency and a missed relevant token can change the answer. Measure recall and time spent selecting alongside bytes transferred."
+      "A sparse prefill kernel skips some query–key pairs while constructing prompt representations. A retrieval decoder already has history and must decide which parts to bring to the current query. The two decisions occur at different times.",
+      "Imagine eight history clusters. For this word the query ranks clusters 2 and 7 highest. A resident cluster supplies an immediate hit, a host-only cluster triggers a transfer. In RetroInfer the steady region and optionally estimates of other clusters also contribute to the output."
     ],
     "ru": [
-      "Представьте восемь кластеров истории. Для текущего слова запрос выбрал кластеры 2 и 7. Резидентный кластер уже доступен, а кластер в RAM требует передачи. В RetroInfer результат учитывает также постоянную область и, при соответствующей настройке, оценку других кластеров.",
-      "Через шину проходит меньше KV, но ранжирование добавляет задержку, а пропуск важного токена меняет ответ. Вместе с трафиком измеряйте полноту поиска и время отбора."
+      "Разреженный prefill пропускает часть пар запрос–ключ при построении представления промпта. У декодера с поиском история уже есть, и нужно выбрать, что подвести к текущему запросу. Эти решения принимаются в разные моменты.",
+      "Представьте восемь кластеров истории. Для текущего слова запрос выбрал кластеры 2 и 7. Резидентный кластер уже доступен, а кластер в RAM требует передачи. В RetroInfer результат учитывает также постоянную область и, при соответствующей настройке, оценку других кластеров."
     ]
   },
   "latent-history": {
     "en": [
-      "Consider two successive tokens. Store (c₁, r₁) and then (c₂, r₂), where c is the latent and r the positional component. Both records remain addressable. A recurrent decoder could overwrite its prior state at the same step. KV quantization instead changes the number of bits per stored number.",
-      "A narrower record can reduce capacity and bandwidth requirements. Actual bytes depend on dimensions, cache precision and layout; the number of records still grows with context."
+      "A model trained for multi-head latent attention projects each position into a compact representation shared across heads. The engine also keeps positional key information. Learned projections make the stored latent useful for computing attention.",
+      "Consider two successive tokens. Store (c₁, r₁) and then (c₂, r₂), where c is the latent and r the positional component. Both records remain addressable. A recurrent decoder could overwrite its prior state at the same step. KV quantization instead changes the number of bits per stored number."
     ],
     "ru": [
-      "Пусть пришли два токена. Сохраняем (c₁, r₁), затем (c₂, r₂), где c — скрытый вектор, r — позиционная часть. Обе записи остаются доступны. Рекуррентный декодер на этом шаге мог бы перезаписать старое состояние. Квантизация KV меняет число бит на сохраняемое значение.",
-      "Более узкая запись сокращает потребность в памяти и полосе. Объём зависит от размерностей, точности и размещения. Число записей по-прежнему растёт вместе с контекстом."
+      "Модель с multi-head latent attention проецирует каждую позицию в компактное представление, общее для нескольких голов. Исполнитель также хранит позиционную часть ключа. Обученные проекции позволяют применять сохранённый вектор при вычислении внимания.",
+      "Пусть пришли два токена. Сохраняем (c₁, r₁), затем (c₂, r₂), где c — скрытый вектор, r — позиционная часть. Обе записи остаются доступны. Рекуррентный декодер на этом шаге мог бы перезаписать старое состояние. Квантизация KV меняет число бит на сохраняемое значение."
     ]
   },
   "virtual-kv": {
     "en": [
-      "Imagine one physical page holds four positions. Token five crosses the first page boundary. The paged kernel follows a second block-table entry. With vAttention the allocator maps another physical page at the next virtual offset, so the kernel can continue addressing the tensor by position.",
-      "Reserving address space can be much cheaper than backing it with VRAM. Mapping and reclaiming pages have costs of their own; measure memory committed and synchronization time."
+      "A serving runtime can expose a block table to its attention kernel or give the kernel a contiguous virtual tensor. Both approaches can allocate physical storage incrementally. The interface between the allocator and the kernel changes.",
+      "Imagine one physical page holds four positions. Token five crosses the first page boundary. The paged kernel follows a second block-table entry. With vAttention the allocator maps another physical page at the next virtual offset, so the kernel can continue addressing the tensor by position."
     ],
     "ru": [
-      "Пусть физическая страница вмещает четыре позиции. Пятый токен пересекает границу. Страничное ядро читает вторую запись таблицы блоков. В vAttention аллокатор отображает физическую страницу на следующее виртуальное смещение, поэтому ядро продолжает адресовать тензор по позиции.",
-      "Резервирование адресов может обойтись гораздо дешевле выделения VRAM. Отображение и возврат страниц требуют работы. Измеряйте объём подкреплённой памяти и время синхронизации."
+      "Сервер может передать ядру внимания таблицу блоков или предоставить непрерывный виртуальный тензор. В обоих случаях физическая память может выделяться постепенно. Различается интерфейс аллокатора и ядра.",
+      "Пусть физическая страница вмещает четыре позиции. Пятый токен пересекает границу. Страничное ядро читает вторую запись таблицы блоков. В vAttention аллокатор отображает физическую страницу на следующее виртуальное смещение, поэтому ядро продолжает адресовать тензор по позиции."
     ]
   },
   "specialized-engines": {
     "en": [
-      "Suppose request A has one mask left and B brings a long bidirectional prompt. Starting B on the same device may delay A. Moving work to another worker introduces a KV handoff. Sangam implements colocated and hybrid execution, making this a concrete scheduling choice.",
-      "Compare per-request delay, model evaluations and transfer traffic under the same arrival trace. A single-request decoding demo cannot characterize the queueing effect."
+      "Changing the unit of progress changes the scheduler's information. Counting emitted words hides unfinished denoising rounds. Counting tokens alone also misses transfers when moving a live cache between workers.",
+      "Suppose request A has one mask left and B brings a long bidirectional prompt. Starting B on the same device may delay A. Moving work to another worker introduces a KV handoff. Sangam implements colocated and hybrid execution, making this a concrete scheduling choice."
     ],
     "ru": [
-      "Пусть у A осталась одна маска, а B принёс длинный двунаправленный промпт. Если запустить B на том же устройстве, A может задержаться. Перенос работы другому исполнителю требует передачи KV. В Sangam есть совмещённое и гибридное исполнение, так что этот выбор делает реальный планировщик.",
-      "Сопоставляйте задержку запроса, число проходов модели и трафик на одной трассе поступления. Пример декодирования одного запроса не измеряет эффект очереди."
+      "Когда меняется единица прогресса, планировщику нужны другие данные. Число выданных слов скрывает незавершённые раунды уточнения. Подсчёт токенов также упускает пересылку живого кэша между исполнителями.",
+      "Пусть у A осталась одна маска, а B принёс длинный двунаправленный промпт. Если запустить B на том же устройстве, A может задержаться. Перенос работы другому исполнителю требует передачи KV. В Sangam есть совмещённое и гибридное исполнение, так что этот выбор делает реальный планировщик."
     ]
   }
 }

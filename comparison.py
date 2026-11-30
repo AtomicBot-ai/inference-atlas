@@ -24,7 +24,19 @@ def comparison_data(config, learning, dossiers, architecture):
             raise ValueError(f"Missing assessment evidence: {key}")
         if any(e["project_id"] == pid for m in learning["mechanisms"] if m["id"] == mid for e in m["implementations"]):
             raise ValueError(f"Conflicting assessment for a documented mechanism: {key}")
+    notes = config.get("architecture_notes", {})
+    for pid, rows in notes.items():
+        if pid not in dossiers or len(rows) != 3:
+            raise ValueError(f"Invalid architectural comparison for {pid}")
+        anchors = {entry.get("id") for entry in dossiers[pid]["decisions"]}
+        for row in rows:
+            if row["decision_id"] not in anchors or not all(row["text"].get(k) for k in ("en", "ru")):
+                raise ValueError(f"Missing comparison evidence for {pid}")
+    for preset in config.get("architecture_sets", []):
+        if preset not in config["presets"] or set(preset) - notes.keys():
+            raise ValueError(f"Incomplete architectural comparison: {preset}")
     return {**config, "assessments":assessments, "architecture":architecture, "profiles":{
-        pid:{"summary":d["summary"], "fit":d["fit"], "fit_ru":d.get("fit_ru"), "sources":d["sources"],
+        pid:{"summary":d["summary"], "summary_ru":d.get("summary_ru"), "fit":d["fit"], "fit_ru":d.get("fit_ru"), "sources":d["sources"],
+             "decisions_ru":{row["id"]:row["body_ru"] for row in d["decisions"] if "body_ru" in row},
              "decisions":{row["id"]:row["body"] for row in d["decisions"] if "id" in row}}
         for pid,d in dossiers.items()}}

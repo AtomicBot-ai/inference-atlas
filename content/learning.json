@@ -1946,6 +1946,15 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/basalt.html#decision-d01"
+        },
+        {
+          "project_id": "layerskip",
+          "decision_id": "d02",
+          "locator": "projects/layerskip.html#decision-d02",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/facebookresearch/LayerSkip/blob/494752e5fbb0a82989f6cb384841684b1c2ef5c3/self_speculation/self_speculation_generator.py"
         }
       ],
       "kind": "algorithm",
@@ -5418,8 +5427,8 @@
         "ru": "Виртуальная память GPU для KV"
       },
       "description": {
-        "en": "Reserve a virtual address interval for growing KV tensors. Map physical GPU memory at the offsets actually reached by the sequence and set access permissions.",
-        "ru": "Для растущих тензоров KV резервируется виртуальный диапазон адресов. Физическая память GPU отображается в используемые смещения, затем назначаются права доступа."
+        "en": "Reserve a virtual address interval for growing KV tensors. Map physical GPU memory at the offsets actually reached by the sequence and set access permissions. Adjacent virtual pages can map physically separate allocations.",
+        "ru": "Для растущих тензоров KV резервируется виртуальный диапазон адресов. Физическая память GPU отображается в используемые смещения, затем назначаются права доступа. Соседние виртуальные страницы могут соответствовать разным физическим участкам."
       },
       "tradeoff": {
         "en": "Kernels can address a contiguous tensor while physical allocation follows demand. Mapping calls, page granularity and driver support constrain the benefit.",
@@ -5430,7 +5439,9 @@
         "ru": "API виртуальной памяти драйвера GPU и аллокатор, связанный с жизненным циклом запроса."
       },
       "kind": "memory allocation",
-      "aliases": [],
+      "aliases": [
+        "virtual memory stitching"
+      ],
       "implementations": [
         {
           "project_id": "vattention",
@@ -5556,6 +5567,154 @@
           "locator": "projects/powerinfer.html#decision-d03"
         }
       ]
+    },
+    {
+      "id": "session-hibernation",
+      "title": {
+        "en": "Session hibernation",
+        "ru": "Гибернация сессии"
+      },
+      "description": {
+        "en": "Persist an idle sequence at a known boundary, release its active slot and restore the snapshot before the next turn. This can cross the lifetime of a worker allocation.",
+        "ru": "Состояние простаивающей последовательности сохраняется на известной границе, слот освобождается, перед следующим ходом снимок восстанавливается. Срок хранения может быть дольше жизни выделенного слота."
+      },
+      "tradeoff": {
+        "en": "Avoids replaying a long prompt after inactivity. Saving and restoring add storage traffic, and a compatible model and state format are required.",
+        "ru": "После паузы не нужно пересчитывать длинный промпт. Запись и возврат нагружают хранилище, нужны совместимые модель и формат состояния."
+      },
+      "prerequisite": {
+        "en": "Serializable sequence state and a mapping from session to snapshot.",
+        "ru": "Сериализуемое состояние и соответствие между сессией и снимком."
+      },
+      "aliases": [],
+      "kind": "state management",
+      "implementations": [
+        {
+          "project_id": "llama-cpp",
+          "decision_id": "slot-snapshot",
+          "locator": "projects/llama-cpp.html#decision-slot-snapshot",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/ggml-org/llama.cpp/blob/8d0323c8562a01918574af3e78bc79432ba7b45c/tools/server/server-context.cpp#L3190-L3297"
+        }
+      ]
+    },
+    {
+      "id": "token-refinement",
+      "title": {
+        "en": "Iterative token refinement",
+        "ru": "Итеративное уточнение токенов"
+      },
+      "description": {
+        "en": "Keep a provisional output buffer and repeatedly score its unresolved positions using the context revealed so far. One update can change the evidence for several later decisions.",
+        "ru": "Временный буфер ответа хранит уже раскрытый контекст. Модель повторно оценивает оставшиеся позиции, и одно обновление меняет контекст сразу нескольких будущих решений."
+      },
+      "tradeoff": {
+        "en": "More passes can resolve ambiguities but consume additional model evaluations. A confidence threshold is one possible selection rule; block size defines the mutable region.",
+        "ru": "Дополнительные проходы разрешают неоднозначность и требуют новых вычислений модели. Порог уверенности задаёт один из вариантов отбора, а размер блока определяет изменяемую область."
+      },
+      "prerequisite": {
+        "en": "A partially observed sequence, a denoiser and a termination rule.",
+        "ru": "Частично раскрытая последовательность, модель уточнения и условие остановки."
+      },
+      "kind": "generation",
+      "implementations": [
+        {
+          "project_id": "dinfer",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/python/dinfer/into_sglang/algorithm.py",
+          "locator": "projects/dinfer.html#decision-d01"
+        },
+        {
+          "project_id": "fast-dllm",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/v1/llada/generate.py",
+          "locator": "projects/fast-dllm.html#decision-d01"
+        }
+      ],
+      "aliases": []
+    },
+    {
+      "id": "early-exit",
+      "title": {
+        "en": "Early exit and skipped draft layers",
+        "ru": "Ранний выход и пропуск слоёв черновика"
+      },
+      "description": {
+        "en": "A shallow pass stops at a configured layer and applies an output head to its hidden representation. In LayerSkip the omitted suffix is executed later to verify several tokens. Skipping a suffix here is a property of the draft pass.",
+        "ru": "Неглубокий проход останавливается на заданном слое и применяет выходную голову к активациям. В LayerSkip пропущенная часть позже проверяет несколько токенов. Пропуск суффикса здесь относится к черновому проходу."
+      },
+      "tradeoff": {
+        "en": "Shares weights and avoids full-depth drafting. Low acceptance wastes draft work, and intermediate predictions require a suitably trained model.",
+        "ru": "Экономит вычисления старших слоёв при построении черновика и использует общие веса. Низкая доля принятых токенов обесценивает черновую работу. Нужна модель, обученная промежуточным предсказаниям."
+      },
+      "prerequisite": {
+        "en": "An intermediate readout and a verifier or an explicitly approximate output policy.",
+        "ru": "Промежуточный выход и проверяющий проход или явно заданная приближённая выдача."
+      },
+      "aliases": [
+        "layer skipping"
+      ],
+      "kind": "conditional execution",
+      "implementations": [
+        {
+          "project_id": "layerskip",
+          "decision_id": "d01",
+          "locator": "projects/layerskip.html#decision-d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/facebookresearch/LayerSkip/blob/494752e5fbb0a82989f6cb384841684b1c2ef5c3/self_speculation/llama_model_utils.py"
+        }
+      ]
+    },
+    {
+      "id": "adaptive-computation",
+      "title": {
+        "en": "Adaptive computation across decoding rounds",
+        "ru": "Адаптивное число вычислительных проходов"
+      },
+      "description": {
+        "en": "Make further model evaluations conditional on the unfinished output. For dInfer the active masks determine when a block can leave the denoising loop. For LayerSkip the verified prefix determines how much work remains after a draft.",
+        "ru": "Следующие вычисления зависят от незавершённого ответа. В dInfer маски определяют момент выхода блока из цикла уточнения. В LayerSkip длина подтверждённого префикса определяет остаток работы после черновика."
+      },
+      "tradeoff": {
+        "en": "Easy continuations can advance farther per pass. Unequal work per request complicates batching and makes a fixed token count a poor latency predictor.",
+        "ru": "Простые продолжения продвигаются дальше за проход. Разный объём работы усложняет batching, а число токенов хуже предсказывает задержку."
+      },
+      "prerequisite": {
+        "en": "A progress measure and a termination or acceptance rule.",
+        "ru": "Мера прогресса и правило остановки или приёмки."
+      },
+      "aliases": [],
+      "kind": "conditional execution",
+      "implementations": [
+        {
+          "project_id": "dinfer",
+          "decision_id": "d01",
+          "locator": "projects/dinfer.html#decision-d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/python/dinfer/into_sglang/algorithm.py"
+        },
+        {
+          "project_id": "layerskip",
+          "decision_id": "d02",
+          "locator": "projects/layerskip.html#decision-d02",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/facebookresearch/LayerSkip/blob/494752e5fbb0a82989f6cb384841684b1c2ef5c3/self_speculation/self_speculation_generator.py"
+        }
+      ]
     }
   ],
   "stages": [
@@ -5633,7 +5792,8 @@
         "block-diffusion",
         "confidence-unmasking",
         "sparse-decode",
-        "retrieval-attention"
+        "retrieval-attention",
+        "token-refinement"
       ]
     },
     {
@@ -5667,7 +5827,8 @@
         "ssm-execution",
         "hybrid-state",
         "latent-kv",
-        "gpu-vmm"
+        "gpu-vmm",
+        "session-hibernation"
       ]
     },
     {
@@ -5704,7 +5865,9 @@
         "packed-matmul",
         "async-dataflow",
         "linear-attention",
-        "activation-sparsity"
+        "activation-sparsity",
+        "early-exit",
+        "adaptive-computation"
       ]
     }
   ],
@@ -5736,7 +5899,8 @@
         "ssm-execution",
         "hybrid-state",
         "linear-attention",
-        "gpu-vmm"
+        "gpu-vmm",
+        "session-hibernation"
       ]
     },
     {
@@ -5796,7 +5960,10 @@
         "block-diffusion",
         "confidence-unmasking",
         "diffusion-cache",
-        "activation-sparsity"
+        "activation-sparsity",
+        "token-refinement",
+        "early-exit",
+        "adaptive-computation"
       ]
     },
     {
@@ -6116,6 +6283,7 @@
     "rwkv-cpp": "mapped",
     "web-rwkv": "mapped",
     "vattention": "mapped",
-    "sarathi-serve": "mapped"
+    "sarathi-serve": "mapped",
+    "layerskip": "mapped"
   }
 }

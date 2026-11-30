@@ -164,5 +164,283 @@
       "vllm",
       "vattention"
     ]
-  ]
+  ],
+  "architecture_notes": {
+    "dinfer": [
+      {
+        "text": {
+          "en": "ModelRunner repeats full-logit evaluations until the block clears.",
+          "ru": "ModelRunner повторяет вычисление полных логитов до заполнения блока."
+        },
+        "decision_id": "d01"
+      },
+      {
+        "text": {
+          "en": "The mask tensor tracks progress per position; a completed block can populate KV.",
+          "ru": "Маска хранит прогресс каждой позиции. Для завершённого блока можно записать KV."
+        },
+        "decision_id": "d01"
+      },
+      {
+        "text": {
+          "en": "Threshold policy runs inside the SGLang batch.",
+          "ru": "Пороговая политика работает внутри batch SGLang."
+        },
+        "decision_id": "d01"
+      }
+    ],
+    "diffulex": [
+      {
+        "text": {
+          "en": "The engine selects a strategy for the checkpoint, including multi-block diffusion.",
+          "ru": "Для чекпойнта выбирается стратегия, в том числе многоблочная диффузия."
+        },
+        "decision_id": "d02"
+      },
+      {
+        "text": {
+          "en": "Accounts for reusable pages before admitting projected tokens.",
+          "ru": "Переиспользуемые страницы учитываются до допуска новых токенов."
+        },
+        "decision_id": "d01"
+      },
+      {
+        "text": {
+          "en": "Waiting and running queues share token and page budgets.",
+          "ru": "Очереди допуска и исполнения делят бюджеты страниц и токенов."
+        },
+        "decision_id": "d01"
+      }
+    ],
+    "sangam": [
+      {
+        "text": {
+          "en": "LLaDA and Dream refine bidirectional masked windows.",
+          "ru": "LLaDA и Dream уточняют окна с двунаправленным вниманием."
+        },
+        "decision_id": "d02"
+      },
+      {
+        "text": {
+          "en": "Paged KV can move between workers; transfer completion gates continuation.",
+          "ru": "Страничный KV передаётся между исполнителями, продолжение ждёт окончания передачи."
+        },
+        "decision_id": "d01"
+      },
+      {
+        "text": {
+          "en": "Hybrid scheduler coordinates prefill and decode workers.",
+          "ru": "Гибридный планировщик координирует исполнителей prefill и decode."
+        },
+        "decision_id": "d01"
+      }
+    ],
+    "fast-dllm": [
+      {
+        "text": {
+          "en": "The v1 LLaDA loop accepts a threshold or token quota.",
+          "ru": "Цикл LLaDA v1 использует порог или квоту токенов."
+        },
+        "decision_id": "d01"
+      },
+      {
+        "text": {
+          "en": "Prefix-cache and dual-cache variants refresh different regions.",
+          "ru": "Варианты с префиксным и двойным кэшем обновляют разные области."
+        },
+        "decision_id": "d02"
+      },
+      {
+        "text": {
+          "en": "The reviewed loop iterates over one input batch; service queue policy is outside its scope.",
+          "ru": "Изученный цикл проходит по одному входному batch. Политика серверной очереди за его пределами."
+        },
+        "decision_id": "d01"
+      }
+    ],
+    "retroinfer": [
+      {
+        "text": {
+          "en": "The current decode query ranks centroid clusters.",
+          "ru": "На decode текущий запрос ранжирует кластеры по центроидам."
+        },
+        "decision_id": "d01"
+      },
+      {
+        "text": {
+          "en": "Resident KV and host misses are gathered into a GPU execution buffer.",
+          "ru": "Резидентный KV и промахи из RAM собираются в буфере GPU."
+        },
+        "decision_id": "d02"
+      },
+      {
+        "text": {
+          "en": "Probe count controls search and transfers; estimation can represent other groups.",
+          "ru": "Число проб задаёт объём поиска и передач. Другие группы могут учитываться приближённо."
+        },
+        "decision_id": "d01"
+      }
+    ],
+    "minference": [
+      {
+        "text": {
+          "en": "Sparse prefill selects pairs per head. Quest decode is optional.",
+          "ru": "Разреженный prefill выбирает пары для каждой головы. Quest на decode опционален."
+        },
+        "decision_id": "d01"
+      },
+      {
+        "text": {
+          "en": "The host model chooses its KV policy independently of its prompt kernel.",
+          "ru": "Политика KV модели выбирается отдельно от ядра промпта."
+        },
+        "decision_id": "d02"
+      },
+      {
+        "text": {
+          "en": "Pattern selection and sparse index construction add prompt-side overhead.",
+          "ru": "Отбор шаблона и построение индексов добавляют работу при prefill."
+        },
+        "decision_id": "d01"
+      }
+    ],
+    "sparda": [
+      {
+        "text": {
+          "en": "The NOSI decode path uses a top-k block selection.",
+          "ru": "Путь NOSI при decode использует top-k блоков."
+        },
+        "decision_id": "d01"
+      },
+      {
+        "text": {
+          "en": "Host-backed and fully resident KV have different miss costs.",
+          "ru": "Цена промаха различается для KV в RAM и полностью резидентного KV."
+        },
+        "decision_id": "d02"
+      },
+      {
+        "text": {
+          "en": "Preparing a future selection can overlap transfers; prediction errors move unused blocks.",
+          "ru": "Упреждающий выбор позволяет перекрывать передачи. Ошибки прогноза переносят ненужные блоки."
+        },
+        "decision_id": "d01"
+      }
+    ],
+    "llama-cpp": [
+      {
+        "text": {
+          "en": "Reference path: autoregressive full-attention Transformer.",
+          "ru": "Сравниваемый путь — авторегрессионный трансформер с полным вниманием."
+        },
+        "decision_id": "d05"
+      },
+      {
+        "text": {
+          "en": "Each token adds KV entries in full-history layers. Other supported architectures differ.",
+          "ru": "Каждый токен добавляет KV в слоях с полной историей. У других поддерживаемых архитектур иной путь."
+        },
+        "decision_id": "delta"
+      },
+      {
+        "text": {
+          "en": "Server slots share a cache pool; the model and backend constrain placement.",
+          "ru": "Слоты сервера используют общий пул кэша. Размещение зависит от модели и backend."
+        },
+        "decision_id": "d05"
+      }
+    ],
+    "rwkv-cpp": [
+      {
+        "text": {
+          "en": "Each sampled token and previous state produce next logits.",
+          "ru": "Выбранный токен и предыдущее состояние дают следующие логиты."
+        },
+        "decision_id": "d01"
+      },
+      {
+        "text": {
+          "en": "FP32 state length is fixed for a chosen model. Branches need copies or replay.",
+          "ru": "Длина FP32-состояния фиксирована для выбранной модели. Для ветвления нужна копия или пересчёт."
+        },
+        "decision_id": "d01"
+      },
+      {
+        "text": {
+          "en": "Native C API; known prompt tokens can be grouped.",
+          "ru": "Нативный API на C. Известные токены промпта можно обрабатывать порциями."
+        },
+        "decision_id": "d02"
+      }
+    ],
+    "web-rwkv": [
+      {
+        "text": {
+          "en": "WebGPU dispatches update per-layer time-mixing tensors.",
+          "ru": "Вызовы WebGPU обновляют тензоры time-mix по слоям."
+        },
+        "decision_id": "d01"
+      },
+      {
+        "text": {
+          "en": "The state has per-stream tensors whose dimensions depend on the model.",
+          "ru": "Размерности тензоров каждого потока задаёт модель."
+        },
+        "decision_id": "d01"
+      },
+      {
+        "text": {
+          "en": "RnnInput packs several streams into token chunks.",
+          "ru": "RnnInput упаковывает несколько потоков в порции токенов."
+        },
+        "decision_id": "d02"
+      }
+    ],
+    "vllm": [
+      {
+        "text": {
+          "en": "Logical positions map to block IDs visible to paged attention.",
+          "ru": "Логические позиции переводятся в номера блоков для страничного внимания."
+        },
+        "decision_id": "d01"
+      },
+      {
+        "text": {
+          "en": "Physical KV blocks come from a pool as sequences grow.",
+          "ru": "По мере роста запрос получает физические KV-блоки из пула."
+        },
+        "decision_id": "d01"
+      },
+      {
+        "text": {
+          "en": "The attention backend must consume the block mapping.",
+          "ru": "Backend внимания должен уметь читать отображение блоков."
+        },
+        "decision_id": "d01"
+      }
+    ],
+    "vattention": [
+      {
+        "text": {
+          "en": "The kernel sees contiguous virtual tensor offsets.",
+          "ru": "Ядро видит смещения в непрерывном виртуальном тензоре."
+        },
+        "decision_id": "d01"
+      },
+      {
+        "text": {
+          "en": "Map physical GPU pages on demand and reclaim them independently.",
+          "ru": "Страницы GPU отображаются по потребности и отдельно возвращаются в пул."
+        },
+        "decision_id": "d02"
+      },
+      {
+        "text": {
+          "en": "CUDA VMM handles translation; map/unmap operations and granularity matter.",
+          "ru": "Адреса транслирует CUDA VMM. Важны цена map/unmap и гранулярность."
+        },
+        "decision_id": "d01"
+      }
+    ]
+  }
 }

@@ -106,7 +106,12 @@
           "latent-state",
           "alternative-state"
         ],
-        "maturity": "unknown"
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Documented CLI, server and source-level backend implementations.",
+        "ru": "Есть документированные CLI, сервер и исходники backend.",
+        "url": "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/README.md"
       }
     },
     {
@@ -460,7 +465,7 @@
       "url": "https://github.com/mudler/LocalAI",
       "description": "Единый OpenAI-compatible API поверх множества runtime backend.",
       "facets": {
-        "type": "unknown",
+        "type": "application",
         "generation": [
           "unknown"
         ],
@@ -620,7 +625,7 @@
       "url": "https://github.com/vllm-project/vllm-metal",
       "description": "Apple Silicon port экосистемы serving vLLM через Metal/MLX.",
       "facets": {
-        "type": "unknown",
+        "type": "library",
         "generation": [
           "unknown"
         ],
@@ -695,7 +700,12 @@
         "directions": [
           "scheduling"
         ],
-        "maturity": "unknown"
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Documented serving architecture, scheduler and supported backend configurations.",
+        "ru": "Документированы серверная архитектура, планировщик и конфигурации backend.",
+        "url": "https://github.com/vllm-project/vllm/blob/631b64c5e3a0a8fea7faeafe4031960b913d33f5/README.md"
       }
     },
     {
@@ -728,7 +738,12 @@
         "directions": [
           "scheduling"
         ],
-        "maturity": "unknown"
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Serving documentation, model registry and published runtime code.",
+        "ru": "Опубликованы документация сервера и код исполняющей системы.",
+        "url": "https://github.com/sgl-project/sglang/blob/21ef22b439ad573d7c0ead8cd38dc6b8bfdcb179/README.md"
       }
     },
     {
@@ -909,7 +924,7 @@
       "url": "https://github.com/microsoft/DeepSpeed",
       "description": "Optimization stack для inference/training, kernel injection и параллелизм.",
       "facets": {
-        "type": "unknown",
+        "type": "library",
         "generation": [
           "unknown"
         ],
@@ -974,7 +989,7 @@
       "url": "https://github.com/modular/modular",
       "description": "Inference serving поверх графового компилятора и kernel stack Mojo.",
       "facets": {
-        "type": "unknown",
+        "type": "serving",
         "generation": [
           "unknown"
         ],
@@ -1006,7 +1021,7 @@
       "url": "https://github.com/deepseek-ai/DeepInfer",
       "description": "Специализированный high-throughput DeepSeek serving runtime.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -1100,7 +1115,7 @@
       "url": "https://github.com/ROCm/ATOM",
       "description": "AMD-serving engine вокруг AITER kernels; не путать с AMD NPU runtime.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -1164,7 +1179,7 @@
       "url": "https://github.com/thu-pacman/chitu",
       "description": "Университетский высокопроизводительный serving stack.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -1197,7 +1212,7 @@
       "url": "https://github.com/marfrit/arcint",
       "description": "Сервер на базе llama.cpp для Intel Arc A770 и Arc Pro B60. Использует собственные ядра OpenCL и размещает экспертов MoE в видеопамяти и оперативной памяти.",
       "facets": {
-        "type": "unknown",
+        "type": "serving",
         "generation": [
           "unknown"
         ],
@@ -1230,7 +1245,7 @@
       "url": "https://github.com/eelgaev/Legion",
       "description": "Движок на Rust для MoE-моделей на системах NVIDIA с объединённой памятью. Загружает GGUF и safetensors напрямую и поддерживает непрерывный batching и кэширование префиксов.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -1330,7 +1345,7 @@
       "url": "https://github.com/incoai/splash",
       "description": "Apple Silicon engine с model-specific acceleration, prefix reuse и memory planning.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -1363,7 +1378,7 @@
       "url": "https://github.com/nace-ai/kapitsa",
       "description": "Экспериментальный inference с собственной model-specific ускоряющей техникой.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -1371,7 +1386,7 @@
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "agent-aware"
         ],
         "maturity": "unknown"
       }
@@ -1396,7 +1411,7 @@
       "url": "https://github.com/FlashML-org/FreeToken",
       "description": "Гибкий expert cache, CPU/GPU co-execution и регулирование использования VRAM.",
       "facets": {
-        "type": "unknown",
+        "type": "serving",
         "generation": [
           "unknown"
         ],
@@ -1429,7 +1444,7 @@
       "url": "https://github.com/ewhacc/tandem.cpp",
       "description": "Fork llama.cpp с собственными политиками expert residency и CPU/GPU execution.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -1463,7 +1478,7 @@
       "url": "https://github.com/wici-ai/inferssd",
       "description": "SSD-native streaming для GGUF, предназначен для ограниченной RAM.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -1496,7 +1511,7 @@
       "url": "https://github.com/antirez/ds4",
       "description": "Специализированный runtime для больших моделей с SSD-подгрузкой.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -1563,7 +1578,7 @@
       "url": "https://github.com/efficientmoe/moe-infinity",
       "description": "Usage-aware expert caching и prefetch, опирающиеся на маршруты предыдущих запросов.",
       "facets": {
-        "type": "unknown",
+        "type": "library",
         "generation": [
           "unknown"
         ],
@@ -1596,7 +1611,7 @@
       "url": "https://github.com/lyogavin/airllm",
       "description": "Layer-by-layer и expert-by-expert offload для запуска моделей сверх VRAM.",
       "facets": {
-        "type": "unknown",
+        "type": "library",
         "generation": [
           "unknown"
         ],
@@ -1629,7 +1644,7 @@
       "url": "https://github.com/TencentYoutuResearch/Palm-Infra",
       "description": "Исследовательский проект локального MoE inference с offload.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -1662,7 +1677,7 @@
       "url": "https://github.com/JustVugg/colibri",
       "description": "Небольшой native runtime: большие MoE при ограниченной RAM через SSD/CPU.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -1695,7 +1710,7 @@
       "url": "https://github.com/giannisanni/pulsar",
       "description": "MoE offload и expert execution исследовательской ветки.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -1729,7 +1744,7 @@
       "url": "https://arxiv.org/abs/2609.18110",
       "description": "Исследовательский SSD→RAM→GPU pipeline для trillion-scale MoE.",
       "facets": {
-        "type": "unknown",
+        "type": "prototype",
         "generation": [
           "unknown"
         ],
@@ -1762,7 +1777,7 @@
       "url": "https://arxiv.org/abs/2601.17063",
       "description": "Обучаемая политика замещения кеша экспертов для edge MoE offload.",
       "facets": {
-        "type": "unknown",
+        "type": "prototype",
         "generation": [
           "unknown"
         ],
@@ -1794,7 +1809,7 @@
       "url": "https://arxiv.org/abs/2611.04794",
       "description": "Обходит риск ошибочного prefetch через runahead execution готовых запросов.",
       "facets": {
-        "type": "unknown",
+        "type": "prototype",
         "generation": [
           "unknown"
         ],
@@ -1826,7 +1841,7 @@
       "url": "https://arxiv.org/abs/2609.38090",
       "description": "Два отдельных expert tiers для долгосрочно горячих и прогнозируемых экспертов.",
       "facets": {
-        "type": "unknown",
+        "type": "prototype",
         "generation": [
           "unknown"
         ],
@@ -1989,7 +2004,7 @@
       "url": "https://github.com/openvinotoolkit/openvino",
       "description": "Высокоуровневый compiler/runtime для Intel CPU/GPU/NPU.",
       "facets": {
-        "type": "unknown",
+        "type": "sdk",
         "generation": [
           "unknown"
         ],
@@ -2023,7 +2038,7 @@
       "url": "https://aihub.qualcomm.com/geniex",
       "description": "Гибридный inference с Qualcomm NPU ускорением и portable fallback.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -2087,7 +2102,7 @@
       "url": "https://developer.apple.com/documentation/coreml",
       "description": "Аппаратно-специализированный compiler/runtime для Apple Neural Engine и GPU.",
       "facets": {
-        "type": "unknown",
+        "type": "sdk",
         "generation": [
           "unknown"
         ],
@@ -2151,7 +2166,7 @@
       "url": "https://github.com/Anemll/anemll-forge",
       "description": "Набор инструментов подготовки моделей под ANE.",
       "facets": {
-        "type": "unknown",
+        "type": "prototype",
         "generation": [
           "unknown"
         ],
@@ -2244,7 +2259,7 @@
       "url": "https://github.com/airockchip/rknn-llm",
       "description": "LLM toolchain для Rockchip NPU и edge SoC.",
       "facets": {
-        "type": "unknown",
+        "type": "sdk",
         "generation": [
           "unknown"
         ],
@@ -2348,7 +2363,7 @@
       "url": "https://github.com/llvm/llvm-project",
       "description": "Многоуровневый промежуточный язык и framework для compiler transformations.",
       "facets": {
-        "type": "unknown",
+        "type": "compiler",
         "generation": [
           "unknown"
         ],
@@ -2512,7 +2527,7 @@
       "url": "https://github.com/NVIDIA/TensorRT",
       "description": "Компиляция сетей и графов под NVIDIA Tensor Cores.",
       "facets": {
-        "type": "unknown",
+        "type": "compiler",
         "generation": [
           "unknown"
         ],
@@ -2743,7 +2758,7 @@
       "url": "https://github.com/triton-lang/triton",
       "description": "DSL для высокопроизводительных GPU kernels и autotuning.",
       "facets": {
-        "type": "unknown",
+        "type": "compiler",
         "generation": [
           "unknown"
         ],
@@ -2837,7 +2852,7 @@
       "url": "https://github.com/deepseek-ai/DeepEP",
       "description": "Обмен данными экспертов для MoE и distributed execution.",
       "facets": {
-        "type": "unknown",
+        "type": "library",
         "generation": [
           "unknown"
         ],
@@ -2900,12 +2915,12 @@
       "url": "https://github.com/facebookresearch/xformers",
       "description": "Коллекция memory-efficient transformer ops.",
       "facets": {
-        "type": "unknown",
+        "type": "library",
         "generation": [
           "unknown"
         ],
         "architecture": [
-          "unknown"
+          "transformer"
         ],
         "directions": [
           "unknown"
@@ -3252,7 +3267,7 @@
       "url": "https://arxiv.org/abs/2405.16444",
       "description": "Композиция кешей различных кусков контекста с частичным пересчётом KV.",
       "facets": {
-        "type": "unknown",
+        "type": "prototype",
         "generation": [
           "unknown"
         ],
@@ -3286,7 +3301,7 @@
       "url": "https://github.com/exo-explore/exo",
       "description": "Разделение inference между несколькими пользовательскими компьютерами.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -3319,7 +3334,7 @@
       "url": "https://github.com/bigscience-workshop/petals",
       "description": "Децентрализованное распределение слоёв больших моделей по участникам сети.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -3353,7 +3368,7 @@
       "url": "https://github.com/ggml-org/llama.cpp",
       "description": "Распределение inference через встроенный RPC backend llama.cpp.",
       "facets": {
-        "type": "unknown",
+        "type": "library",
         "generation": [
           "unknown"
         ],
@@ -3742,7 +3757,7 @@
       "facets": {
         "type": "library",
         "generation": [
-          "unknown"
+          "iterative"
         ],
         "architecture": [
           "unknown"
@@ -3771,9 +3786,9 @@
       "url": "https://github.com/nunchaku-tech/nunchaku",
       "description": "Низкобитные kernels и runtimes для image diffusion на GPU.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
-          "unknown"
+          "iterative"
         ],
         "architecture": [
           "unknown"
@@ -3802,9 +3817,9 @@
       "url": "https://github.com/sgl-project/sglang",
       "description": "Serving оптимизации для diffusion/video workloads.",
       "facets": {
-        "type": "unknown",
+        "type": "serving",
         "generation": [
-          "unknown"
+          "iterative"
         ],
         "architecture": [
           "unknown"
@@ -3839,7 +3854,7 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "iterative"
         ],
         "architecture": [
           "unknown"
@@ -3967,12 +3982,12 @@
       "url": "https://github.com/anshitsinha/kiln",
       "description": "Движок на WebGPU запускает Whisper для распознавания речи прямо в браузере. Вычисления выполняют WGSL-ядра.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
         "architecture": [
-          "unknown"
+          "transformer"
         ],
         "directions": [
           "unknown"
@@ -4002,7 +4017,7 @@
       "url": "https://github.com/jesdga95/basalt",
       "description": "Форк Strata для NVIDIA Blackwell. Для Inkling 2 Mini движок сохраняет экспертов в NVFP4 и MXFP8 и использует DSpark для черновой генерации. Для DGX Spark с GB10 выпускается отдельная сборка под Linux Arm64.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -4036,7 +4051,7 @@
       "url": "https://github.com/nixcat-dev/adamant",
       "description": "Форк Basalt для Qwen3.8-Flash-Next на Ada и Ampere. Эксперты, которым не хватает VRAM, остаются в RAM. На RTX 4090 авторы прогнали тесты под Linux. Для Ampere подтверждена сборка.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -4069,7 +4084,7 @@
       "url": "https://github.com/penchopenchov/basalt-ampere",
       "description": "Форк Basalt для RTX 3090 (sm_86). Использует квантованные ядра MMVQ/MMQ и поэтапное вычисление рекуррентного состояния на Ampere.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -4104,7 +4119,7 @@
       "url": "https://github.com/mw00/project-maya",
       "description": "Производная Strata с отдельными движками для GLM, DeepSeek и других MoE-семейств. Часто используемые эксперты остаются в VRAM, остальные распределяются между RAM и NVMe.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -4138,7 +4153,7 @@
       "url": "https://github.com/Indras-Mirror/Xolotl",
       "description": "Движок на базе Strata и llama.cpp. В опыте с GLM-5.3-Flash на RTX 4090 предварительная загрузка экспертов в RAM увеличила время старта, зато сократила обращения к накопителю при генерации.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -4172,7 +4187,7 @@
       "url": "https://github.com/simplexai-labs/PolyStrata",
       "description": "Сохраняет движок Strata для Qwen3.8-Flash-Next. Второй движок, strata-poly, использует загрузчик GGUF и ядра Strata, добавляя код для Ornith 1.5 и других архитектур и распределение экспертов между GPU и CPU.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -4206,7 +4221,7 @@
       "url": "https://github.com/Jarson1408/FastStrata",
       "description": "Форк PolyStrata для ноутбуков с небольшим объёмом VRAM. Для Qwen3.6-35B-A3B и Ornith 1.5 добавляет квантованный KV-кэш и на время обработки промпта отдаёт часть памяти кэша экспертов под рабочие буферы.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -4240,7 +4255,7 @@
       "url": "https://github.com/nicejunjie/Strata-rdna3",
       "description": "Форк Strata с HIP-ядрами для Radeon RDNA3. При генерации на двух RX 7900 XTX обе карты работают над каждым слоем, разделяя головы внимания и маршрутизируемых экспертов.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -4274,7 +4289,7 @@
       "url": "https://github.com/dennis-akimov/Strata",
       "description": "Независимый форк Niko1221/Strata для Apple Silicon. На macOS движок использует Metal, а на Linux с ядром Asahi обращается к тому же GPU через Vulkan. Автор приводит замеры на M1.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -4308,7 +4323,7 @@
       "url": "https://github.com/nsbradley88/talus-public",
       "description": "Форк Strata для AMD Strix Halo (gfx1151). Хост и HTTP-сервер перенесены на Rust, а модельные HIP-ядра настроены под Radeon 8060S с общей памятью.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -4342,7 +4357,7 @@
       "url": "https://github.com/rocktboy1982/pancake-strata",
       "description": "Экспериментальный форк Strata для обслуживания одного агента на RX 7900 XT. В main перенесены переключаемые оптимизации, включая wave32-ядра из Strata-rdna3. Автор ведёт журнал замеров. Отдельная ветка испытаний RDNA3 приостановлена.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -4350,7 +4365,7 @@
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "agent-aware"
         ],
         "maturity": "unknown"
       }
@@ -4376,7 +4391,7 @@
       "url": "https://github.com/Neroued/ninfer",
       "description": "C++/CUDA-движок использует CUDA Graphs при генерации и переиспользует общие префиксы запросов. Выбор оборудования зависит от модели. Для GLM-5.3-Flash указаны два DGX Spark, для Inkling 2 Mini — RTX 5090.",
       "facets": {
-        "type": "unknown",
+        "type": "serving",
         "generation": [
           "unknown"
         ],
@@ -4409,7 +4424,7 @@
       "url": "https://github.com/Wallawalla47/Infernix",
       "description": "Форк NInfer для агентных сессий на одной RTX 5090. Вместе с KV-блоками сохраняет состояние рекуррентных слоёв Qwen, чтобы продолжать длинные запросы даже после перезапуска сервера.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -4417,7 +4432,7 @@
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "agent-aware"
         ],
         "maturity": "unknown"
       }
@@ -4443,7 +4458,7 @@
       "url": "https://github.com/gufo-org/gufo",
       "description": "Движок для Radeon 8060S использует отдельные HIP-ядра для поддерживаемых моделей и кэширует длинную историю агентных диалогов. Один сервер обслуживает текст, эмбеддинги, речь, изображения и видео.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -4477,7 +4492,7 @@
       "url": "https://github.com/mikealanni/gufo",
       "description": "Форк Gufo совмещает вычисления Radeon 8060S и XDNA2 при обработке промпта. На Ryzen AI MAX+ 395 автор проверил Qwen3.8-Flash-Next UD-IQ4_XS, передав NPU часть матричных проекций.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -4511,7 +4526,7 @@
       "url": "https://github.com/Cold-Serve-Labs/tubo",
       "description": "Форк Gufo для Strix Halo с 32 ГБ общей памяти. Опциональный 6-битный KV-кэш turbo6 и уменьшенная модель apex дали автору возможность обработать промпт на 128 тыс. токенов.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -4545,7 +4560,7 @@
       "url": "https://github.com/freriadoc/Avalon",
       "description": "Форк llama.cpp для Qwen3.8-Flash-Next на Radeon RDNA3. Держит часто используемых экспертов в VRAM и выделяет остальным собственный кэш в RAM, чтобы снизить зависимость от системного файлового кэша.",
       "facets": {
-        "type": "unknown",
+        "type": "runtime",
         "generation": [
           "unknown"
         ],
@@ -5050,6 +5065,45 @@
         "en": "Research prototype with an OSDI artifact and per-figure drivers",
         "ru": "Исследовательский прототип с артефактом OSDI и отдельными сценариями воспроизведения",
         "url": "https://github.com/microsoft/sarathi-serve/blob/bf7ddaf1d3464aec61d0fb6b9d1312b3b149dc8a/README.md"
+      }
+    },
+    {
+      "id": "layerskip",
+      "name": "LayerSkip",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA",
+        "PyTorch"
+      ],
+      "tags": [
+        "self-speculative decoding",
+        "early exit",
+        "layer skipping"
+      ],
+      "url": "https://github.com/facebookresearch/LayerSkip",
+      "description": "LayerSkip получает черновые токены неглубоким проходом той же языковой модели. Старшие слои проверяют группу кандидатов, поэтому исполнитель переиспользует и веса, и промежуточные активации.",
+      "description_en": "LayerSkip uses a shallow pass through the same language model to draft tokens. Later layers verify a group of proposals, so the runtime can reuse both weights and intermediate activations.",
+      "facets": {
+        "type": "prototype",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "conditional"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "Paper artifact supplies generation, benchmark and correctness drivers.",
+        "ru": "Авторы статьи публикуют скрипты генерации, бенчмарка и проверки корректности.",
+        "url": "https://github.com/facebookresearch/LayerSkip/blob/494752e5fbb0a82989f6cb384841684b1c2ef5c3/README.md"
       }
     }
   ]
