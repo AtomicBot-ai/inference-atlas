@@ -15,6 +15,12 @@ Open [localhost:8080](http://localhost:8080/). After editing JSON, rerun the bui
 
 For a shareable preview with the styles, data and scripts embedded, run `python3 build.py --standalone`. Keep `dist/inference-atlas.html` and `dist/inference-history.html` together so the pages can link to each other. Keep the generated `research/` folder alongside them to open the full reports. Keep the full `dist/` directory for the separate project pages and their shared assets.
 
+## Lecture and engineering guide
+
+Open [Lecture](dist/lecture.html#full/latency) for the 60-minute route or [the 20-minute route](dist/lecture.html#short/latency). Arrow keys change scenes and Home/End jump within a route. Open speaker notes for the exercise. The hash preserves the scene when returning from a dossier. In [Learn](dist/learn.html#demos), select a model and step through its state. The same controls work in the corresponding lecture scenes.
+
+[Graph](dist/graph.html#bottleneck-capacity), [Evolution](dist/evolution.html) and [Compare](dist/compare.html) use checked-in editorial evidence. For offline sharing, keep the entire generated dist directory together. Shared comparison URLs encode the project IDs, view and scenario. Evidence conventions are in [the schema](docs/evidence-schema.md).
+
 ## Update content
 
 - [content/data.json](content/data.json) contains the categories, project list and source reports. Keep each project ID stable.

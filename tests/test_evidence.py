@@ -12,6 +12,11 @@ class EvidenceTests(unittest.TestCase):
         for edge in ({"decision_id":"existing"}, {"decision_title":"Previously published"}):
             self.assertIs(resolve_evidence(edge, dossier),decision)
 
+    def test_title_edit_preserves_old_evidence_and_anchor(self):
+        decision = {"id":"d01", "title":"A corrected title", "legacy_anchor":"decision-original-title"}
+        for edge in ({"decision_title":"Original title"}, {"decision_id":"d01","decision_title":"Original title"}):
+            self.assertIs(resolve_evidence(edge, {"decisions":[decision]}),decision)
+
     def test_invalid_locators_and_coverage(self):
         data = read_json("learning.json")
         for field in ("locator","coverage"):

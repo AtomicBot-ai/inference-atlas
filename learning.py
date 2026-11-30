@@ -13,8 +13,11 @@ def resolve_evidence(link, dossier):
     for decision in dossier['decisions']:
         if link.get('decision_id') and decision.get('id') != link['decision_id']:
             continue
-        if link.get('decision_title') and decision['title'] != link['decision_title']:
-            continue
+        title = link.get('decision_title')
+        if title and decision['title'] != title:
+            old_anchor = 'decision-' + re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')
+            if decision.get('legacy_anchor') != old_anchor:
+                continue
         if link.get('decision_id') or link.get('decision_title'):
             return decision
     raise ValueError(f"Unknown dossier decision: {link}")

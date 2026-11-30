@@ -1,0 +1,126 @@
+{
+  "presets": [
+    [
+      "llama-cpp",
+      "vllm",
+      "sglang"
+    ],
+    [
+      "strata",
+      "inferssd",
+      "bevy"
+    ],
+    [
+      "omlx",
+      "mlx-lm",
+      "llama-cpp"
+    ],
+    [
+      "lmcache",
+      "mooncake"
+    ]
+  ],
+  "scenarios": [
+    {
+      "id": "desktop",
+      "title": {
+        "en": "Single-user desktop",
+        "ru": "Один пользователь на ПК"
+      },
+      "constraints": {
+        "en": "Fix model, backend and available memory. Measure cold startup apart from warm tokens.",
+        "ru": "Зафиксируйте модель, бэкенд и свободную память. Измерьте холодный старт отдельно от тёплой генерации."
+      },
+      "mechanisms": [
+        "hybrid-placement",
+        "weight-quantization",
+        "model-eviction"
+      ]
+    },
+    {
+      "id": "serving",
+      "title": {
+        "en": "Concurrent serving",
+        "ru": "Конкурентный сервер"
+      },
+      "constraints": {
+        "en": "Fix arrivals, input/output length and prefix overlap. Compare TTFT with the distribution of inter-token gaps.",
+        "ru": "Зафиксируйте поступление запросов, длины и общие префиксы. Сравните TTFT и распределение интервалов между токенами."
+      },
+      "mechanisms": [
+        "continuous-batching",
+        "chunked-prefill",
+        "prefix-reuse",
+        "admission-control"
+      ]
+    },
+    {
+      "id": "moe",
+      "title": {
+        "en": "Memory-constrained MoE",
+        "ru": "MoE при дефиците памяти"
+      },
+      "constraints": {
+        "en": "Keep the checkpoint and routing policy fixed. Separate cold expert reads from steady-state cache hits.",
+        "ru": "Зафиксируйте чекпойнт и политику роутинга. Отделите холодное чтение экспертов от попаданий в тёплый кэш."
+      },
+      "mechanisms": [
+        "expert-cache",
+        "expert-streaming",
+        "expert-prefetch",
+        "expert-runahead"
+      ]
+    },
+    {
+      "id": "apple",
+      "title": {
+        "en": "Apple Silicon",
+        "ru": "Apple Silicon"
+      },
+      "constraints": {
+        "en": "Check the exact model format, Metal path and memory pressure from other apps. Time evaluation and synchronization.",
+        "ru": "Проверьте формат модели, путь Metal и память других приложений. Учитывайте вычисление и синхронизацию."
+      },
+      "mechanisms": [
+        "unified-memory",
+        "lazy-evaluation",
+        "model-eviction",
+        "prefix-reuse"
+      ]
+    },
+    {
+      "id": "cluster",
+      "title": {
+        "en": "Distributed cluster",
+        "ru": "Распределённый кластер"
+      },
+      "constraints": {
+        "en": "Specify topology, per-worker memory and communication volume. Measure compute, synchronization and KV handoff separately.",
+        "ru": "Укажите топологию, память на воркер и объём обмена. Измерьте отдельно вычисления, синхронизацию и передачу KV."
+      },
+      "mechanisms": [
+        "tensor-parallel",
+        "expert-communication",
+        "disaggregation",
+        "kv-transfer"
+      ]
+    },
+    {
+      "id": "edge",
+      "title": {
+        "en": "Edge and NPU",
+        "ru": "Устройства и NPU"
+      },
+      "constraints": {
+        "en": "Specify device, compiler and model package. Check operator coverage and the cost of CPU fallback.",
+        "ru": "Укажите устройство, компилятор и пакет модели. Проверьте покрытие операторов и стоимость возврата на CPU."
+      },
+      "mechanisms": [
+        "npu-kernels",
+        "graph-partition",
+        "aot-compilation",
+        "backend-dispatch"
+      ]
+    }
+  ]
+}

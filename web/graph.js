@@ -68,7 +68,10 @@
       const li=element('li');li.append(link('#'+n.id,title(n)),' · '+label(n.type));
       for(const e of grouped.get(n.id)) {
         li.append(' · '+label(e.relation));
-        if(e.evidence)li.append(' · ',link(e.evidence.locator,e.evidence.decision_title),' · '+label(e.evidence.evidence_kind));
+        if(e.evidence){
+          li.append(' · ',link(e.evidence.locator,e.evidence.decision_title),' · '+label(e.evidence.evidence_kind));
+          if(e.evidence.scope)li.append(' · '+e.evidence.scope);
+        }
       }
       return li;
     }));

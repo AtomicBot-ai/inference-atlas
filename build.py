@@ -9,6 +9,7 @@ import re
 import shutil
 from string import Template
 from urllib.parse import quote, urlsplit
+from comparison import comparison_data
 from architecture import diagram_html, validate_architecture
 from evolution import evolution_records
 from graph import derive_graph
@@ -43,6 +44,8 @@ def build(standalone=False, report_base_url=None):
         for edge in mechanism["implementations"]:
             decision = resolve_evidence(edge, dossiers[edge["project_id"]])
             edge["decision_title"] = decision["title"]
+            if "scope" in decision:
+                edge.setdefault("scope", decision["scope"])
             edge.setdefault("locator", f'projects/{edge["project_id"]}.html#{decision_anchors(decision)[0]}')
 
     date.fromisoformat(catalog["snapshot"])
@@ -88,6 +91,8 @@ def build(standalone=False, report_base_url=None):
     shutil.copyfile(CONTENT / "signals.json", OUTPUT / "signals.json")
     evolution = evolution_records(read_json("evolution.json"), timeline, learning, dossiers)
     (OUTPUT / "evolution-data.js").write_text("window.ATLAS_EVOLUTION = " + json.dumps(evolution) + ";\n", encoding="utf-8")
+    comparison = comparison_data(read_json("comparison.json"), learning, dossiers, architecture)
+    (OUTPUT / "comparison-data.js").write_text("window.ATLAS_COMPARISON = " + json.dumps(comparison) + ";\n", encoding="utf-8")
     graph = derive_graph(catalog, learning)
     (OUTPUT / "graph-data.js").write_text("window.ATLAS_GRAPH = " + json.dumps(graph) + ";\n", encoding="utf-8")
     (OUTPUT / "graph.json").write_text(json.dumps(graph, ensure_ascii=False), encoding="utf-8")

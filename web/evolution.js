@@ -25,6 +25,7 @@
       const title=element('h2');title.append(link('#'+e.id,loc(e.title)));
       const meta=[e.date||tr('Date unknown','Дата неизвестна'),tr(...kinds[e.kind]),tr(...tracks[e.track]),e.status==='editorial'?tr('Editorial synthesis','Редакционный обзор'):tr('Dossier source','Источник из досье')].join(' · ');
       const refs=element('nav',null,'guide-links');
+      if(e.kind==='context')refs.append(element('span',tr('Related examples','Примеры по теме')));
       e.projects.forEach(id=>refs.append(link(projects.get(id).dossier_url+(e.decision_id?'#decision-'+e.decision_id:''),projects.get(id).name)));
       e.mechanisms.forEach(id=>refs.append(link('graph.html#mechanism-'+id,loc(mechanisms.get(id).title))));
       e.refs.forEach(([title,url])=>refs.append(link(url,title+' ↗')));

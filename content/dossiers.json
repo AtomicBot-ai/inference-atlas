@@ -402,7 +402,8 @@
         "title": "Start new requests while a batch is already running",
         "body": "oMLX uses MLX LM’s BatchGenerator for continuous batching. Requests can enter an active batch as other sequences finish instead of waiting for a fixed group to complete. The concurrency cap is configurable, so an operator can trade capacity against memory pressure.",
         "id": "d01",
-        "legacy_anchor": "decision-start-new-requests-while-a-batch-is-already-running"
+        "legacy_anchor": "decision-start-new-requests-while-a-batch-is-already-running",
+        "scope": "MLX LM BatchGenerator"
       },
       {
         "title": "Prompt state can survive a restart",
@@ -510,13 +511,15 @@
         "title": "Spend the remaining token budget on pieces of long prompts",
         "body": "In the documented V1 chunked-prefill policy, the scheduler serves pending decode tokens first. It spends the rest of each iteration’s token budget on waiting prompts and can resume a partially processed prompt later. Shorter iterations protect the time between output tokens of active streams. A long prompt may wait through more iterations before its first token.",
         "id": "d03",
-        "legacy_anchor": "decision-spend-the-remaining-token-budget-on-pieces-of-long-prompts"
+        "legacy_anchor": "decision-spend-the-remaining-token-budget-on-pieces-of-long-prompts",
+        "scope": "vLLM V1 · chunked prefill"
       },
       {
         "title": "Store cached keys and values at lower precision",
         "body": "On supported attention backends, the engine can store keys and values in FP8 and interpret them with quantization scales. Compared with FP16, fewer bytes per cached element leave room for more live tokens. Page metadata and other buffers remain. Check the scaling method, backend and accuracy on long-context tasks before attributing a latency gain to the smaller cache.",
         "id": "d04",
-        "legacy_anchor": "decision-store-cached-keys-and-values-at-lower-precision"
+        "legacy_anchor": "decision-store-cached-keys-and-values-at-lower-precision",
+        "scope": "FP8 KV · supported attention backends"
       }
     ],
     "fit": "The original serving paper explains block allocation and sharing. The V1 tuning guide describes the later scheduling policy. For a workload mixing short replies with long documents, record time to first token and gaps between output tokens under the same arrival pattern. A single throughput number hides who waited.",
@@ -670,7 +673,8 @@
         "title": "Quantize the growing cache as well as model weights",
         "body": "TurboMind documents online INT8 and INT4 KV quantization. Reducing cache storage per token targets long contexts and concurrent requests even when the model weights are already quantized.",
         "id": "d01",
-        "legacy_anchor": "decision-quantize-the-growing-cache-as-well-as-model-weights"
+        "legacy_anchor": "decision-quantize-the-growing-cache-as-well-as-model-weights",
+        "scope": "TurboMind · INT8/INT4 KV"
       },
       {
         "title": "Choose the backend by model and hardware",
@@ -794,7 +798,8 @@
         "title": "Confidence can control speculative verification",
         "body": "The documented DSpark path proposes draft tokens and schedules verification using confidence estimates. CPU scheduling can overlap device execution, and the release documents a batch-invariance mode for supported configurations.",
         "id": "d01",
-        "legacy_anchor": "decision-confidence-can-control-speculative-verification"
+        "legacy_anchor": "decision-confidence-can-control-speculative-verification",
+        "scope": "DSpark verification path"
       },
       {
         "title": "Keep results stable across batch composition",
@@ -942,7 +947,8 @@
         "title": "Experts can span GPU and host memory",
         "body": "The OpenCL backend caches experts in VRAM and uses host RAM for models that exceed the capacity of the card. The project ships its Intel kernels as patches to llama.cpp.",
         "id": "d01",
-        "legacy_anchor": "decision-experts-can-span-gpu-and-host-memory"
+        "legacy_anchor": "decision-experts-can-span-gpu-and-host-memory",
+        "scope": "OpenCL backend · Intel kernels"
       },
       {
         "title": "The server can resume from a context checkpoint",
@@ -1432,7 +1438,8 @@
         "title": "Match the model package to the accelerator path",
         "body": "The NPU path needs a supported Ryzen AI device, working driver and optimized kernels for the chosen model. The host loads the model resources and invokes device-specific work. Having a checkpoint and enough system RAM alone does not supply an NPU program for its operators. The project distributes the optimized NPU binaries separately from its public host code.",
         "id": "d03",
-        "legacy_anchor": "decision-match-the-model-package-to-the-accelerator-path"
+        "legacy_anchor": "decision-match-the-model-package-to-the-accelerator-path",
+        "scope": "Supported Ryzen AI device and model-specific NPU package"
       }
     ],
     "fit": "A packaged runtime for listed Ryzen AI configurations. The project also documents iGPU support. Identify the path actually used, driver and model package before interpreting a result. A claim about energy per token requires measurements for that device, load and output length.",
@@ -2196,13 +2203,15 @@
         "title": "Choose a format that the kernel can consume directly",
         "body": "The packed weight layout and its fused dequantization path are designed together. Converting an arbitrary INT4 checkpoint requires compatible packing rather than a dtype change alone.",
         "id": "d02",
-        "legacy_anchor": "decision-choose-a-format-that-the-kernel-can-consume-directly"
+        "legacy_anchor": "decision-choose-a-format-that-the-kernel-can-consume-directly",
+        "scope": "INT4 weights · Marlin packing"
       },
       {
         "title": "Overlap packed weight loads with tile computation",
         "body": "The original kernel reshuffles low-bit weights and group scales offline. At execution it streams packed tiles from device memory, reuses activations across output work and interleaves dequantization with tensor-core instructions. Expanding the complete matrix into device memory beforehand would reintroduce the bandwidth cost the kernel is meant to remove.",
         "id": "d03",
-        "legacy_anchor": "decision-overlap-packed-weight-loads-with-tile-computation"
+        "legacy_anchor": "decision-overlap-packed-weight-loads-with-tile-computation",
+        "scope": "Original Marlin kernel · packed weights and group scales"
       }
     ],
     "fit": "The original implementation is a specialized FP16 × INT4 linear kernel. Its kernel timings describe selected shapes and hardware. For end-to-end decode, include attention, KV movement, scheduling and any conversion step outside the measured steady-state loop.",
@@ -2426,7 +2435,8 @@
         "title": "Treat KV handoff as part of the first decode step",
         "body": "In the paper’s serving architecture a prefill worker computes prompt state. A decode worker needs that state locally accessible to continue the same sequence. The scheduler must account for where reusable KV lives as well as available compute. Sending a long prompt’s state across a busy link can delay decode even when a decode GPU is idle.",
         "id": "d03",
-        "legacy_anchor": "decision-treat-kv-handoff-as-part-of-the-first-decode-step"
+        "legacy_anchor": "decision-treat-kv-handoff-as-part-of-the-first-decode-step",
+        "scope": "Serving architecture in the author paper"
       }
     ],
     "fit": "The authors describe a deployed serving system. The open-source transfer engine and object store are reusable components of that design. Compare queueing, prefix reuse and KV transfer time separately when judging whether two worker pools suit a particular cluster.",
@@ -2472,7 +2482,8 @@
         "title": "Pay for collective communication at layer boundaries",
         "body": "With tensor-parallel placement, devices hold shards of the same layer. Each computes a partial result and the participants exchange information to assemble the activation required downstream. In the MLX path, distributed communication uses the selected interconnect. Combining memory can make a model fit while a slow collective on every token still lengthens decode.",
         "id": "d02",
-        "legacy_anchor": "decision-pay-for-collective-communication-at-layer-boundaries"
+        "legacy_anchor": "decision-pay-for-collective-communication-at-layer-boundaries",
+        "scope": "Tensor-parallel MLX path"
       }
     ],
     "fit": "A runnable cluster system with automatic discovery and topology-aware placement. Compare one node and multiple nodes at equal precision only when both fit the model. Otherwise report the capacity gain separately. Record the actual link type because discovery alone says little about collective latency.",
@@ -3100,7 +3111,8 @@
         "title": "Split a layer across both cards",
         "body": "Tensor-parallel decode distributes attention heads and routed experts so that both GPUs contribute to the same decoding step. Prompt processing can use a different split according to its length.",
         "id": "d01",
-        "legacy_anchor": "decision-split-a-layer-across-both-cards"
+        "legacy_anchor": "decision-split-a-layer-across-both-cards",
+        "scope": "Two GPUs · tensor-parallel decode"
       }
     ],
     "fit": "The fork reports its own two-card measurements and distinguishes tensor-parallel decode from its earlier pipelined layer split.",
@@ -3234,7 +3246,8 @@
         "title": "Schedule projections before the GPU needs them",
         "body": "In the implementation reviewed by upstream, the NPU computed the shared expert’s gate and up projections while the GPU ran the router and routed experts. The GPU consumed the results before the down projection.",
         "id": "d01",
-        "legacy_anchor": "decision-schedule-projections-before-the-gpu-needs-them"
+        "legacy_anchor": "decision-schedule-projections-before-the-gpu-needs-them",
+        "scope": "Shared expert gate/up projections on NPU · routed experts on GPU"
       }
     ],
     "fit": "The fork reports GPU-only and GPU-plus-NPU prefill for Qwen3.8-Flash-Next UD-IQ4_XS. Upstream’s issue describes a code review and identifies the measurements as the fork author’s.",
@@ -3256,7 +3269,8 @@
         "title": "Reduce memory use for long contexts",
         "body": "The optional turbo6 format stores the attention cache in six bits. Together with the smaller apex model it let the authors run a 128K prompt in a retrieval experiment on the 32 GB machine.",
         "id": "d01",
-        "legacy_anchor": "decision-reduce-memory-use-for-long-contexts"
+        "legacy_anchor": "decision-reduce-memory-use-for-long-contexts",
+        "scope": "Optional turbo6 KV · apex model in the cited experiment"
       }
     ],
     "fit": "The README separates that long-context experiment from its matched Gufo comparison, which used the same model, draft weights and FP16 KV cache in both engines.",
@@ -3296,7 +3310,8 @@
         "title": "Measure the effect of grouping at fixed concurrency",
         "body": "On a 24 GB M4 Pro, eight simultaneous Inkling 2 Mini requests generating 320 tokens each produced 81 tokens/s combined with MLX’s expert kernel and 95 tokens/s combined with Locals’ grouped kernel through the same server.",
         "id": "d01",
-        "legacy_anchor": "decision-measure-the-effect-of-grouping-at-fixed-concurrency"
+        "legacy_anchor": "decision-measure-the-effect-of-grouping-at-fixed-concurrency",
+        "scope": "Inkling 2 Mini · M4 Pro 24 GB · eight concurrent requests"
       }
     ],
     "fit": "Those figures measure throughput across all eight requests. The benchmark reports single-session decode separately by workload, including plain replies and tool calls.",
