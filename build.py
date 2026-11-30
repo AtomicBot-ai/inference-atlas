@@ -9,6 +9,7 @@ import re
 import shutil
 from string import Template
 from urllib.parse import quote, urlsplit
+from classification import validate_classification
 from comparison import comparison_data
 from architecture import diagram_html, validate_architecture
 from evolution import evolution_records
@@ -28,6 +29,8 @@ def read_json(filename):
 
 def build(standalone=False, report_base_url=None):
     catalog = read_json("data.json")
+    catalog["classification_schema"] = read_json("classification.json")
+    validate_classification(catalog["classification_schema"], catalog["projects"])
     signals = read_json("signals.json")
     findings = read_json("findings.json")
     timeline = read_json("timeline.json")

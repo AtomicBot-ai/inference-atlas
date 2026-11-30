@@ -1,0 +1,187 @@
+{
+  "type": {
+    "title": {
+      "en": "Project type",
+      "ru": "Тип проекта"
+    },
+    "multiple": false,
+    "values": {
+      "runtime": {
+        "en": "Runtime",
+        "ru": "Среда исполнения"
+      },
+      "serving": {
+        "en": "Serving engine",
+        "ru": "Движок обслуживания запросов"
+      },
+      "library": {
+        "en": "Library",
+        "ru": "Библиотека"
+      },
+      "compiler": {
+        "en": "Compiler",
+        "ru": "Компилятор"
+      },
+      "kernel": {
+        "en": "Kernel library",
+        "ru": "Библиотека ядер"
+      },
+      "prototype": {
+        "en": "Research prototype",
+        "ru": "Исследовательский прототип"
+      },
+      "application": {
+        "en": "Application",
+        "ru": "Приложение"
+      },
+      "sdk": {
+        "en": "Hardware SDK",
+        "ru": "Аппаратный SDK"
+      },
+      "unknown": {
+        "en": "Unknown",
+        "ru": "Неизвестно"
+      }
+    }
+  },
+  "generation": {
+    "title": {
+      "en": "Generation paradigm",
+      "ru": "Способ генерации"
+    },
+    "multiple": true,
+    "values": {
+      "autoregressive": {
+        "en": "Autoregressive",
+        "ru": "Авторегрессия"
+      },
+      "diffusion": {
+        "en": "Diffusion language generation",
+        "ru": "Диффузионная генерация текста"
+      },
+      "block-diffusion": {
+        "en": "Block diffusion",
+        "ru": "Блочная диффузия"
+      },
+      "iterative": {
+        "en": "Other iterative generation",
+        "ru": "Другая итеративная генерация"
+      },
+      "unknown": {
+        "en": "Unknown",
+        "ru": "Неизвестно"
+      }
+    }
+  },
+  "architecture": {
+    "title": {
+      "en": "Model architecture",
+      "ru": "Архитектура модели"
+    },
+    "multiple": true,
+    "values": {
+      "transformer": {
+        "en": "Transformer",
+        "ru": "Трансформер"
+      },
+      "recurrent": {
+        "en": "Recurrent",
+        "ru": "Рекуррентная"
+      },
+      "ssm": {
+        "en": "State space model",
+        "ru": "Модель пространства состояний"
+      },
+      "linear-attention": {
+        "en": "Linear attention",
+        "ru": "Линейное внимание"
+      },
+      "hybrid": {
+        "en": "Hybrid",
+        "ru": "Гибридная"
+      },
+      "unknown": {
+        "en": "Unknown",
+        "ru": "Неизвестно"
+      }
+    }
+  },
+  "directions": {
+    "title": {
+      "en": "Engineering directions",
+      "ru": "Инженерные направления"
+    },
+    "multiple": true,
+    "values": {
+      "sparse-context": {
+        "en": "Sparse context inference",
+        "ru": "Разреженный контекст"
+      },
+      "latent-state": {
+        "en": "Latent state compression",
+        "ru": "Сжатие скрытого состояния"
+      },
+      "memory-virtualization": {
+        "en": "Memory virtualization",
+        "ru": "Виртуализация памяти"
+      },
+      "agent-aware": {
+        "en": "Agent-aware inference",
+        "ru": "Инференс для агентов"
+      },
+      "conditional": {
+        "en": "Conditional computation",
+        "ru": "Условные вычисления"
+      },
+      "activation-sparsity": {
+        "en": "Activation sparsity",
+        "ru": "Разреженные активации"
+      },
+      "scheduling": {
+        "en": "Intelligent scheduling",
+        "ru": "Планирование запросов"
+      },
+      "alternative-generation": {
+        "en": "Alternative generation",
+        "ru": "Альтернативная генерация"
+      },
+      "alternative-state": {
+        "en": "Alternative model state",
+        "ru": "Альтернативное состояние модели"
+      },
+      "unknown": {
+        "en": "Unknown",
+        "ru": "Неизвестно"
+      }
+    }
+  },
+  "maturity": {
+    "title": {
+      "en": "Maturity",
+      "ru": "Зрелость"
+    },
+    "multiple": false,
+    "values": {
+      "research": {
+        "en": "Research implementation",
+        "ru": "Исследовательская реализация"
+      },
+      "experimental": {
+        "en": "Experimental",
+        "ru": "Экспериментальная"
+      },
+      "usable": {
+        "en": "Usable",
+        "ru": "Пригодна к использованию"
+      },
+      "production-oriented": {
+        "en": "Production-oriented",
+        "ru": "Ориентирована на эксплуатацию"
+      },
+      "unknown": {
+        "en": "Unknown",
+        "ru": "Неизвестно"
+      }
+    }
+  }
+}
