@@ -44,13 +44,13 @@
     fill('mechanism',[...mechanisms.values()].map(m=>[m.id,loc(m.title)]),true);
     $('mode').value=mode;$('scenario').value=scenario;
     $('scenario-label').hidden=mode!=='scenario';
-    $('presets').replaceChildren(...presets.map(ids=>link(url(ids),ids.map(id=>projects.get(id).name).join(' / '))));
+    $('presets').replaceChildren(...presets.map(ids=>link(url(ids,ATLAS_COMPARISON.architecture_sets?.some(set=>set.join()===ids.join())?'architecture':mode),ids.map(id=>projects.get(id).name).join(' / '))));
     slots();
   }
   function slots(){
     const search=$('find').value.trim().toLowerCase(), family=$('family').value, platform=$('platform').value;
     const mid=$('mechanism').value, applicable=scenarioMap.get($('match-scenario').value);
-    const candidates=sorted.filter(p=>[p.name,p.id].some(v=>v.toLowerCase().includes(search)) &&
+    const candidates=sorted.filter(p=>AtlasFacets.matches(p) && [p.name,p.id].some(v=>v.toLowerCase().includes(search)) &&
       (!family||p.category===family) && (!platform||p.platforms.includes(platform)) && (!mid||has(p.id,mid)) &&
       (!applicable||applicable.mechanisms.some(id=>has(p.id,id))));
     const available=candidates.filter(p=>!selected.includes(p.id));
@@ -127,6 +127,10 @@
     const sc=scenarioMap.get(scenario);
     $('context-note').textContent=mode==='scenario'?loc(sc.constraints):tr('Documented cells open a reviewed decision. Missing evidence leaves support unknown.','Ячейки «Документировано» открывают решение. Без свидетельства поддержка остаётся неизвестной.');
     if(mode==='architecture'){
+      for(const [key,axis] of Object.entries(ATLAS_DATA.classification_schema)){
+        row(loc(axis.title),pid=>AtlasFacets.labels(projects.get(pid),key));
+      }
+      row(tr('Model scope and launch','Модели и запуск'),pid=>profiles[pid].fit_ru && I18N.lang==='ru'?profiles[pid].fit_ru:profiles[pid].fit);
       row(tr('Execution path (EN)','Путь исполнения (EN)'),flow);
       row(tr('Platform / backend','Платформа / бэкенд'),pid=>projects.get(pid).platforms.join(' · '));
     } else if(mode==='sources'){
@@ -156,6 +160,7 @@
   $('mode').onchange=()=>{location.hash=url(selected,$('mode').value);};
   $('scenario').onchange=()=>{location.hash=url(selected,mode,$('scenario').value);};
   for(const id of ['family','platform','mechanism','match-scenario'])$(id).onchange=slots;
+  document.addEventListener('atlas-facets',slots);
   $('find').oninput=slots;
   window.addEventListener('hashchange',render);I18N.on(render);render();
 })();

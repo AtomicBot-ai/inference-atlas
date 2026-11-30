@@ -125,6 +125,13 @@ def build(standalone=False, report_base_url=None):
     print(f"Built Inference Atlas at {OUTPUT}")
 
 
+def bilingual(text, translation):
+    if not translation:
+        return escape(text)
+    return (f'<span data-en="{escape(text)}" data-ru="{escape(translation)}">'
+            f'{escape(text)}</span>')
+
+
 def build_dossiers(catalog, dossiers, learning, architecture):
     template = Template((ROOT / "templates/project.html").read_text(encoding="utf-8"))
     directory = OUTPUT / "projects"
@@ -151,7 +158,13 @@ def build_dossiers(catalog, dossiers, learning, architecture):
             if anchor in anchors:
                 raise ValueError(f"Duplicate decision anchor in {project_id}: {anchor}")
             anchors.add(anchor)
-            decisions.append(f'{alias}<div class="project-decision" id="{anchor}"><h3>{title}</h3><p>{body}</p></div>')
+            title = bilingual(decision["title"], decision.get("title_ru"))
+            body = bilingual(decision["body"], decision.get("body_ru"))
+            citations = " ".join(
+                f'<a href="{escape(url)}">{escape(url.split("/")[-1])} ↗</a>'
+                for url in decision.get("source_urls", []) if url in {src for _, src in dossier["sources"]}
+            )
+            decisions.append(f'{alias}<div class="project-decision" id="{anchor}"><h3>{title}</h3><p>{body}</p>{citations}</div>')
 
         links = []
         for label, url in dossier["sources"]:
@@ -161,6 +174,10 @@ def build_dossiers(catalog, dossiers, learning, architecture):
             links.append(f'<li><a href="{escape(url)}" rel="noreferrer">{escape(label)} ↗</a></li>')
 
         values.update(
+            summary_html=bilingual(dossier["summary"], dossier.get("summary_ru")),
+            fit_html=bilingual(dossier["fit"], dossier.get("fit_ru")),
+            language_note=("" if dossier.get("summary_ru") else
+                           '<p data-en="Dossier text in English" data-ru="Текст досье на английском">Dossier text in English</p>'),
             project_id=project_id,
             diagram=diagram_html(architecture.get(project_id), project['category']),
             name=escape(project["name"]),

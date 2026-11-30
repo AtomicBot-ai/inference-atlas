@@ -134,7 +134,7 @@ function setLens(name){
  needsRender=true;
 }
 $$('#lens-buttons button').forEach(b=>b.addEventListener('click',()=>setLens(b.dataset.lens)));
-function isMatch(p){if(family!=='all'&&p.category!==family)return false;if(platform!=='all'&&!p.platforms.some(a=>a.toLowerCase().includes(platform.toLowerCase())))return false;if(query){const bag=[p.name,p.description,CATS[p.category].label,...p.tags,...p.platforms].join(' ').toLocaleLowerCase();if(!bag.includes(query))return false}return true}
+function isMatch(p){if(!AtlasFacets.matches(p))return false;if(family!=='all'&&p.category!==family)return false;if(platform!=='all'&&!p.platforms.some(a=>a.toLowerCase().includes(platform.toLowerCase())))return false;if(query){const bag=[p.name,p.description,CATS[p.category].label,...p.tags,...p.platforms].join(' ').toLocaleLowerCase();if(!bag.includes(query))return false}return true}
 function apply(){filtered=PROJECTS.filter(isMatch);$('#visible-counter').textContent=filtered.length;$('#total-counter').textContent=PROJECTS.length;
  const p=byId.get(selectedId);
  $('#selection-summary').textContent=p&&filtered.some(x=>x.id===selectedId)?T('selected')+' / '+p.name.toUpperCase():T('selectNode');
@@ -164,7 +164,7 @@ function mechanismLinks(project) {
 }
 function renderDossier(){const p=byId.get(selectedId);if(!p)return;
  $('#detail-index').textContent=String(p.index).padStart(3,'0')+' / '+PROJECTS.length;
- $('#dossier').innerHTML='<div class="detail-no"><span>ID · '+String(p.index).padStart(3,'0')+'</span><span class="signal-status">● '+esc(signalLabel(p.signal))+'</span></div><h3>'+esc(p.name)+'</h3><div class="dossier-sub">'+glossaryText(category(p))+'</div><p class="dossier-desc">'+glossaryText(description(p))+'</p>'+dossierLink(p)+mechanismLinks(p)+
+ $('#dossier').innerHTML='<div class="detail-no"><span>ID · '+String(p.index).padStart(3,'0')+'</span><span class="signal-status">● '+esc(signalLabel(p.signal))+'</span></div><h3>'+esc(p.name)+'</h3><div class="dossier-sub">'+glossaryText(category(p))+' · '+esc(AtlasFacets.labels(p,"type"))+'</div><p class="dossier-desc">'+glossaryText(description(p))+'</p>'+dossierLink(p)+mechanismLinks(p)+
  '<div class="detail-block"><label>'+esc(T('targets'))+'</label><div class="detail-tags">'+p.platforms.map(t=>'<span class="tag">'+glossaryText(t)+'</span>').join('')+'</div></div>'+
  '<div class="detail-block"><label>'+esc(T('signature'))+'</label><div class="detail-tags">'+p.tags.map(t=>'<span class="tag">'+glossaryText(t)+'</span>').join('')+'</div></div>'+
  '<div class="detail-block"><label>'+esc(T('position'))+'</label><div class="detail-coords"><div><strong>X·'+(p.specialization+1)+'</strong><span>'+esc(specLabels[p.specialization])+'</span></div><div><strong>Y·'+(p.layer+1)+'</strong><span>'+esc(layerLabels[p.layer].toUpperCase())+'</span></div><div><strong>Z·'+(p.deployment+1)+'</strong><span>'+esc(depLabels[p.deployment])+'</span></div><div><strong>'+esc(signalLabel(p.signal))+'</strong><span>'+esc(T('quality'))+'</span></div></div></div>'+
@@ -202,12 +202,13 @@ function setupDirectory(){
  $('#sort-stars-header').addEventListener('click',()=>{dSort=dSort==='stars'?'stars-asc':'stars';$('#directory-sort').value=dSort;dPage=0;renderDirectory()});
  $('#sort-family-header').addEventListener('click',()=>{dSort='family';$('#directory-sort').value=dSort;dPage=0;renderDirectory()});
 }
+document.addEventListener('atlas-facets',()=>{dPage=0;renderDirectory();apply();});
 function setupDirectoryOptions(){const old=dFamily;const select=$('#directory-family');select.innerHTML='<option value="all">'+esc(T('allFamilies'))+'</option>'+Object.entries(CATS).map(([key,v])=>'<option value="'+key+'">'+esc(I()?.cat(key)||v.label)+'</option>').join('');select.value=old;
  const ad=$('#directory-attention');ad.innerHTML='<option value="all">'+esc(T('allAttention'))+'</option>'+attentionOrder.slice(1).map(n=>'<option value="'+n+'">'+esc(signalLabel(n))+'</option>').join('');ad.value=dAttention;
  const sd=$('#directory-star-tier');sd.innerHTML=[['all','anyStars'],['100000','stars100k'],['10000','stars10k'],['1000','stars1k'],['0','starsBelow1k'],['missing','starsUnknown']].map(([v,k])=>'<option value="'+v+'">'+esc(T(k))+'</option>').join('');sd.value=dStarTier;
  const opts=[['name','sortName'],['layer','sortLayer'],['signal','sortAttention'],['family','sortFamily'],['stars','sortStars'],['stars-asc','sortStarsAsc'],['velocity','sortVelocity']];
  $('#directory-sort').innerHTML=opts.map(([v,k])=>'<option value="'+v+'">'+esc(T(k))+'</option>').join('');$('#directory-sort').value=dSort;$('#directory-search').placeholder=T('search');}
-function renderDirectory(){let all=PROJECTS.filter(p=>{if(dFamily!=='all'&&p.category!==dFamily)return false;if(dAttention!=='all'&&p.signal!==dAttention)return false;const stars=getSig(p)?.stars;if(dStarTier==='missing'&&stars!=null)return false;if(dStarTier!=='all'&&dStarTier!=='missing'){if(stars==null)return false;if(dStarTier==='100000'&&stars<100000)return false;if(dStarTier==='10000'&&(stars<10000||stars>=100000))return false;if(dStarTier==='1000'&&(stars<1000||stars>=10000))return false;if(dStarTier==='0'&&stars>=1000)return false;}return !dSearch||[p.name,p.description,description(p),...p.tags,...p.platforms].join(' ').toLowerCase().includes(dSearch)});
+function renderDirectory(){let all=PROJECTS.filter(p=>{if(!AtlasFacets.matches(p))return false;if(dFamily!=='all'&&p.category!==dFamily)return false;if(dAttention!=='all'&&p.signal!==dAttention)return false;const stars=getSig(p)?.stars;if(dStarTier==='missing'&&stars!=null)return false;if(dStarTier!=='all'&&dStarTier!=='missing'){if(stars==null)return false;if(dStarTier==='100000'&&stars<100000)return false;if(dStarTier==='10000'&&(stars<10000||stars>=100000))return false;if(dStarTier==='1000'&&(stars<1000||stars>=10000))return false;if(dStarTier==='0'&&stars>=1000)return false;}return !dSearch||[p.name,p.description,description(p),...p.tags,...p.platforms].join(' ').toLowerCase().includes(dSearch)});
  const stable=(a,b)=>a.name.localeCompare(b.name);
  const sorted=(a,b)=>{if(dSort==='layer')return b.layer-a.layer||stable(a,b);if(dSort==='signal')return sbars[b.signal]-sbars[a.signal]||stable(a,b);if(dSort==='family')return category(a).localeCompare(category(b))||stable(a,b);
  if(['stars','stars-asc','velocity'].includes(dSort)){

@@ -25,6 +25,6 @@ def comparison_data(config, learning, dossiers, architecture):
         if any(e["project_id"] == pid for m in learning["mechanisms"] if m["id"] == mid for e in m["implementations"]):
             raise ValueError(f"Conflicting assessment for a documented mechanism: {key}")
     return {**config, "assessments":assessments, "architecture":architecture, "profiles":{
-        pid:{"summary":d["summary"], "fit":d["fit"], "sources":d["sources"],
+        pid:{"summary":d["summary"], "fit":d["fit"], "fit_ru":d.get("fit_ru"), "sources":d["sources"],
              "decisions":{row["id"]:row["body"] for row in d["decisions"] if "id" in row}}
         for pid,d in dossiers.items()}}
