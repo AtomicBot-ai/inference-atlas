@@ -96,6 +96,11 @@ def build(standalone=False, report_base_url=None):
     graph = derive_graph(catalog, learning)
     (OUTPUT / "graph-data.js").write_text("window.ATLAS_GRAPH = " + json.dumps(graph) + ";\n", encoding="utf-8")
     (OUTPUT / "graph.json").write_text(json.dumps(graph, ensure_ascii=False), encoding="utf-8")
+    relationships = read_json("relationships.json")
+    from relationships import validate_relationships
+    validate_relationships(relationships, catalog)
+    (OUTPUT / "relationships-data.js").write_text(
+        "window.ATLAS_RELATIONSHIPS = " + json.dumps(relationships) + ";\n", encoding="utf-8")
     values = {
         "ATLAS_DATA": catalog,
         "ATLAS_SIGNALS": signals,

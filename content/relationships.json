@@ -1,0 +1,407 @@
+{
+  "version": 1,
+  "provenance": "Existing R10 catalog and dossier sources; upstream claims not independently reverified.",
+  "ecosystems": [
+    {
+      "id": "strata",
+      "title": {
+        "en": "Strata and memory-constrained MoE",
+        "ru": "Strata и MoE в ограниченной памяти"
+      },
+      "description": {
+        "en": "Follow the code through hardware-specific forks and borrowed kernels.",
+        "ru": "Проследите форки под разные GPU и перенос ядер между движками."
+      },
+      "roots": [
+        "strata",
+        "ninfer",
+        "llama-cpp"
+      ],
+      "projects": [
+        "strata",
+        "basalt",
+        "basalt-ampere",
+        "adamant",
+        "polystrata",
+        "faststrata",
+        "strata-rdna3",
+        "strata-mac",
+        "pancake-strata",
+        "project-maya",
+        "xolotl",
+        "talus",
+        "edge0",
+        "infernix",
+        "ninfer",
+        "llama-cpp",
+        "tandem-cpp",
+        "avalon"
+      ]
+    },
+    {
+      "id": "ggml",
+      "title": {
+        "en": "GGML and llama.cpp",
+        "ru": "GGML и llama.cpp"
+      },
+      "description": {
+        "en": "Tensor library, derivatives and wrappers are distinct relationships.",
+        "ru": "Тензорная библиотека, производные движки и обёртки — разные типы связей."
+      },
+      "roots": [
+        "ggml"
+      ],
+      "projects": [
+        "ggml",
+        "llama-cpp",
+        "ik-llama-cpp",
+        "llama-cpp-rpc",
+        "koboldcpp",
+        "wllama",
+        "tandem-cpp",
+        "avalon",
+        "project-maya",
+        "xolotl",
+        "whisper-cpp"
+      ]
+    },
+    {
+      "id": "mlx",
+      "title": {
+        "en": "Apple Silicon / MLX",
+        "ru": "Apple Silicon / MLX"
+      },
+      "description": {
+        "en": "MLX arrays, MLX-LM model operations and oMLX serving.",
+        "ru": "MLX исполняет операции, MLX-LM работает с моделями, oMLX добавляет серверный слой."
+      },
+      "roots": [
+        "mlx",
+        "vllm"
+      ],
+      "projects": [
+        "mlx",
+        "mlx-lm",
+        "omlx",
+        "vllm",
+        "vllm-metal"
+      ]
+    },
+    {
+      "id": "vllm",
+      "title": {
+        "en": "vLLM serving ecosystem",
+        "ru": "Экосистема vLLM"
+      },
+      "description": {
+        "en": "Serving extensions, hardware plugins and derived runtimes.",
+        "ru": "Расширения serving, аппаратные плагины и производные движки."
+      },
+      "roots": [
+        "vllm",
+        "mlx-lm"
+      ],
+      "projects": [
+        "vllm",
+        "vllm-metal",
+        "vllm-omni",
+        "nano-vllm",
+        "aphrodite-engine",
+        "mlx-lm"
+      ]
+    },
+    {
+      "id": "gufo",
+      "title": {
+        "en": "Gufo / Strix Halo",
+        "ru": "Gufo / Strix Halo"
+      },
+      "description": {
+        "en": "Adaptations for shared-memory AMD systems.",
+        "ru": "Адаптации движка для AMD с общей памятью."
+      },
+      "roots": [
+        "gufo"
+      ],
+      "projects": [
+        "gufo",
+        "gufo-xdna2",
+        "tubo"
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "strata",
+      "basalt",
+      "fork",
+      "Blackwell: NVFP4 / MXFP8, DSpark",
+      "Blackwell: NVFP4 / MXFP8, DSpark",
+      "https://github.com/jesdga95/basalt#readme"
+    ],
+    [
+      "basalt",
+      "basalt-ampere",
+      "fork",
+      "RTX 3090; MMVQ / MMQ",
+      "RTX 3090; MMVQ / MMQ",
+      "https://github.com/penchopenchov/basalt-ampere#readme"
+    ],
+    [
+      "basalt",
+      "adamant",
+      "fork",
+      "Ada / Ampere; host-memory expert tier",
+      "Ada / Ampere; эксперты в RAM",
+      "https://github.com/nixcat-dev/adamant#readme"
+    ],
+    [
+      "strata",
+      "polystrata",
+      "derived",
+      "Reuses GGUF reader and kernels; adds model families",
+      "Загрузчик GGUF и ядра; новые семейства моделей",
+      "https://github.com/simplexai-labs/PolyStrata/blob/main/docs/FAQ.md"
+    ],
+    [
+      "polystrata",
+      "faststrata",
+      "fork",
+      "Small VRAM; KV quantization and prefill buffers",
+      "Мало VRAM; квантизация KV и буферы prefill",
+      "https://github.com/Jarson1408/FastStrata/blob/main/docs/RESULTS.md"
+    ],
+    [
+      "strata",
+      "strata-rdna3",
+      "fork",
+      "HIP / RDNA3; two-card decode",
+      "HIP / RDNA3; decode на двух GPU",
+      "https://github.com/nicejunjie/Strata-rdna3#readme"
+    ],
+    [
+      "strata",
+      "strata-mac",
+      "fork",
+      "Metal on macOS, Vulkan on Asahi",
+      "Metal на macOS, Vulkan на Asahi",
+      "https://github.com/dennis-akimov/Strata#readme"
+    ],
+    [
+      "strata",
+      "pancake-strata",
+      "fork",
+      "Single coding-agent session on RDNA3",
+      "Один coding agent на RDNA3",
+      "https://github.com/rocktboy1982/pancake-strata#readme"
+    ],
+    [
+      "strata-rdna3",
+      "pancake-strata",
+      "borrows",
+      "Wave32 kernels ported into main",
+      "Перенос wave32-ядер в main",
+      "https://github.com/rocktboy1982/pancake-strata#readme"
+    ],
+    [
+      "strata",
+      "project-maya",
+      "derived",
+      "Dedicated engines for multiple MoE families",
+      "Отдельные движки для нескольких семейств MoE",
+      "https://github.com/mw00/project-maya#readme"
+    ],
+    [
+      "strata",
+      "xolotl",
+      "derived",
+      "Host-memory expert arena",
+      "Область RAM для экспертов",
+      "https://github.com/Indras-Mirror/Xolotl#readme"
+    ],
+    [
+      "strata",
+      "talus",
+      "fork",
+      "Rust host / HIP on Strix Halo",
+      "Хост на Rust / HIP на Strix Halo",
+      "https://github.com/nsbradley88/talus-public#readme"
+    ],
+    [
+      "strata",
+      "edge0",
+      "derived",
+      "Strata-derived backend for large models (catalog claim)",
+      "Производный backend для больших моделей (по каталогу)",
+      "https://github.com/Edge0-AI/Edge0"
+    ],
+    [
+      "ninfer",
+      "infernix",
+      "fork",
+      "Persistent recurrent state for agent sessions",
+      "Сохранение рекуррентного состояния для агентов",
+      "https://github.com/Wallawalla47/Infernix#readme"
+    ],
+    [
+      "infernix",
+      "basalt",
+      "borrows",
+      "CUDA kernel credits",
+      "Заимствованные CUDA kernels",
+      "https://github.com/jesdga95/basalt#credits"
+    ],
+    [
+      "llama-cpp",
+      "project-maya",
+      "derived",
+      "ggml / llama.cpp code lineage",
+      "Код ggml / llama.cpp",
+      "https://github.com/mw00/project-maya#readme"
+    ],
+    [
+      "llama-cpp",
+      "xolotl",
+      "borrows",
+      "Draws on llama.cpp for local MoE inference",
+      "Использует решения llama.cpp для MoE",
+      "https://github.com/Indras-Mirror/Xolotl#readme"
+    ],
+    [
+      "llama-cpp",
+      "tandem-cpp",
+      "fork",
+      "Expert residency and hybrid execution",
+      "Размещение экспертов и гибридное исполнение",
+      "https://github.com/ewhacc/tandem.cpp"
+    ],
+    [
+      "llama-cpp",
+      "avalon",
+      "fork",
+      "RDNA3; dedicated expert RAM cache",
+      "RDNA3; отдельный RAM-кэш экспертов",
+      "https://github.com/freriadoc/Avalon#readme"
+    ],
+    [
+      "ggml",
+      "llama-cpp",
+      "uses",
+      "Tensor operators and quantized backends",
+      "Тензорные операции и квантованные backend",
+      "https://github.com/ggml-org/ggml"
+    ],
+    [
+      "ggml",
+      "whisper-cpp",
+      "uses",
+      "Tensor library for speech inference",
+      "Тензорная библиотека для распознавания речи",
+      "https://github.com/ggml-org/ggml"
+    ],
+    [
+      "llama-cpp",
+      "ik-llama-cpp",
+      "fork",
+      "IQK kernels and expert placement",
+      "IQK kernels и размещение экспертов",
+      "https://github.com/ikawrakow/ik_llama.cpp#features"
+    ],
+    [
+      "llama-cpp",
+      "llama-cpp-rpc",
+      "extension",
+      "Remote device backend in upstream",
+      "Удалённый backend в upstream",
+      "https://github.com/ggml-org/llama.cpp/tree/master/tools/rpc"
+    ],
+    [
+      "llama-cpp",
+      "koboldcpp",
+      "derived",
+      "Packaged interactive runtime",
+      "Упакованный интерактивный runtime",
+      "https://github.com/LostRuins/koboldcpp"
+    ],
+    [
+      "llama-cpp",
+      "wllama",
+      "uses",
+      "WebAssembly / browser binding",
+      "WebAssembly / браузерная обёртка",
+      "https://github.com/ngxson/wllama"
+    ],
+    [
+      "mlx",
+      "mlx-lm",
+      "uses",
+      "LLM operations on MLX arrays",
+      "LLM-операции поверх MLX",
+      "https://github.com/ml-explore/mlx-lm"
+    ],
+    [
+      "mlx-lm",
+      "omlx",
+      "uses",
+      "BatchGenerator and model execution",
+      "BatchGenerator и исполнение модели",
+      "https://github.com/jundot/omlx#continuous-batching"
+    ],
+    [
+      "vllm",
+      "vllm-metal",
+      "extension",
+      "Hardware plugin, not a standalone fork",
+      "Аппаратный плагин, не отдельный форк",
+      "https://github.com/vllm-project/vllm-metal"
+    ],
+    [
+      "mlx-lm",
+      "vllm-metal",
+      "uses",
+      "Model layers via MLX-LM",
+      "Слои модели через MLX-LM",
+      "https://github.com/vllm-project/vllm-metal"
+    ],
+    [
+      "vllm",
+      "vllm-omni",
+      "extension",
+      "Multimodal stages and serving",
+      "Мультимодальные стадии и serving",
+      "https://github.com/vllm-project/vllm-omni"
+    ],
+    [
+      "vllm",
+      "nano-vllm",
+      "inspired",
+      "Compact educational implementation",
+      "Компактная учебная реализация",
+      "https://github.com/GeeeekExplorer/nano-vllm"
+    ],
+    [
+      "vllm",
+      "aphrodite-engine",
+      "derived",
+      "vLLM-derived serving core",
+      "Serving-ядро на основе vLLM",
+      "https://github.com/PygmalionAI/aphrodite-engine"
+    ],
+    [
+      "gufo",
+      "gufo-xdna2",
+      "fork",
+      "Overlap GPU and NPU projections",
+      "Перекрытие вычислений GPU и NPU",
+      "https://github.com/gufo-org/gufo/issues/558"
+    ],
+    [
+      "gufo",
+      "tubo",
+      "fork",
+      "32 GB unified memory; low-bit KV",
+      "32 ГБ общей памяти; низкобитный KV",
+      "https://github.com/Cold-Serve-Labs/tubo#readme"
+    ]
+  ]
+}

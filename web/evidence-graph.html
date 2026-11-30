@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Technology graph · Inference Atlas</title>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="learning.css"><link rel="stylesheet" href="guide.css">
+<script src="i18n.js" defer></script>
+<script src="content.js" defer></script>
+<script src="guide.js" defer></script>
+<script src="graph-data.js" defer></script>
+<script src="graph.js" defer></script>
+</head><body class="guide"><header class="guide-bar"><a class="brand" href="index.html">INFERENCE<span class="red">/</span>ATLAS</a><a href="graph.html">Engine families ↗</a><a href="learn.html" data-en="Study guide" data-ru="Учебник">Study guide</a><select aria-label="Language / Язык" id="language-select"><option value="en">EN</option><option value="ru">RU</option><option value="fr">FR</option><option value="es">ES</option><option value="de">DE</option></select></header>
+<main class="guide-main"><p id="locale-note" hidden>Learning materials are available in English and Russian. Showing English.</p><nav class="guide-links"><a href="evolution.html" data-en="Evolution" data-ru="Эволюция"></a></nav><h1 data-en="Technology graph" data-ru="Граф технологий"></h1>
+<div class="controls"><label><span data-en="Find a node or alias" data-ru="Найти узел или синоним"></span><input type="search" id="search"></label>
+<label><span data-en="Open node" data-ru="Открыть узел"></span><select id="nodes"></select></label>
+<label><span data-en="Neighbor type" data-ru="Тип соседа"></span><select id="kind"></select></label><label><span data-en="Family" data-ru="Семейство"></span><select id="family"></select></label><label><span data-en="Platform" data-ru="Платформа"></span><select id="platform"></select></label><label><span data-en="Evidence" data-ru="Свидетельство"></span><select id="evidence"></select></label></div>
+<details id="landscape"><summary data-en="Landscape by family" data-ru="Обзор по семействам"></summary><div id="families" class="guide-links"></div></details>
+<h2 id="focus"></h2><p id="definition"></p><a id="record"></a><p id="legend" data-en="Project → documented decision → mechanism. A mechanism may address a bottleneck or apply at a request stage." data-ru="Проект → описанное решение → механизм. Механизм может смягчать ограничение или применяться на стадии запроса."></p>
+<div class="controls"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="reset" data-en="Reset view" data-ru="Сброс вида"></button></div>
+<svg id="diagram" viewBox="0 0 800 320" role="img" aria-labelledby="focus legend" style="width:100%;background:#111;touch-action:none"></svg>
+<p id="count" aria-live="polite"></p><div class="controls"><button id="before" data-en="Previous group" data-ru="Предыдущая группа"></button><button id="after" data-en="Next group" data-ru="Следующая группа"></button></div><ul id="neighbors"></ul></main></body></html>
