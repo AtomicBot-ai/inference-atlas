@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-11-16",
+  "snapshot": "2026-11-30",
   "source_reports": [
     {
       "name": "Full landscape / master research",
@@ -2414,6 +2414,384 @@
       ],
       "url": "https://github.com/anshitsinha/kiln",
       "description": "Движок на WebGPU запускает Whisper для распознавания речи прямо в браузере. Вычисления выполняют WGSL-ядра."
+    },
+    {
+      "id": "basalt",
+      "name": "Basalt",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "niche",
+      "platforms": [
+        "CUDA",
+        "Blackwell",
+        "DGX Spark"
+      ],
+      "tags": [
+        "MoE",
+        "NVFP4",
+        "MXFP8",
+        "DSpark"
+      ],
+      "url": "https://github.com/jesdga95/basalt",
+      "description": "Форк Strata для NVIDIA Blackwell. Для Inkling 2 Mini движок сохраняет экспертов в NVFP4 и MXFP8 и использует DSpark для черновой генерации. Для DGX Spark с GB10 выпускается отдельная сборка под Linux Arm64."
+    },
+    {
+      "id": "adamant",
+      "name": "Adamant",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 3,
+      "signal": "niche",
+      "platforms": [
+        "CUDA",
+        "Ada Lovelace",
+        "Ampere"
+      ],
+      "tags": [
+        "Qwen3.8-Flash-Next",
+        "Expert offload",
+        "sm_89"
+      ],
+      "url": "https://github.com/nixcat-dev/adamant",
+      "description": "Форк Basalt для Qwen3.8-Flash-Next на Ada и Ampere. Эксперты, которым не хватает VRAM, остаются в RAM. На RTX 4090 авторы прогнали тесты под Linux. Для Ampere подтверждена сборка."
+    },
+    {
+      "id": "basalt-ampere",
+      "name": "basalt-ampere",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 3,
+      "signal": "niche",
+      "platforms": [
+        "CUDA",
+        "RTX 3090"
+      ],
+      "tags": [
+        "sm_86",
+        "MMVQ",
+        "MMQ"
+      ],
+      "url": "https://github.com/penchopenchov/basalt-ampere",
+      "description": "Форк Basalt для RTX 3090 (sm_86). Использует квантованные ядра MMVQ/MMQ и поэтапное вычисление рекуррентного состояния на Ampere."
+    },
+    {
+      "id": "project-maya",
+      "name": "Project Maya",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 2,
+      "specialization": 2,
+      "signal": "niche",
+      "platforms": [
+        "CUDA",
+        "ROCm",
+        "NVMe"
+      ],
+      "tags": [
+        "Expert placement",
+        "GLM",
+        "DeepSeek",
+        "Inkling"
+      ],
+      "url": "https://github.com/mw00/project-maya",
+      "description": "Производная Strata с отдельными движками для GLM, DeepSeek и других MoE-семейств. Часто используемые эксперты остаются в VRAM, остальные распределяются между RAM и NVMe."
+    },
+    {
+      "id": "xolotl",
+      "name": "Xolotl",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "niche",
+      "platforms": [
+        "CUDA",
+        "CPU",
+        "NVMe"
+      ],
+      "tags": [
+        "GLM",
+        "Expert residency",
+        "Speculative decoding"
+      ],
+      "url": "https://github.com/Indras-Mirror/Xolotl",
+      "description": "Движок на базе Strata и llama.cpp. В опыте с GLM-5.3-Flash на RTX 4090 предварительная загрузка экспертов в RAM увеличила время старта, зато сократила обращения к накопителю при генерации."
+    },
+    {
+      "id": "polystrata",
+      "name": "PolyStrata",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "niche",
+      "platforms": [
+        "CUDA",
+        "ROCm",
+        "CPU"
+      ],
+      "tags": [
+        "strata-poly",
+        "Ornith 1.5",
+        "Expert placement"
+      ],
+      "url": "https://github.com/simplexai-labs/PolyStrata",
+      "description": "Сохраняет движок Strata для Qwen3.8-Flash-Next. Второй движок, strata-poly, использует загрузчик GGUF и ядра Strata, добавляя код для Ornith 1.5 и других архитектур и распределение экспертов между GPU и CPU."
+    },
+    {
+      "id": "faststrata",
+      "name": "FastStrata",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "niche",
+      "platforms": [
+        "CUDA",
+        "CPU",
+        "RTX laptops"
+      ],
+      "tags": [
+        "Quantized KV cache",
+        "Ornith 1.5",
+        "Agent serving"
+      ],
+      "url": "https://github.com/Jarson1408/FastStrata",
+      "description": "Форк PolyStrata для ноутбуков с небольшим объёмом VRAM. Для Qwen3.6-35B-A3B и Ornith 1.5 добавляет квантованный KV-кэш и на время обработки промпта отдаёт часть памяти кэша экспертов под рабочие буферы."
+    },
+    {
+      "id": "strata-rdna3",
+      "name": "Strata-rdna3",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 2,
+      "specialization": 2,
+      "signal": "niche",
+      "platforms": [
+        "ROCm",
+        "HIP",
+        "RX 7900 XTX"
+      ],
+      "tags": [
+        "RDNA3",
+        "Tensor parallelism",
+        "gfx1100"
+      ],
+      "url": "https://github.com/nicejunjie/Strata-rdna3",
+      "description": "Форк Strata с HIP-ядрами для Radeon RDNA3. При генерации на двух RX 7900 XTX обе карты работают над каждым слоем, разделяя головы внимания и маршрутизируемых экспертов."
+    },
+    {
+      "id": "strata-mac",
+      "name": "Strata for Mac",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "niche",
+      "platforms": [
+        "Apple Silicon",
+        "Metal",
+        "Vulkan"
+      ],
+      "tags": [
+        "Asahi Linux",
+        "GGUF",
+        "Apple GPU"
+      ],
+      "url": "https://github.com/dennis-akimov/Strata",
+      "description": "Независимый форк Niko1221/Strata для Apple Silicon. На macOS движок использует Metal, а на Linux с ядром Asahi обращается к тому же GPU через Vulkan. Автор приводит замеры на M1."
+    },
+    {
+      "id": "talus",
+      "name": "Talus",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 3,
+      "signal": "niche",
+      "platforms": [
+        "ROCm",
+        "HIP",
+        "Strix Halo"
+      ],
+      "tags": [
+        "Rust",
+        "gfx1151",
+        "Unified memory"
+      ],
+      "url": "https://github.com/nsbradley88/talus-public",
+      "description": "Форк Strata для AMD Strix Halo (gfx1151). Хост и HTTP-сервер перенесены на Rust, а модельные HIP-ядра настроены под Radeon 8060S с общей памятью."
+    },
+    {
+      "id": "pancake-strata",
+      "name": "pancake-strata",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "niche",
+      "platforms": [
+        "ROCm",
+        "HIP",
+        "RX 7900 XT"
+      ],
+      "tags": [
+        "RDNA3",
+        "Wave32",
+        "Agent serving"
+      ],
+      "url": "https://github.com/rocktboy1982/pancake-strata",
+      "description": "Экспериментальный форк Strata для обслуживания одного агента на RX 7900 XT. В main перенесены переключаемые оптимизации, включая wave32-ядра из Strata-rdna3. Автор ведёт журнал замеров. Отдельная ветка испытаний RDNA3 приостановлена."
+    },
+    {
+      "id": "ninfer",
+      "name": "NInfer",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 2,
+      "specialization": 2,
+      "signal": "niche",
+      "platforms": [
+        "CUDA",
+        "RTX 5090",
+        "DGX Spark"
+      ],
+      "tags": [
+        "CUDA Graphs",
+        "Shared prefix cache",
+        "Expert offload"
+      ],
+      "url": "https://github.com/Neroued/ninfer",
+      "description": "C++/CUDA-движок использует CUDA Graphs при генерации и переиспользует общие префиксы запросов. Выбор оборудования зависит от модели. Для GLM-5.3-Flash указаны два DGX Spark, для Inkling 2 Mini — RTX 5090."
+    },
+    {
+      "id": "infernix",
+      "name": "Infernix",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "niche",
+      "platforms": [
+        "CUDA",
+        "RTX 5090"
+      ],
+      "tags": [
+        "Agent serving",
+        "Prefix cache",
+        "Recurrent state"
+      ],
+      "url": "https://github.com/Wallawalla47/Infernix",
+      "description": "Форк NInfer для агентных сессий на одной RTX 5090. Вместе с KV-блоками сохраняет состояние рекуррентных слоёв Qwen, чтобы продолжать длинные запросы даже после перезапуска сервера."
+    },
+    {
+      "id": "gufo",
+      "name": "Gufo",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 3,
+      "signal": "niche",
+      "platforms": [
+        "ROCm",
+        "HIP",
+        "Strix Halo"
+      ],
+      "tags": [
+        "gfx1151",
+        "Multimodal",
+        "Agent cache"
+      ],
+      "url": "https://github.com/gufo-org/gufo",
+      "description": "Движок для Radeon 8060S использует отдельные HIP-ядра для поддерживаемых моделей и кэширует длинную историю агентных диалогов. Один сервер обслуживает текст, эмбеддинги, речь, изображения и видео."
+    },
+    {
+      "id": "gufo-xdna2",
+      "name": "Gufo GPU + XDNA2",
+      "category": "npu",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 3,
+      "signal": "niche",
+      "platforms": [
+        "AMD NPU (XDNA2)",
+        "ROCm",
+        "Strix Halo"
+      ],
+      "tags": [
+        "NPU prefill",
+        "gfx1151",
+        "Qwen3.8-Flash-Next"
+      ],
+      "url": "https://github.com/mikealanni/gufo",
+      "description": "Форк Gufo совмещает вычисления Radeon 8060S и XDNA2 при обработке промпта. На Ryzen AI MAX+ 395 автор проверил Qwen3.8-Flash-Next UD-IQ4_XS, передав NPU часть матричных проекций."
+    },
+    {
+      "id": "tubo",
+      "name": "tubo",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 3,
+      "signal": "niche",
+      "platforms": [
+        "ROCm",
+        "Strix Halo",
+        "Radeon 8060S"
+      ],
+      "tags": [
+        "6-bit KV cache",
+        "Long context",
+        "Qwen3.8-27B"
+      ],
+      "url": "https://github.com/Cold-Serve-Labs/tubo",
+      "description": "Форк Gufo для Strix Halo с 32 ГБ общей памяти. Опциональный 6-битный KV-кэш turbo6 и уменьшенная модель apex дали автору возможность обработать промпт на 128 тыс. токенов."
+    },
+    {
+      "id": "avalon",
+      "name": "Avalon",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 3,
+      "signal": "niche",
+      "platforms": [
+        "ROCm",
+        "RDNA3",
+        "CPU"
+      ],
+      "tags": [
+        "Qwen3.8-Flash-Next",
+        "Expert cache",
+        "GGUF"
+      ],
+      "url": "https://github.com/freriadoc/Avalon",
+      "description": "Форк llama.cpp для Qwen3.8-Flash-Next на Radeon RDNA3. Держит часто используемых экспертов в VRAM и выделяет остальным собственный кэш в RAM, чтобы снизить зависимость от системного файлового кэша."
+    },
+    {
+      "id": "locals",
+      "name": "Locals",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "niche",
+      "platforms": [
+        "Apple Silicon",
+        "Metal",
+        "MLX"
+      ],
+      "tags": [
+        "Continuous batching",
+        "MoE",
+        "Agent serving"
+      ],
+      "url": "https://github.com/Generated-Computers/Locals",
+      "description": "Сервер на MLX для параллельных агентных сессий на Mac. В Inkling 2 Mini группирует строки по выбранному эксперту, чтобы за одно чтение весов обслужить несколько запросов."
     }
   ]
 }

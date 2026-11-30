@@ -2342,5 +2342,341 @@
         "https://github.com/anshitsinha/kiln"
       ]
     ]
+  },
+  "basalt": {
+    "summary": "Basalt adapts Strata to NVIDIA Blackwell. It also incorporates CUDA kernels adapted from Infernix.",
+    "decisions": [
+      {
+        "title": "Keep the model’s original expert formats",
+        "body": "In the default Inkling 2 Mini pack, routed experts in layers 0–19 retain their NVFP4 representation. Layers 20–23 retain MXFP8. The pack also includes the DSpark draft model for speculative decoding."
+      }
+    ],
+    "fit": "Desktop Blackwell uses the sm_120 build. DGX Spark uses the Linux Arm64 release for the integrated GB10 GPU (sm_121).",
+    "sources": [
+      [
+        "Project README",
+        "https://github.com/jesdga95/basalt#readme"
+      ],
+      [
+        "Inkling 2 Mini tensor layout",
+        "https://github.com/jesdga95/basalt/blob/main/docs/models/inkling2.md"
+      ],
+      [
+        "DGX Spark build and hardware notes",
+        "https://github.com/jesdga95/basalt/blob/main/docs/arm64.md"
+      ]
+    ]
+  },
+  "adamant": {
+    "summary": "Adamant ports Basalt’s Qwen3.8-Flash-Next engine to the RTX 40 and RTX 30 series.",
+    "decisions": [
+      {
+        "title": "Keep a second expert tier",
+        "body": "Experts can reside in system RAM when the primary GPU fills up. A second GPU can also hold experts, allowing the workstation to use its combined memory."
+      }
+    ],
+    "fit": "The Ada port passes the authors’ Linux tests on an RTX 4090. Numerical quality and performance validation are ongoing. The sm_86 Ampere target builds and awaits hardware validation.",
+    "sources": [
+      [
+        "Project README",
+        "https://github.com/nixcat-dev/adamant#readme"
+      ]
+    ]
+  },
+  "basalt-ampere": {
+    "summary": "A separate Basalt fork targets Qwen3.8-Flash-Next on the RTX 3090 under Windows and Linux.",
+    "decisions": [
+      {
+        "title": "Select kernels available on Ampere",
+        "body": "The sm_86 build uses quantized matrix-vector and matrix-matrix kernels (MMVQ and MMQ) and a staged recurrence path. Blackwell block-scaled FP4 kernels require instructions the 3090 lacks."
+      }
+    ],
+    "fit": "The setup guide records RTX 3090 validation and the memory requirements of the tested packs. Expert placement depends on both free VRAM and system RAM.",
+    "sources": [
+      [
+        "Project README",
+        "https://github.com/penchopenchov/basalt-ampere#readme"
+      ],
+      [
+        "Ampere setup and validation",
+        "https://github.com/penchopenchov/basalt-ampere/blob/main/docs/ampere.md"
+      ]
+    ]
+  },
+  "project-maya": {
+    "summary": "Project Maya builds on Strata and ggml/llama.cpp, with dedicated engines for several MoE families including GLM, DeepSeek and Inkling.",
+    "decisions": [
+      {
+        "title": "Keep frequently used experts close to the GPU",
+        "body": "The runtime tracks which experts a conversation uses. It can keep the busiest weights in VRAM, hold a second tier in system RAM and fetch cold experts from NVMe."
+      }
+    ],
+    "fit": "The project documents NVIDIA and AMD configurations by model. The applicable engine, memory budget and supported GPU count vary with the checkpoint.",
+    "sources": [
+      [
+        "Project README",
+        "https://github.com/mw00/project-maya#readme"
+      ]
+    ]
+  },
+  "xolotl": {
+    "summary": "Xolotl extends Strata and draws on llama.cpp for local MoE inference. Its GLM engine can keep experts in a host-memory arena.",
+    "decisions": [
+      {
+        "title": "Pay the loading cost before decoding",
+        "body": "In the authors’ GLM experiment on an RTX 4090 with 24 GB of VRAM and 90 GB of DDR4, populating the arena prolonged startup but improved generation speed. Checking several speculative tokens could touch extra experts and trigger more reads."
+      }
+    ],
+    "fit": "The comparison with PolyStrata on the same model file separates time to load from steady-state generation. Both matter when a model is restarted between sessions.",
+    "sources": [
+      [
+        "Project README",
+        "https://github.com/Indras-Mirror/Xolotl#readme"
+      ],
+      [
+        "GLM startup and expert-residency experiment",
+        "https://github.com/Indras-Mirror/Xolotl/blob/main/docs/glm/FAST_START.md"
+      ]
+    ]
+  },
+  "polystrata": {
+    "summary": "PolyStrata ships Strata’s engine for Qwen3.8-Flash-Next alongside strata-poly for other model architectures.",
+    "decisions": [
+      {
+        "title": "Reuse the reader and kernels across architectures",
+        "body": "The second engine reuses Strata’s GGUF reader, quantized kernels and drafting code. PolyStrata adds the model implementations and placement logic that chooses which experts stay in VRAM and which execute on the CPU."
+      }
+    ],
+    "fit": "The README lists the NVIDIA and AMD paths separately. Ornith 1.5 belongs to the second engine, whose model and operating-system coverage differs from the original Strata engine.",
+    "sources": [
+      [
+        "Project README",
+        "https://github.com/simplexai-labs/PolyStrata#readme"
+      ],
+      [
+        "Origins of the second engine",
+        "https://github.com/simplexai-labs/PolyStrata/blob/main/docs/FAQ.md"
+      ]
+    ]
+  },
+  "faststrata": {
+    "summary": "FastStrata tunes PolyStrata’s second engine for Qwen3.6-35B-A3B and Ornith 1.5 on small NVIDIA cards.",
+    "decisions": [
+      {
+        "title": "Share scarce VRAM between prompt processing and decode",
+        "body": "A quantized attention cache leaves more room for long contexts. During prefill the engine can borrow VRAM from the expert cache to process larger prompt batches."
+      }
+    ],
+    "fit": "Its HTTP benchmark extends a tool-enabled conversation over five turns. It measures reused and reread tokens and time to the first token at each turn, capturing the cost of continuing an agent session.",
+    "sources": [
+      [
+        "Project README",
+        "https://github.com/Jarson1408/FastStrata#readme"
+      ],
+      [
+        "Engine changes relative to PolyStrata",
+        "https://github.com/Jarson1408/FastStrata/blob/main/docs/RESULTS.md"
+      ],
+      [
+        "HTTP agent-session benchmark",
+        "https://github.com/Jarson1408/FastStrata/blob/main/docs/COMMUNITY_BENCHMARKS.md"
+      ]
+    ]
+  },
+  "strata-rdna3": {
+    "summary": "This Strata fork specializes the HIP path for Radeon RX 7900 XTX and documents decoding on a pair of gfx1100 GPUs.",
+    "decisions": [
+      {
+        "title": "Split a layer across both cards",
+        "body": "Tensor-parallel decode distributes attention heads and routed experts so that both GPUs contribute to the same decoding step. Prompt processing can use a different split according to its length."
+      }
+    ],
+    "fit": "The fork reports its own two-card measurements and distinguishes tensor-parallel decode from its earlier pipelined layer split.",
+    "sources": [
+      [
+        "Project README",
+        "https://github.com/nicejunjie/Strata-rdna3#readme"
+      ]
+    ]
+  },
+  "strata-mac": {
+    "summary": "An independently maintained fork of Niko1221/Strata brings a llama.cpp/ggml-based engine to Apple Silicon.",
+    "decisions": [
+      {
+        "title": "Use the Mac GPU under both operating systems",
+        "body": "The macOS build uses Metal. On Linux with the Asahi kernel, the engine uses Mesa’s Vulkan driver. The fork documents measurements with Debian on an M1."
+      }
+    ],
+    "fit": "Use the model-by-backend table to choose a checkpoint for a specific Mac and operating system.",
+    "sources": [
+      [
+        "Project README",
+        "https://github.com/dennis-akimov/Strata#readme"
+      ]
+    ]
+  },
+  "talus": {
+    "summary": "Talus ports Strata’s host and serving code to Rust and adds model support around HIP kernels tuned for AMD Strix Halo.",
+    "decisions": [
+      {
+        "title": "Measure each model through the server",
+        "body": "The release tables separate prompt processing from generation for different workloads. They identify the version, model configuration and test machine, including the Ryzen AI Max+ 395 with 128 GB of unified memory."
+      }
+    ],
+    "fit": "The measurements describe the shipped configurations on that workstation. The project also credits ggml and llama.cpp for portions of its kernel and format support.",
+    "sources": [
+      [
+        "Project README",
+        "https://github.com/nsbradley88/talus-public#readme"
+      ]
+    ]
+  },
+  "pancake-strata": {
+    "summary": "A public Strata fork for a single coding-agent session on a Linux RX 7900 XT. Its main branch carries individually selectable changes on top of upstream v0.2.16.",
+    "decisions": [
+      {
+        "title": "Track each kernel change against a recorded run",
+        "body": "The fork includes wave32 kernels ported from Strata-rdna3. Its test ledger records the model, hardware, flags and repetitions so readers can identify the experiment behind a result."
+      }
+    ],
+    "fit": "The maintainer paused the separate updated-strata-rdna3 comparison branch on November 20. The main branch and its experimental ports remain publicly available.",
+    "sources": [
+      [
+        "Project README",
+        "https://github.com/rocktboy1982/pancake-strata#readme"
+      ],
+      [
+        "Author’s earlier report to Strata",
+        "https://github.com/Niko1221/Strata/issues/5670"
+      ]
+    ]
+  },
+  "ninfer": {
+    "summary": "NInfer serves selected checkpoints through a native C++/CUDA engine with CUDA Graph decode and shared-prefix caching.",
+    "decisions": [
+      {
+        "title": "Place context and weights according to the target",
+        "body": "The RTX 5090 path supports CPU expert offload for selected MoE models and can keep context in pinned host memory. Spark keeps context on the device and supports distributed execution for selected checkpoints."
+      }
+    ],
+    "fit": "The project lists Qwen3.8-Flash-Next for RTX 5090 and one or two Sparks, GLM-5.3-Flash for two Sparks and Inkling 2 Mini for the RTX 5090.",
+    "sources": [
+      [
+        "Project README",
+        "https://github.com/Neroued/ninfer#readme"
+      ]
+    ]
+  },
+  "infernix": {
+    "summary": "Infernix grew from NInfer and targets coding agents on a single RTX 5090. It reads NInfer artifacts as well as its own format.",
+    "decisions": [
+      {
+        "title": "Persist enough state to resume a Qwen prefix",
+        "body": "The cache pairs 64-token KV blocks with snapshots of recurrent state. Entries can move across VRAM, RAM and disk, allowing later agent turns to reuse an earlier prefix across server restarts."
+      }
+    ],
+    "fit": "Basalt credits Infernix for CUDA kernels it adapted. Basalt identifies Strata as its parent project.",
+    "sources": [
+      [
+        "Project README",
+        "https://github.com/Wallawalla47/Infernix#readme"
+      ],
+      [
+        "Basalt’s kernel credits",
+        "https://github.com/jesdga95/basalt#credits"
+      ]
+    ]
+  },
+  "gufo": {
+    "summary": "Gufo serves several modalities on the integrated Radeon 8060S in AMD Strix Halo. Its release hardware is a Ryzen AI Max+ 395 with unified memory.",
+    "decisions": [
+      {
+        "title": "Tune kernels per model and retain conversation state",
+        "body": "Gufo implements specialized GPU kernels for individual model architectures. Its agent cache lets a client resend a growing conversation while the server reuses earlier work."
+      }
+    ],
+    "fit": "The same binary exposes text, embedding, speech, image and video models. Linux is the documented release test platform, and the project also supports native Windows.",
+    "sources": [
+      [
+        "Project README",
+        "https://github.com/gufo-org/gufo#readme"
+      ]
+    ]
+  },
+  "gufo-xdna2": {
+    "summary": "This fork of gufo-org/gufo overlaps prompt processing on the integrated GPU and XDNA2 NPU of a Ryzen AI MAX+ 395.",
+    "decisions": [
+      {
+        "title": "Schedule projections before the GPU needs them",
+        "body": "In the implementation reviewed by upstream, the NPU computed the shared expert’s gate and up projections while the GPU ran the router and routed experts. The GPU consumed the results before the down projection."
+      }
+    ],
+    "fit": "The fork reports GPU-only and GPU-plus-NPU prefill for Qwen3.8-Flash-Next UD-IQ4_XS. Upstream’s issue describes a code review and identifies the measurements as the fork author’s.",
+    "sources": [
+      [
+        "Project README",
+        "https://github.com/mikealanni/gufo#readme"
+      ],
+      [
+        "Upstream review of projection overlap",
+        "https://github.com/gufo-org/gufo/issues/558"
+      ]
+    ]
+  },
+  "tubo": {
+    "summary": "tubo adapts Gufo to a 32 GB Strix Halo laptop, targeting Qwen3.8-27B on the Radeon 8060S in a Ryzen AI MAX+ 392.",
+    "decisions": [
+      {
+        "title": "Reduce memory use for long contexts",
+        "body": "The optional turbo6 format stores the attention cache in six bits. Together with the smaller apex model it let the authors run a 128K prompt in a retrieval experiment on the 32 GB machine."
+      }
+    ],
+    "fit": "The README separates that long-context experiment from its matched Gufo comparison, which used the same model, draft weights and FP16 KV cache in both engines.",
+    "sources": [
+      [
+        "Project README",
+        "https://github.com/Cold-Serve-Labs/tubo#readme"
+      ]
+    ]
+  },
+  "avalon": {
+    "summary": "Avalon specializes llama.cpp for Qwen3.8-Flash-Next on RDNA3. The authors document their RX 7900 XT with 20 GB of VRAM.",
+    "decisions": [
+      {
+        "title": "Give expert weights a dedicated RAM tier",
+        "body": "A GPU cache retains hot experts. The host reserves memory for expert weights so unrelated filesystem activity is less likely to evict them before the GPU needs them."
+      }
+    ],
+    "fit": "tandem.cpp independently compared Avalon on an RX 7900 XTX using greedy generation with MTP on GSM8K. Avalon used IQ3_KS and the other engines used IQ3_S, a material difference when interpreting the comparison.",
+    "sources": [
+      [
+        "Project README",
+        "https://github.com/freriadoc/Avalon#readme"
+      ],
+      [
+        "tandem.cpp comparison and quantization settings",
+        "https://github.com/ewhacc/tandem.cpp/blob/main/docs/results.md"
+      ]
+    ]
+  },
+  "locals": {
+    "summary": "Locals serves concurrent agent requests on Apple Silicon. Its Inkling 2 Mini kernel groups rows routed to the same expert so multiple requests can reuse a single read of that expert’s weights.",
+    "decisions": [
+      {
+        "title": "Measure the effect of grouping at fixed concurrency",
+        "body": "On a 24 GB M4 Pro, eight simultaneous Inkling 2 Mini requests generating 320 tokens each produced 81 tokens/s combined with MLX’s expert kernel and 95 tokens/s combined with Locals’ grouped kernel through the same server."
+      }
+    ],
+    "fit": "Those figures measure throughput across all eight requests. The benchmark reports single-session decode separately by workload, including plain replies and tool calls.",
+    "sources": [
+      [
+        "Project README",
+        "https://github.com/Generated-Computers/Locals#readme"
+      ],
+      [
+        "Inkling 2 Mini concurrency and single-session results",
+        "https://github.com/Generated-Computers/Locals/blob/main/docs/benchmarks/README.md"
+      ]
+    ]
   }
 }
