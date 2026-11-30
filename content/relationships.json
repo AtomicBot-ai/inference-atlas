@@ -202,8 +202,8 @@
       "strata-rdna3",
       "pancake-strata",
       "borrows",
-      "Wave32 kernels ported into main",
-      "Перенос wave32-ядер в main",
+      "Credits Strata-rdna3 for selected wave32 kernels; the separate RDNA3-based branch is paused",
+      "Переносит отдельные wave32-ядра из Strata-rdna3. Работа над отдельной веткой на её базе приостановлена",
       "https://github.com/rocktboy1982/pancake-strata#readme"
     ],
     [
@@ -234,8 +234,8 @@
       "strata",
       "edge0",
       "derived",
-      "Strata-derived backend for large models (catalog claim)",
-      "Производный backend для больших моделей (по каталогу)",
+      "Adapts the Strata backend for Edge0 latent MoE checkpoints",
+      "Адаптирует движок Strata для латентных MoE-моделей Edge0",
       "https://github.com/Edge0-AI/Edge0"
     ],
     [
@@ -258,8 +258,8 @@
       "llama-cpp",
       "project-maya",
       "derived",
-      "ggml / llama.cpp code lineage",
-      "Код ggml / llama.cpp",
+      "Credits ggml and llama.cpp components inside a Strata-derived engine",
+      "Использует компоненты ggml и llama.cpp внутри движка на базе Strata",
       "https://github.com/mw00/project-maya#readme"
     ],
     [
@@ -493,6 +493,254 @@
       "Uses ggml weight block formats and reference kernels",
       "Использует форматы блоков весов и эталонные ядра ggml",
       "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/README.md"
+    ],
+    [
+      "llama-cpp",
+      "inferssd",
+      "derived",
+      "Adds SSD expert paging to a llama.cpp-based GGUF engine",
+      "Добавляет подкачку экспертов с SSD к движку GGUF на базе llama.cpp",
+      "https://github.com/wici-ai/inferssd/blob/947667b03a969fa405f65658a5379eefdcccfd28/README.md#L20-L31"
+    ],
+    [
+      "llama-cpp",
+      "ssd-llama",
+      "derived",
+      "Implements a three-tier MoE prototype in llama.cpp",
+      "Реализует трёхуровневое размещение экспертов в llama.cpp",
+      "https://arxiv.org/html/2609.18110v1"
+    ],
+    [
+      "llama-cpp",
+      "arcint",
+      "uses",
+      "Links pinned libllama and adds Intel-specific paths",
+      "Использует закреплённую версию libllama и добавляет пути исполнения для Intel",
+      "https://github.com/marfrit/arcint/blob/9474ba0b85819bdf6ec6c3f1c609cda4b06cb959/README.md#L22-L33"
+    ],
+    [
+      "llama-cpp",
+      "bitnet-cpp",
+      "derived",
+      "Builds ternary-weight execution on the llama.cpp framework",
+      "Реализует вычисления с тернарными весами на базе llama.cpp",
+      "https://github.com/microsoft/BitNet/blob/0b341e582afbf9e1011f24744b554c96a3477eb5/README.md#L393-L404"
+    ],
+    [
+      "llama-cpp",
+      "llamafile",
+      "uses",
+      "Packages llama.cpp with an executable runtime and model assets",
+      "Упаковывает llama.cpp вместе с исполняемым файлом и весами модели",
+      "https://github.com/mozilla-ai/llamafile/blob/334e66444a96d5429fd2d667301bd067029b1eb5/README.md#L30-L41"
+    ],
+    [
+      "vllm",
+      "deepinfer",
+      "derived",
+      "DeepInfer's authors identify vLLM as the original implementation base",
+      "Авторы DeepInfer называют vLLM основой первой реализации",
+      "https://github.com/deepseek-ai/DeepInfer/blob/a679bb86ce36e883a98a97733492b686e5b9a08e/README.md#L95-L106"
+    ],
+    [
+      "sglang",
+      "deepinfer",
+      "inspired",
+      "Credited as a design influence on DeepInfer",
+      "Авторы DeepInfer указывают SGLang как источник архитектурных идей",
+      "https://github.com/deepseek-ai/DeepInfer/blob/a679bb86ce36e883a98a97733492b686e5b9a08e/README.md#L95-L106"
+    ],
+    [
+      "tensorrt-llm",
+      "deepinfer",
+      "inspired",
+      "Credited as a design influence alongside SGLang",
+      "Авторы DeepInfer указывают TensorRT-LLM среди источников идей",
+      "https://github.com/deepseek-ai/DeepInfer/blob/a679bb86ce36e883a98a97733492b686e5b9a08e/README.md#L95-L106"
+    ],
+    [
+      "deepgemm",
+      "deepinfer",
+      "uses",
+      "Provides optimized matrix kernels in DeepInfer's model stack",
+      "Предоставляет оптимизированные матричные ядра для моделей DeepInfer",
+      "https://github.com/deepseek-ai/DeepInfer/blob/a679bb86ce36e883a98a97733492b686e5b9a08e/README.md#L11-L22"
+    ],
+    [
+      "deepep",
+      "deepinfer",
+      "uses",
+      "Provides expert-parallel communication alongside DeepInfer's custom operators",
+      "Предоставляет обмен между экспертами в стеке операторов DeepInfer",
+      "https://github.com/deepseek-ai/DeepInfer/blob/a679bb86ce36e883a98a97733492b686e5b9a08e/README.md#L11-L22"
+    ],
+    [
+      "project-maya",
+      "xolotl",
+      "borrows",
+      "Credits Project Maya for the server's tool-call loop guard",
+      "Заимствует у Project Maya защиту сервера от зацикливания вызовов инструментов",
+      "https://github.com/Indras-Mirror/Xolotl/blob/5ab8b16a1d1b021a4feb327fae724efbeb16d31b/README.md#L37-L48"
+    ],
+    [
+      "sglang",
+      "legion",
+      "inspired",
+      "Credits RadixAttention for the prefix-tree approach",
+      "Связывает выбор префиксного дерева с RadixAttention из SGLang",
+      "https://github.com/eelgaev/Legion/blob/0d7ee416f518d6f15ff6df0dc1b4daff1bca0244/README.md#L31-L42"
+    ],
+    [
+      "ggml",
+      "stable-diffusion-cpp",
+      "uses",
+      "Uses ggml tensors and backend operations for diffusion",
+      "Исполняет диффузионные модели через тензоры и бэкенды ggml",
+      "https://github.com/leejet/stable-diffusion.cpp/blob/b3319c02f7a7cd724fb17aa4463f03ce981aa886/README.md#L40-L51"
+    ],
+    [
+      "tvm",
+      "mlc-llm",
+      "uses",
+      "Uses TVM compiler and runtime interfaces for model deployment",
+      "Использует компилятор и интерфейсы среды исполнения TVM",
+      "https://github.com/mlc-ai/mlc-llm/blob/ca6274826acda36fc87c9f40218a8819318ff6bb/cpp/serve/engine_actions/batch_prefill_base.cc#L29-L40"
+    ],
+    [
+      "mlc-llm",
+      "webllm",
+      "uses",
+      "Loads MLC model artifacts for WebGPU in the browser",
+      "Загружает артефакты моделей MLC для WebGPU в браузере",
+      "https://github.com/mlc-ai/web-llm/blob/df83db6cb05bd78daf0cb1afd8c5da550c4a7c6e/README.md#L398-L409"
+    ],
+    [
+      "onnx-runtime",
+      "transformers-js",
+      "uses",
+      "Creates ONNX Runtime sessions to run supported web models",
+      "Создаёт сессии ONNX Runtime для исполнения моделей в браузере",
+      "https://github.com/huggingface/transformers.js/blob/9f35cd630ec6ffd407aaa3db2841467bee93727d/README.md#L34-L45"
+    ],
+    [
+      "onnx-runtime",
+      "onnx-runtime-genai",
+      "uses",
+      "Adds generation and state management around ONNX Runtime model sessions",
+      "Управляет генерацией и состоянием поверх модельных сессий ONNX Runtime",
+      "https://onnxruntime.ai/docs/genai/"
+    ],
+    [
+      "onnx-runtime",
+      "windows-ml",
+      "uses",
+      "Discovers and registers execution providers for ONNX Runtime on Windows",
+      "Находит и регистрирует провайдеры исполнения ONNX Runtime в Windows",
+      "https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/accelerate-ai-models"
+    ],
+    [
+      "intel-openvino",
+      "openvino-genai",
+      "uses",
+      "Builds generative model pipelines on OpenVINO Runtime",
+      "Строит пайплайны генерации поверх OpenVINO Runtime",
+      "https://github.com/openvinotoolkit/openvino.genai/blob/de3f60c7d2be38eba3abfc8c2427a905529d4679/README.md#L20-L31"
+    ],
+    [
+      "mlir",
+      "iree",
+      "uses",
+      "Lowers MLIR programs into executable dispatches",
+      "Преобразует программы MLIR в исполняемые операции для устройства",
+      "https://github.com/iree-org/iree/blob/a0737873efec7ae83f9e922fad542687b9afe2ea/README.md#L6-L17"
+    ],
+    [
+      "onnx-runtime-genai",
+      "ryzen-ai-software",
+      "uses",
+      "Provides AMD's documented NPU-only and hybrid generation routes",
+      "Обеспечивает документированные AMD режимы генерации на NPU и на связке NPU с iGPU",
+      "https://ryzenai.docs.amd.com/en/latest/llm/overview.html"
+    ],
+    [
+      "llama-cpp",
+      "ryzen-ai-software",
+      "uses",
+      "Provides the GPU runtime option in the Ryzen AI LLM overview",
+      "Предоставляет вариант исполнения на GPU в стеке Ryzen AI",
+      "https://ryzenai.docs.amd.com/en/latest/llm/overview.html"
+    ],
+    [
+      "fastflowlm",
+      "ryzen-ai-software",
+      "uses",
+      "Listed as an NPU runtime option for supported Ryzen AI hardware",
+      "Указан как вариант исполнения на NPU для совместимых устройств Ryzen AI",
+      "https://ryzenai.docs.amd.com/en/latest/llm/overview.html"
+    ],
+    [
+      "mooncake",
+      "atom-amd",
+      "uses",
+      "Provides an optional shared KV pool for AMD serving workers",
+      "Предоставляет общий пул KV для серверных процессов на AMD",
+      "https://github.com/ROCm/ATOM/blob/27529b88965121a4bac5c119a1b7f3920222eae4/README.md#L17-L28"
+    ],
+    [
+      "sglang",
+      "sglang-diffusion",
+      "extension",
+      "Image and video generation pipeline developed inside the SGLang repository",
+      "Пайплайн генерации изображений и видео внутри репозитория SGLang",
+      "https://github.com/sgl-project/sglang/blob/21ef22b439ad573d7c0ead8cd38dc6b8bfdcb179/python/sglang/multimodal_gen/README.md"
+    ],
+    [
+      "cacheblend",
+      "lmcache",
+      "uses",
+      "Implements selective recomputation when reusing non-prefix chunks",
+      "Выборочно пересчитывает позиции при повторном использовании фрагментов вне общего префикса",
+      "https://github.com/LMCache/LMCache/blob/fb0accc17cba3d6012270f2d6b27858a0698ff2d/README.md#L76-L87"
+    ],
+    [
+      "qualcomm-qairt-qnn",
+      "qualcomm-geniex",
+      "uses",
+      "Supplies the QAIRT execution plugin path in GenieX",
+      "Предоставляет путь исполнения GenieX через плагин QAIRT",
+      "https://aihub.qualcomm.com/geniex"
+    ],
+    [
+      "llama-cpp",
+      "qualcomm-geniex",
+      "uses",
+      "Supplies a separate llama.cpp plugin path in GenieX",
+      "Предоставляет отдельный путь исполнения GenieX через плагин llama.cpp",
+      "https://aihub.qualcomm.com/geniex"
+    ],
+    [
+      "mlx-lm",
+      "locals",
+      "uses",
+      "Imports MLX-LM cache implementations for batched model execution",
+      "Импортирует классы кеша MLX-LM для пакетного исполнения",
+      "https://github.com/Generated-Computers/Locals/blob/fb11ab988367820bec76083fe5f8d225231957fa/locals/hybrid_batch.py#L23-L34"
+    ],
+    [
+      "tensorrt-llm",
+      "rtp-llm",
+      "borrows",
+      "Integrates selected TensorRT-LLM kernels in its FasterTransformer-based engine",
+      "Переносит отдельные ядра TensorRT-LLM в движок на базе FasterTransformer",
+      "https://github.com/alibaba/rtp-llm/blob/256c3a84a0a9a7725f961f2fe650dad182dc37f4/README.md#L77-L88"
+    ],
+    [
+      "vllm",
+      "rtp-llm",
+      "inspired",
+      "Credits vLLM for design ideas in its serving system",
+      "Авторы серверного движка указывают vLLM среди источников идей",
+      "https://github.com/alibaba/rtp-llm/blob/256c3a84a0a9a7725f961f2fe650dad182dc37f4/README.md#L77-L88"
     ]
   ],
   "source_review": {
@@ -642,6 +890,318 @@
         "to": "tubo",
         "kind": "borrows",
         "source": "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/README.md"
+      },
+      {
+        "from": "strata",
+        "to": "polystrata",
+        "kind": "derived",
+        "source": "https://github.com/simplexai-labs/PolyStrata/blob/0d73bb2946e2d2276cd92cffdd2c65c7505931c1/docs/FAQ.md"
+      },
+      {
+        "from": "polystrata",
+        "to": "faststrata",
+        "kind": "fork",
+        "source": "https://github.com/Jarson1408/FastStrata/blob/df9158276e4bccb1ff13c42cc23311d2cd7fb62d/docs/RESULTS.md"
+      },
+      {
+        "from": "strata",
+        "to": "strata-mac",
+        "kind": "fork",
+        "source": "https://github.com/dennis-akimov/Strata/blob/53822ec10fc917f1fb77916426696d189444dccf/README.md"
+      },
+      {
+        "from": "strata",
+        "to": "pancake-strata",
+        "kind": "fork",
+        "source": "https://github.com/rocktboy1982/pancake-strata/blob/cb1f6b72bc9f1993f50fdc2c4649a86b63245e76/README.md"
+      },
+      {
+        "from": "strata-rdna3",
+        "to": "pancake-strata",
+        "kind": "borrows",
+        "source": "https://github.com/rocktboy1982/pancake-strata/blob/cb1f6b72bc9f1993f50fdc2c4649a86b63245e76/README.md"
+      },
+      {
+        "from": "strata",
+        "to": "project-maya",
+        "kind": "derived",
+        "source": "https://github.com/mw00/project-maya/blob/38f1b77fdf4230abe6cffd8d6ea2a4b59ec01dda/README.md"
+      },
+      {
+        "from": "strata",
+        "to": "xolotl",
+        "kind": "derived",
+        "source": "https://github.com/Indras-Mirror/Xolotl/blob/5ab8b16a1d1b021a4feb327fae724efbeb16d31b/README.md"
+      },
+      {
+        "from": "strata",
+        "to": "talus",
+        "kind": "fork",
+        "source": "https://github.com/nsbradley88/talus-public/blob/e5edb0e9eb2b505e3f936702706a344b6abb81b6/README.md"
+      },
+      {
+        "from": "strata",
+        "to": "edge0",
+        "kind": "derived",
+        "source": "https://github.com/Edge0-AI/Edge0/blob/31cd70cf741bb6d041ab6e19400525f894297154/README.md"
+      },
+      {
+        "from": "ninfer",
+        "to": "infernix",
+        "kind": "fork",
+        "source": "https://github.com/Wallawalla47/Infernix/blob/b36614cac8c55d36e5d0a32a11c39681faf980da/README.md"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "project-maya",
+        "kind": "derived",
+        "source": "https://github.com/mw00/project-maya/blob/38f1b77fdf4230abe6cffd8d6ea2a4b59ec01dda/README.md"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "xolotl",
+        "kind": "borrows",
+        "source": "https://github.com/Indras-Mirror/Xolotl/blob/5ab8b16a1d1b021a4feb327fae724efbeb16d31b/README.md"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "tandem-cpp",
+        "kind": "fork",
+        "source": "https://github.com/ewhacc/tandem.cpp/blob/8d077f9fac33cc5f5646c56115d956fb260e4090/README.md"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "avalon",
+        "kind": "fork",
+        "source": "https://github.com/freriadoc/Avalon/blob/dd02d7d97cee24cca4c263b2823eb6cd6a6d7836/README.md"
+      },
+      {
+        "from": "ggml",
+        "to": "whisper-cpp",
+        "kind": "uses",
+        "source": "https://github.com/ggml-org/whisper.cpp/blob/9f255e3bcee6300e98c70815cb2b6ff95b30135a/README.md"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "llama-cpp-rpc",
+        "kind": "extension",
+        "source": "https://github.com/ggml-org/llama.cpp/blob/0f72a8695adfe759481a4e2f46b440e71fd255f2/ggml/src/ggml-rpc/ggml-rpc.cpp"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "koboldcpp",
+        "kind": "derived",
+        "source": "https://github.com/LostRuins/koboldcpp/blob/69dedbeb1de423945b7f5f9a8330008bcf330aac/README.md"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "wllama",
+        "kind": "uses",
+        "source": "https://github.com/ngxson/wllama/blob/eab61b0383f6d1995d4948e4f66e9059bc184af7/README.md"
+      },
+      {
+        "from": "vllm",
+        "to": "vllm-omni",
+        "kind": "extension",
+        "source": "https://github.com/vllm-project/vllm-omni/blob/8656334235dcd1c034dc61443fbcf6e3c4550ce3/README.md"
+      },
+      {
+        "from": "vllm",
+        "to": "nano-vllm",
+        "kind": "inspired",
+        "source": "https://github.com/GeeeekExplorer/nano-vllm/blob/bb823b3e06983d71485a8e1f23715ebd87d98ef8/README.md"
+      },
+      {
+        "from": "vllm",
+        "to": "aphrodite-engine",
+        "kind": "derived",
+        "source": "https://github.com/dphnAI/sonar/blob/ae6ff77175f2696e08bb9b5ea9da181d95fd467c/README.md"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "inferssd",
+        "kind": "derived",
+        "source": "https://github.com/wici-ai/inferssd/blob/947667b03a969fa405f65658a5379eefdcccfd28/README.md#L20-L31"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "ssd-llama",
+        "kind": "derived",
+        "source": "https://arxiv.org/html/2609.18110v1"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "arcint",
+        "kind": "uses",
+        "source": "https://github.com/marfrit/arcint/blob/9474ba0b85819bdf6ec6c3f1c609cda4b06cb959/README.md#L22-L33"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "bitnet-cpp",
+        "kind": "derived",
+        "source": "https://github.com/microsoft/BitNet/blob/0b341e582afbf9e1011f24744b554c96a3477eb5/README.md#L393-L404"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "llamafile",
+        "kind": "uses",
+        "source": "https://github.com/mozilla-ai/llamafile/blob/334e66444a96d5429fd2d667301bd067029b1eb5/README.md#L30-L41"
+      },
+      {
+        "from": "vllm",
+        "to": "deepinfer",
+        "kind": "derived",
+        "source": "https://github.com/deepseek-ai/DeepInfer/blob/a679bb86ce36e883a98a97733492b686e5b9a08e/README.md#L95-L106"
+      },
+      {
+        "from": "sglang",
+        "to": "deepinfer",
+        "kind": "inspired",
+        "source": "https://github.com/deepseek-ai/DeepInfer/blob/a679bb86ce36e883a98a97733492b686e5b9a08e/README.md#L95-L106"
+      },
+      {
+        "from": "tensorrt-llm",
+        "to": "deepinfer",
+        "kind": "inspired",
+        "source": "https://github.com/deepseek-ai/DeepInfer/blob/a679bb86ce36e883a98a97733492b686e5b9a08e/README.md#L95-L106"
+      },
+      {
+        "from": "deepgemm",
+        "to": "deepinfer",
+        "kind": "uses",
+        "source": "https://github.com/deepseek-ai/DeepInfer/blob/a679bb86ce36e883a98a97733492b686e5b9a08e/README.md#L11-L22"
+      },
+      {
+        "from": "deepep",
+        "to": "deepinfer",
+        "kind": "uses",
+        "source": "https://github.com/deepseek-ai/DeepInfer/blob/a679bb86ce36e883a98a97733492b686e5b9a08e/README.md#L11-L22"
+      },
+      {
+        "from": "project-maya",
+        "to": "xolotl",
+        "kind": "borrows",
+        "source": "https://github.com/Indras-Mirror/Xolotl/blob/5ab8b16a1d1b021a4feb327fae724efbeb16d31b/README.md#L37-L48"
+      },
+      {
+        "from": "sglang",
+        "to": "legion",
+        "kind": "inspired",
+        "source": "https://github.com/eelgaev/Legion/blob/0d7ee416f518d6f15ff6df0dc1b4daff1bca0244/README.md#L31-L42"
+      },
+      {
+        "from": "ggml",
+        "to": "stable-diffusion-cpp",
+        "kind": "uses",
+        "source": "https://github.com/leejet/stable-diffusion.cpp/blob/b3319c02f7a7cd724fb17aa4463f03ce981aa886/README.md#L40-L51"
+      },
+      {
+        "from": "tvm",
+        "to": "mlc-llm",
+        "kind": "uses",
+        "source": "https://github.com/mlc-ai/mlc-llm/blob/ca6274826acda36fc87c9f40218a8819318ff6bb/cpp/serve/engine_actions/batch_prefill_base.cc#L29-L40"
+      },
+      {
+        "from": "mlc-llm",
+        "to": "webllm",
+        "kind": "uses",
+        "source": "https://github.com/mlc-ai/web-llm/blob/df83db6cb05bd78daf0cb1afd8c5da550c4a7c6e/README.md#L398-L409"
+      },
+      {
+        "from": "onnx-runtime",
+        "to": "transformers-js",
+        "kind": "uses",
+        "source": "https://github.com/huggingface/transformers.js/blob/9f35cd630ec6ffd407aaa3db2841467bee93727d/README.md#L34-L45"
+      },
+      {
+        "from": "onnx-runtime",
+        "to": "onnx-runtime-genai",
+        "kind": "uses",
+        "source": "https://onnxruntime.ai/docs/genai/"
+      },
+      {
+        "from": "onnx-runtime",
+        "to": "windows-ml",
+        "kind": "uses",
+        "source": "https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/accelerate-ai-models"
+      },
+      {
+        "from": "intel-openvino",
+        "to": "openvino-genai",
+        "kind": "uses",
+        "source": "https://github.com/openvinotoolkit/openvino.genai/blob/de3f60c7d2be38eba3abfc8c2427a905529d4679/README.md#L20-L31"
+      },
+      {
+        "from": "mlir",
+        "to": "iree",
+        "kind": "uses",
+        "source": "https://github.com/iree-org/iree/blob/a0737873efec7ae83f9e922fad542687b9afe2ea/README.md#L6-L17"
+      },
+      {
+        "from": "onnx-runtime-genai",
+        "to": "ryzen-ai-software",
+        "kind": "uses",
+        "source": "https://ryzenai.docs.amd.com/en/latest/llm/overview.html"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "ryzen-ai-software",
+        "kind": "uses",
+        "source": "https://ryzenai.docs.amd.com/en/latest/llm/overview.html"
+      },
+      {
+        "from": "fastflowlm",
+        "to": "ryzen-ai-software",
+        "kind": "uses",
+        "source": "https://ryzenai.docs.amd.com/en/latest/llm/overview.html"
+      },
+      {
+        "from": "mooncake",
+        "to": "atom-amd",
+        "kind": "uses",
+        "source": "https://github.com/ROCm/ATOM/blob/27529b88965121a4bac5c119a1b7f3920222eae4/README.md#L17-L28"
+      },
+      {
+        "from": "sglang",
+        "to": "sglang-diffusion",
+        "kind": "extension",
+        "source": "https://github.com/sgl-project/sglang/blob/21ef22b439ad573d7c0ead8cd38dc6b8bfdcb179/python/sglang/multimodal_gen/README.md"
+      },
+      {
+        "from": "cacheblend",
+        "to": "lmcache",
+        "kind": "uses",
+        "source": "https://github.com/LMCache/LMCache/blob/fb0accc17cba3d6012270f2d6b27858a0698ff2d/README.md#L76-L87"
+      },
+      {
+        "from": "qualcomm-qairt-qnn",
+        "to": "qualcomm-geniex",
+        "kind": "uses",
+        "source": "https://aihub.qualcomm.com/geniex"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "qualcomm-geniex",
+        "kind": "uses",
+        "source": "https://aihub.qualcomm.com/geniex"
+      },
+      {
+        "from": "mlx-lm",
+        "to": "locals",
+        "kind": "uses",
+        "source": "https://github.com/Generated-Computers/Locals/blob/fb11ab988367820bec76083fe5f8d225231957fa/locals/hybrid_batch.py#L23-L34"
+      },
+      {
+        "from": "tensorrt-llm",
+        "to": "rtp-llm",
+        "kind": "borrows",
+        "source": "https://github.com/alibaba/rtp-llm/blob/256c3a84a0a9a7725f961f2fe650dad182dc37f4/README.md#L77-L88"
+      },
+      {
+        "from": "vllm",
+        "to": "rtp-llm",
+        "kind": "inspired",
+        "source": "https://github.com/alibaba/rtp-llm/blob/256c3a84a0a9a7725f961f2fe650dad182dc37f4/README.md#L77-L88"
       }
     ]
   }

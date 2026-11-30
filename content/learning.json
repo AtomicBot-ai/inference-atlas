@@ -72,6 +72,30 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/legion.html#decision-d01"
+        },
+        {
+          "project_id": "openvino-genai",
+          "decision_id": "d03",
+          "decision_title": "Build a generation pipeline around the OpenVINO runtime",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/openvino-genai.html#decision-d03",
+          "source_url": "https://github.com/openvinotoolkit/openvino.genai/blob/de3f60c7d2be38eba3abfc8c2427a905529d4679/src/python/py_continuous_batching_pipeline.cpp#L25-L36",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "locals",
+          "decision_id": "d02",
+          "decision_title": "Merge unequal session histories without making every cache the longest",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/locals.html#decision-d02",
+          "source_url": "https://github.com/Generated-Computers/Locals/blob/fb11ab988367820bec76083fe5f8d225231957fa/locals/hybrid_batch.py#L34-L45",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "runtime policy",
@@ -135,6 +159,54 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/aphrodite-engine.html#decision-d01"
+        },
+        {
+          "project_id": "exllamav3",
+          "decision_id": "d03",
+          "decision_title": "A cache page belongs to a layer and a device",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/exllamav3.html#decision-d03",
+          "source_url": "https://github.com/turboderp-org/exllamav3/blob/8c593e4e5c88da76a4aaf8f1b1838bb7c1fce4e0/exllamav3/cache/cache.py#L44-L55",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "tensorrt-llm",
+          "decision_id": "d05",
+          "decision_title": "The serving runtime owns blocks independently of the model weights",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/tensorrt-llm.html#decision-d05",
+          "source_url": "https://github.com/NVIDIA/TensorRT-LLM/blob/926e8c5cf8c73314ba5eff957c8a3062eca5fcf4/cpp/tensorrt_llm/batch_manager/kvCacheManager.cpp#L549-L560",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "lmdeploy",
+          "decision_id": "d03",
+          "decision_title": "Sliding-window attention can return old blocks to the pool",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/lmdeploy.html#decision-d03",
+          "source_url": "https://github.com/InternLM/lmdeploy/blob/3d6f0bbfceda3095d7959c72d534f9bb385f15ae/lmdeploy/pytorch/paging/block_manager/window_block_manager.py#L11-L22",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "flashinfer",
+          "decision_id": "d04",
+          "decision_title": "Plan a batch of paged reads before running the decode kernel",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/flashinfer.html#decision-d04",
+          "source_url": "https://github.com/flashinfer-ai/flashinfer/blob/46522d43a321685d409e7c277bce076287b6bf97/flashinfer/decode.py#L296-L307",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "runtime policy",
@@ -320,6 +392,42 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/gufo.html#decision-d01"
+        },
+        {
+          "project_id": "sglang",
+          "decision_id": "d05",
+          "decision_title": "A prefix-tree match returns reusable device-token indices",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/sglang.html#decision-d05",
+          "source_url": "https://github.com/sgl-project/sglang/blob/21ef22b439ad573d7c0ead8cd38dc6b8bfdcb179/python/sglang/srt/mem_cache/radix_cache.py#L282-L293",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "modular-max",
+          "decision_id": "d02",
+          "decision_title": "Paged blocks can be reused before new space is allocated",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/modular-max.html#decision-d02",
+          "source_url": "https://github.com/modular/modular/blob/b99fef14a316f28977b46f0775deeadd3bb7407b/max/python/max/pipelines/kv_cache/paged_kv_cache/block_manager.py#L213-L224",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "talus",
+          "decision_id": "d02",
+          "decision_title": "A Rust host restores reusable context on one Strix Halo target",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/talus.html#decision-d02",
+          "source_url": "https://github.com/nsbradley88/talus-public/blob/e5edb0e9eb2b505e3f936702706a344b6abb81b6/rust/crates/talus-state/src/prefix_cache.rs#L1-L12",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "runtime policy",
@@ -415,6 +523,18 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/infernix.html#decision-d01"
+        },
+        {
+          "project_id": "lmcache",
+          "decision_id": "d04",
+          "decision_title": "Use a session to connect prefix lookup with data that actually arrived",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/lmcache.html#decision-d04",
+          "source_url": "https://github.com/LMCache/LMCache/blob/fb0accc17cba3d6012270f2d6b27858a0698ff2d/lmcache/v1/multiprocess/session.py#L237-L248",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "runtime policy",
@@ -450,6 +570,18 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/flashattention.html#decision-d01"
+        },
+        {
+          "project_id": "flashattention",
+          "decision_id": "d03",
+          "decision_title": "Tile exact attention to avoid writing a full score matrix",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/flashattention.html#decision-d03",
+          "source_url": "https://github.com/Dao-AILab/flash-attention/blob/f9de8358a233c384133aa46901bfbc6c3c7b90bb/hopper/flash_attn_interface.py#L60-L71",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "algorithm",
@@ -616,6 +748,42 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/project-maya.html#decision-d01"
+        },
+        {
+          "project_id": "splash",
+          "decision_id": "d03",
+          "decision_title": "Materialize only the expert rows required by a model-specific Metal path",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/splash.html#decision-d03",
+          "source_url": "https://github.com/incoai/splash/blob/63603d4664ba5d77f448324db714bd9642095a08/runtime/model/ExpertStore.cpp#L207-L218",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "inferssd",
+          "decision_id": "d04",
+          "decision_title": "Put SSD page delivery in the inference path for existing GGUFs",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/inferssd.html#decision-d04",
+          "source_url": "https://github.com/wici-ai/inferssd/blob/947667b03a969fa405f65658a5379eefdcccfd28/engine/src/ssd/model-pages.cpp#L2-L13",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "ssd-llama",
+          "decision_id": "d02",
+          "decision_title": "Retain every router choice while moving expert weights through three tiers",
+          "relation": "researches",
+          "evidence_kind": "paper",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/ssd-llama.html#decision-d02",
+          "source_url": "https://arxiv.org/html/2609.18110v1",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "runtime policy",
@@ -727,6 +895,102 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/gufo-xdna2.html#decision-d01"
+        },
+        {
+          "project_id": "powerinfer",
+          "decision_id": "d03",
+          "decision_title": "Allocate neurons according to their activation history",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/powerinfer.html#decision-d03",
+          "source_url": "https://github.com/Tiiny-AI/PowerInfer/blob/8bd56d69906c9d2dba4d3bf6899763401e01a9a4/powerinfer-py/powerinfer/solver.py#L10-L21",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "legion",
+          "decision_id": "d03",
+          "decision_title": "An expert’s address can be accessible without being equally fast to read",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/legion.html#decision-d03",
+          "source_url": "https://github.com/eelgaev/Legion/blob/0d7ee416f518d6f15ff6df0dc1b4daff1bca0244/src/cuda/bf16_experts.cu#L16-L27",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "tandem-cpp",
+          "decision_id": "d03",
+          "decision_title": "Tune the share of misses computed on the CPU while the model runs",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/tandem-cpp.html#decision-d03",
+          "source_url": "https://github.com/ewhacc/tandem.cpp/blob/8d077f9fac33cc5f5646c56115d956fb260e4090/tandem.patch#L988-L999",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "ktransformers",
+          "decision_id": "d03",
+          "decision_title": "Replace expert operations while keeping the surrounding model interface",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/ktransformers.html#decision-d03",
+          "source_url": "https://github.com/kvcache-ai/ktransformers/blob/45c914a8b6fbbe0a610c00579ebfee47800cc7fb/kt-kernel/python/experts.py#L6-L17",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "pulsar",
+          "decision_id": "d03",
+          "decision_title": "Estimate when a host miss is cheaper to compute than to upload",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/pulsar.html#decision-d03",
+          "source_url": "https://github.com/giannisanni/pulsar/blob/18f990094e1091ee2ef3078f20be418f8c162f03/crates/engine/src/hybrid_miss.rs#L108-L119",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "ryzen-ai-software",
+          "decision_id": "d02",
+          "decision_title": "Select the runtime before assigning work to the NPU",
+          "relation": "documents",
+          "evidence_kind": "official_docs",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/ryzen-ai-software.html#decision-d02",
+          "source_url": "https://ryzenai.docs.amd.com/en/latest/llm/overview.html",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "polystrata",
+          "decision_id": "d02",
+          "decision_title": "Keep the upstream engine alongside a second model runtime",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/polystrata.html#decision-d02",
+          "source_url": "https://github.com/simplexai-labs/PolyStrata/blob/0d73bb2946e2d2276cd92cffdd2c65c7505931c1/engine/src/core/expert_cache.cpp#L415-L426",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "infernix",
+          "decision_id": "d02",
+          "decision_title": "Pin a host expert team around a single RTX 5090",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/infernix.html#decision-d02",
+          "source_url": "https://github.com/Wallawalla47/Infernix/blob/b36614cac8c55d36e5d0a32a11c39681faf980da/src/runtime/expert_offload/placement.cpp#L55-L66",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "runtime policy",
@@ -881,6 +1145,66 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/whisper-cpp.html#decision-d02"
+        },
+        {
+          "project_id": "kapitsa",
+          "decision_id": "d03",
+          "decision_title": "Keep imported IQ expert blocks packed while controlling their residency",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/kapitsa.html#decision-d03",
+          "source_url": "https://github.com/nace-ai/kapitsa/blob/4f3ec6b9c05d00535a3a7752436734af8fc322e2/src/model/iq_experts.h#L18-L29",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "gptqmodel",
+          "decision_id": "d02",
+          "decision_title": "Quantization needs calibration workspace before it saves inference memory",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/gptqmodel.html#decision-d02",
+          "source_url": "https://github.com/ModelCloud/GPTQModel/blob/a4bfb71603b92805d8f56ea464f311a891f4cfba/gptqmodel/quantization/gptq.py#L234-L245",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "awq",
+          "decision_id": "d03",
+          "decision_title": "Choose scales from representative activations before packing the weights",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/awq.html#decision-d03",
+          "source_url": "https://github.com/mit-han-lab/llm-awq/blob/d6e797a42b9ef7778de8ee2352116e0f48a78d61/awq/quantize/auto_scale.py#L87-L98",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "hqq",
+          "decision_id": "d02",
+          "decision_title": "A group’s packing axis determines which inference kernels can consume it",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/hqq.html#decision-d02",
+          "source_url": "https://github.com/dropbox/hqq/blob/ed6ec3e19cfb20f2352d1cbf4d60edf43059e7cf/hqq/core/quantize.py#L77-L88",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "torchao",
+          "decision_id": "d03",
+          "decision_title": "Apply a quantization configuration to selected PyTorch modules",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/torchao.html#decision-d03",
+          "source_url": "https://github.com/pytorch/ao/blob/0a49cd7b6d287379c2d9da89c433fefd69366fe0/torchao/quantization/quant_api.py#L292-L303",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "algorithm",
@@ -916,6 +1240,18 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/marlin.html#decision-d01"
+        },
+        {
+          "project_id": "bitblas",
+          "decision_id": "d02",
+          "decision_title": "Generate a matrix product for a particular packed representation",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/bitblas.html#decision-d02",
+          "source_url": "https://github.com/microsoft/BitBLAS/blob/0c51e34ac52747aa3f41f8157a253c2d489d2b11/bitblas/ops/general_matmul/tirscript/matmul_dequantize_impl.py#L192-L203",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "kernel",
@@ -1071,6 +1407,30 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/strata-rdna3.html#decision-d01"
+        },
+        {
+          "project_id": "deepspeed-inference",
+          "decision_id": "d02",
+          "decision_title": "Replace or shard model modules before the forward pass",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/deepspeed-inference.html#decision-d02",
+          "source_url": "https://github.com/deepspeedai/DeepSpeed/blob/c5423193a52109a8d12dd506f37a140688d19679/deepspeed/inference/engine.py#L278-L289",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "distributed-llama",
+          "decision_id": "d02",
+          "decision_title": "Partition the matrix work across machines that synchronize over the network",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/distributed-llama.html#decision-d02",
+          "source_url": "https://github.com/b4rtaz/distributed-llama/blob/56b665c9bd36d57c1559f3e0644f528b66552cfa/src/nn/nn-network.cpp#L13-L24",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "algorithm",
@@ -1106,6 +1466,30 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/deepep.html#decision-d01"
+        },
+        {
+          "project_id": "fastllm",
+          "decision_id": "d03",
+          "decision_title": "Choose where an expert product runs before packing the batch",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/fastllm.html#decision-d03",
+          "source_url": "https://github.com/ztxz16/fastllm/blob/a1f33e6acc87a792363a172c93bbe432977e1355/src/devices/multicuda/fastllm-naive-experts.cpp#L55-L66",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "deepep",
+          "decision_id": "d03",
+          "decision_title": "Route token rows to remote experts and combine the returned contributions",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/deepep.html#decision-d03",
+          "source_url": "https://github.com/deepseek-ai/DeepEP/blob/091d508330867de3e77c00c2c1afda14bb6e1219/deep_ep/buffers/ep.py#L594-L605",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "transport",
@@ -1169,6 +1553,42 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/mlc-llm.html#decision-d01"
+        },
+        {
+          "project_id": "tvm",
+          "decision_id": "d03",
+          "decision_title": "Build a Relax VM executable from model and tensor programs",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/tvm.html#decision-d03",
+          "source_url": "https://github.com/apache/tvm/blob/1091f2fc97187bdef99272cb2c598dc3dd572d7c/python/tvm/relax/vm_build.py#L31-L42",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "mlir",
+          "decision_id": "d02",
+          "decision_title": "A lowering succeeds only when the target considers the result legal",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/mlir.html#decision-d02",
+          "source_url": "https://github.com/llvm/llvm-project/blob/f685be6e12014f4dad01379d5b160667157f527d/mlir/lib/Transforms/Utils/DialectConversion.cpp#L344-L355",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "triton-language",
+          "decision_id": "d02",
+          "decision_title": "Compile a specialized kernel for its selected GPU target",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/triton-language.html#decision-d02",
+          "source_url": "https://github.com/triton-lang/triton/blob/4c3fab542b65bd07882fa74453b395a5d89678f1/python/triton/compiler/compiler.py#L232-L243",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "algorithm",
@@ -1213,6 +1633,30 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/amd-iron.html#decision-d01"
+        },
+        {
+          "project_id": "fastflowlm",
+          "decision_id": "d04",
+          "decision_title": "The execution path depends on both the model and the Ryzen device",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/fastflowlm.html#decision-d04",
+          "source_url": "https://github.com/ROCm/FastFlowLM/blob/2a29fac1fafa02a3dc2ff659d0933663c9b60946/src/common/npu_device.cpp#L57-L68",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "amd-iron",
+          "decision_id": "d03",
+          "decision_title": "Separate the NPU program from its host-side worker",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/amd-iron.html#decision-d03",
+          "source_url": "https://github.com/amd/IRON/blob/de1a5497c290df8cfa6acc1ecb123482ed391e1e/iron/applications/fastflowlm_iron/worker.cpp#L157-L168",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "kernel",
@@ -1539,6 +1983,66 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/fastdeploy.html#decision-d02"
+        },
+        {
+          "project_id": "mlc-llm",
+          "decision_id": "d03",
+          "decision_title": "A compiled model still needs a serving-time admission decision",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/mlc-llm.html#decision-d03",
+          "source_url": "https://github.com/mlc-ai/mlc-llm/blob/ca6274826acda36fc87c9f40218a8819318ff6bb/cpp/serve/engine_actions/batch_prefill_base.cc#L269-L280",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "nano-vllm",
+          "decision_id": "d03",
+          "decision_title": "A short scheduler makes preemption and partial prefill inspectable",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/nano-vllm.html#decision-d03",
+          "source_url": "https://github.com/GeeeekExplorer/nano-vllm/blob/bb823b3e06983d71485a8e1f23715ebd87d98ef8/nanovllm/engine/scheduler.py#L25-L36",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "aphrodite-engine",
+          "decision_id": "d02",
+          "decision_title": "The catalog’s Aphrodite repository now develops Sonar",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/aphrodite-engine.html#decision-d02",
+          "source_url": "https://github.com/dphnAI/sonar/blob/ae6ff77175f2696e08bb9b5ea9da181d95fd467c/sonar/v1/core/sched/scheduler.py#L555-L566",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "lightllm",
+          "decision_id": "d03",
+          "decision_title": "Prefill chunks share capacity with a running batch",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/lightllm.html#decision-d03",
+          "source_url": "https://github.com/ModelTC/LightLLM/blob/e2eefc62639ad8ec1efccedacbaab4fec9d02a25/lightllm/server/router/req_queue/chunked_prefill/impl.py#L47-L58",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "atom-amd",
+          "decision_id": "d03",
+          "decision_title": "Schedule around both GPU kernels and an outstanding tier load",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/atom-amd.html#decision-d03",
+          "source_url": "https://github.com/ROCm/ATOM/blob/27529b88965121a4bac5c119a1b7f3920222eae4/atom/model_engine/scheduler.py#L206-L217",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "runtime policy",
@@ -1779,6 +2283,78 @@
           "locator": "projects/llama-cpp.html#decision-d04",
           "source_url": "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/src/llama-moe-cache.cpp",
           "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "edge0",
+          "decision_id": "d03",
+          "decision_title": "Changing the model and changing the engine are two separate interventions",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/edge0.html#decision-d03",
+          "source_url": "https://github.com/Edge0-AI/Edge0/blob/31cd70cf741bb6d041ab6e19400525f894297154/edge0-strata/src/core/expert_cache.cpp#L386-L397",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "flashmoe",
+          "decision_id": "d02",
+          "decision_title": "Learn when to keep a recently or frequently selected expert",
+          "relation": "researches",
+          "evidence_kind": "paper",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/flashmoe.html#decision-d02",
+          "source_url": "https://arxiv.org/html/2601.17063v2",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "project-maya",
+          "decision_id": "d02",
+          "decision_title": "Lend cache capacity to another phase of the model",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/project-maya.html#decision-d02",
+          "source_url": "https://github.com/mw00/project-maya/blob/38f1b77fdf4230abe6cffd8d6ea2a4b59ec01dda/src/core/expert_cache.cpp#L374-L385",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "xolotl",
+          "decision_id": "d02",
+          "decision_title": "A second card can hold experts without owning transformer layers",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/xolotl.html#decision-d02",
+          "source_url": "https://github.com/Indras-Mirror/Xolotl/blob/5ab8b16a1d1b021a4feb327fae724efbeb16d31b/src/core/expert_cache.cpp#L386-L397",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "ninfer",
+          "decision_id": "d02",
+          "decision_title": "Make expert bank layout an explicit property of the model pack",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/ninfer.html#decision-d02",
+          "source_url": "https://github.com/Neroued/ninfer/blob/22c225b6017d228ed21c9bf1464d3d9ff24b46de/src/core/expert_cache.h#L12-L23",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "avalon",
+          "decision_id": "d02",
+          "decision_title": "Pack each expert for one copy on a cache fill",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/avalon.html#decision-d02",
+          "source_url": "https://github.com/freriadoc/Avalon/blob/dd02d7d97cee24cca4c263b2823eb6cd6a6d7836/scripts/pack-experts.py#L22-L33",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "runtime policy",
@@ -1814,6 +2390,18 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/bevy.html#decision-d02"
+        },
+        {
+          "project_id": "bevy",
+          "decision_id": "d03",
+          "decision_title": "Let a request with ready experts advance past a stalled request",
+          "relation": "researches",
+          "evidence_kind": "paper",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/bevy.html#decision-d03",
+          "source_url": "https://arxiv.org/html/2611.04794v1",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "runtime policy",
@@ -1905,6 +2493,18 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/nunchaku.html#decision-d01"
+        },
+        {
+          "project_id": "xformers",
+          "decision_id": "d03",
+          "decision_title": "Select a SwiGLU implementation only when its contract matches the inputs",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/xformers.html#decision-d03",
+          "source_url": "https://github.com/facebookresearch/xformers/blob/bad12945ea525f3f93cfac6cc3c043cceaaf1470/xformers/ops/swiglu_op.py#L72-L83",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "kernel",
@@ -1949,6 +2549,54 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/ollama.html#decision-d02"
+        },
+        {
+          "project_id": "ollama",
+          "decision_id": "d03",
+          "decision_title": "A request can wait for a runner to leave memory",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/ollama.html#decision-d03",
+          "source_url": "https://github.com/ollama/ollama/blob/d0e848237e61ea0b4c2a66f825752103abb12b63/server/sched.go#L315-L326",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "lm-studio",
+          "decision_id": "d03",
+          "decision_title": "Idle time starts after the request has finished",
+          "relation": "documents",
+          "evidence_kind": "official_docs",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/lm-studio.html#decision-d03",
+          "source_url": "https://lmstudio.ai/docs/developer/core/ttl-and-auto-evict",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "localai",
+          "decision_id": "d03",
+          "decision_title": "One API can manage several distinct backend processes",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/localai.html#decision-d03",
+          "source_url": "https://github.com/mudler/LocalAI/blob/cd087078284be57eab60b2fe5c7901d6ea2c133d/pkg/model/loader.go#L36-L47",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "comfyui",
+          "decision_id": "d03",
+          "decision_title": "Evict or unpin model memory as a workflow changes active modules",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/comfyui.html#decision-d03",
+          "source_url": "https://github.com/Comfy-Org/ComfyUI/blob/77a66bf383752e8de414fded865bbe72d27e7e7f/comfy/model_management.py#L744-L755",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "runtime policy",
@@ -2043,6 +2691,18 @@
           "provenance": "upstream-review",
           "locator": "projects/mlx-lm.html#decision-d03",
           "source_url": "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/mlx_lm/models/cache.py#L251-L461",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "faststrata",
+          "decision_id": "d02",
+          "decision_title": "More context on a small card comes from changing the KV representation",
+          "relation": "documents",
+          "evidence_kind": "official_docs",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/faststrata.html#decision-d02",
+          "source_url": "https://github.com/Jarson1408/FastStrata/blob/df9158276e4bccb1ff13c42cc23311d2cd7fb62d/docs/RESULTS.md",
           "checked_at": "2026-11-30"
         }
       ],
@@ -2296,6 +2956,174 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/strata-mac.html#decision-d01"
+        },
+        {
+          "project_id": "uzu",
+          "decision_id": "d02",
+          "decision_title": "Describe cache movement in a form that GPU backends can share",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/uzu.html#decision-d02",
+          "source_url": "https://github.com/trymirai/uzu/blob/9b7528e964d1452fbe8a3f3021521120ee3672e3/crates/uzu-engine/src/backends/common/gpu_types/kv_cache_update.rs#L5-L8",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "dwarfstar-ds4",
+          "decision_id": "d02",
+          "decision_title": "Specialize the loader and the operator path for a small set of checkpoints",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/dwarfstar-ds4.html#decision-d02",
+          "source_url": "https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4.c#L45-L56",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "qualcomm-geniex",
+          "decision_id": "d02",
+          "decision_title": "A GenieX model card identifies both the plugin and the measured device",
+          "relation": "documents",
+          "evidence_kind": "official_docs",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/qualcomm-geniex.html#decision-d02",
+          "source_url": "https://aihub.qualcomm.com/geniex",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "hailort-genai",
+          "decision_id": "d02",
+          "decision_title": "Host-side generation adds a protocol around a device artifact",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/hailort-genai.html#decision-d02",
+          "source_url": "https://github.com/hailo-ai/hailort/blob/e7727f7482477e448f4c93b33dc62f9e5a30c3e7/hailort/hailort_server/genai/llm/reasoning.cpp#L6-L17",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "zml",
+          "decision_id": "d02",
+          "decision_title": "Choose a PJRT device and compile before placing model buffers",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/zml.html#decision-d02",
+          "source_url": "https://github.com/zml/zml/blob/4985c747c30614a70fbe874ac0c884930385873e/pjrt/pjrt.zig#L472-L483",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "onednn",
+          "decision_id": "d03",
+          "decision_title": "Cache the primitive descriptor selected for an operator configuration",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/onednn.html#decision-d03",
+          "source_url": "https://github.com/uxlfoundation/oneDNN/blob/31076c76b50aa3a63a1af404b114853cd84a31a8/src/common/primitive_cache.cpp#L105-L116",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "windows-ml",
+          "decision_id": "d02",
+          "decision_title": "Acquire an execution provider for the actual Windows device",
+          "relation": "documents",
+          "evidence_kind": "official_docs",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/windows-ml.html#decision-d02",
+          "source_url": "https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/accelerate-ai-models",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "transformers-js",
+          "decision_id": "d03",
+          "decision_title": "Pipeline selection determines preprocessing as well as the model session",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/transformers-js.html#decision-d03",
+          "source_url": "https://github.com/huggingface/transformers.js/blob/9f35cd630ec6ffd407aaa3db2841467bee93727d/packages/transformers/src/pipelines.js#L101-L112",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "ncnn",
+          "decision_id": "d03",
+          "decision_title": "CPU and Vulkan paths exchange tensors through explicit layout conversion",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/ncnn.html#decision-d03",
+          "source_url": "https://github.com/Tencent/ncnn/blob/e8a008917ed6e477b14abf48ccb3a95fe6a778f6/src/net.cpp#L395-L406",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "litert",
+          "decision_id": "d02",
+          "decision_title": "A compiled model object connects a flatbuffer model with a hardware target",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/litert.html#decision-d02",
+          "source_url": "https://github.com/google-ai-edge/LiteRT/blob/9daf7a3adf4458ea942d0fd08065f0019445722e/litert/c/litert_compiled_model.cc#L44-L55",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "stable-diffusion-cpp",
+          "decision_id": "d02",
+          "decision_title": "Manage model weights and device buffers through ggml in native code",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/stable-diffusion-cpp.html#decision-d02",
+          "source_url": "https://github.com/leejet/stable-diffusion.cpp/blob/b3319c02f7a7cd724fb17aa4463f03ce981aa886/src/model_manager.cpp#L111-L122",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "whisper-cpp",
+          "decision_id": "d03",
+          "decision_title": "Whisper’s audio encoder and text decoder need different performance measurements",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/whisper-cpp.html#decision-d03",
+          "source_url": "https://github.com/ggml-org/whisper.cpp/blob/9f255e3bcee6300e98c70815cb2b6ff95b30135a/src/whisper.cpp#L150-L161",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "kiln",
+          "decision_id": "d03",
+          "decision_title": "Schedule browser GPU work for Whisper without a native runtime port",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/kiln.html#decision-d03",
+          "source_url": "https://github.com/anshitsinha/kiln/blob/3b5ca9437a9a4593cf8597dadbe271aafc032a6c/src/gpu/kiln.ts#L52-L63",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "strata-mac",
+          "decision_id": "d02",
+          "decision_title": "The Mac fork substitutes its own Metal execution path",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/strata-mac.html#decision-d02",
+          "source_url": "https://github.com/dennis-akimov/Strata/blob/53822ec10fc917f1fb77916426696d189444dccf/metal/strata_metal.cpp#L1-L12",
+          "checked_at": "2026-11-30"
         }
       ],
       "prerequisite": {
@@ -2364,6 +3192,54 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/onnx-runtime-genai.html#decision-d01"
+        },
+        {
+          "project_id": "llamafile",
+          "decision_id": "d03",
+          "decision_title": "Ship the executable and its model as one distributable file",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/llamafile.html#decision-d03",
+          "source_url": "https://github.com/mozilla-ai/llamafile/blob/334e66444a96d5429fd2d667301bd067029b1eb5/llamafile/zip.c#L18-L29",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "rkllm-rknn",
+          "decision_id": "d02",
+          "decision_title": "Convert weights on the host before loading the target artifact",
+          "relation": "documents",
+          "evidence_kind": "official_docs",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/rkllm-rknn.html#decision-d02",
+          "source_url": "https://github.com/airockchip/rknn-llm/blob/f7390530443bf84f0394255a449d7cbe81e69d1c/rkllm-runtime/Linux/librkllm_api/include/rkllm.h#L436-L447",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "webllm",
+          "decision_id": "d03",
+          "decision_title": "A browser needs both the weight cache and a compatible compiled model library",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/webllm.html#decision-d03",
+          "source_url": "https://github.com/mlc-ai/web-llm/blob/df83db6cb05bd78daf0cb1afd8c5da550c4a7c6e/src/engine.ts#L153-L164",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "wllama",
+          "decision_id": "d02",
+          "decision_title": "The TypeScript API hosts llama.cpp inside a browser runtime",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/wllama.html#decision-d02",
+          "source_url": "https://github.com/ngxson/wllama/blob/eab61b0383f6d1995d4948e4f66e9059bc184af7/src/wllama.ts#L164-L175",
+          "checked_at": "2026-11-30"
         }
       ],
       "prerequisite": {
@@ -2459,6 +3335,54 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/litert.html#decision-d01"
+        },
+        {
+          "project_id": "qualcomm-qairt-qnn",
+          "decision_id": "d02",
+          "decision_title": "Cache a finalized QNN context for subsequent sessions",
+          "relation": "documents",
+          "evidence_kind": "official_docs",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/qualcomm-qairt-qnn.html#decision-d02",
+          "source_url": "https://onnxruntime.ai/docs/execution-providers/QNN-ExecutionProvider.html",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "iree",
+          "decision_id": "d04",
+          "decision_title": "Lower the model to dispatches that a small runtime can submit",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/iree.html#decision-d04",
+          "source_url": "https://github.com/iree-org/iree/blob/a0737873efec7ae83f9e922fad542687b9afe2ea/runtime/src/iree/hal/command_buffer.h#L151-L162",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "nvidia-tensorrt",
+          "decision_id": "d03",
+          "decision_title": "Different execution contexts can share an engine but still require working memory",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/nvidia-tensorrt.html#decision-d03",
+          "source_url": "https://github.com/NVIDIA/TensorRT/blob/7fe18f085276e1e1dd1f872c5b6568143b31b57d/include/NvInferRuntime.h#L36-L47",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "executorch",
+          "decision_id": "d03",
+          "decision_title": "An exported program carries execution plans for a small runtime",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/executorch.html#decision-d03",
+          "source_url": "https://github.com/pytorch/executorch/blob/0e7e80ea30719299e53db49b095e6d6157a8f5ef/runtime/executor/program.cpp#L172-L183",
+          "checked_at": "2026-11-30"
         }
       ],
       "prerequisite": {
@@ -2509,6 +3433,54 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/moe-infinity.html#decision-d01"
+        },
+        {
+          "project_id": "moe-infinity",
+          "decision_id": "d03",
+          "decision_title": "Use activation traces to decide which expert to stage next",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/moe-infinity.html#decision-d03",
+          "source_url": "https://github.com/EfficientMoE/MoE-Infinity/blob/a306c25df26f0669d3d3636cf1e417e48bf057c1/core/prefetch/task_thread.h#L15-L20",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "mollm",
+          "decision_id": "d02",
+          "decision_title": "A converted model can carry the graph as well as the weights",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/mollm.html#decision-d02",
+          "source_url": "https://github.com/TencentYoutuResearch/Palm-Infra/blob/b764c3a356bab469c51ff11af03a3ed0335207b1/backends/cpu/ssd_prefetch.cpp#L11-L22",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "colibri",
+          "decision_id": "d02",
+          "decision_title": "Keep guessed next-layer experts beside the decode cache",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/colibri.html#decision-d02",
+          "source_url": "https://github.com/JustVugg/colibri/blob/e479104ae01bdc40ce81e675299b1d230891b321/c/qwen36_prefetch_ring.h#L1-L12",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "mira",
+          "decision_id": "d02",
+          "decision_title": "Predict routed experts two layers ahead and budget a staging tier",
+          "relation": "researches",
+          "evidence_kind": "paper",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/mira.html#decision-d02",
+          "source_url": "https://arxiv.org/html/2609.38090v1",
+          "checked_at": "2026-11-30"
         }
       ],
       "prerequisite": {
@@ -2577,6 +3549,114 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/faststrata.html#decision-d01"
+        },
+        {
+          "project_id": "ggml",
+          "decision_id": "d03",
+          "decision_title": "Graph lifetimes determine how much backend memory to reserve",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/ggml.html#decision-d03",
+          "source_url": "https://github.com/ggml-org/ggml/blob/bb877c0c51f38c52ee2d5e41d58e3d0c20f3fed4/src/ggml-alloc.c#L74-L85",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "chitu",
+          "decision_id": "d03",
+          "decision_title": "Budget KV capacity separately for prefill and generation",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/chitu.html#decision-d03",
+          "source_url": "https://github.com/thu-pacman/chitu/blob/1978d155a453d273372771c544f862a82299154b/chitu/scheduler.py#L37-L48",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "freetoken",
+          "decision_id": "d03",
+          "decision_title": "A growing KV cache competes with cached experts for the same VRAM",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/freetoken.html#decision-d03",
+          "source_url": "https://github.com/FlashML-org/FreeToken/blob/81c162be35aebccd295aaaa1ba8645670cefac04/python/freetoken/scheduler/cache.py#L66-L77",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "anemll-forge",
+          "decision_id": "d03",
+          "decision_title": "Select an ANE prefill shape that matches the compiled cache entry",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/anemll-forge.html#decision-d03",
+          "source_url": "https://github.com/Anemll/anemll-forge/blob/703131ebaa8fb43180926e2fbe4480ceaa445bdf/scripts/qwen38_kv_cache.py#L43-L54",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "tt-metalium",
+          "decision_id": "d02",
+          "decision_title": "Producer and consumer kernels communicate through bounded buffers",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/tt-metalium.html#decision-d02",
+          "source_url": "https://github.com/tenstorrent/tt-metal/blob/fd2f1209496e574a33a5fd6d0c46f1169bfba600/ttnn/core/global_circular_buffer.cpp#L5-L16",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "xla-openxla",
+          "decision_id": "d02",
+          "decision_title": "Place values with compatible lifetimes in reusable allocations",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/xla-openxla.html#decision-d02",
+          "source_url": "https://github.com/openxla/xla/blob/ad05c7af948056de3f0ef381576075634585f624/xla/service/buffer_assignment.cc#L93-L104",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "onnx-runtime-genai",
+          "decision_id": "d02",
+          "decision_title": "Generation owns a token loop and persistent model state above ONNX Runtime",
+          "relation": "documents",
+          "evidence_kind": "official_docs",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/onnx-runtime-genai.html#decision-d02",
+          "source_url": "https://onnxruntime.ai/docs/genai/api/python.html",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "migraphx",
+          "decision_id": "d02",
+          "decision_title": "Color intermediate memory after lowering the graph",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/migraphx.html#decision-d02",
+          "source_url": "https://github.com/ROCm/AMDMIGraphX/blob/93a7cbf148957b4c795c84973d0c619793ae3fc7/src/memory_coloring.cpp#L24-L35",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "mnn",
+          "decision_id": "d02",
+          "decision_title": "Resize and schedule tensors before the backend executes a network",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/mnn.html#decision-d02",
+          "source_url": "https://github.com/alibaba/MNN/blob/36f8d1ab0bc6a2a996cf481a2fc5408a41b82dd7/source/core/Pipeline.cpp#L877-L888",
+          "checked_at": "2026-11-30"
         }
       ],
       "prerequisite": {
@@ -2627,6 +3707,30 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/lightllm.html#decision-d02"
+        },
+        {
+          "project_id": "rtp-llm",
+          "decision_id": "d03",
+          "decision_title": "The KV manager has to coordinate allocation and remote ownership",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/rtp-llm.html#decision-d03",
+          "source_url": "https://github.com/alibaba/rtp-llm/blob/256c3a84a0a9a7725f961f2fe650dad182dc37f4/rtp_llm/cpp/cache/KVCacheManager.cc#L312-L323",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "mooncake",
+          "decision_id": "d04",
+          "decision_title": "Separate where KV is stored from which worker performs the next forward pass",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/mooncake.html#decision-d04",
+          "source_url": "https://github.com/kvcache-ai/Mooncake/blob/8711b303a21c83a9305f476a019d5593b17cc2e0/mooncake-transfer-engine/src/transfer_engine.cpp#L176-L187",
+          "checked_at": "2026-11-30"
         }
       ],
       "prerequisite": {
@@ -2668,6 +3772,42 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/executorch.html#decision-d02"
+        },
+        {
+          "project_id": "intel-openvino",
+          "decision_id": "d03",
+          "decision_title": "Query devices before splitting a heterogeneous graph",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/intel-openvino.html#decision-d03",
+          "source_url": "https://github.com/openvinotoolkit/openvino/blob/94ecfb7cf6db44ea636efee18f002fcb268ef327/src/plugins/hetero/src/plugin.cpp#L39-L50",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "anemll",
+          "decision_id": "d03",
+          "decision_title": "Rewrite a transformer into units the Apple Neural Engine can compile",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/anemll.html#decision-d03",
+          "source_url": "https://github.com/Anemll/Anemll/blob/8d2791c5790f9945f574f81f56315fa2b5c6a4f1/anemll/models/llama_model.py#L136-L147",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "onnx-runtime",
+          "decision_id": "d03",
+          "decision_title": "Give each execution provider a supported region of the graph",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "historical",
+          "provenance": "upstream-review",
+          "locator": "projects/onnx-runtime.html#decision-d03",
+          "source_url": "https://cdn.jsdelivr.net/gh/microsoft/onnxruntime@v1.23.2/onnxruntime/core/framework/graph_partitioner.cc",
+          "checked_at": "2026-11-30"
         }
       ],
       "prerequisite": {
@@ -2745,6 +3885,18 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/tvm.html#decision-d02"
+        },
+        {
+          "project_id": "cutlass",
+          "decision_id": "d03",
+          "decision_title": "Compose the matrix kernel first and dispatch it through a device adapter",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/cutlass.html#decision-d03",
+          "source_url": "https://github.com/NVIDIA/cutlass/blob/5c179edeb3e2abd0dd1da18bd1aa88ee98e4f8ee/include/cutlass/gemm/device/gemm_universal_adapter.h#L69-L80",
+          "checked_at": "2026-11-30"
         }
       ],
       "prerequisite": {
@@ -2786,6 +3938,54 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/swarmllm.html#decision-d01"
+        },
+        {
+          "project_id": "exo",
+          "decision_id": "d03",
+          "decision_title": "Use memory and already-downloaded shards when selecting a placement",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/exo.html#decision-d03",
+          "source_url": "https://github.com/exo-explore/exo/blob/a60b95698ca81737d367443674dd5563cbc9559b/src/exo/master/placement.py#L260-L271",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "petals",
+          "decision_id": "d02",
+          "decision_title": "Build a route through peers that cover consecutive transformer blocks",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/petals.html#decision-d02",
+          "source_url": "https://github.com/bigscience-workshop/petals/blob/22afba627a7eb4fcfe9418c49472c6a51334b8ac/src/petals/client/routing/sequence_manager.py#L217-L228",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "swarmllm",
+          "decision_id": "d02",
+          "decision_title": "A browser peer can own only a slice of the transformer",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/swarmllm.html#decision-d02",
+          "source_url": "https://github.com/Pendia/SwarmLLM-P2P-AI/blob/a0a09aa46b8ad6100fade3b5a0ab4463097fb99e/engine/qwen35.js#L5-L16",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "vllm-omni",
+          "decision_id": "d03",
+          "decision_title": "A multimodal request can pass through several engine stages",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/vllm-omni.html#decision-d03",
+          "source_url": "https://github.com/vllm-project/vllm-omni/blob/8656334235dcd1c034dc61443fbcf6e3c4550ce3/vllm_omni/engine/stage_engine_core_proc.py#L94-L105",
+          "checked_at": "2026-11-30"
         }
       ],
       "prerequisite": {
@@ -2854,6 +4054,30 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/vllm-omni.html#decision-d01"
+        },
+        {
+          "project_id": "diffusers",
+          "decision_id": "d03",
+          "decision_title": "A pipeline loads components whose schedules and devices can differ",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/diffusers.html#decision-d03",
+          "source_url": "https://github.com/huggingface/diffusers/blob/08d5de30ed6ccde08f27ef2884e9c4c971cc3bbb/src/diffusers/pipelines/pipeline_utils.py#L467-L478",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "sglang-diffusion",
+          "decision_id": "d02",
+          "decision_title": "Denoising is a stage inside the SGLang repository",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/sglang-diffusion.html#decision-d02",
+          "source_url": "https://github.com/sgl-project/sglang/blob/21ef22b439ad573d7c0ead8cd38dc6b8bfdcb179/python/sglang/multimodal_gen/runtime/pipelines_core/stages/denoising.py#L316-L327",
+          "checked_at": "2026-11-30"
         }
       ],
       "prerequisite": {
@@ -2886,6 +4110,18 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/nvidia-dynamo.html#decision-d01"
+        },
+        {
+          "project_id": "nvidia-dynamo",
+          "decision_id": "d03",
+          "decision_title": "Send a request to a worker that already owns its prefix",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/nvidia-dynamo.html#decision-d03",
+          "source_url": "https://github.com/ai-dynamo/dynamo/blob/0ef99274abd4cdb4521c77638b9f3c56e8b6d17f/lib/llm/src/kv_router/indexer/mod.rs#L13-L24",
+          "checked_at": "2026-11-30"
         }
       ],
       "prerequisite": {
@@ -2918,6 +4154,42 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/nixl.html#decision-d02"
+        },
+        {
+          "project_id": "triton-inference-server",
+          "decision_id": "d03",
+          "decision_title": "The inference server can use a client-registered memory region",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/triton-inference-server.html#decision-d03",
+          "source_url": "https://github.com/triton-inference-server/server/blob/fb8165365403b8cc53aa076fdccffa9ce62b1dcf/src/shared_memory_manager.cc#L32-L43",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "nixl",
+          "decision_id": "d03",
+          "decision_title": "Register memory with a transport before submitting a transfer",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/nixl.html#decision-d03",
+          "source_url": "https://github.com/ai-dynamo/nixl/blob/143fe06df806398dfd30a7311a47415fc7369f5d/src/core/nixl_agent.cpp#L470-L481",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "llama-cpp-rpc",
+          "decision_id": "d02",
+          "decision_title": "Remote buffers and graph execution are operations of upstream ggml",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/llama-cpp-rpc.html#decision-d02",
+          "source_url": "https://github.com/ggml-org/llama.cpp/blob/0f72a8695adfe759481a4e2f46b440e71fd255f2/ggml/src/ggml-rpc/ggml-rpc.cpp#L160-L171",
+          "checked_at": "2026-11-30"
         }
       ],
       "prerequisite": {
@@ -2950,6 +4222,18 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/cacheblend.html#decision-d01"
+        },
+        {
+          "project_id": "cacheblend",
+          "decision_id": "d02",
+          "decision_title": "Correct a reused text chunk for its new preceding context",
+          "relation": "researches",
+          "evidence_kind": "paper",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/cacheblend.html#decision-d02",
+          "source_url": "https://arxiv.org/html/2405.16444v3",
+          "checked_at": "2026-11-30"
         }
       ],
       "prerequisite": {
@@ -2991,6 +4275,18 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/locals.html#decision-d01"
+        },
+        {
+          "project_id": "deepgemm",
+          "decision_id": "d03",
+          "decision_title": "Stage low-precision operands and scaling data together",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/deepgemm.html#decision-d03",
+          "source_url": "https://github.com/deepseek-ai/DeepGEMM/blob/09e7d8e7edfb12b84042526bff814844b2c1dbbf/deep_gemm/include/deep_gemm/impls/sm90_fp8_gemm_1d1d.cuh#L83-L94",
+          "checked_at": "2026-11-30"
         }
       ],
       "prerequisite": {
@@ -3055,6 +4351,30 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/chitu.html#decision-d01"
+        },
+        {
+          "project_id": "hugging-face-tgi",
+          "decision_id": "d02",
+          "decision_title": "The router builds the next batch against a token budget",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/hugging-face-tgi.html#decision-d02",
+          "source_url": "https://github.com/huggingface/text-generation-inference/blob/b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed/backends/v3/src/queue.rs#L86-L97",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "fastdeploy",
+          "decision_id": "d03",
+          "decision_title": "A data-parallel scheduler must reclaim each completed request",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/fastdeploy.html#decision-d03",
+          "source_url": "https://github.com/PaddlePaddle/FastDeploy/blob/d923caf15e1eb0da8e2efd75b0152e65cefeeddd/fastdeploy/scheduler/dp_scheduler.py#L77-L88",
+          "checked_at": "2026-11-30"
         }
       ],
       "prerequisite": {
@@ -3087,6 +4407,18 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/airllm.html#decision-d01"
+        },
+        {
+          "project_id": "airllm",
+          "decision_id": "d02",
+          "decision_title": "Move layer weights through a reusable working set",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/airllm.html#decision-d02",
+          "source_url": "https://github.com/lyogavin/airllm/blob/b9a0e5b36e4057095894064aad408b4ffa407e3d/air_llm/airllm/airllm_base.py#L58-L69",
+          "checked_at": "2026-11-30"
         }
       ],
       "prerequisite": {
@@ -3128,6 +4460,30 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/nunchaku.html#decision-d01"
+        },
+        {
+          "project_id": "bitsandbytes",
+          "decision_id": "d02",
+          "decision_title": "Split exceptional activation values from the low-precision matrix product",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/bitsandbytes.html#decision-d02",
+          "source_url": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/d6755b6c7fd6e8b1130bbcbe5788985877c4d1b6/bitsandbytes/autograd/_functions.py#L101-L112",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "nunchaku",
+          "decision_id": "d03",
+          "decision_title": "Send difficult weight directions through a separate low-rank path",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/nunchaku.html#decision-d03",
+          "source_url": "https://github.com/nunchux-ai/nunchaku/blob/302e0e97024ebd68688fe890e5df83731edf7b54/nunchaku/models/linear.py#L220-L231",
+          "checked_at": "2026-11-30"
         }
       ],
       "prerequisite": {
@@ -3228,6 +4584,30 @@
           "provenance": "upstream-review",
           "locator": "projects/ik-llama-cpp.html#decision-d03",
           "source_url": "https://github.com/ikawrakow/ik_llama.cpp/blob/d79124f516dc570791f5be315f3c45ef7919a68d/ggml/src/iqk/iqk_mul_mat.cpp#L678-L719",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "marlin",
+          "decision_id": "d04",
+          "decision_title": "Overlap unpacking INT4 weights with FP16 tensor-core work",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/marlin.html#decision-d04",
+          "source_url": "https://github.com/IST-DASLab/marlin/blob/1f25790bdd49fba53106164a24666dade68d7c90/marlin/marlin_cuda_kernel.cu#L36-L47",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "bitnet-cpp",
+          "decision_id": "d02",
+          "decision_title": "Make ternary weight values part of the matrix kernel’s contract",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/bitnet-cpp.html#decision-d02",
+          "source_url": "https://github.com/microsoft/BitNet/blob/0b341e582afbf9e1011f24744b554c96a3477eb5/include/ggml-bitnet.h#L33-L44",
           "checked_at": "2026-11-30"
         }
       ],
@@ -3718,7 +5098,7 @@
     "hugging-face-tgi": "mapped",
     "deepspeed-inference": "mapped",
     "triton-inference-server": "mapped",
-    "modular-max": "insufficient_evidence",
+    "modular-max": "mapped",
     "deepinfer": "mapped",
     "lightllm": "mapped",
     "rtp-llm": "mapped",
@@ -3753,9 +5133,9 @@
     "qualcomm-geniex": "mapped",
     "qualcomm-qairt-qnn": "mapped",
     "apple-core-ml-core-ai": "mapped",
-    "anemll": "insufficient_evidence",
+    "anemll": "mapped",
     "anemll-forge": "mapped",
-    "hailort-genai": "insufficient_evidence",
+    "hailort-genai": "mapped",
     "tt-metalium": "mapped",
     "rkllm-rknn": "mapped",
     "iree": "mapped",
@@ -3767,7 +5147,7 @@
     "migraphx": "mapped",
     "nvidia-tensorrt": "mapped",
     "modular-mojo": "mapped",
-    "zml": "insufficient_evidence",
+    "zml": "mapped",
     "onednn": "mapped",
     "windows-ml": "mapped",
     "flashinfer": "mapped",
@@ -3791,21 +5171,21 @@
     "cacheblend": "mapped",
     "exo": "mapped",
     "petals": "mapped",
-    "llama-cpp-rpc": "insufficient_evidence",
+    "llama-cpp-rpc": "mapped",
     "distributed-llama": "mapped",
     "swarmllm": "mapped",
     "webllm": "mapped",
     "transformers-js": "mapped",
     "wllama": "mapped",
     "executorch": "mapped",
-    "mnn": "insufficient_evidence",
-    "ncnn": "insufficient_evidence",
+    "mnn": "mapped",
+    "ncnn": "mapped",
     "litert": "mapped",
     "gemma-cpp": "mapped",
     "comfyui": "mapped",
     "diffusers": "mapped",
     "nunchaku": "mapped",
-    "sglang-diffusion": "insufficient_evidence",
+    "sglang-diffusion": "mapped",
     "stable-diffusion-cpp": "mapped",
     "whisper-cpp": "mapped",
     "faster-whisper": "mapped",
@@ -3815,12 +5195,12 @@
     "adamant": "mapped",
     "basalt-ampere": "mapped",
     "project-maya": "mapped",
-    "xolotl": "insufficient_evidence",
+    "xolotl": "mapped",
     "polystrata": "mapped",
     "faststrata": "mapped",
     "strata-rdna3": "mapped",
     "strata-mac": "mapped",
-    "talus": "insufficient_evidence",
+    "talus": "mapped",
     "pancake-strata": "insufficient_evidence",
     "ninfer": "mapped",
     "infernix": "mapped",

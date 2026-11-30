@@ -979,5 +979,4194 @@
       "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/README.md"
     ],
     "scope": "HIP turbo4 KV encoding for the Qwen serving path."
+  },
+  "ggml": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Tensor lifetimes"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Graph allocator"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Backend buffer"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "release space to"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "assigns aligned offsets in"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/ggml-org/ggml/blob/bb877c0c51f38c52ee2d5e41d58e3d0c20f3fed4/src/ggml-alloc.c#L74-L85",
+    "evidence_urls": [
+      "https://github.com/ggml-org/ggml/blob/bb877c0c51f38c52ee2d5e41d58e3d0c20f3fed4/src/ggml-alloc.c#L74-L85",
+      "https://github.com/ggml-org/ggml/blob/bb877c0c51f38c52ee2d5e41d58e3d0c20f3fed4/README.md"
+    ],
+    "scope": "Graph lifetimes determine how much backend memory to reserve"
+  },
+  "exllamav3": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Sequence block table"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Layer-specific KV pages"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Attention kernel"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "selects"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "supply cached values to"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/turboderp-org/exllamav3/blob/8c593e4e5c88da76a4aaf8f1b1838bb7c1fce4e0/exllamav3/cache/cache.py#L44-L55",
+    "evidence_urls": [
+      "https://github.com/turboderp-org/exllamav3/blob/8c593e4e5c88da76a4aaf8f1b1838bb7c1fce4e0/exllamav3/cache/cache.py#L44-L55",
+      "https://github.com/turboderp-org/exllamav3/blob/8c593e4e5c88da76a4aaf8f1b1838bb7c1fce4e0/README.md"
+    ],
+    "scope": "A cache page belongs to a layer and a device"
+  },
+  "fastllm": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Routed tokens"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Expert and device placement"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Expert matrix products"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "group by"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "dispatches"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/ztxz16/fastllm/blob/a1f33e6acc87a792363a172c93bbe432977e1355/src/devices/multicuda/fastllm-naive-experts.cpp#L55-L66",
+    "evidence_urls": [
+      "https://github.com/ztxz16/fastllm/blob/a1f33e6acc87a792363a172c93bbe432977e1355/src/devices/multicuda/fastllm-naive-experts.cpp#L55-L66",
+      "https://github.com/ztxz16/fastllm/blob/a1f33e6acc87a792363a172c93bbe432977e1355/README.md"
+    ],
+    "scope": "Choose where an expert product runs before packing the batch"
+  },
+  "powerinfer": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Activation history"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Hot neurons on GPU"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Cold neurons on CPU"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "ranks"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "contribute alongside"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/Tiiny-AI/PowerInfer/blob/8bd56d69906c9d2dba4d3bf6899763401e01a9a4/powerinfer-py/powerinfer/solver.py#L10-L21",
+    "evidence_urls": [
+      "https://github.com/Tiiny-AI/PowerInfer/blob/8bd56d69906c9d2dba4d3bf6899763401e01a9a4/powerinfer-py/powerinfer/solver.py#L10-L21",
+      "https://github.com/Tiiny-AI/PowerInfer/blob/8bd56d69906c9d2dba4d3bf6899763401e01a9a4/README.md"
+    ],
+    "scope": "Allocate neurons according to their activation history"
+  },
+  "ollama": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Incoming generation request"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Runner scheduler"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Resident model runner"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "queues for"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "loads or reuses"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/ollama/ollama/blob/d0e848237e61ea0b4c2a66f825752103abb12b63/server/sched.go#L315-L326",
+    "evidence_urls": [
+      "https://github.com/ollama/ollama/blob/d0e848237e61ea0b4c2a66f825752103abb12b63/server/sched.go#L315-L326",
+      "https://github.com/ollama/ollama/blob/d0e848237e61ea0b4c2a66f825752103abb12b63/README.md"
+    ],
+    "scope": "A request can wait for a runner to leave memory"
+  },
+  "lm-studio": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Model identifier"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Just-in-time model load"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Request completion"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "triggers"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "starts idle timer after"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://lmstudio.ai/docs/developer/core/ttl-and-auto-evict",
+    "evidence_urls": [
+      "https://lmstudio.ai/docs/developer/core/ttl-and-auto-evict",
+      "https://lmstudio.ai/docs/cli/local-models/load"
+    ],
+    "scope": "Idle time starts after the request has finished"
+  },
+  "koboldcpp": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "CLI or UI settings"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Native load parameters"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Model backend"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "populate"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "configure"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/LostRuins/koboldcpp/blob/69dedbeb1de423945b7f5f9a8330008bcf330aac/koboldcpp.py#L390-L401",
+    "evidence_urls": [
+      "https://github.com/LostRuins/koboldcpp/blob/69dedbeb1de423945b7f5f9a8330008bcf330aac/koboldcpp.py#L390-L401",
+      "https://github.com/LostRuins/koboldcpp/blob/69dedbeb1de423945b7f5f9a8330008bcf330aac/README.md"
+    ],
+    "scope": "The front end passes model and batch settings into a native backend"
+  },
+  "localai": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "API model name"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Backend configuration"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Inference process"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "resolves to"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "selects or starts"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/mudler/LocalAI/blob/cd087078284be57eab60b2fe5c7901d6ea2c133d/pkg/model/loader.go#L36-L47",
+    "evidence_urls": [
+      "https://github.com/mudler/LocalAI/blob/cd087078284be57eab60b2fe5c7901d6ea2c133d/pkg/model/loader.go#L36-L47",
+      "https://github.com/mudler/LocalAI/blob/cd087078284be57eab60b2fe5c7901d6ea2c133d/README.md"
+    ],
+    "scope": "One API can manage several distinct backend processes"
+  },
+  "llamafile": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Executable archive"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Embedded model data"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Native inference runtime"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "locates"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "loads into"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/mozilla-ai/llamafile/blob/334e66444a96d5429fd2d667301bd067029b1eb5/llamafile/zip.c#L18-L29",
+    "evidence_urls": [
+      "https://github.com/mozilla-ai/llamafile/blob/334e66444a96d5429fd2d667301bd067029b1eb5/llamafile/zip.c#L18-L29",
+      "https://github.com/mozilla-ai/llamafile/blob/334e66444a96d5429fd2d667301bd067029b1eb5/README.md"
+    ],
+    "scope": "Ship the executable and its model as one distributable file"
+  },
+  "uzu": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Scheduled cache update"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Cache movement"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Device backend"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "describes"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "is implemented by"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/trymirai/uzu/blob/9b7528e964d1452fbe8a3f3021521120ee3672e3/crates/uzu-engine/src/backends/common/gpu_types/kv_cache_update.rs#L5-L8",
+    "evidence_urls": [
+      "https://github.com/trymirai/uzu/blob/9b7528e964d1452fbe8a3f3021521120ee3672e3/crates/uzu-engine/src/backends/common/gpu_types/kv_cache_update.rs#L5-L8",
+      "https://github.com/trymirai/uzu/blob/9b7528e964d1452fbe8a3f3021521120ee3672e3/README.md",
+      "https://github.com/trymirai/uzu/blob/9b7528e964d1452fbe8a3f3021521120ee3672e3/crates/uzu-engine/build/metal/compiler.rs"
+    ],
+    "scope": "Describe cache movement in a form that GPU backends can share"
+  },
+  "mlc-llm": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Queued prompt"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Prefill token budget"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Compiled model"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "receives"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "bounds input to"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/mlc-ai/mlc-llm/blob/ca6274826acda36fc87c9f40218a8819318ff6bb/cpp/serve/engine_actions/batch_prefill_base.cc#L269-L280",
+    "evidence_urls": [
+      "https://github.com/mlc-ai/mlc-llm/blob/ca6274826acda36fc87c9f40218a8819318ff6bb/cpp/serve/engine_actions/batch_prefill_base.cc#L269-L280",
+      "https://github.com/mlc-ai/mlc-llm/blob/ca6274826acda36fc87c9f40218a8819318ff6bb/README.md"
+    ],
+    "scope": "A compiled model still needs a serving-time admission decision"
+  },
+  "nano-vllm": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Waiting sequence"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Prefill block allocation"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Scheduled prompt chunk"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "requests"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "admits"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/GeeeekExplorer/nano-vllm/blob/bb823b3e06983d71485a8e1f23715ebd87d98ef8/nanovllm/engine/scheduler.py#L25-L36",
+    "evidence_urls": [
+      "https://github.com/GeeeekExplorer/nano-vllm/blob/bb823b3e06983d71485a8e1f23715ebd87d98ef8/nanovllm/engine/scheduler.py#L25-L36",
+      "https://github.com/GeeeekExplorer/nano-vllm/blob/bb823b3e06983d71485a8e1f23715ebd87d98ef8/README.md"
+    ],
+    "scope": "A short scheduler makes preemption and partial prefill inspectable"
+  },
+  "lmdeploy": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Window start position"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Live KV block set"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Expired cache blocks"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "bounds"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "releases"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/InternLM/lmdeploy/blob/3d6f0bbfceda3095d7959c72d534f9bb385f15ae/lmdeploy/pytorch/paging/block_manager/window_block_manager.py#L11-L22",
+    "evidence_urls": [
+      "https://github.com/InternLM/lmdeploy/blob/3d6f0bbfceda3095d7959c72d534f9bb385f15ae/lmdeploy/pytorch/paging/block_manager/window_block_manager.py#L11-L22",
+      "https://github.com/InternLM/lmdeploy/blob/3d6f0bbfceda3095d7959c72d534f9bb385f15ae/README.md"
+    ],
+    "scope": "Sliding-window attention can return old blocks to the pool"
+  },
+  "aphrodite-engine": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Queued prompt"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Sonar scheduler"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Prefill token budget"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "enters"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "allocates"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/dphnAI/sonar/blob/ae6ff77175f2696e08bb9b5ea9da181d95fd467c/sonar/v1/core/sched/scheduler.py#L555-L566",
+    "evidence_urls": [
+      "https://github.com/dphnAI/sonar/blob/ae6ff77175f2696e08bb9b5ea9da181d95fd467c/sonar/v1/core/sched/scheduler.py#L555-L566",
+      "https://github.com/dphnAI/sonar/blob/ae6ff77175f2696e08bb9b5ea9da181d95fd467c/README.md"
+    ],
+    "scope": "The catalog’s Aphrodite repository now develops Sonar"
+  },
+  "hugging-face-tgi": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Waiting requests"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Router queue"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Token-budgeted batch"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "enter"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "forms"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/huggingface/text-generation-inference/blob/b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed/backends/v3/src/queue.rs#L86-L97",
+    "evidence_urls": [
+      "https://github.com/huggingface/text-generation-inference/blob/b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed/backends/v3/src/queue.rs#L86-L97",
+      "https://github.com/huggingface/text-generation-inference/blob/b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed/README.md"
+    ],
+    "scope": "The router builds the next batch against a token budget"
+  },
+  "deepspeed-inference": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "PyTorch modules"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Policy-driven replacement or sharding"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Inference modules per rank"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "undergo"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "produces"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/deepspeedai/DeepSpeed/blob/c5423193a52109a8d12dd506f37a140688d19679/deepspeed/inference/engine.py#L278-L289",
+    "evidence_urls": [
+      "https://github.com/deepspeedai/DeepSpeed/blob/c5423193a52109a8d12dd506f37a140688d19679/deepspeed/inference/engine.py#L278-L289",
+      "https://github.com/deepspeedai/DeepSpeed/blob/c5423193a52109a8d12dd506f37a140688d19679/README.md"
+    ],
+    "scope": "Replace or shard model modules before the forward pass"
+  },
+  "triton-inference-server": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Client buffer"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Named memory region"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Inference request"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "is registered as"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "is referenced by"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/triton-inference-server/server/blob/fb8165365403b8cc53aa076fdccffa9ce62b1dcf/src/shared_memory_manager.cc#L32-L43",
+    "evidence_urls": [
+      "https://github.com/triton-inference-server/server/blob/fb8165365403b8cc53aa076fdccffa9ce62b1dcf/src/shared_memory_manager.cc#L32-L43",
+      "https://github.com/triton-inference-server/server/blob/fb8165365403b8cc53aa076fdccffa9ce62b1dcf/README.md"
+    ],
+    "scope": "The inference server can use a client-registered memory region"
+  },
+  "modular-max": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Prompt blocks"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Prefix index"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Reusable cache blocks"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "probe"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "identify"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/modular/modular/blob/b99fef14a316f28977b46f0775deeadd3bb7407b/max/python/max/pipelines/kv_cache/paged_kv_cache/block_manager.py#L213-L224",
+    "evidence_urls": [
+      "https://github.com/modular/modular/blob/b99fef14a316f28977b46f0775deeadd3bb7407b/max/python/max/pipelines/kv_cache/paged_kv_cache/block_manager.py#L213-L224",
+      "https://github.com/modular/modular/blob/b99fef14a316f28977b46f0775deeadd3bb7407b/max/README.md"
+    ],
+    "scope": "Paged blocks can be reused before new space is allocated"
+  },
+  "lightllm": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Pending prompt"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Prefill chunk"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Scheduled token work"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "is split into"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "joins"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/ModelTC/LightLLM/blob/e2eefc62639ad8ec1efccedacbaab4fec9d02a25/lightllm/server/router/req_queue/chunked_prefill/impl.py#L47-L58",
+    "evidence_urls": [
+      "https://github.com/ModelTC/LightLLM/blob/e2eefc62639ad8ec1efccedacbaab4fec9d02a25/lightllm/server/router/req_queue/chunked_prefill/impl.py#L47-L58",
+      "https://github.com/ModelTC/LightLLM/blob/e2eefc62639ad8ec1efccedacbaab4fec9d02a25/README.md"
+    ],
+    "scope": "Prefill chunks share capacity with a running batch"
+  },
+  "rtp-llm": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Request cache allocation"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "KV block mapping"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Transferable state"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "creates"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "identifies"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/alibaba/rtp-llm/blob/256c3a84a0a9a7725f961f2fe650dad182dc37f4/rtp_llm/cpp/cache/KVCacheManager.cc#L312-L323",
+    "evidence_urls": [
+      "https://github.com/alibaba/rtp-llm/blob/256c3a84a0a9a7725f961f2fe650dad182dc37f4/rtp_llm/cpp/cache/KVCacheManager.cc#L312-L323",
+      "https://github.com/alibaba/rtp-llm/blob/256c3a84a0a9a7725f961f2fe650dad182dc37f4/README.md"
+    ],
+    "scope": "The KV manager has to coordinate allocation and remote ownership"
+  },
+  "atom-amd": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Scheduled request"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "KV tier load"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Model execution"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "awaits"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "resumes"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/ROCm/ATOM/blob/27529b88965121a4bac5c119a1b7f3920222eae4/atom/model_engine/scheduler.py#L206-L217",
+    "evidence_urls": [
+      "https://github.com/ROCm/ATOM/blob/27529b88965121a4bac5c119a1b7f3920222eae4/atom/model_engine/scheduler.py#L206-L217",
+      "https://github.com/ROCm/ATOM/blob/27529b88965121a4bac5c119a1b7f3920222eae4/README.md"
+    ],
+    "scope": "Schedule around both GPU kernels and an outstanding tier load"
+  },
+  "fastdeploy": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Completed request"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Data-parallel scheduler"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Resources for further admission"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "notifies"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "returns"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/PaddlePaddle/FastDeploy/blob/d923caf15e1eb0da8e2efd75b0152e65cefeeddd/fastdeploy/scheduler/dp_scheduler.py#L77-L88",
+    "evidence_urls": [
+      "https://github.com/PaddlePaddle/FastDeploy/blob/d923caf15e1eb0da8e2efd75b0152e65cefeeddd/fastdeploy/scheduler/dp_scheduler.py#L77-L88",
+      "https://github.com/PaddlePaddle/FastDeploy/blob/d923caf15e1eb0da8e2efd75b0152e65cefeeddd/README.md"
+    ],
+    "scope": "A data-parallel scheduler must reclaim each completed request"
+  },
+  "chitu": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Available device memory"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "KV token capacity"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Concurrent model work"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "constrains"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "bounds"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/thu-pacman/chitu/blob/1978d155a453d273372771c544f862a82299154b/chitu/scheduler.py#L37-L48",
+    "evidence_urls": [
+      "https://github.com/thu-pacman/chitu/blob/1978d155a453d273372771c544f862a82299154b/chitu/scheduler.py#L37-L48",
+      "https://github.com/thu-pacman/chitu/blob/1978d155a453d273372771c544f862a82299154b/README.md"
+    ],
+    "scope": "Budget KV capacity separately for prefill and generation"
+  },
+  "arcint": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "GGUF tensors"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Pinned llama.cpp runtime"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Intel GPU kernels"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "load through"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "dispatches selected operations to"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/marfrit/arcint/blob/9474ba0b85819bdf6ec6c3f1c609cda4b06cb959/src/exec/mtp_head_file.h#L15-L26",
+    "evidence_urls": [
+      "https://github.com/marfrit/arcint/blob/9474ba0b85819bdf6ec6c3f1c609cda4b06cb959/src/exec/mtp_head_file.h#L15-L26",
+      "https://github.com/marfrit/arcint/blob/9474ba0b85819bdf6ec6c3f1c609cda4b06cb959/README.md"
+    ],
+    "scope": "Keep the llama.cpp base and replace targeted Intel execution paths"
+  },
+  "legion": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Routed expert IDs"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "GPU-resident experts"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Host weights"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "probe"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "fall back on misses to"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/eelgaev/Legion/blob/0d7ee416f518d6f15ff6df0dc1b4daff1bca0244/src/cuda/bf16_experts.cu#L16-L27",
+    "evidence_urls": [
+      "https://github.com/eelgaev/Legion/blob/0d7ee416f518d6f15ff6df0dc1b4daff1bca0244/src/cuda/bf16_experts.cu#L16-L27",
+      "https://github.com/eelgaev/Legion/blob/0d7ee416f518d6f15ff6df0dc1b4daff1bca0244/README.md"
+    ],
+    "scope": "An expert’s address can be accessible without being equally fast to read"
+  },
+  "edge0": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Converted latent MoE checkpoint"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Segmented expert cache"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Selected expert kernels"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "opens"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "provides weights for"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/Edge0-AI/Edge0/blob/31cd70cf741bb6d041ab6e19400525f894297154/edge0-strata/src/core/expert_cache.cpp#L386-L397",
+    "evidence_urls": [
+      "https://github.com/Edge0-AI/Edge0/blob/31cd70cf741bb6d041ab6e19400525f894297154/edge0-strata/src/core/expert_cache.cpp#L386-L397",
+      "https://github.com/Edge0-AI/Edge0/blob/31cd70cf741bb6d041ab6e19400525f894297154/README.md"
+    ],
+    "scope": "Changing the model and changing the engine are two separate interventions"
+  },
+  "splash": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Routed expert indices"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Packed rows"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Metal expert computation"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "select"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "feed"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/incoai/splash/blob/63603d4664ba5d77f448324db714bd9642095a08/runtime/model/ExpertStore.cpp#L207-L218",
+    "evidence_urls": [
+      "https://github.com/incoai/splash/blob/63603d4664ba5d77f448324db714bd9642095a08/runtime/model/ExpertStore.cpp#L207-L218",
+      "https://github.com/incoai/splash/blob/63603d4664ba5d77f448324db714bd9642095a08/README.md"
+    ],
+    "scope": "Materialize only the expert rows required by a model-specific Metal path"
+  },
+  "kapitsa": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Packed IQ weights"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Quantized expert blocks"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Resident working set"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "retain"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "enter"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/nace-ai/kapitsa/blob/4f3ec6b9c05d00535a3a7752436734af8fc322e2/src/model/iq_experts.h#L18-L29",
+    "evidence_urls": [
+      "https://github.com/nace-ai/kapitsa/blob/4f3ec6b9c05d00535a3a7752436734af8fc322e2/src/model/iq_experts.h#L18-L29",
+      "https://github.com/nace-ai/kapitsa/blob/4f3ec6b9c05d00535a3a7752436734af8fc322e2/README.md"
+    ],
+    "scope": "Keep imported IQ expert blocks packed while controlling their residency"
+  },
+  "freetoken": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Longer context"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Live KV allocation"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Budget available for experts"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "expands"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "reduces"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/FlashML-org/FreeToken/blob/81c162be35aebccd295aaaa1ba8645670cefac04/python/freetoken/scheduler/cache.py#L66-L77",
+    "evidence_urls": [
+      "https://github.com/FlashML-org/FreeToken/blob/81c162be35aebccd295aaaa1ba8645670cefac04/python/freetoken/scheduler/cache.py#L66-L77",
+      "https://github.com/FlashML-org/FreeToken/blob/81c162be35aebccd295aaaa1ba8645670cefac04/README.md"
+    ],
+    "scope": "A growing KV cache competes with cached experts for the same VRAM"
+  },
+  "tandem-cpp": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Expert cache miss"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "CPU/GPU placement policy"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Host computation or transfer"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "enters"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "selects"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/ewhacc/tandem.cpp/blob/8d077f9fac33cc5f5646c56115d956fb260e4090/tandem.patch#L988-L999",
+    "evidence_urls": [
+      "https://github.com/ewhacc/tandem.cpp/blob/8d077f9fac33cc5f5646c56115d956fb260e4090/tandem.patch#L988-L999",
+      "https://github.com/ewhacc/tandem.cpp/blob/8d077f9fac33cc5f5646c56115d956fb260e4090/README.md",
+      "https://github.com/ewhacc/tandem.cpp/blob/8d077f9fac33cc5f5646c56115d956fb260e4090/BASE_COMMIT"
+    ],
+    "scope": "Tune the share of misses computed on the CPU while the model runs"
+  },
+  "dwarfstar-ds4": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Supported checkpoint"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Model-specific loader"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Specialized operators"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "selects"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "prepares"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4.c#L45-L56",
+    "evidence_urls": [
+      "https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4.c#L45-L56",
+      "https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/README.md"
+    ],
+    "scope": "Specialize the loader and the operator path for a small set of checkpoints"
+  },
+  "ktransformers": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Model module"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Replacement rule"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Offloaded expert operator"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "matches"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "dispatches to"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/kvcache-ai/ktransformers/blob/45c914a8b6fbbe0a610c00579ebfee47800cc7fb/kt-kernel/python/experts.py#L6-L17",
+    "evidence_urls": [
+      "https://github.com/kvcache-ai/ktransformers/blob/45c914a8b6fbbe0a610c00579ebfee47800cc7fb/kt-kernel/python/experts.py#L6-L17",
+      "https://github.com/kvcache-ai/ktransformers/blob/45c914a8b6fbbe0a610c00579ebfee47800cc7fb/README.md"
+    ],
+    "scope": "Replace expert operations while keeping the surrounding model interface"
+  },
+  "moe-infinity": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Recorded expert activations"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Prefetch choice"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Predicted expert weights"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "guide"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "stages"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/EfficientMoE/MoE-Infinity/blob/a306c25df26f0669d3d3636cf1e417e48bf057c1/core/prefetch/task_thread.h#L15-L20",
+    "evidence_urls": [
+      "https://github.com/EfficientMoE/MoE-Infinity/blob/a306c25df26f0669d3d3636cf1e417e48bf057c1/core/prefetch/task_thread.h#L15-L20",
+      "https://github.com/EfficientMoE/MoE-Infinity/blob/a306c25df26f0669d3d3636cf1e417e48bf057c1/README.md"
+    ],
+    "scope": "Use activation traces to decide which expert to stage next"
+  },
+  "airllm": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Layer on storage"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Execution working set"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Next layer"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "loads into"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "releases space for"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/lyogavin/airllm/blob/b9a0e5b36e4057095894064aad408b4ffa407e3d/air_llm/airllm/airllm_base.py#L58-L69",
+    "evidence_urls": [
+      "https://github.com/lyogavin/airllm/blob/b9a0e5b36e4057095894064aad408b4ffa407e3d/air_llm/airllm/airllm_base.py#L58-L69",
+      "https://github.com/lyogavin/airllm/blob/b9a0e5b36e4057095894064aad408b4ffa407e3d/README.md"
+    ],
+    "scope": "Move layer weights through a reusable working set"
+  },
+  "mollm": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Converted model"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Graph and expert weights"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Prefetch and execution"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "supplies"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "drive"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/TencentYoutuResearch/Palm-Infra/blob/b764c3a356bab469c51ff11af03a3ed0335207b1/backends/cpu/ssd_prefetch.cpp#L11-L22",
+    "evidence_urls": [
+      "https://github.com/TencentYoutuResearch/Palm-Infra/blob/b764c3a356bab469c51ff11af03a3ed0335207b1/backends/cpu/ssd_prefetch.cpp#L11-L22",
+      "https://github.com/TencentYoutuResearch/Palm-Infra/blob/b764c3a356bab469c51ff11af03a3ed0335207b1/README.md"
+    ],
+    "scope": "A converted model can carry the graph as well as the weights"
+  },
+  "colibri": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Next-layer prediction"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Expert prefetch"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Decode-side resident cache"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "initiates"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "populates"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/JustVugg/colibri/blob/e479104ae01bdc40ce81e675299b1d230891b321/c/qwen36_prefetch_ring.h#L1-L12",
+    "evidence_urls": [
+      "https://github.com/JustVugg/colibri/blob/e479104ae01bdc40ce81e675299b1d230891b321/c/qwen36_prefetch_ring.h#L1-L12",
+      "https://github.com/JustVugg/colibri/blob/e479104ae01bdc40ce81e675299b1d230891b321/README.md"
+    ],
+    "scope": "Keep guessed next-layer experts beside the decode cache"
+  },
+  "pulsar": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Nonresident expert"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Miss cost estimate"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Host computation or GPU upload"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "enters"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "selects"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/giannisanni/pulsar/blob/18f990094e1091ee2ef3078f20be418f8c162f03/crates/engine/src/hybrid_miss.rs#L108-L119",
+    "evidence_urls": [
+      "https://github.com/giannisanni/pulsar/blob/18f990094e1091ee2ef3078f20be418f8c162f03/crates/engine/src/hybrid_miss.rs#L108-L119",
+      "https://github.com/giannisanni/pulsar/blob/18f990094e1091ee2ef3078f20be418f8c162f03/README.md"
+    ],
+    "scope": "Estimate when a host miss is cheaper to compute than to upload"
+  },
+  "amd-iron": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Host worker"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Compiled NPU program"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Selected device tiles"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "submits"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "runs on"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/amd/IRON/blob/de1a5497c290df8cfa6acc1ecb123482ed391e1e/iron/applications/fastflowlm_iron/worker.cpp#L157-L168",
+    "evidence_urls": [
+      "https://github.com/amd/IRON/blob/de1a5497c290df8cfa6acc1ecb123482ed391e1e/iron/applications/fastflowlm_iron/worker.cpp#L157-L168",
+      "https://github.com/amd/IRON/blob/de1a5497c290df8cfa6acc1ecb123482ed391e1e/README.md"
+    ],
+    "scope": "Separate the NPU program from its host-side worker"
+  },
+  "openvino-genai": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Generation request"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Continuous batching pipeline"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "OpenVINO model execution"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "enters"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "schedules"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/openvinotoolkit/openvino.genai/blob/de3f60c7d2be38eba3abfc8c2427a905529d4679/src/python/py_continuous_batching_pipeline.cpp#L25-L36",
+    "evidence_urls": [
+      "https://github.com/openvinotoolkit/openvino.genai/blob/de3f60c7d2be38eba3abfc8c2427a905529d4679/src/python/py_continuous_batching_pipeline.cpp#L25-L36",
+      "https://github.com/openvinotoolkit/openvino.genai/blob/de3f60c7d2be38eba3abfc8c2427a905529d4679/README.md"
+    ],
+    "scope": "Build a generation pipeline around the OpenVINO runtime"
+  },
+  "intel-openvino": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Device support queries"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Supported graph regions"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Selected devices"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "assign"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "compile on"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/openvinotoolkit/openvino/blob/94ecfb7cf6db44ea636efee18f002fcb268ef327/src/plugins/hetero/src/plugin.cpp#L39-L50",
+    "evidence_urls": [
+      "https://github.com/openvinotoolkit/openvino/blob/94ecfb7cf6db44ea636efee18f002fcb268ef327/src/plugins/hetero/src/plugin.cpp#L39-L50",
+      "https://github.com/openvinotoolkit/openvino/blob/94ecfb7cf6db44ea636efee18f002fcb268ef327/README.md"
+    ],
+    "scope": "Query devices before splitting a heterogeneous graph"
+  },
+  "anemll": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Transformer graph"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Core ML model parts"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Apple Neural Engine"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "is split into"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "compile for"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/Anemll/Anemll/blob/8d2791c5790f9945f574f81f56315fa2b5c6a4f1/anemll/models/llama_model.py#L136-L147",
+    "evidence_urls": [
+      "https://github.com/Anemll/Anemll/blob/8d2791c5790f9945f574f81f56315fa2b5c6a4f1/anemll/models/llama_model.py#L136-L147",
+      "https://github.com/Anemll/Anemll/blob/8d2791c5790f9945f574f81f56315fa2b5c6a4f1/README.md"
+    ],
+    "scope": "Rewrite a transformer into units the Apple Neural Engine can compile"
+  },
+  "anemll-forge": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Prefill shape"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Compiled model entry"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "ANE input and cache shapes"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "selects"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "determines"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/Anemll/anemll-forge/blob/703131ebaa8fb43180926e2fbe4480ceaa445bdf/scripts/qwen38_kv_cache.py#L43-L54",
+    "evidence_urls": [
+      "https://github.com/Anemll/anemll-forge/blob/703131ebaa8fb43180926e2fbe4480ceaa445bdf/scripts/qwen38_kv_cache.py#L43-L54",
+      "https://github.com/Anemll/anemll-forge/blob/703131ebaa8fb43180926e2fbe4480ceaa445bdf/README.md"
+    ],
+    "scope": "Select an ANE prefill shape that matches the compiled cache entry"
+  },
+  "hailort-genai": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Host generation call"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Device protocol message"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Loaded model on accelerator"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "sends"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "advances"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/hailo-ai/hailort/blob/e7727f7482477e448f4c93b33dc62f9e5a30c3e7/hailort/hailort_server/genai/llm/reasoning.cpp#L6-L17",
+    "evidence_urls": [
+      "https://github.com/hailo-ai/hailort/blob/e7727f7482477e448f4c93b33dc62f9e5a30c3e7/hailort/hailort_server/genai/llm/reasoning.cpp#L6-L17",
+      "https://github.com/hailo-ai/hailort/blob/e7727f7482477e448f4c93b33dc62f9e5a30c3e7/README.md"
+    ],
+    "scope": "Host-side generation adds a protocol around a device artifact"
+  },
+  "tt-metalium": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Producer kernel"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Circular buffer"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Consumer kernel"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "writes to"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "feeds"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/tenstorrent/tt-metal/blob/fd2f1209496e574a33a5fd6d0c46f1169bfba600/ttnn/core/global_circular_buffer.cpp#L5-L16",
+    "evidence_urls": [
+      "https://github.com/tenstorrent/tt-metal/blob/fd2f1209496e574a33a5fd6d0c46f1169bfba600/ttnn/core/global_circular_buffer.cpp#L5-L16",
+      "https://github.com/tenstorrent/tt-metal/blob/fd2f1209496e574a33a5fd6d0c46f1169bfba600/README.md"
+    ],
+    "scope": "Producer and consumer kernels communicate through bounded buffers"
+  },
+  "rkllm-rknn": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Host model"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Rockchip conversion tool"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Target model artifact"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "passes through"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "emits"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/airockchip/rknn-llm/blob/f7390530443bf84f0394255a449d7cbe81e69d1c/rkllm-runtime/Linux/librkllm_api/include/rkllm.h#L436-L447",
+    "evidence_urls": [
+      "https://github.com/airockchip/rknn-llm/blob/f7390530443bf84f0394255a449d7cbe81e69d1c/rkllm-runtime/Linux/librkllm_api/include/rkllm.h#L436-L447",
+      "https://github.com/airockchip/rknn-llm/blob/f7390530443bf84f0394255a449d7cbe81e69d1c/README.md"
+    ],
+    "scope": "Convert weights on the host before loading the target artifact"
+  },
+  "tvm": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Relax program"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Tensor and VM passes"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "VM executable"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "lowers through"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "produces"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/apache/tvm/blob/1091f2fc97187bdef99272cb2c598dc3dd572d7c/python/tvm/relax/vm_build.py#L31-L42",
+    "evidence_urls": [
+      "https://github.com/apache/tvm/blob/1091f2fc97187bdef99272cb2c598dc3dd572d7c/python/tvm/relax/vm_build.py#L31-L42",
+      "https://github.com/apache/tvm/blob/1091f2fc97187bdef99272cb2c598dc3dd572d7c/README.md"
+    ],
+    "scope": "Build a Relax VM executable from model and tensor programs"
+  },
+  "mlir": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Source operations"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Conversion patterns"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Target legality checks"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "undergo"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "satisfy"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/llvm/llvm-project/blob/f685be6e12014f4dad01379d5b160667157f527d/mlir/lib/Transforms/Utils/DialectConversion.cpp#L344-L355",
+    "evidence_urls": [
+      "https://github.com/llvm/llvm-project/blob/f685be6e12014f4dad01379d5b160667157f527d/mlir/lib/Transforms/Utils/DialectConversion.cpp#L344-L355",
+      "https://github.com/llvm/llvm-project/blob/f685be6e12014f4dad01379d5b160667157f527d/mlir/README.md"
+    ],
+    "scope": "A lowering succeeds only when the target considers the result legal"
+  },
+  "xla-openxla": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Value live ranges"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Buffer assignment"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Reusable device allocations"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "constrain"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "produce"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/openxla/xla/blob/ad05c7af948056de3f0ef381576075634585f624/xla/service/buffer_assignment.cc#L93-L104",
+    "evidence_urls": [
+      "https://github.com/openxla/xla/blob/ad05c7af948056de3f0ef381576075634585f624/xla/service/buffer_assignment.cc#L93-L104",
+      "https://github.com/openxla/xla/blob/ad05c7af948056de3f0ef381576075634585f624/README.md"
+    ],
+    "scope": "Place values with compatible lifetimes in reusable allocations"
+  },
+  "migraphx": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Intermediate lifetimes"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Memory coloring pass"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Shared working storage"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "enter"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "assigns"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/ROCm/AMDMIGraphX/blob/93a7cbf148957b4c795c84973d0c619793ae3fc7/src/memory_coloring.cpp#L24-L35",
+    "evidence_urls": [
+      "https://github.com/ROCm/AMDMIGraphX/blob/93a7cbf148957b4c795c84973d0c619793ae3fc7/src/memory_coloring.cpp#L24-L35",
+      "https://github.com/ROCm/AMDMIGraphX/blob/93a7cbf148957b4c795c84973d0c619793ae3fc7/README.md"
+    ],
+    "scope": "Color intermediate memory after lowering the graph"
+  },
+  "nvidia-tensorrt": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Builder configuration and graph"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Optimized engine"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Execution contexts"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "produce"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "creates"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/NVIDIA/TensorRT/blob/7fe18f085276e1e1dd1f872c5b6568143b31b57d/include/NvInferRuntime.h#L36-L47",
+    "evidence_urls": [
+      "https://github.com/NVIDIA/TensorRT/blob/7fe18f085276e1e1dd1f872c5b6568143b31b57d/include/NvInferRuntime.h#L36-L47",
+      "https://github.com/NVIDIA/TensorRT/blob/7fe18f085276e1e1dd1f872c5b6568143b31b57d/README.md"
+    ],
+    "scope": "Different execution contexts can share an engine but still require working memory"
+  },
+  "modular-mojo": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Element type and width"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "SIMD value"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Vector operation shape"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "specialize"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "determines"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/modular/modular/blob/b99fef14a316f28977b46f0775deeadd3bb7407b/Mojo/stdlib/std/simd.mojo#L548-L559",
+    "evidence_urls": [
+      "https://github.com/modular/modular/blob/b99fef14a316f28977b46f0775deeadd3bb7407b/Mojo/stdlib/std/simd.mojo#L548-L559",
+      "https://github.com/modular/modular/blob/b99fef14a316f28977b46f0775deeadd3bb7407b/README.md"
+    ],
+    "scope": "Express a vector’s element type and width at compile time"
+  },
+  "zml": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Selected PJRT device"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Model executable"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Placed device buffers"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "compiles"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "consumes"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/zml/zml/blob/4985c747c30614a70fbe874ac0c884930385873e/pjrt/pjrt.zig#L472-L483",
+    "evidence_urls": [
+      "https://github.com/zml/zml/blob/4985c747c30614a70fbe874ac0c884930385873e/pjrt/pjrt.zig#L472-L483",
+      "https://github.com/zml/zml/blob/4985c747c30614a70fbe874ac0c884930385873e/README.md"
+    ],
+    "scope": "Choose a PJRT device and compile before placing model buffers"
+  },
+  "onednn": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Operator descriptor"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Primitive implementation"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Primitive cache"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "selects"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "enters"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/uxlfoundation/oneDNN/blob/31076c76b50aa3a63a1af404b114853cd84a31a8/src/common/primitive_cache.cpp#L105-L116",
+    "evidence_urls": [
+      "https://github.com/uxlfoundation/oneDNN/blob/31076c76b50aa3a63a1af404b114853cd84a31a8/src/common/primitive_cache.cpp#L105-L116",
+      "https://github.com/uxlfoundation/oneDNN/blob/31076c76b50aa3a63a1af404b114853cd84a31a8/README.md"
+    ],
+    "scope": "Cache the primitive descriptor selected for an operator configuration"
+  },
+  "triton-language": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Kernel plus specialization parameters"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Target-specific compiler"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Launchable GPU kernel"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "enter"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "produce"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/triton-lang/triton/blob/4c3fab542b65bd07882fa74453b395a5d89678f1/python/triton/compiler/compiler.py#L232-L243",
+    "evidence_urls": [
+      "https://github.com/triton-lang/triton/blob/4c3fab542b65bd07882fa74453b395a5d89678f1/python/triton/compiler/compiler.py#L232-L243",
+      "https://github.com/triton-lang/triton/blob/4c3fab542b65bd07882fa74453b395a5d89678f1/README.md"
+    ],
+    "scope": "Compile a specialized kernel for its selected GPU target"
+  },
+  "cutlass": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Matrix problem and layouts"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Tiled kernel configuration"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Device adapter"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "select"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "launch through"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/NVIDIA/cutlass/blob/5c179edeb3e2abd0dd1da18bd1aa88ee98e4f8ee/include/cutlass/gemm/device/gemm_universal_adapter.h#L69-L80",
+    "evidence_urls": [
+      "https://github.com/NVIDIA/cutlass/blob/5c179edeb3e2abd0dd1da18bd1aa88ee98e4f8ee/include/cutlass/gemm/device/gemm_universal_adapter.h#L69-L80",
+      "https://github.com/NVIDIA/cutlass/blob/5c179edeb3e2abd0dd1da18bd1aa88ee98e4f8ee/README.md"
+    ],
+    "scope": "Compose the matrix kernel first and dispatch it through a device adapter"
+  },
+  "deepgemm": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Low-precision tiles"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Scaling data"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Grouped matrix product"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "stage with"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "feed"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/deepseek-ai/DeepGEMM/blob/09e7d8e7edfb12b84042526bff814844b2c1dbbf/deep_gemm/include/deep_gemm/impls/sm90_fp8_gemm_1d1d.cuh#L83-L94",
+    "evidence_urls": [
+      "https://github.com/deepseek-ai/DeepGEMM/blob/09e7d8e7edfb12b84042526bff814844b2c1dbbf/deep_gemm/include/deep_gemm/impls/sm90_fp8_gemm_1d1d.cuh#L83-L94",
+      "https://github.com/deepseek-ai/DeepGEMM/blob/09e7d8e7edfb12b84042526bff814844b2c1dbbf/README.md"
+    ],
+    "scope": "Stage low-precision operands and scaling data together"
+  },
+  "deepep": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Token rows and expert IDs"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Expert ranks"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Original token ordering"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "dispatch to"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "combine into"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/deepseek-ai/DeepEP/blob/091d508330867de3e77c00c2c1afda14bb6e1219/deep_ep/buffers/ep.py#L594-L605",
+    "evidence_urls": [
+      "https://github.com/deepseek-ai/DeepEP/blob/091d508330867de3e77c00c2c1afda14bb6e1219/deep_ep/buffers/ep.py#L594-L605",
+      "https://github.com/deepseek-ai/DeepEP/blob/091d508330867de3e77c00c2c1afda14bb6e1219/README.md"
+    ],
+    "scope": "Route token rows to remote experts and combine the returned contributions"
+  },
+  "bitblas": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Packed weight layout"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Dequantizing multiply"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Accumulated matrix output"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "specializes"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "produces"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/microsoft/BitBLAS/blob/0c51e34ac52747aa3f41f8157a253c2d489d2b11/bitblas/ops/general_matmul/tirscript/matmul_dequantize_impl.py#L192-L203",
+    "evidence_urls": [
+      "https://github.com/microsoft/BitBLAS/blob/0c51e34ac52747aa3f41f8157a253c2d489d2b11/bitblas/ops/general_matmul/tirscript/matmul_dequantize_impl.py#L192-L203",
+      "https://github.com/microsoft/BitBLAS/blob/0c51e34ac52747aa3f41f8157a253c2d489d2b11/README.md"
+    ],
+    "scope": "Generate a matrix product for a particular packed representation"
+  },
+  "xformers": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "SwiGLU tensors and shape"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Compatible implementation"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Gated projection"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "select"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "executes"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/facebookresearch/xformers/blob/bad12945ea525f3f93cfac6cc3c043cceaaf1470/xformers/ops/swiglu_op.py#L72-L83",
+    "evidence_urls": [
+      "https://github.com/facebookresearch/xformers/blob/bad12945ea525f3f93cfac6cc3c043cceaaf1470/xformers/ops/swiglu_op.py#L72-L83",
+      "https://github.com/facebookresearch/xformers/blob/bad12945ea525f3f93cfac6cc3c043cceaaf1470/README.md"
+    ],
+    "scope": "Select a SwiGLU implementation only when its contract matches the inputs"
+  },
+  "gptqmodel": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Calibration batches"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Layer quantization parameters"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Packed model weights"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "estimate"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "produce"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/ModelCloud/GPTQModel/blob/a4bfb71603b92805d8f56ea464f311a891f4cfba/gptqmodel/quantization/gptq.py#L234-L245",
+    "evidence_urls": [
+      "https://github.com/ModelCloud/GPTQModel/blob/a4bfb71603b92805d8f56ea464f311a891f4cfba/gptqmodel/quantization/gptq.py#L234-L245",
+      "https://github.com/ModelCloud/GPTQModel/blob/a4bfb71603b92805d8f56ea464f311a891f4cfba/README.md"
+    ],
+    "scope": "Quantization needs calibration workspace before it saves inference memory"
+  },
+  "hqq": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Quantization group axis"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Packed layout"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Compatible inference kernel"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "determines"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "constrains"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/dropbox/hqq/blob/ed6ec3e19cfb20f2352d1cbf4d60edf43059e7cf/hqq/core/quantize.py#L77-L88",
+    "evidence_urls": [
+      "https://github.com/dropbox/hqq/blob/ed6ec3e19cfb20f2352d1cbf4d60edf43059e7cf/hqq/core/quantize.py#L77-L88",
+      "https://github.com/dropbox/hqq/blob/ed6ec3e19cfb20f2352d1cbf4d60edf43059e7cf/Readme.md"
+    ],
+    "scope": "A group’s packing axis determines which inference kernels can consume it"
+  },
+  "bitsandbytes": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Activation columns"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Outlier threshold"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Mixed-precision matrix paths"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "split by"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "feed"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/d6755b6c7fd6e8b1130bbcbe5788985877c4d1b6/bitsandbytes/autograd/_functions.py#L101-L112",
+    "evidence_urls": [
+      "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/d6755b6c7fd6e8b1130bbcbe5788985877c4d1b6/bitsandbytes/autograd/_functions.py#L101-L112",
+      "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/d6755b6c7fd6e8b1130bbcbe5788985877c4d1b6/README.md"
+    ],
+    "scope": "Split exceptional activation values from the low-precision matrix product"
+  },
+  "torchao": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Module filter"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Target linear layers"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Quantization configuration"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "selects"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "applies"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/pytorch/ao/blob/0a49cd7b6d287379c2d9da89c433fefd69366fe0/torchao/quantization/quant_api.py#L292-L303",
+    "evidence_urls": [
+      "https://github.com/pytorch/ao/blob/0a49cd7b6d287379c2d9da89c433fefd69366fe0/torchao/quantization/quant_api.py#L292-L303",
+      "https://github.com/pytorch/ao/blob/0a49cd7b6d287379c2d9da89c433fefd69366fe0/README.md"
+    ],
+    "scope": "Apply a quantization configuration to selected PyTorch modules"
+  },
+  "bitnet-cpp": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Ternary weight rows"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Packed execution kernel"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Activation sums"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "enter"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "produce"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/microsoft/BitNet/blob/0b341e582afbf9e1011f24744b554c96a3477eb5/include/ggml-bitnet.h#L33-L44",
+    "evidence_urls": [
+      "https://github.com/microsoft/BitNet/blob/0b341e582afbf9e1011f24744b554c96a3477eb5/include/ggml-bitnet.h#L33-L44",
+      "https://github.com/microsoft/BitNet/blob/0b341e582afbf9e1011f24744b554c96a3477eb5/README.md"
+    ],
+    "scope": "Make ternary weight values part of the matrix kernel’s contract"
+  },
+  "nixl": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Memory region"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Transport backend"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Transfer descriptors"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "is registered with"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "accepts"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/ai-dynamo/nixl/blob/143fe06df806398dfd30a7311a47415fc7369f5d/src/core/nixl_agent.cpp#L470-L481",
+    "evidence_urls": [
+      "https://github.com/ai-dynamo/nixl/blob/143fe06df806398dfd30a7311a47415fc7369f5d/src/core/nixl_agent.cpp#L470-L481",
+      "https://github.com/ai-dynamo/nixl/blob/143fe06df806398dfd30a7311a47415fc7369f5d/README.md"
+    ],
+    "scope": "Register memory with a transport before submitting a transfer"
+  },
+  "petals": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Requested block interval"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Route through peers"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Intermediate hidden states"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "selects"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "forwards"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/bigscience-workshop/petals/blob/22afba627a7eb4fcfe9418c49472c6a51334b8ac/src/petals/client/routing/sequence_manager.py#L217-L228",
+    "evidence_urls": [
+      "https://github.com/bigscience-workshop/petals/blob/22afba627a7eb4fcfe9418c49472c6a51334b8ac/src/petals/client/routing/sequence_manager.py#L217-L228",
+      "https://github.com/bigscience-workshop/petals/blob/22afba627a7eb4fcfe9418c49472c6a51334b8ac/README.md"
+    ],
+    "scope": "Build a route through peers that cover consecutive transformer blocks"
+  },
+  "llama-cpp-rpc": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Client graph and buffers"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "ggml RPC operations"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Remote backend"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "are serialized into"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "execute on"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/ggml-org/llama.cpp/blob/0f72a8695adfe759481a4e2f46b440e71fd255f2/ggml/src/ggml-rpc/ggml-rpc.cpp#L160-L171",
+    "evidence_urls": [
+      "https://github.com/ggml-org/llama.cpp/blob/0f72a8695adfe759481a4e2f46b440e71fd255f2/ggml/src/ggml-rpc/ggml-rpc.cpp#L160-L171",
+      "https://github.com/ggml-org/llama.cpp/blob/0f72a8695adfe759481a4e2f46b440e71fd255f2/tools/rpc/README.md"
+    ],
+    "scope": "Remote buffers and graph execution are operations of upstream ggml"
+  },
+  "distributed-llama": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Partitioned weight matrix"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Distributed workers"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Partial layer results"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "assigns work to"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "exchange"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/b4rtaz/distributed-llama/blob/56b665c9bd36d57c1559f3e0644f528b66552cfa/src/nn/nn-network.cpp#L13-L24",
+    "evidence_urls": [
+      "https://github.com/b4rtaz/distributed-llama/blob/56b665c9bd36d57c1559f3e0644f528b66552cfa/src/nn/nn-network.cpp#L13-L24",
+      "https://github.com/b4rtaz/distributed-llama/blob/56b665c9bd36d57c1559f3e0644f528b66552cfa/README.md"
+    ],
+    "scope": "Partition the matrix work across machines that synchronize over the network"
+  },
+  "swarmllm": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Transformer layer interval"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Browser peer"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Activations to next peer"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "is assigned to"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "forwards"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/Pendia/SwarmLLM-P2P-AI/blob/a0a09aa46b8ad6100fade3b5a0ab4463097fb99e/engine/qwen35.js#L5-L16",
+    "evidence_urls": [
+      "https://github.com/Pendia/SwarmLLM-P2P-AI/blob/a0a09aa46b8ad6100fade3b5a0ab4463097fb99e/engine/qwen35.js#L5-L16",
+      "https://github.com/Pendia/SwarmLLM-P2P-AI/blob/a0a09aa46b8ad6100fade3b5a0ab4463097fb99e/engine/engine.js",
+      "https://github.com/Pendia/SwarmLLM-P2P-AI/blob/a0a09aa46b8ad6100fade3b5a0ab4463097fb99e/README.md",
+      "https://github.com/Pendia/SwarmLLM-P2P-AI/blob/a0a09aa46b8ad6100fade3b5a0ab4463097fb99e/room/transport.js#L1-L12"
+    ],
+    "scope": "A browser peer can own only a slice of the transformer"
+  },
+  "webllm": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Browser model configuration"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Cached weights and compiled library"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "WebGPU execution"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "resolves"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "instantiates"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/mlc-ai/web-llm/blob/df83db6cb05bd78daf0cb1afd8c5da550c4a7c6e/src/engine.ts#L153-L164",
+    "evidence_urls": [
+      "https://github.com/mlc-ai/web-llm/blob/df83db6cb05bd78daf0cb1afd8c5da550c4a7c6e/src/engine.ts#L153-L164",
+      "https://github.com/mlc-ai/web-llm/blob/df83db6cb05bd78daf0cb1afd8c5da550c4a7c6e/README.md"
+    ],
+    "scope": "A browser needs both the weight cache and a compatible compiled model library"
+  },
+  "transformers-js": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Task and model selection"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Preprocessor and model session"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Task-specific output"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "construct"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "produce"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/huggingface/transformers.js/blob/9f35cd630ec6ffd407aaa3db2841467bee93727d/packages/transformers/src/pipelines.js#L101-L112",
+    "evidence_urls": [
+      "https://github.com/huggingface/transformers.js/blob/9f35cd630ec6ffd407aaa3db2841467bee93727d/packages/transformers/src/pipelines.js#L101-L112",
+      "https://github.com/huggingface/transformers.js/blob/9f35cd630ec6ffd407aaa3db2841467bee93727d/README.md"
+    ],
+    "scope": "Pipeline selection determines preprocessing as well as the model session"
+  },
+  "wllama": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "TypeScript model request"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "WebAssembly interface"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "llama.cpp context"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "crosses"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "runs"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/ngxson/wllama/blob/eab61b0383f6d1995d4948e4f66e9059bc184af7/src/wllama.ts#L164-L175",
+    "evidence_urls": [
+      "https://github.com/ngxson/wllama/blob/eab61b0383f6d1995d4948e4f66e9059bc184af7/src/wllama.ts#L164-L175",
+      "https://github.com/ngxson/wllama/blob/eab61b0383f6d1995d4948e4f66e9059bc184af7/README.md"
+    ],
+    "scope": "The TypeScript API hosts llama.cpp inside a browser runtime"
+  },
+  "executorch": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Exported model"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Execution plan"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Embedded runtime or delegate"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "is lowered to"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "runs on"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/pytorch/executorch/blob/0e7e80ea30719299e53db49b095e6d6157a8f5ef/runtime/executor/program.cpp#L172-L183",
+    "evidence_urls": [
+      "https://github.com/pytorch/executorch/blob/0e7e80ea30719299e53db49b095e6d6157a8f5ef/runtime/executor/program.cpp#L172-L183",
+      "https://github.com/pytorch/executorch/blob/0e7e80ea30719299e53db49b095e6d6157a8f5ef/README.md"
+    ],
+    "scope": "An exported program carries execution plans for a small runtime"
+  },
+  "mnn": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "New tensor shapes"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Resize and buffer planning"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Backend execution"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "trigger"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "prepare"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/alibaba/MNN/blob/36f8d1ab0bc6a2a996cf481a2fc5408a41b82dd7/source/core/Pipeline.cpp#L877-L888",
+    "evidence_urls": [
+      "https://github.com/alibaba/MNN/blob/36f8d1ab0bc6a2a996cf481a2fc5408a41b82dd7/source/core/Pipeline.cpp#L877-L888",
+      "https://github.com/alibaba/MNN/blob/36f8d1ab0bc6a2a996cf481a2fc5408a41b82dd7/README.md"
+    ],
+    "scope": "Resize and schedule tensors before the backend executes a network"
+  },
+  "ncnn": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Device boundary"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Tensor layout conversion"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "CPU or Vulkan layer"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "requires"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "feeds"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/Tencent/ncnn/blob/e8a008917ed6e477b14abf48ccb3a95fe6a778f6/src/net.cpp#L395-L406",
+    "evidence_urls": [
+      "https://github.com/Tencent/ncnn/blob/e8a008917ed6e477b14abf48ccb3a95fe6a778f6/src/net.cpp#L395-L406",
+      "https://github.com/Tencent/ncnn/blob/e8a008917ed6e477b14abf48ccb3a95fe6a778f6/README.md"
+    ],
+    "scope": "CPU and Vulkan paths exchange tensors through explicit layout conversion"
+  },
+  "litert": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "FlatBuffer model"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Selected hardware target"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Executable model instance"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "is compiled for"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "creates"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/google-ai-edge/LiteRT/blob/9daf7a3adf4458ea942d0fd08065f0019445722e/litert/c/litert_compiled_model.cc#L44-L55",
+    "evidence_urls": [
+      "https://github.com/google-ai-edge/LiteRT/blob/9daf7a3adf4458ea942d0fd08065f0019445722e/litert/c/litert_compiled_model.cc#L44-L55",
+      "https://github.com/google-ai-edge/LiteRT/blob/9daf7a3adf4458ea942d0fd08065f0019445722e/README.md"
+    ],
+    "scope": "A compiled model object connects a flatbuffer model with a hardware target"
+  },
+  "gemma-cpp": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Input prompts"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Generation batch"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Per-query token streams"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "form"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "advances"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/google/gemma.cpp/blob/3ed403e28707c0e3eb5f48b0e487b63a446d8e2e/gemma/gemma.cc#L676-L687",
+    "evidence_urls": [
+      "https://github.com/google/gemma.cpp/blob/3ed403e28707c0e3eb5f48b0e487b63a446d8e2e/gemma/gemma.cc#L676-L687",
+      "https://github.com/google/gemma.cpp/blob/3ed403e28707c0e3eb5f48b0e487b63a446d8e2e/README.md"
+    ],
+    "scope": "The C++ generator accepts a batch without requiring a serving frontend"
+  },
+  "comfyui": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Workflow model demand"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "GPU memory manager"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Model components"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "enters"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "loads or evicts"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/Comfy-Org/ComfyUI/blob/77a66bf383752e8de414fded865bbe72d27e7e7f/comfy/model_management.py#L744-L755",
+    "evidence_urls": [
+      "https://github.com/Comfy-Org/ComfyUI/blob/77a66bf383752e8de414fded865bbe72d27e7e7f/comfy/model_management.py#L744-L755",
+      "https://github.com/Comfy-Org/ComfyUI/blob/77a66bf383752e8de414fded865bbe72d27e7e7f/README.md"
+    ],
+    "scope": "Evict or unpin model memory as a workflow changes active modules"
+  },
+  "diffusers": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Pipeline configuration"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Model components and scheduler"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Denoising iterations"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "resolves"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "compose"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/huggingface/diffusers/blob/08d5de30ed6ccde08f27ef2884e9c4c971cc3bbb/src/diffusers/pipelines/pipeline_utils.py#L467-L478",
+    "evidence_urls": [
+      "https://github.com/huggingface/diffusers/blob/08d5de30ed6ccde08f27ef2884e9c4c971cc3bbb/src/diffusers/pipelines/pipeline_utils.py#L467-L478",
+      "https://github.com/huggingface/diffusers/blob/08d5de30ed6ccde08f27ef2884e9c4c971cc3bbb/README.md"
+    ],
+    "scope": "A pipeline loads components whose schedules and devices can differ"
+  },
+  "nunchaku": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Quantized weight contribution"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Low-rank correction"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Layer output"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "is combined with"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "produces"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/nunchux-ai/nunchaku/blob/302e0e97024ebd68688fe890e5df83731edf7b54/nunchaku/models/linear.py#L220-L231",
+    "evidence_urls": [
+      "https://github.com/nunchux-ai/nunchaku/blob/302e0e97024ebd68688fe890e5df83731edf7b54/nunchaku/models/linear.py#L220-L231",
+      "https://github.com/nunchux-ai/nunchaku/blob/302e0e97024ebd68688fe890e5df83731edf7b54/README.md"
+    ],
+    "scope": "Send difficult weight directions through a separate low-rank path"
+  },
+  "sglang-diffusion": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Pipeline request"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Denoising and companion stages"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Generated media"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "is decomposed into"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "yields"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/sgl-project/sglang/blob/21ef22b439ad573d7c0ead8cd38dc6b8bfdcb179/python/sglang/multimodal_gen/runtime/pipelines_core/stages/denoising.py#L316-L327",
+    "evidence_urls": [
+      "https://github.com/sgl-project/sglang/blob/21ef22b439ad573d7c0ead8cd38dc6b8bfdcb179/python/sglang/multimodal_gen/runtime/pipelines_core/stages/denoising.py#L316-L327",
+      "https://github.com/sgl-project/sglang/blob/21ef22b439ad573d7c0ead8cd38dc6b8bfdcb179/python/sglang/multimodal_gen/README.md"
+    ],
+    "scope": "Denoising is a stage inside the SGLang repository"
+  },
+  "stable-diffusion-cpp": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Native diffusion model"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "ggml backend buffers"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Denoising graph"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "allocates"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "execute"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/leejet/stable-diffusion.cpp/blob/b3319c02f7a7cd724fb17aa4463f03ce981aa886/src/model_manager.cpp#L111-L122",
+    "evidence_urls": [
+      "https://github.com/leejet/stable-diffusion.cpp/blob/b3319c02f7a7cd724fb17aa4463f03ce981aa886/src/model_manager.cpp#L111-L122",
+      "https://github.com/leejet/stable-diffusion.cpp/blob/b3319c02f7a7cd724fb17aa4463f03ce981aa886/README.md"
+    ],
+    "scope": "Manage model weights and device buffers through ggml in native code"
+  },
+  "whisper-cpp": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Audio features"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Whisper encoder"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Autoregressive text decoder"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "enter"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "condition"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/ggml-org/whisper.cpp/blob/9f255e3bcee6300e98c70815cb2b6ff95b30135a/src/whisper.cpp#L150-L161",
+    "evidence_urls": [
+      "https://github.com/ggml-org/whisper.cpp/blob/9f255e3bcee6300e98c70815cb2b6ff95b30135a/src/whisper.cpp#L150-L161",
+      "https://github.com/ggml-org/whisper.cpp/blob/9f255e3bcee6300e98c70815cb2b6ff95b30135a/README.md"
+    ],
+    "scope": "Whisper’s audio encoder and text decoder need different performance measurements"
+  },
+  "faster-whisper": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Audio segments"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "CTranslate2 input batch"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Whisper transcripts"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "are grouped into"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "produces"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/transcribe.py#L111-L122",
+    "evidence_urls": [
+      "https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/faster_whisper/transcribe.py#L111-L122",
+      "https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/README.md"
+    ],
+    "scope": "Batch audio segments for a CTranslate2 Whisper model"
+  },
+  "vllm-omni": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Multimodal input"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "First engine stage"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Subsequent modality stage"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "enters"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "passes intermediate output to"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/vllm-project/vllm-omni/blob/8656334235dcd1c034dc61443fbcf6e3c4550ce3/vllm_omni/engine/stage_engine_core_proc.py#L94-L105",
+    "evidence_urls": [
+      "https://github.com/vllm-project/vllm-omni/blob/8656334235dcd1c034dc61443fbcf6e3c4550ce3/vllm_omni/engine/stage_engine_core_proc.py#L94-L105",
+      "https://github.com/vllm-project/vllm-omni/blob/8656334235dcd1c034dc61443fbcf6e3c4550ce3/README.md"
+    ],
+    "scope": "A multimodal request can pass through several engine stages"
+  },
+  "kiln": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Audio features"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "WebGPU Whisper encoder"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Browser decoder"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "enter"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "condition"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/anshitsinha/kiln/blob/3b5ca9437a9a4593cf8597dadbe271aafc032a6c/src/gpu/kiln.ts#L52-L63",
+    "evidence_urls": [
+      "https://github.com/anshitsinha/kiln/blob/3b5ca9437a9a4593cf8597dadbe271aafc032a6c/src/gpu/kiln.ts#L52-L63",
+      "https://github.com/anshitsinha/kiln/blob/3b5ca9437a9a4593cf8597dadbe271aafc032a6c/README.md"
+    ],
+    "scope": "Schedule browser GPU work for Whisper without a native runtime port"
+  },
+  "project-maya": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Segmented expert arena"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Cache tail"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Temporary computation buffers"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "lends"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "holds"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/mw00/project-maya/blob/38f1b77fdf4230abe6cffd8d6ea2a4b59ec01dda/src/core/expert_cache.cpp#L374-L385",
+    "evidence_urls": [
+      "https://github.com/mw00/project-maya/blob/38f1b77fdf4230abe6cffd8d6ea2a4b59ec01dda/src/core/expert_cache.cpp#L374-L385",
+      "https://github.com/mw00/project-maya/blob/38f1b77fdf4230abe6cffd8d6ea2a4b59ec01dda/README.md"
+    ],
+    "scope": "Lend cache capacity to another phase of the model"
+  },
+  "xolotl": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Routed expert"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Device-tier placement"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Local or second-card weights"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "looks up"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "accesses"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/Indras-Mirror/Xolotl/blob/5ab8b16a1d1b021a4feb327fae724efbeb16d31b/src/core/expert_cache.cpp#L386-L397",
+    "evidence_urls": [
+      "https://github.com/Indras-Mirror/Xolotl/blob/5ab8b16a1d1b021a4feb327fae724efbeb16d31b/src/core/expert_cache.cpp#L386-L397",
+      "https://github.com/Indras-Mirror/Xolotl/blob/5ab8b16a1d1b021a4feb327fae724efbeb16d31b/README.md"
+    ],
+    "scope": "A second card can hold experts without owning transformer layers"
+  },
+  "polystrata": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Model family"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Original or second runtime"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Shared GGUF and quantized kernels"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "selects"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "uses"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/simplexai-labs/PolyStrata/blob/0d73bb2946e2d2276cd92cffdd2c65c7505931c1/engine/src/core/expert_cache.cpp#L415-L426",
+    "evidence_urls": [
+      "https://github.com/simplexai-labs/PolyStrata/blob/0d73bb2946e2d2276cd92cffdd2c65c7505931c1/engine/src/core/expert_cache.cpp#L415-L426",
+      "https://github.com/simplexai-labs/PolyStrata/blob/0d73bb2946e2d2276cd92cffdd2c65c7505931c1/README.md",
+      "https://github.com/simplexai-labs/PolyStrata/blob/0d73bb2946e2d2276cd92cffdd2c65c7505931c1/docs/FAQ.md"
+    ],
+    "scope": "Keep the upstream engine alongside a second model runtime"
+  },
+  "faststrata": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Attention cache values"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Reduced-precision encoding"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Smaller per-token cache"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "undergo"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "occupy"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/Jarson1408/FastStrata/blob/df9158276e4bccb1ff13c42cc23311d2cd7fb62d/docs/RESULTS.md",
+    "evidence_urls": [
+      "https://github.com/Jarson1408/FastStrata/blob/df9158276e4bccb1ff13c42cc23311d2cd7fb62d/docs/RESULTS.md",
+      "https://github.com/Jarson1408/FastStrata/blob/df9158276e4bccb1ff13c42cc23311d2cd7fb62d/src/core/expert_cache.cpp#L295-L306",
+      "https://github.com/Jarson1408/FastStrata/blob/df9158276e4bccb1ff13c42cc23311d2cd7fb62d/README.md"
+    ],
+    "scope": "More context on a small card comes from changing the KV representation"
+  },
+  "strata-mac": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Model pack"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Apple Silicon unified memory"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Metal model kernels"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "loads into"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "feeds"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/dennis-akimov/Strata/blob/53822ec10fc917f1fb77916426696d189444dccf/metal/strata_metal.cpp#L1-L12",
+    "evidence_urls": [
+      "https://github.com/dennis-akimov/Strata/blob/53822ec10fc917f1fb77916426696d189444dccf/metal/strata_metal.cpp#L1-L12",
+      "https://github.com/dennis-akimov/Strata/blob/53822ec10fc917f1fb77916426696d189444dccf/README.md"
+    ],
+    "scope": "The Mac fork substitutes its own Metal execution path"
+  },
+  "talus": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Conversation prefix"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Rust prefix-cache state"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Reusable model context"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "probes"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "restores"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/nsbradley88/talus-public/blob/e5edb0e9eb2b505e3f936702706a344b6abb81b6/rust/crates/talus-state/src/prefix_cache.rs#L1-L12",
+    "evidence_urls": [
+      "https://github.com/nsbradley88/talus-public/blob/e5edb0e9eb2b505e3f936702706a344b6abb81b6/rust/crates/talus-state/src/prefix_cache.rs#L1-L12",
+      "https://github.com/nsbradley88/talus-public/blob/e5edb0e9eb2b505e3f936702706a344b6abb81b6/README.md"
+    ],
+    "scope": "A Rust host restores reusable context on one Strix Halo target"
+  },
+  "pancake-strata": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Pinned upstream settings"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "A/B baseline"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "One hardware tuning change"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "form"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "isolates"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/rocktboy1982/pancake-strata/blob/cb1f6b72bc9f1993f50fdc2c4649a86b63245e76/README-PANCAKE.md",
+    "evidence_urls": [
+      "https://github.com/rocktboy1982/pancake-strata/blob/cb1f6b72bc9f1993f50fdc2c4649a86b63245e76/README-PANCAKE.md",
+      "https://github.com/rocktboy1982/pancake-strata/blob/cb1f6b72bc9f1993f50fdc2c4649a86b63245e76/tools/pancake/host_tune_ab.sh",
+      "https://github.com/rocktboy1982/pancake-strata/blob/cb1f6b72bc9f1993f50fdc2c4649a86b63245e76/README.md"
+    ],
+    "scope": "Apply and attribute individual changes on top of a pinned Strata release"
+  },
+  "ninfer": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Expert bank description"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Packed layout"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Resident bank capacity"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "determines"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "constrains"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/Neroued/ninfer/blob/22c225b6017d228ed21c9bf1464d3d9ff24b46de/src/core/expert_cache.h#L12-L23",
+    "evidence_urls": [
+      "https://github.com/Neroued/ninfer/blob/22c225b6017d228ed21c9bf1464d3d9ff24b46de/src/core/expert_cache.h#L12-L23",
+      "https://github.com/Neroued/ninfer/blob/22c225b6017d228ed21c9bf1464d3d9ff24b46de/README.md"
+    ],
+    "scope": "Make expert bank layout an explicit property of the model pack"
+  },
+  "infernix": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Expert offload policy"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "CPU team with affinity"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Host expert work"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "reserves"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "executes"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/Wallawalla47/Infernix/blob/b36614cac8c55d36e5d0a32a11c39681faf980da/src/runtime/expert_offload/placement.cpp#L55-L66",
+    "evidence_urls": [
+      "https://github.com/Wallawalla47/Infernix/blob/b36614cac8c55d36e5d0a32a11c39681faf980da/src/runtime/expert_offload/placement.cpp#L55-L66",
+      "https://github.com/Wallawalla47/Infernix/blob/b36614cac8c55d36e5d0a32a11c39681faf980da/README.md"
+    ],
+    "scope": "Pin a host expert team around a single RTX 5090"
+  },
+  "avalon": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Selected expert"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Contiguously packed weights"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Device cache slot"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "maps to"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "fills"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/freriadoc/Avalon/blob/dd02d7d97cee24cca4c263b2823eb6cd6a6d7836/scripts/pack-experts.py#L22-L33",
+    "evidence_urls": [
+      "https://github.com/freriadoc/Avalon/blob/dd02d7d97cee24cca4c263b2823eb6cd6a6d7836/scripts/pack-experts.py#L22-L33",
+      "https://github.com/freriadoc/Avalon/blob/dd02d7d97cee24cca4c263b2823eb6cd6a6d7836/README.md"
+    ],
+    "scope": "Pack each expert for one copy on a cache fill"
+  },
+  "locals": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Sessions with different histories"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Batch cache merge"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "One model iteration"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "enter"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "feed"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/Generated-Computers/Locals/blob/fb11ab988367820bec76083fe5f8d225231957fa/locals/hybrid_batch.py#L34-L45",
+    "evidence_urls": [
+      "https://github.com/Generated-Computers/Locals/blob/fb11ab988367820bec76083fe5f8d225231957fa/locals/hybrid_batch.py#L34-L45",
+      "https://github.com/Generated-Computers/Locals/blob/fb11ab988367820bec76083fe5f8d225231957fa/README.md"
+    ],
+    "scope": "Merge unequal session histories without making every cache the longest"
+  },
+  "onnx-runtime": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Graph and provider capabilities"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Graph partitioner"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Supported subgraphs"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "enter"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "assigns"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://cdn.jsdelivr.net/gh/microsoft/onnxruntime@v1.23.2/onnxruntime/core/framework/graph_partitioner.cc",
+    "evidence_urls": [
+      "https://cdn.jsdelivr.net/gh/microsoft/onnxruntime@v1.23.2/onnxruntime/core/framework/graph_partitioner.cc",
+      "https://cdn.jsdelivr.net/gh/microsoft/onnxruntime@v1.23.2/README.md"
+    ],
+    "scope": "Give each execution provider a supported region of the graph"
+  },
+  "ryzen-ai-software": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Ryzen device and model package"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Supported runtime mode"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "NPU or integrated GPU"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "select"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "places work on"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://ryzenai.docs.amd.com/en/latest/llm/overview.html",
+    "evidence_urls": [
+      "https://ryzenai.docs.amd.com/en/latest/llm/overview.html",
+      "https://ryzenai.docs.amd.com/en/latest/"
+    ],
+    "scope": "Select the runtime before assigning work to the NPU"
+  },
+  "qualcomm-geniex": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Model card and target device"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Runtime plugin and bundle"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Prompt and generation graphs"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "select"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "run"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://aihub.qualcomm.com/geniex",
+    "evidence_urls": [
+      "https://aihub.qualcomm.com/geniex",
+      "https://aihub.qualcomm.com/compute/models/llama_v3_1_sea_lion_3_5_8b_r"
+    ],
+    "scope": "A GenieX model card identifies both the plugin and the measured device"
+  },
+  "qualcomm-qairt-qnn": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Supported ONNX graph"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "QNN context binary"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Prepared HTP graph"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "compiles into"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "restores"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://onnxruntime.ai/docs/execution-providers/QNN-ExecutionProvider.html",
+    "evidence_urls": [
+      "https://onnxruntime.ai/docs/execution-providers/QNN-ExecutionProvider.html",
+      "https://docs.qualcomm.com/bundle/publicresource/topics/80-63442-10/htp_backend.html"
+    ],
+    "scope": "Cache a finalized QNN context for subsequent sessions"
+  },
+  "apple-core-ml-core-ai": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Client model instance"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "MLState handle"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Serialized predictions"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "creates"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "persists across"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://developer.apple.com/documentation/coreml/mlstate",
+    "evidence_urls": [
+      "https://developer.apple.com/documentation/coreml/mlstate",
+      "https://developer.apple.com/documentation/coreml/analyzing-a-core-ml-model-s-performance-in-xcode"
+    ],
+    "scope": "One state handle carries mutable model state between predictions"
+  },
+  "windows-ml": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Device and driver"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Compatible execution provider"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Supported model regions"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "select"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "compiles"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/accelerate-ai-models",
+    "evidence_urls": [
+      "https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/accelerate-ai-models",
+      "https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/supported-execution-providers"
+    ],
+    "scope": "Acquire an execution provider for the actual Windows device"
+  },
+  "onnx-runtime-genai": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Appended token IDs"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Generator and model state"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Next decoded token"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "advance"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "produce"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://onnxruntime.ai/docs/genai/api/python.html",
+    "evidence_urls": [
+      "https://onnxruntime.ai/docs/genai/api/python.html",
+      "https://onnxruntime.ai/docs/genai/reference/config.html",
+      "https://github.com/microsoft/onnxruntime-genai/blob/main/src/models/model.h"
+    ],
+    "scope": "Generation owns a token loop and persistent model state above ONNX Runtime"
+  },
+  "ssd-llama": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Selected expert on SSD"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Host staging tier"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "GPU working set"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "moves through"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "feeds"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://arxiv.org/html/2609.18110v1",
+    "evidence_urls": [
+      "https://arxiv.org/html/2609.18110v1",
+      "https://arxiv.org/abs/2609.18110v1"
+    ],
+    "scope": "Retain every router choice while moving expert weights through three tiers"
+  },
+  "flashmoe": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Router access history"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Learned cache policy"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Predicted reusable experts"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "informs"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "retains"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://arxiv.org/html/2601.17063v2",
+    "evidence_urls": [
+      "https://arxiv.org/html/2601.17063v2",
+      "https://arxiv.org/abs/2601.17063v2"
+    ],
+    "scope": "Learn when to keep a recently or frequently selected expert"
+  },
+  "mira": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Earlier layer state"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Later expert selection"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Prefetch into staging memory"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "predicts"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "triggers"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://arxiv.org/html/2609.38090v1",
+    "evidence_urls": [
+      "https://arxiv.org/html/2609.38090v1",
+      "https://arxiv.org/abs/2609.38090v1"
+    ],
+    "scope": "Predict routed experts two layers ahead and budget a staging tier"
+  },
+  "cacheblend": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Reused chunk KV"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Selective recomputation"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "New preceding context"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "undergoes"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "incorporates"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://arxiv.org/html/2405.16444v3",
+    "evidence_urls": [
+      "https://arxiv.org/html/2405.16444v3",
+      "https://arxiv.org/abs/2405.16444v3",
+      "https://github.com/LMCache/LMCache/blob/fb0accc17cba3d6012270f2d6b27858a0698ff2d/lmcache/v1/multiprocess/modules/blend/lookup.py#L493-L504"
+    ],
+    "scope": "Correct a reused text chunk for its new preceding context"
+  },
+  "deepinfer": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Prefill and sequence limits"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Scheduler batch"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Sequences and token counts"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "constrain"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "assigns"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/deepseek-ai/DeepInfer/blob/a679bb86ce36e883a98a97733492b686e5b9a08e/csrc/engine/scheduler.hpp#L45-L56",
+    "evidence_urls": [
+      "https://github.com/deepseek-ai/DeepInfer/blob/a679bb86ce36e883a98a97733492b686e5b9a08e/csrc/engine/scheduler.hpp#L45-L56",
+      "https://github.com/deepseek-ai/DeepInfer/blob/a679bb86ce36e883a98a97733492b686e5b9a08e/README.md"
+    ],
+    "scope": "Separate the distributed service design from the released offline runner"
+  },
+  "nvidia-dynamo": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Request prefix"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Distributed KV index"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Worker selection"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "queries"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "informs"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/ai-dynamo/dynamo/blob/0ef99274abd4cdb4521c77638b9f3c56e8b6d17f/lib/llm/src/kv_router/indexer/mod.rs#L13-L24",
+    "evidence_urls": [
+      "https://github.com/ai-dynamo/dynamo/blob/0ef99274abd4cdb4521c77638b9f3c56e8b6d17f/lib/llm/src/kv_router/indexer/mod.rs#L13-L24",
+      "https://github.com/ai-dynamo/dynamo/blob/0ef99274abd4cdb4521c77638b9f3c56e8b6d17f/README.md"
+    ],
+    "scope": "Send a request to a worker that already owns its prefix"
   }
 }
