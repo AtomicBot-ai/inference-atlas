@@ -5168,5 +5168,499 @@
       "https://github.com/ai-dynamo/dynamo/blob/0ef99274abd4cdb4521c77638b9f3c56e8b6d17f/README.md"
     ],
     "scope": "Send a request to a worker that already owns its prefix"
+  },
+  "dinfer": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "masked block",
+        "kind": "input",
+        "label_ru": "блок с масками"
+      },
+      {
+        "id": "n1",
+        "label": "full logits",
+        "kind": "policy",
+        "label_ru": "полные логиты"
+      },
+      {
+        "id": "n2",
+        "label": "accepted positions",
+        "kind": "state",
+        "label_ru": "раскрытые позиции"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "score",
+        "action_ru": "оценить позиции"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "accept",
+        "action_ru": "применить порог"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/python/dinfer/into_sglang/algorithm.py"
+  },
+  "diffulex": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "pending requests",
+        "kind": "input",
+        "label_ru": "ожидающие запросы"
+      },
+      {
+        "id": "n1",
+        "label": "KV page budget",
+        "kind": "policy",
+        "label_ru": "бюджет страниц KV"
+      },
+      {
+        "id": "n2",
+        "label": "active windows",
+        "kind": "state",
+        "label_ru": "активные окна"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "budget",
+        "action_ru": "проверить бюджет"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "admit",
+        "action_ru": "допустить"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/SJTU-DENG-Lab/Diffulex/blob/37b1f7f818df3df24e72a278f2f21b687174d3e6/diffulex/engine/scheduler.py"
+  },
+  "sangam": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "prefill worker",
+        "kind": "input",
+        "label_ru": "исполнитель prefill"
+      },
+      {
+        "id": "n1",
+        "label": "KV transfer",
+        "kind": "policy",
+        "label_ru": "передача KV"
+      },
+      {
+        "id": "n2",
+        "label": "decode worker",
+        "kind": "state",
+        "label_ru": "исполнитель decode"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "send state",
+        "action_ru": "отправить состояние"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "resume",
+        "action_ru": "возобновить"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/UT-InfraAI/sangam/blob/bf5f000511ba69557b83ed4fc44e8df670eda025/src/sangam/engine/hybrid_scheduler.py"
+  },
+  "retroinfer": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "query",
+        "kind": "input",
+        "label_ru": "запрос"
+      },
+      {
+        "id": "n1",
+        "label": "cluster IDs",
+        "kind": "policy",
+        "label_ru": "номера кластеров"
+      },
+      {
+        "id": "n2",
+        "label": "execution buffer",
+        "kind": "state",
+        "label_ru": "рабочий буфер"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "rank",
+        "action_ru": "ранжировать"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "gather KV",
+        "action_ru": "собрать KV"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/microsoft/RetrievalAttention/blob/03f912c6e917c380d9d90c5ec85bb0f161ba53ef/cache_hub/retroinfer_cache.py"
+  },
+  "minference": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "prompt Q/K",
+        "kind": "input",
+        "label_ru": "Q/K промпта"
+      },
+      {
+        "id": "n1",
+        "label": "head pattern",
+        "kind": "policy",
+        "label_ru": "шаблон головы"
+      },
+      {
+        "id": "n2",
+        "label": "sparse attention",
+        "kind": "state",
+        "label_ru": "разреженное внимание"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "select pairs",
+        "action_ru": "выбрать пары"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "evaluate",
+        "action_ru": "вычислить"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/microsoft/MInference/blob/eaa226e211caf3ae2d523e5abc3805b354b2770f/minference/modules/minference_forward.py"
+  },
+  "sparda": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "forecast",
+        "kind": "input",
+        "label_ru": "прогноз"
+      },
+      {
+        "id": "n1",
+        "label": "top-k blocks",
+        "kind": "policy",
+        "label_ru": "блоки top-k"
+      },
+      {
+        "id": "n2",
+        "label": "GPU working set",
+        "kind": "state",
+        "label_ru": "рабочий набор GPU"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "rank",
+        "action_ru": "ранжировать"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "load",
+        "action_ru": "загрузить"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/NVlabs/SparDA/blob/c8e235bacc3ead8dd19b4ff7a37dce8f09f05e9d/NOSA/nosi/nosi/infllmv2_llama.py"
+  },
+  "fastserve": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "ready queues",
+        "kind": "input",
+        "label_ru": "очереди готовности"
+      },
+      {
+        "id": "n1",
+        "label": "chosen batch",
+        "kind": "policy",
+        "label_ru": "выбранный batch"
+      },
+      {
+        "id": "n2",
+        "label": "KV swap",
+        "kind": "state",
+        "label_ru": "обмен KV"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "schedule",
+        "action_ru": "назначить"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "restore blocks",
+        "action_ru": "вернуть блоки"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/LLMServe/FastServe/blob/187a2742bd3eb8514d8609d80ad98e105621feed/fastserve/scheduler.py"
+  },
+  "fast-dllm": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "mask window",
+        "kind": "input",
+        "label_ru": "окно масок"
+      },
+      {
+        "id": "n1",
+        "label": "confidence mask",
+        "kind": "policy",
+        "label_ru": "маска уверенности"
+      },
+      {
+        "id": "n2",
+        "label": "updated block",
+        "kind": "state",
+        "label_ru": "обновлённый блок"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "score",
+        "action_ru": "оценить"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "unmask",
+        "action_ru": "раскрыть"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/v1/llada/generate.py"
+  },
+  "rwkv-cpp": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "token + state",
+        "kind": "input",
+        "label_ru": "токен и состояние"
+      },
+      {
+        "id": "n1",
+        "label": "RWKV layer",
+        "kind": "policy",
+        "label_ru": "слой RWKV"
+      },
+      {
+        "id": "n2",
+        "label": "next state",
+        "kind": "state",
+        "label_ru": "следующее состояние"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "evaluate",
+        "action_ru": "вычислить"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "update",
+        "action_ru": "обновить"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/RWKV/rwkv.cpp/blob/14663c83b6aba4885a47c1fba91204efc74a49d3/rwkv.h"
+  },
+  "web-rwkv": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "tokens by stream",
+        "kind": "input",
+        "label_ru": "токены потоков"
+      },
+      {
+        "id": "n1",
+        "label": "GPU time mix",
+        "kind": "policy",
+        "label_ru": "time-mix на GPU"
+      },
+      {
+        "id": "n2",
+        "label": "state + logits",
+        "kind": "state",
+        "label_ru": "состояние и логиты"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "pack",
+        "action_ru": "упаковать"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "update",
+        "action_ru": "обновить"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/cryscan/web-rwkv/blob/7d917a9acf80198bdbd67715283b9fd81f824e56/src/runtime/v7.rs"
+  },
+  "vattention": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "KV tensor offset",
+        "kind": "input",
+        "label_ru": "смещение тензора KV"
+      },
+      {
+        "id": "n1",
+        "label": "GPU mapping",
+        "kind": "policy",
+        "label_ru": "отображение GPU"
+      },
+      {
+        "id": "n2",
+        "label": "physical page",
+        "kind": "state",
+        "label_ru": "физическая страница"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "translate",
+        "action_ru": "разрешить адрес"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "back",
+        "action_ru": "связать"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/microsoft/vattention/blob/71a0e91aa46ff8fa985bcca3327efe0ab9929a39/vattention/vattention.cu"
+  },
+  "sarathi-serve": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "decode requests",
+        "kind": "input",
+        "label_ru": "запросы decode"
+      },
+      {
+        "id": "n1",
+        "label": "remaining budget",
+        "kind": "policy",
+        "label_ru": "остаток бюджета"
+      },
+      {
+        "id": "n2",
+        "label": "prompt chunk",
+        "kind": "state",
+        "label_ru": "часть промпта"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "account",
+        "action_ru": "учесть"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "admit",
+        "action_ru": "допустить"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/microsoft/sarathi-serve/blob/bf7ddaf1d3464aec61d0fb6b9d1312b3b149dc8a/sarathi/core/scheduler/sarathi_scheduler.py"
+  },
+  "layerskip": {
+    "components": [
+      {
+        "id": "input",
+        "kind": "input",
+        "label": "Token",
+        "label_ru": "Токен"
+      },
+      {
+        "id": "exit",
+        "kind": "state",
+        "label": "Exit activation",
+        "label_ru": "Активация на выходе"
+      },
+      {
+        "id": "proposal",
+        "kind": "output",
+        "label": "Proposal",
+        "label_ru": "Черновик"
+      }
+    ],
+    "flows": [
+      {
+        "start": "input",
+        "end": "exit",
+        "action": "run lower layers",
+        "action_ru": "выполнить младшие слои"
+      },
+      {
+        "start": "exit",
+        "end": "proposal",
+        "action": "apply LM head",
+        "action_ru": "применить LM head"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/facebookresearch/LayerSkip/blob/494752e5fbb0a82989f6cb384841684b1c2ef5c3/self_speculation/llama_model_utils.py"
   }
 }

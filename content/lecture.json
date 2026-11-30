@@ -414,5 +414,231 @@
     ],
     "bottleneck": "portability",
     "project": "mlx"
+  },
+  {
+    "id": "serial-frontier",
+    "title": {
+      "en": "The next token is a dependency",
+      "ru": "Следующий токен как зависимость"
+    },
+    "objective": {
+      "en": "Separate single-stream latency from batch throughput.",
+      "ru": "Отделите задержку одного потока от суммарной пропускной способности."
+    },
+    "speaker_notes": {
+      "en": "Distinguish time between tokens for A from aggregate tokens per second across A and B. Raising concurrency can improve the second while the first gets worse.",
+      "ru": "Различайте интервал между токенами A и число токенов в секунду суммарно для A и B. При росте конкурентности второй показатель может улучшиться, а первый ухудшиться."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "Two request lanes share a batch column. Each output token in lane A still depends on the preceding sample.",
+      "ru": "Две строки запросов делят один столбец batch. В строке A каждый выходной токен зависит от предыдущего выбора."
+    },
+    "minutes": {
+      "full": 0,
+      "short": 0,
+      "alternative": 2
+    },
+    "mechanisms": [
+      "continuous-batching"
+    ],
+    "bottleneck": "concurrency",
+    "project": "vllm",
+    "figure": "serial-frontier"
+  },
+  {
+    "id": "masked-words",
+    "title": {
+      "en": "How does a masked answer take shape?",
+      "ru": "Как из масок получается ответ?"
+    },
+    "objective": {
+      "en": "Trace a four-position block across two passes.",
+      "ru": "Проследите два прохода по блоку из четырёх позиций."
+    },
+    "speaker_notes": {
+      "en": "Count model evaluations as well as emitted tokens. Relaxing the threshold can buy parallelism at the price of committing mutually inconsistent guesses.",
+      "ru": "Считайте проходы модели и выданные токены отдельно. Снижение порога увеличивает параллелизм, но позволяет зафиксировать несовместимые предсказания."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "A four-position mask grid. Positions 1 and 4 pass the threshold first, providing context for positions 2 and 3.",
+      "ru": "Окно из четырёх масок. Сначала раскрываются позиции 1 и 4, затем 2 и 3 уточняются с новым контекстом."
+    },
+    "minutes": {
+      "full": 0,
+      "short": 0,
+      "alternative": 2
+    },
+    "mechanisms": [
+      "diffusion-decoding",
+      "confidence-unmasking",
+      "block-diffusion"
+    ],
+    "bottleneck": "compute",
+    "project": "dinfer",
+    "figure": "masked-words"
+  },
+  {
+    "id": "state-stream",
+    "title": {
+      "en": "What must a recurrent decoder remember?",
+      "ru": "Что запоминает рекуррентный декодер?"
+    },
+    "objective": {
+      "en": "Follow two continuations from one state snapshot.",
+      "ru": "Проследите две ветви от одного снимка состояния."
+    },
+    "speaker_notes": {
+      "en": "Memory saved by recurrent layers changes which interactions are explicitly addressable. The checkpoint must be trained for that update rule.",
+      "ru": "Экономия памяти меняет то, к каким прошлым взаимодействиям можно обратиться напрямую. Чекпойнт должен быть обучен соответствующему правилу обновления."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "Two successive recurrent updates produce a state snapshot. Two continuations copy the same matrix and evolve separately.",
+      "ru": "Два обновления дают снимок состояния. Две ветви копируют одну матрицу и обновляют её независимо."
+    },
+    "minutes": {
+      "full": 0,
+      "short": 0,
+      "alternative": 2
+    },
+    "mechanisms": [
+      "recurrent-state",
+      "hybrid-state"
+    ],
+    "bottleneck": "capacity",
+    "project": "rwkv-cpp",
+    "figure": "state-stream"
+  },
+  {
+    "id": "context-selection",
+    "title": {
+      "en": "Which parts of a long history get read?",
+      "ru": "Какие части длинной истории нужно прочитать?"
+    },
+    "objective": {
+      "en": "Track a cache hit and a host transfer during the same decode step.",
+      "ru": "Проследите попадание в кэш и передачу из RAM на одном шаге decode."
+    },
+    "speaker_notes": {
+      "en": "Fewer KV bytes cross the bus, but ranking adds latency and a missed relevant token can change the answer. Measure recall and time spent selecting alongside bytes transferred.",
+      "ru": "Через шину проходит меньше KV, но ранжирование добавляет задержку, а пропуск важного токена меняет ответ. Вместе с трафиком измеряйте полноту поиска и время отбора."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "A query ranks eight clusters. Cluster 2 is resident, cluster 7 crosses from host RAM into the GPU attention buffer.",
+      "ru": "Запрос ранжирует восемь кластеров. Кластер 2 резидентен, кластер 7 копируется из RAM в буфер внимания GPU."
+    },
+    "minutes": {
+      "full": 0,
+      "short": 0,
+      "alternative": 2
+    },
+    "mechanisms": [
+      "sparse-prefill",
+      "retrieval-attention",
+      "selective-kv"
+    ],
+    "bottleneck": "bandwidth",
+    "project": "retroinfer",
+    "figure": "context-selection"
+  },
+  {
+    "id": "latent-history",
+    "title": {
+      "en": "What gets smaller in MLA?",
+      "ru": "Что именно сжимает MLA?"
+    },
+    "objective": {
+      "en": "Compare the bytes per position with the number of positions.",
+      "ru": "Различайте размер записи и число позиций."
+    },
+    "speaker_notes": {
+      "en": "A narrower record can reduce capacity and bandwidth requirements. Actual bytes depend on dimensions, cache precision and layout; the number of records still grows with context.",
+      "ru": "Более узкая запись сокращает потребность в памяти и полосе. Объём зависит от размерностей, точности и размещения. Число записей по-прежнему растёт вместе с контекстом."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "A learned projection narrows the hidden vector to a latent and a positional term. Each token appends another narrow record.",
+      "ru": "Обученная проекция сужает скрытый вектор до латентной и позиционной частей. Каждый токен добавляет новую узкую запись."
+    },
+    "minutes": {
+      "full": 0,
+      "short": 0,
+      "alternative": 2
+    },
+    "mechanisms": [
+      "latent-kv",
+      "kv-quantization"
+    ],
+    "bottleneck": "capacity",
+    "project": "llama-cpp",
+    "figure": "latent-history"
+  },
+  {
+    "id": "virtual-kv",
+    "title": {
+      "en": "Whose job is address translation?",
+      "ru": "Кто переводит адреса KV?"
+    },
+    "objective": {
+      "en": "Follow the first token across a page boundary.",
+      "ru": "Проследите первый токен за границей страницы."
+    },
+    "speaker_notes": {
+      "en": "Reserving address space can be much cheaper than backing it with VRAM. Mapping and reclaiming pages have costs of their own; measure memory committed and synchronization time.",
+      "ru": "Резервирование адресов может обойтись гораздо дешевле выделения VRAM. Отображение и возврат страниц требуют работы. Измеряйте объём подкреплённой памяти и время синхронизации."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "Two adjacent virtual KV pages map to nonadjacent physical GPU frames. Token five is the first token of the second virtual page.",
+      "ru": "Две соседние виртуальные страницы KV отображаются в несоседние физические страницы GPU. Пятый токен начинает вторую виртуальную страницу."
+    },
+    "minutes": {
+      "full": 0,
+      "short": 0,
+      "alternative": 2
+    },
+    "mechanisms": [
+      "gpu-vmm",
+      "paged-kv"
+    ],
+    "bottleneck": "capacity",
+    "project": "vattention",
+    "figure": "virtual-kv"
+  },
+  {
+    "id": "specialized-engines",
+    "title": {
+      "en": "Why build a specialized engine?",
+      "ru": "Зачем нужен специализированный движок?"
+    },
+    "objective": {
+      "en": "Choose where a prefill and a refinement step will execute.",
+      "ru": "Выберите, где исполнить prefill и очередное уточнение."
+    },
+    "speaker_notes": {
+      "en": "Compare per-request delay, model evaluations and transfer traffic under the same arrival trace. A single-request decoding demo cannot characterize the queueing effect.",
+      "ru": "Сопоставляйте задержку запроса, число проходов модели и трафик на одной трассе поступления. Пример декодирования одного запроса не измеряет эффект очереди."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "Two GPU timelines contrast colocated prefill with a handoff. A transfer occupies time before refinement can resume on the second worker.",
+      "ru": "Две шкалы GPU показывают prefill и передачу KV. До продолжения уточнения на втором исполнителе проходит время на копирование."
+    },
+    "minutes": {
+      "full": 0,
+      "short": 0,
+      "alternative": 2
+    },
+    "mechanisms": [
+      "diffusion-batching",
+      "diffusion-cache",
+      "preemptive-scheduling"
+    ],
+    "bottleneck": "concurrency",
+    "project": "sangam",
+    "figure": "specialized-engines"
   }
 ]

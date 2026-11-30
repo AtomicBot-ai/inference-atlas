@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" role="img" font-family="system-ui, sans-serif">
+  <title data-ru="Следующий токен как зависимость">The next token is a dependency</title>
+  <desc data-ru="Две строки запросов делят один столбец batch. В строке A каждый выходной токен зависит от предыдущего выбора.">Two request lanes share a batch column. Each output token in lane A still depends on the preceding sample.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#abb3b2" />
+    </marker>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 L1 -1 M0 7 L7 0 M6 8 L8 6" stroke="#657475" stroke-width="1.25" />
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="560" height="280" rx="9" fill="#14191a" stroke="none" />
+  <text x="20" y="32" fill="#eef1ec" font-size="18" text-anchor="start" data-ru="Итерации batch">Batch iterations</text>
+  <rect x="91" y="55" width="58" height="152" rx="5" fill="#1c2628" stroke="#3b4648" />
+  <text x="120" y="79" fill="#abb3b2" font-size="16" text-anchor="middle">1</text>
+  <rect x="195" y="55" width="58" height="152" rx="5" fill="#1c2628" stroke="#3b4648" />
+  <text x="224" y="79" fill="#abb3b2" font-size="16" text-anchor="middle">2</text>
+  <rect x="299" y="55" width="58" height="152" rx="5" fill="#1c2628" stroke="#3b4648" />
+  <text x="328" y="79" fill="#abb3b2" font-size="16" text-anchor="middle">3</text>
+  <rect x="403" y="55" width="58" height="152" rx="5" fill="#1c2628" stroke="#3b4648" />
+  <text x="432" y="79" fill="#abb3b2" font-size="16" text-anchor="middle">4</text>
+  <text x="35" y="125" fill="#eef1ec" font-size="22" text-anchor="start">A</text>
+  <circle cx="120" cy="118" r="14" fill="#ff806c" stroke="none" />
+  <text x="120" y="123" fill="#182021" font-size="14" text-anchor="middle">1</text>
+  <path d="M139 118 L205 118" fill="none" stroke="#abb3b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <circle cx="224" cy="118" r="14" fill="#ff806c" stroke="none" />
+  <text x="224" y="123" fill="#182021" font-size="14" text-anchor="middle">2</text>
+  <path d="M243 118 L309 118" fill="none" stroke="#abb3b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <circle cx="328" cy="118" r="14" fill="#ff806c" stroke="none" />
+  <text x="328" y="123" fill="#182021" font-size="14" text-anchor="middle">3</text>
+  <path d="M347 118 L413 118" fill="none" stroke="#abb3b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <circle cx="432" cy="118" r="14" fill="#ff806c" stroke="none" />
+  <text x="432" y="123" fill="#182021" font-size="14" text-anchor="middle">4</text>
+  <text x="35" y="187" fill="#eef1ec" font-size="22" text-anchor="start">B</text>
+  <circle cx="224" cy="180" r="14" fill="#7dc9d6" stroke="none" />
+  <text x="224" y="185" fill="#182021" font-size="14" text-anchor="middle">1</text>
+  <path d="M243 180 L309 180" fill="none" stroke="#abb3b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <circle cx="328" cy="180" r="14" fill="#7dc9d6" stroke="none" />
+  <text x="328" y="185" fill="#182021" font-size="14" text-anchor="middle">2</text>
+  <path d="M347 180 L413 180" fill="none" stroke="#abb3b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <circle cx="432" cy="180" r="14" fill="#7dc9d6" stroke="none" />
+  <text x="432" y="185" fill="#182021" font-size="14" text-anchor="middle">3</text>
+  <path d="M91 230 L475 230" fill="none" stroke="#abb3b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="96" y="258" fill="#eef1ec" font-size="17" text-anchor="start" data-ru="Один шаг на запрос за итерацию">One step per sequence per iteration</text>
+</svg>

@@ -9,11 +9,12 @@ import re
 import shutil
 from string import Template
 from urllib.parse import quote, urlsplit
+from classification import validate_classification
 from comparison import comparison_data
 from architecture import diagram_html, validate_architecture
 from evolution import evolution_records
 from graph import derive_graph
-from lecture import validate_lecture, validate_demos
+from lecture import build_figures, validate_lecture, validate_demos
 from learning import decision_anchors, resolve_evidence, validate_learning, project_learning_links
 
 ROOT = Path(__file__).resolve().parent
@@ -28,6 +29,8 @@ def read_json(filename):
 
 def build(standalone=False, report_base_url=None):
     catalog = read_json("data.json")
+    catalog["classification_schema"] = read_json("classification.json")
+    validate_classification(catalog["classification_schema"], catalog["projects"])
     signals = read_json("signals.json")
     findings = read_json("findings.json")
     timeline = read_json("timeline.json")
@@ -82,6 +85,7 @@ def build(standalone=False, report_base_url=None):
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
     shutil.copytree(ROOT / "web", OUTPUT)
+    build_figures(lecture, CONTENT, OUTPUT)
     (OUTPUT / "history.html").unlink(missing_ok=True)
     if not report_base_url:
         shutil.copytree(ROOT / "research", OUTPUT / "research")
@@ -121,6 +125,13 @@ def build(standalone=False, report_base_url=None):
     if standalone:
         build_standalone("index.html", "inference-atlas.html")
     print(f"Built Inference Atlas at {OUTPUT}")
+
+
+def bilingual(text, translation):
+    if not translation:
+        return escape(text)
+    return (f'<span data-en="{escape(text)}" data-ru="{escape(translation)}">'
+            f'{escape(text)}</span>')
 
 
 def project_source_link(project, signals):
@@ -170,7 +181,13 @@ def build_dossiers(catalog, dossiers, learning, architecture, signals):
             if anchor in anchors:
                 raise ValueError(f"Duplicate decision anchor in {project_id}: {anchor}")
             anchors.add(anchor)
-            decisions.append(f'{alias}<div class="project-decision" id="{anchor}"><h3>{title}</h3><p>{body}</p></div>')
+            title = bilingual(decision["title"], decision.get("title_ru"))
+            body = bilingual(decision["body"], decision.get("body_ru"))
+            citations = " ".join(
+                f'<a href="{escape(url)}">{escape(url.split("/")[-1])} ↗</a>'
+                for url in decision.get("source_urls", []) if url in {src for _, src in dossier["sources"]}
+            )
+            decisions.append(f'{alias}<div class="project-decision" id="{anchor}"><h3>{title}</h3><p>{body}</p>{citations}</div>')
 
         links = []
         for label, url in dossier["sources"]:
@@ -179,7 +196,37 @@ def build_dossiers(catalog, dossiers, learning, architecture, signals):
                 raise ValueError(f"Invalid source URL in {project_id}: {url}")
             links.append(f'<li><a href="{escape(url)}" rel="noreferrer">{escape(label)} ↗</a></li>')
 
+        source_labels = {url: label for label, url in dossier["sources"]}
+        facet_rows = []
+        for axis, dimension in catalog["classification_schema"].items():
+            labels = dimension["values"]
+            value = project["facets"][axis]
+            items = value if dimension["multiple"] else [value]
+            title = bilingual(dimension["title"]["en"], dimension["title"]["ru"])
+            translated = bilingual(*(", ".join(labels[key][lang] for key in items) for lang in ("en", "ru")))
+            if axis == "architecture":
+                for url in project.get("architecture_sources", []):
+                    if url not in source_labels:
+                        raise ValueError(f"Unlisted architecture source: {project_id}")
+                    translated += f' · <a href="{escape(url)}">{escape(source_labels[url])} ↗</a>'
+            facet_rows.append(f"<dt>{title}</dt><dd>{translated}</dd>")
+        evidence = project.get("maturity_evidence", {})
+        references = dossier.get("source_review", {}).get("summary_sources", [])[:2]
+        note = ""
+        if evidence:
+            url = evidence["url"]
+            if url not in source_labels:
+                raise ValueError(f"Maturity source missing from bibliography: {project_id}")
+            note = f'<a href="{escape(url)}">{bilingual(evidence["en"], evidence["ru"])} ↗</a>'
         values.update(
+            facet_rows="".join(facet_rows),
+            maturity_note=note,
+            classification_sources=" · ".join(f'<a href="{escape(url)}">{escape(source_labels[url])} ↗</a>'
+                                              for url in references if url in source_labels),
+            summary_html=bilingual(dossier["summary"], dossier.get("summary_ru")),
+            fit_html=bilingual(dossier["fit"], dossier.get("fit_ru")),
+            language_note=("" if dossier.get("summary_ru") else
+                           '<p data-en="Dossier text in English" data-ru="Текст досье на английском">Dossier text in English</p>'),
             project_id=project_id,
             project_source=project_source_link(project, signals),
             diagram=diagram_html(architecture.get(project_id), project['category']),

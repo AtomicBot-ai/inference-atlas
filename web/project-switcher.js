@@ -23,13 +23,13 @@ controls.append(label(t('Search','Поиск'),search),label(t('Category','Ка�
 const open=E('div');open.className='ps-open';open.append(label(t('Project','Проект'),target),go);host.append(open,status);
 const reset=E('button',t('Clear filters','Сбросить фильтры'));reset.type='button';reset.style.width='auto';host.append(reset);
 function refresh(){
-const q=state.search.trim().toLocaleLowerCase(),rows=projects.filter(p=>[p.name,p.id,...p.tags].join(' ').toLocaleLowerCase().includes(q)&&(!state.family||p.category===state.family)&&(!state.platform||p.platforms.includes(state.platform))&&(!state.mechanism||memberships.get(p.id)?.has(state.mechanism))).sort((a,b)=>a.name.localeCompare(b.name));
+const q=state.search.trim().toLocaleLowerCase(),rows=projects.filter(p=>AtlasFacets.matches(p)&&[p.name,p.id,...p.tags].join(' ').toLocaleLowerCase().includes(q)&&(!state.family||p.category===state.family)&&(!state.platform||p.platforms.includes(state.platform))&&(!state.mechanism||memberships.get(p.id)?.has(state.mechanism))).sort((a,b)=>a.name.localeCompare(b.name));
 target.replaceChildren(...rows.map(p=>option(p.id,p.name+(p.id===current?t(' (current)',' (текущий)'):''))));
 target.value=rows.some(p=>p.id===state.selected)?state.selected:rows[0]?.id||'';state.selected=target.value;target.disabled=!rows.length;go.disabled=!target.value||target.value===current;status.textContent=t(rows.length+' matching projects · current dossier stays open until you choose another',rows.length+' проектов · текущее досье останется открытым до выбора другого');
 try{sessionStorage.setItem('atlas-dossier-filters',JSON.stringify(state));}catch{}
 }
 for(const [key,input] of [['search',search],['family',family],['platform',platform],['mechanism',mechanism]])input.addEventListener(key==='search'?'input':'change',()=>{state[key]=input.value;refresh();});
-target.onchange=()=>{state.selected=target.value;go.disabled=!target.value||target.value===current;};go.onclick=()=>{const p=projects.find(p=>p.id===target.value);if(p?.dossier_url)location.href='../'+p.dossier_url;};reset.onclick=()=>{state={search:'',family:'',platform:'',mechanism:'',selected:current};render();};refresh();
+target.onchange=()=>{state.selected=target.value;go.disabled=!target.value||target.value===current;};go.onclick=()=>{const p=projects.find(p=>p.id===target.value);if(p?.dossier_url)location.href='../'+p.dossier_url;};reset.onclick=()=>{AtlasFacets.clear();state={search:'',family:'',platform:'',mechanism:'',selected:current};render();};refresh();
 }
-window.I18N?.on(render);render();
+document.addEventListener("atlas-facets",render);window.I18N?.on(render);render();
 })();

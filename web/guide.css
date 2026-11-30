@@ -50,6 +50,13 @@
 .lecture .guide-main {margin-top:1rem}.lecture h1 {font-size:clamp(2rem,4.4vw,4.4rem)}
 @media(max-width:700px){.lecture-tools{position:static}.lecture-progress{min-width:0;max-width:7rem}.lecture-tools .controls{gap:.35rem}}
 .presenting .guide-bar{display:none}.presenting .guide-main{width:94%}
-.architecture-flow {padding-left:1.6rem;line-height:1.65}.architecture-flow li {padding:.6rem;border-left:2px solid #df574c}.project-dossier-feature a {text-decoration:underline;text-underline-offset:.18em}
+.project-dossier-feature a {text-decoration:underline;text-underline-offset:.18em}
 .guide article {border-top:1px solid #555;padding:1rem 0}
 @media(max-width:600px){.guide-main{width:92%;margin-top:1rem}.flow{gap:.4rem}.flow span{padding:.55rem}}
+
+.technical-figure { width: 100%; max-width: 850px; height: auto; margin: 0 auto; display: block; }
+
+@media (max-width: 700px) {
+  .lecture-tools .controls, .lecture-tools label { min-width: 0; max-width: 100%; }
+  .lecture-tools select { min-width: 0; flex: 1; }
+}

@@ -36,10 +36,23 @@ def validate_learning(data, catalog, dossiers):
             ids.add(id)
             for key in ('title','description'): localized(row,key)
     mechanisms={m['id'] for m in data['mechanisms']}
+    group_ids = set()
+    members = []
+    for group in data["problem_groups"]:
+        if group["id"] in group_ids or not SLUG.fullmatch(group["id"]) or not group["mechanisms"]:
+            raise ValueError(f"Invalid mechanism group: {group['id']}")
+        localized(group, "title")
+        group_ids.add(group["id"])
+        members.extend(group["mechanisms"])
+    if len(members) != len(set(members)) or set(members) != mechanisms:
+        raise ValueError("Every mechanism needs exactly one primary problem group")
     mapped = set()
     for pid, dossier in dossiers.items():
         anchors = set()
+        bibliography = {url for _, url in dossier["sources"]}
         for decision in dossier['decisions']:
+            if set(decision.get("source_urls", [])) - bibliography:
+                raise ValueError(f"Decision cites an unlisted source in {pid}")
             names = set(decision_anchors(decision))
             if anchors & names or any(not SLUG.fullmatch(name) for name in names):
                 raise ValueError(f'Invalid or duplicate decision anchor in {pid}')
@@ -50,6 +63,11 @@ def validate_learning(data, catalog, dossiers):
             pid = link['project_id']
             if pid not in projects or pid not in dossiers: raise ValueError(f'Unknown project: {pid}')
             decision = resolve_evidence(link, dossiers[pid])
+            source = link.get("source_url")
+            if source is not None or link.get("evidence_kind") not in (None, "editorial"):
+                bibliography = {url for _, url in dossiers[pid]["sources"]}
+                if not source or source not in decision.get("source_urls", []) or source not in bibliography:
+                    raise ValueError(f"Source does not match decision {pid}/{decision.get('id')}: {source}")
             anchor = decision_anchors(decision)[0]
             if (pid, anchor) in seen: raise ValueError(f'Duplicate evidence: {pid} / {anchor}')
             seen.add((pid, anchor))

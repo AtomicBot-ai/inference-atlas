@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" role="img" font-family="system-ui, sans-serif">
+  <title data-ru="Как из масок получается ответ?">How does a masked answer take shape?</title>
+  <desc data-ru="Окно из четырёх масок. Сначала раскрываются позиции 1 и 4, затем 2 и 3 уточняются с новым контекстом.">A four-position mask grid. Positions 1 and 4 pass the threshold first, providing context for positions 2 and 3.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#abb3b2" />
+    </marker>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse">
+      <path d="M-1 1 L1 -1 M0 7 L7 0 M6 8 L8 6" stroke="#657475" stroke-width="1.25" />
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="560" height="280" rx="9" fill="#14191a" stroke="none" />
+  <text x="20" y="31" fill="#eef1ec" font-size="18" text-anchor="start" data-ru="Позиции окна">Window positions</text>
+  <text x="452" y="31" fill="#eef1ec" font-size="18" text-anchor="start" data-ru="Раунд">Round</text>
+  <text x="99" y="62" fill="#abb3b2" font-size="16" text-anchor="middle">1</text>
+  <text x="185" y="62" fill="#abb3b2" font-size="16" text-anchor="middle">2</text>
+  <text x="271" y="62" fill="#abb3b2" font-size="16" text-anchor="middle">3</text>
+  <text x="357" y="62" fill="#abb3b2" font-size="16" text-anchor="middle">4</text>
+  <rect x="69" y="75" width="60" height="37" rx="3" fill="url(#hatch)" stroke="#3b4648" />
+  <path d="M99 114 L99 127" fill="none" stroke="#3b4648" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="155" y="75" width="60" height="37" rx="3" fill="url(#hatch)" stroke="#3b4648" />
+  <path d="M185 114 L185 127" fill="none" stroke="#3b4648" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="241" y="75" width="60" height="37" rx="3" fill="url(#hatch)" stroke="#3b4648" />
+  <path d="M271 114 L271 127" fill="none" stroke="#3b4648" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="327" y="75" width="60" height="37" rx="3" fill="url(#hatch)" stroke="#3b4648" />
+  <path d="M357 114 L357 127" fill="none" stroke="#3b4648" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="476" y="100" fill="#eef1ec" font-size="19" text-anchor="middle">0</text>
+  <rect x="69" y="135" width="60" height="37" rx="3" fill="#ff806c" stroke="#3b4648" />
+  <text x="99" y="161" fill="#162022" font-size="21" text-anchor="middle">A</text>
+  <path d="M99 174 L99 187" fill="none" stroke="#3b4648" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="155" y="135" width="60" height="37" rx="3" fill="url(#hatch)" stroke="#3b4648" />
+  <path d="M185 174 L185 187" fill="none" stroke="#3b4648" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="241" y="135" width="60" height="37" rx="3" fill="url(#hatch)" stroke="#3b4648" />
+  <path d="M271 174 L271 187" fill="none" stroke="#3b4648" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <rect x="327" y="135" width="60" height="37" rx="3" fill="#ff806c" stroke="#3b4648" />
+  <text x="357" y="161" fill="#162022" font-size="21" text-anchor="middle">D</text>
+  <path d="M357 174 L357 187" fill="none" stroke="#3b4648" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" />
+  <text x="476" y="160" fill="#eef1ec" font-size="19" text-anchor="middle">1</text>
+  <rect x="69" y="195" width="60" height="37" rx="3" fill="#7dc9d6" stroke="#3b4648" />
+  <text x="99" y="221" fill="#162022" font-size="21" text-anchor="middle">A</text>
+  <rect x="155" y="195" width="60" height="37" rx="3" fill="#ff806c" stroke="#3b4648" />
+  <text x="185" y="221" fill="#162022" font-size="21" text-anchor="middle">B</text>
+  <rect x="241" y="195" width="60" height="37" rx="3" fill="#ff806c" stroke="#3b4648" />
+  <text x="271" y="221" fill="#162022" font-size="21" text-anchor="middle">C</text>
+  <rect x="327" y="195" width="60" height="37" rx="3" fill="#7dc9d6" stroke="#3b4648" />
+  <text x="357" y="221" fill="#162022" font-size="21" text-anchor="middle">D</text>
+  <text x="476" y="220" fill="#eef1ec" font-size="19" text-anchor="middle">2</text>
+  <text x="20" y="260" fill="#abb3b2" font-size="17" text-anchor="start" data-ru="Штриховка — ещё не раскрытая позиция">Hatching marks unresolved positions</text>
+</svg>

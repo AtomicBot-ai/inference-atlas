@@ -1,0 +1,259 @@
+{
+  "type": {
+    "title": {
+      "en": "Project type",
+      "ru": "Тип проекта"
+    },
+    "multiple": false,
+    "values": {
+      "runtime": {
+        "en": "Runtime",
+        "ru": "Среда исполнения"
+      },
+      "serving": {
+        "en": "Serving engine",
+        "ru": "Движок обслуживания запросов"
+      },
+      "library": {
+        "en": "Library",
+        "ru": "Библиотека"
+      },
+      "compiler": {
+        "en": "Compiler",
+        "ru": "Компилятор"
+      },
+      "kernel": {
+        "en": "Kernel library",
+        "ru": "Библиотека ядер"
+      },
+      "prototype": {
+        "en": "Research prototype",
+        "ru": "Исследовательский прототип"
+      },
+      "application": {
+        "en": "Application",
+        "ru": "Приложение"
+      },
+      "sdk": {
+        "en": "Hardware SDK",
+        "ru": "Аппаратный SDK"
+      },
+      "unknown": {
+        "en": "Unknown",
+        "ru": "Неизвестно"
+      },
+      "orchestrator": {
+        "en": "Inference orchestrator",
+        "ru": "Оркестратор инференса"
+      }
+    }
+  },
+  "generation": {
+    "title": {
+      "en": "Generation paradigm",
+      "ru": "Способ генерации"
+    },
+    "multiple": true,
+    "values": {
+      "autoregressive": {
+        "en": "Autoregressive",
+        "ru": "Авторегрессия"
+      },
+      "diffusion": {
+        "en": "Diffusion language generation",
+        "ru": "Диффузионная генерация текста"
+      },
+      "block-diffusion": {
+        "en": "Block diffusion",
+        "ru": "Блочная диффузия"
+      },
+      "iterative": {
+        "en": "Other iterative generation",
+        "ru": "Другая итеративная генерация"
+      },
+      "unknown": {
+        "en": "Unknown",
+        "ru": "Неизвестно"
+      },
+      "caller-defined": {
+        "en": "Determined by the calling pipeline",
+        "ru": "Задаётся вызывающим конвейером"
+      }
+    }
+  },
+  "architecture": {
+    "title": {
+      "en": "Model architecture",
+      "ru": "Архитектура модели"
+    },
+    "multiple": true,
+    "values": {
+      "transformer": {
+        "en": "Transformer",
+        "ru": "Трансформер"
+      },
+      "recurrent": {
+        "en": "Recurrent",
+        "ru": "Рекуррентная"
+      },
+      "ssm": {
+        "en": "State space model",
+        "ru": "Модель пространства состояний"
+      },
+      "linear-attention": {
+        "en": "Linear attention",
+        "ru": "Линейное внимание"
+      },
+      "hybrid": {
+        "en": "Hybrid",
+        "ru": "Гибридная"
+      },
+      "unknown": {
+        "en": "Unknown",
+        "ru": "Неизвестно"
+      },
+      "model-defined": {
+        "en": "Determined by the supplied model or graph",
+        "ru": "Задаётся переданной моделью или графом"
+      },
+      "convolutional": {
+        "en": "Convolutional network",
+        "ru": "Свёрточная сеть"
+      },
+      "moe": {
+        "en": "Mixture of experts",
+        "ru": "Смесь экспертов"
+      }
+    }
+  },
+  "directions": {
+    "title": {
+      "en": "Engineering directions",
+      "ru": "Инженерные направления"
+    },
+    "multiple": true,
+    "values": {
+      "sparse-context": {
+        "en": "Sparse context inference",
+        "ru": "Разреженный контекст"
+      },
+      "latent-state": {
+        "en": "Latent state compression",
+        "ru": "Сжатие скрытого состояния"
+      },
+      "memory-virtualization": {
+        "en": "Memory virtualization",
+        "ru": "Виртуализация памяти"
+      },
+      "agent-aware": {
+        "en": "Agent-aware inference",
+        "ru": "Инференс для агентов"
+      },
+      "activation-sparsity": {
+        "en": "Activation sparsity",
+        "ru": "Разреженные активации"
+      },
+      "scheduling": {
+        "en": "Intelligent scheduling",
+        "ru": "Планирование запросов"
+      },
+      "alternative-generation": {
+        "en": "Alternative generation",
+        "ru": "Альтернативная генерация"
+      },
+      "alternative-state": {
+        "en": "Alternative model state",
+        "ru": "Альтернативное состояние модели"
+      },
+      "unknown": {
+        "en": "Unknown",
+        "ru": "Неизвестно"
+      },
+      "expert-offload": {
+        "en": "Expert residency and offload",
+        "ru": "Резидентность и выгрузка экспертов"
+      },
+      "expert-routing": {
+        "en": "Expert dispatch and routing",
+        "ru": "Маршрутизация и диспетчеризация экспертов"
+      },
+      "expert-pruning": {
+        "en": "Omitting selected experts",
+        "ru": "Пропуск выбранных экспертов"
+      },
+      "layer-skipping": {
+        "en": "Early exit and layer skipping",
+        "ru": "Ранний выход и пропуск слоёв"
+      },
+      "speculation": {
+        "en": "Draft generation and verification",
+        "ru": "Черновая генерация и верификация"
+      },
+      "quantization": {
+        "en": "Quantized representation and execution",
+        "ru": "Квантизация и вычисления в низкой точности"
+      },
+      "kernel-execution": {
+        "en": "Operator kernels and memory layout",
+        "ru": "Вычислительные ядра и раскладка данных"
+      },
+      "parallelism": {
+        "en": "Distributed execution and communication",
+        "ru": "Распределённое исполнение и обмен данными"
+      },
+      "compilation": {
+        "en": "Graph lowering and compilation",
+        "ru": "Понижение уровня графа и компиляция"
+      },
+      "deployment": {
+        "en": "Model packaging and device deployment",
+        "ru": "Упаковка и развёртывание модели"
+      },
+      "placement": {
+        "en": "Placement and memory budgeting",
+        "ru": "Размещение и управление памятью"
+      },
+      "kv-management": {
+        "en": "Context caching and transfer",
+        "ru": "Кэширование и передача контекста"
+      },
+      "pipeline": {
+        "en": "Pipeline composition and execution",
+        "ru": "Сборка и исполнение конвейера"
+      },
+      "token-constraints": {
+        "en": "Constrained generation",
+        "ru": "Генерация с ограничениями"
+      }
+    }
+  },
+  "maturity": {
+    "title": {
+      "en": "Maturity",
+      "ru": "Зрелость"
+    },
+    "multiple": false,
+    "values": {
+      "research": {
+        "en": "Research implementation",
+        "ru": "Исследовательская реализация"
+      },
+      "experimental": {
+        "en": "Experimental",
+        "ru": "Экспериментальная"
+      },
+      "usable": {
+        "en": "Usable",
+        "ru": "Пригодна к использованию"
+      },
+      "production-oriented": {
+        "en": "Production-oriented",
+        "ru": "Ориентирована на эксплуатацию"
+      },
+      "unknown": {
+        "en": "Unknown",
+        "ru": "Неизвестно"
+      }
+    }
+  }
+}

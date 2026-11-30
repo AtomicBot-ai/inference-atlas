@@ -44,13 +44,13 @@
     fill('mechanism',[...mechanisms.values()].map(m=>[m.id,loc(m.title)]),true);
     $('mode').value=mode;$('scenario').value=scenario;
     $('scenario-label').hidden=mode!=='scenario';
-    $('presets').replaceChildren(...presets.map(ids=>link(url(ids),ids.map(id=>projects.get(id).name).join(' / '))));
+    $('presets').replaceChildren(...presets.map(ids=>link(url(ids,ATLAS_COMPARISON.architecture_sets?.some(set=>set.join()===ids.join())?'architecture':mode),ids.map(id=>projects.get(id).name).join(' / '))));
     slots();
   }
   function slots(){
     const search=$('find').value.trim().toLowerCase(), family=$('family').value, platform=$('platform').value;
     const mid=$('mechanism').value, applicable=scenarioMap.get($('match-scenario').value);
-    const candidates=sorted.filter(p=>[p.name,p.id].some(v=>v.toLowerCase().includes(search)) &&
+    const candidates=sorted.filter(p=>AtlasFacets.matches(p) && [p.name,p.id,...p.tags].some(v=>v.toLowerCase().includes(search)) &&
       (!family||p.category===family) && (!platform||p.platforms.includes(platform)) && (!mid||has(p.id,mid)) &&
       (!applicable||applicable.mechanisms.some(id=>has(p.id,id))));
     const available=candidates.filter(p=>!selected.includes(p.id));
@@ -90,7 +90,7 @@
     const box=element('div');
     for(const e of edges){
       const status={documented:tr('Documented','Документировано'),uncertain:tr('Uncertain','Неопределённо'),historical:tr('Historical','Историческое свидетельство')};
-      const reading=element('details'),body=profiles[pid].decisions[e.decision_id];
+      const reading=element('details'),body=(I18N.lang==="ru" && profiles[pid].decisions_ru[e.decision_id]) || profiles[pid].decisions[e.decision_id];
       reading.append(element('summary',tr('Scope and limits','Условия и ограничения')),element('p',body||tr('Scope unknown','Границы неизвестны')));
       const evidenceKind=e.evidence_kind==='editorial'?tr('editorial dossier','редакционное досье'):e.evidence_kind;
       box.append(link(e.locator,status[e.status]||tr('Dossier','Досье')),element('small',e.decision_title+' · '+evidenceKind),reading);
@@ -106,7 +106,8 @@
   function flow(pid){
     const record=architecture[pid];if(!record)return unknown();
     const nodes=Guide.index(record.components),div=element('div'),ol=element('ol');
-    for(const f of record.flows)ol.append(element('li',nodes.get(f.start).label+' → '+f.action+' → '+nodes.get(f.end).label));
+    const localized=(record,key)=>I18N.lang==='ru' && record[key+'_ru'] || record[key];
+    for(const f of record.flows)ol.append(element('li',localized(nodes.get(f.start),'label')+' → '+localized(f,'action')+' → '+localized(nodes.get(f.end),'label')));
     div.append(ol,link(projects.get(pid).dossier_url+'#decision-'+record.decision_id,tr('Decision','Решение')),' · ',link(record.source,tr('Source','Источник')));
     return div;
   }
@@ -118,23 +119,46 @@
       const r=body.insertRow(),th=element('th');th.scope='row';th.append(name);r.append(th);
       for(const pid of selected)r.insertCell().append(value(pid));
     }
+    const profileText=(pid,key)=>I18N.lang==='ru' && profiles[pid][key+'_ru'] || profiles[pid][key];
+    function maturity(pid) {
+      const project=projects.get(pid), note=project.maturity_evidence;
+      if(!note) return AtlasFacets.labels(project,'maturity');
+      const cell=element('div');
+      cell.append(AtlasFacets.labels(project,'maturity'),element('p',loc(note)),link(note.url,tr('Source','Источник')));
+      return cell;
+    }
     const layer=pid=>loc(ATLAS_LEARNING.stack.find(s=>s.categories.includes(projects.get(pid).category)).title);
     row(tr('Stack layer','Слой стека'),layer);
-    row(tr('Project role (EN)','Роль проекта (EN)'),pid=>profiles[pid].summary);
+    row(tr('Project role','Роль проекта'),pid=>profileText(pid,'summary'));
     $('boundary').textContent=new Set(selected.map(layer)).size>1 ?
       tr('These projects occupy different stack layers. Check whether one supplies a component to another.','Проекты занимают разные слои стека. Проверьте, может ли один поставлять компонент другому.') :
       tr('Projects in one editorial layer may have different roles and interfaces.','Даже внутри одного редакционного слоя у проектов могут различаться роли и интерфейсы.');
     const sc=scenarioMap.get(scenario);
     $('context-note').textContent=mode==='scenario'?loc(sc.constraints):tr('Documented cells open a reviewed decision. Missing evidence leaves support unknown.','Ячейки «Документировано» открывают решение. Без свидетельства поддержка остаётся неизвестной.');
     if(mode==='architecture'){
-      row(tr('Execution path (EN)','Путь исполнения (EN)'),flow);
+      for(const [key,axis] of Object.entries(ATLAS_DATA.classification_schema)){
+        row(loc(axis.title),pid=>key==="maturity"?maturity(pid):AtlasFacets.labels(projects.get(pid),key));
+      }
+      row(tr('Model scope and launch','Модели и запуск'),pid=>profileText(pid,'fit'));
+      const notes=ATLAS_COMPARISON.architecture_notes;
+      if(selected.some(pid=>notes[pid])) {
+        const dimensions=[tr('Execution unit','Единица исполнения'),tr('State and placement','Состояние и размещение'),tr('Scheduling and cost','Планирование и затраты')];
+        dimensions.forEach((title,i)=>row(title,pid=>{
+          const note=notes[pid]?.[i];
+          if(!note)return unknown();
+          const cell=element('div');
+          cell.append(loc(note.text),' ',link(projects.get(pid).dossier_url+'#decision-'+note.decision_id,tr('Decision','Решение')));
+          return cell;
+        }));
+      }
+      row(tr('Execution path','Путь исполнения'),flow);
       row(tr('Platform / backend','Платформа / бэкенд'),pid=>projects.get(pid).platforms.join(' · '));
     } else if(mode==='sources'){
-      row(tr('Evidence and applicable scope (EN)','Свидетельства и границы применимости (EN)'),pid=>profiles[pid].fit);
-      row(tr('Maturity and verification','Зрелость и проверка'),()=>tr('Editorial dossier; independent reproduction and current release status unknown.','Редакционное досье. Независимое воспроизведение и статус текущего релиза неизвестны.'));
+      row(tr('Evidence and applicable scope','Свидетельства и границы применимости'),pid=>profileText(pid,'fit'));
+      row(tr('Maturity and verification','Зрелость и проверка'),maturity);
       row(tr('Sources','Источники'),sourceList);
     } else if(mode==='tradeoffs'){
-      row(tr('Workload and limits (EN)','Нагрузка и ограничения (EN)'),pid=>profiles[pid].fit);
+      row(tr('Workload and limits','Нагрузка и ограничения'),pid=>profileText(pid,'fit'));
       for(const [id,m] of mechanisms){
         if(!selected.some(p=>has(p,id)))continue;
         row(loc(m.title),pid=>{
@@ -156,6 +180,7 @@
   $('mode').onchange=()=>{location.hash=url(selected,$('mode').value);};
   $('scenario').onchange=()=>{location.hash=url(selected,mode,$('scenario').value);};
   for(const id of ['family','platform','mechanism','match-scenario'])$(id).onchange=slots;
+  document.addEventListener('atlas-facets',slots);
   $('find').oninput=slots;
   window.addEventListener('hashchange',render);I18N.on(render);render();
 })();

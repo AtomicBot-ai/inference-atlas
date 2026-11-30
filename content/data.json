@@ -90,7 +90,33 @@
         "Hybrid execution"
       ],
       "url": "https://github.com/ggml-org/llama.cpp",
-      "description": "Универсальный GGUF runtime: широкий набор архитектур и CPU/GPU backend, гибкое размещение слоёв и экспертов."
+      "description": "Универсальный GGUF runtime: широкий набор архитектур и CPU/GPU backend, гибкое размещение слоёв и экспертов.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "ssm",
+          "linear-attention",
+          "hybrid",
+          "moe"
+        ],
+        "directions": [
+          "latent-state",
+          "alternative-state",
+          "expert-offload",
+          "placement",
+          "speculation"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Documented CLI, server and source-level backend implementations.",
+        "ru": "Есть документированные CLI, сервер и исходники backend.",
+        "url": "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/README.md"
+      }
     },
     {
       "id": "ik-llama-cpp",
@@ -111,7 +137,34 @@
         "CPU kernels"
       ],
       "url": "https://github.com/ikawrakow/ik_llama.cpp",
-      "description": "Экспериментальная ветка ggml/llama.cpp с низкобитными форматами, CPU kernels и оптимизациями MoE."
+      "description": "Экспериментальная ветка ggml/llama.cpp с низкобитными форматами, CPU kernels и оптимизациями MoE.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe",
+          "ssm",
+          "hybrid"
+        ],
+        "directions": [
+          "kernel-execution",
+          "expert-offload",
+          "quantization",
+          "alternative-state"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The maintainer ran the trellis kernel on a named Xeon build.",
+        "ru": "Автор проверил ядро trellis на указанной сборке для Xeon.",
+        "url": "https://github.com/ikawrakow/ik_llama.cpp/pull/2724"
+      },
+      "architecture_sources": [
+        "https://github.com/ikawrakow/ik_llama.cpp/blob/d79124f516dc570791f5be315f3c45ef7919a68d/README.md#L1-L35"
+      ]
     },
     {
       "id": "ggml",
@@ -132,7 +185,28 @@
         "Portability"
       ],
       "url": "https://github.com/ggml-org/ggml",
-      "description": "Тензорная библиотека под inference, на которой построена экосистема llama.cpp."
+      "description": "Тензорная библиотека под inference, на которой построена экосистема llama.cpp.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "kernel-execution",
+          "placement",
+          "quantization",
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "A Metal harness executes individual tensor operations.",
+        "ru": "В комплекте есть стенд для запуска тензорных операций Metal.",
+        "url": "https://github.com/ggml-org/ggml/blob/bb877c0c51f38c52ee2d5e41d58e3d0c20f3fed4/examples/perf-metal/perf-metal.cpp"
+      }
     },
     {
       "id": "mlx",
@@ -150,7 +224,26 @@
         "Metal"
       ],
       "url": "https://github.com/ml-explore/mlx",
-      "description": "Apple Silicon array framework с ленивым execution и unified memory."
+      "description": "Apple Silicon array framework с ленивым execution и unified memory.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "placement",
+          "pipeline"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The published scatter-add measurement identifies device, shapes and dtype.",
+        "ru": "Для scatter-add опубликован замер с устройством, формами и типом данных.",
+        "url": "https://github.com/ml-explore/mlx/pull/4967"
+      }
     },
     {
       "id": "mlx-lm",
@@ -169,7 +262,26 @@
         "KV cache"
       ],
       "url": "https://github.com/ml-explore/mlx-lm",
-      "description": "LLM inference и fine-tuning поверх MLX на Apple Silicon."
+      "description": "LLM inference и fine-tuning поверх MLX на Apple Silicon.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "kv-management",
+          "quantization"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Versioned M4 Max results cover prompt processing and generation.",
+        "ru": "Для конкретной версии опубликованы результаты prefill и генерации на M4 Max.",
+        "url": "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/mlx_lm/BENCHMARKS.md#L23-L44"
+      }
     },
     {
       "id": "exllamav3",
@@ -189,7 +301,32 @@
         "Speculative decoding"
       ],
       "url": "https://github.com/turboderp-org/exllamav3",
-      "description": "Глубоко оптимизированный CUDA runtime с low-bit квантованием и эффективным decode."
+      "description": "Глубоко оптимизированный CUDA runtime с low-bit квантованием и эффективным decode.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "linear-attention"
+        ],
+        "directions": [
+          "kv-management",
+          "kernel-execution",
+          "quantization",
+          "alternative-state"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The project evaluates EXL quantization on Llama 3.1 weights.",
+        "ru": "Проект проверяет квантизацию EXL на весах Llama 3.1.",
+        "url": "https://github.com/turboderp-org/exllamav3/blob/8c593e4e5c88da76a4aaf8f1b1838bb7c1fce4e0/README.md#L20-L31"
+      },
+      "architecture_sources": [
+        "https://github.com/turboderp-org/exllamav3/blob/8c593e4e5c88da76a4aaf8f1b1838bb7c1fce4e0/README.md"
+      ]
     },
     {
       "id": "fastllm",
@@ -209,7 +346,29 @@
         "Hybrid execution"
       ],
       "url": "https://github.com/ztxz16/fastllm",
-      "description": "C++ inference с несколькими GPU/CPU, NUMA и размещением слоёв."
+      "description": "C++ inference с несколькими GPU/CPU, NUMA и размещением слоёв.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "expert-offload",
+          "placement",
+          "parallelism",
+          "expert-routing"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "A two-GPU run exercises the expert cache on Flash-Next.",
+        "ru": "Запуск Flash-Next на двух GPU проверяет работу кэша экспертов.",
+        "url": "https://github.com/ztxz16/fastllm/blob/a1f33e6acc87a792363a172c93bbe432977e1355/docs/benchmarks/qwen4_exp.md#L26-L37"
+      }
     },
     {
       "id": "powerinfer",
@@ -228,7 +387,26 @@
         "Hybrid execution"
       ],
       "url": "https://github.com/Tiiny-AI/PowerInfer",
-      "description": "Размещает часто активные нейроны на GPU, оставшиеся вычисляет на CPU."
+      "description": "Размещает часто активные нейроны на GPU, оставшиеся вычисляет на CPU.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "activation-sparsity",
+          "placement"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "The paper evaluates sparse-neuron execution on OPT.",
+        "ru": "В статье проверено исполнение разреженных нейронов OPT.",
+        "url": "https://arxiv.org/abs/2312.12456"
+      }
     },
     {
       "id": "ollama",
@@ -249,7 +427,26 @@
         "API"
       ],
       "url": "https://github.com/ollama/ollama",
-      "description": "Упакованный локальный LLM runtime и менеджер моделей с простым API."
+      "description": "Упакованный локальный LLM runtime и менеджер моделей с простым API.",
+      "facets": {
+        "type": "application",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "placement",
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The generation API reports separate load, prompt and output timings.",
+        "ru": "API генерации возвращает отдельные времена загрузки, промпта и ответа.",
+        "url": "https://docs.ollama.com/api/generate"
+      }
     },
     {
       "id": "lm-studio",
@@ -269,7 +466,26 @@
         "Model management"
       ],
       "url": "https://lmstudio.ai/",
-      "description": "Популярный desktop интерфейс и local server для запуска моделей."
+      "description": "Популярный desktop интерфейс и local server для запуска моделей.",
+      "facets": {
+        "type": "application",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "placement",
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The CLI can estimate the memory needed before loading a model.",
+        "ru": "CLI оценивает нужную для модели память перед загрузкой.",
+        "url": "https://lmstudio.ai/docs/cli/local-models/load"
+      }
     },
     {
       "id": "koboldcpp",
@@ -290,7 +506,25 @@
         "Desktop UX"
       ],
       "url": "https://github.com/LostRuins/koboldcpp",
-      "description": "Локальный inference с UI и мультимодальными возможностями поверх ggml."
+      "description": "Локальный inference с UI и мультимодальными возможностями поверх ggml.",
+      "facets": {
+        "type": "application",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The repository ships a benchmark client for the running server.",
+        "ru": "В репозитории есть клиент для измерения запущенного сервера.",
+        "url": "https://github.com/LostRuins/koboldcpp/blob/69dedbeb1de423945b7f5f9a8330008bcf330aac/tools/server/bench/speed-bench/README.md"
+      }
     },
     {
       "id": "localai",
@@ -310,7 +544,27 @@
         "API"
       ],
       "url": "https://github.com/mudler/LocalAI",
-      "description": "Единый OpenAI-compatible API поверх множества runtime backend."
+      "description": "Единый OpenAI-compatible API поверх множества runtime backend.",
+      "facets": {
+        "type": "application",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "placement",
+          "deployment",
+          "pipeline"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "An HTTP benchmark recipe specifies warmup, requests and output limit.",
+        "ru": "В примере измерения HTTP API заданы прогрев, число запросов и лимит ответа.",
+        "url": "https://github.com/mudler/LocalAI/blob/cd087078284be57eab60b2fe5c7901d6ea2c133d/docs/content/models/capabilities/text/benchmark.md#L20-L31"
+      }
     },
     {
       "id": "llamafile",
@@ -329,7 +583,25 @@
         "Packaging"
       ],
       "url": "https://github.com/mozilla-ai/llamafile",
-      "description": "Дистрибуция inference модели как переносимого исполняемого файла."
+      "description": "Дистрибуция inference модели как переносимого исполняемого файла.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The localscore benchmark reads metadata from the packaged model.",
+        "ru": "Бенчмарк localscore считывает метаданные упакованной модели.",
+        "url": "https://github.com/mozilla-ai/llamafile/blob/334e66444a96d5429fd2d667301bd067029b1eb5/localscore/benchmark.cpp"
+      }
     },
     {
       "id": "uzu",
@@ -347,7 +619,28 @@
         "Metal kernels"
       ],
       "url": "https://github.com/trymirai/uzu",
-      "description": "Нативный Rust/Metal runtime для Apple Silicon."
+      "description": "Нативный Rust/Metal runtime для Apple Silicon.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "placement",
+          "deployment",
+          "kernel-execution",
+          "kv-management"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The Metal kernel benchmark documents cold and warm inputs.",
+        "ru": "Для теста ядер Metal описаны холодные и прогретые входы.",
+        "url": "https://github.com/trymirai/uzu/blob/9b7528e964d1452fbe8a3f3021521120ee3672e3/crates/uzu-engine/unit/BENCHMARKS.md#L123-L123"
+      }
     },
     {
       "id": "mlc-llm",
@@ -368,7 +661,27 @@
         "Model compilation"
       ],
       "url": "https://github.com/mlc-ai/mlc-llm",
-      "description": "Compiler-driven inference и deployment на множество аппаратных платформ."
+      "description": "Compiler-driven inference и deployment на множество аппаратных платформ.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "scheduling",
+          "quantization",
+          "compilation"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The serving evaluation runs Llama 3 at several concurrency levels.",
+        "ru": "Сервер проверен на Llama 3 при нескольких уровнях конкурентности.",
+        "url": "https://blog.mlc.ai/2024/10/10/optimizing-and-characterizing-high-throughput-low-latency-llm-inference"
+      }
     },
     {
       "id": "omlx",
@@ -387,7 +700,34 @@
         "SSD cache"
       ],
       "url": "https://github.com/jundot/omlx",
-      "description": "MLX-based локальный serving с concurrency и оптимизацией KV cache."
+      "description": "MLX-based локальный serving с concurrency и оптимизацией KV cache.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "ssm",
+          "linear-attention",
+          "hybrid"
+        ],
+        "directions": [
+          "scheduling",
+          "kv-management",
+          "placement",
+          "alternative-state"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The maintainers compared native and fallback GLM prefill on an M3 Ultra.",
+        "ru": "Авторы сравнили нативный и резервный prefill GLM на M3 Ultra.",
+        "url": "https://github.com/jundot/omlx/blob/1862bd1749ee6af9b184340a723bac3457b9b83c/README.md#L85-L95"
+      },
+      "architecture_sources": [
+        "https://github.com/jundot/omlx/blob/1862bd1749ee6af9b184340a723bac3457b9b83c/omlx/scheduler.py#L2291-L2325"
+      ]
     },
     {
       "id": "vllm-metal",
@@ -405,7 +745,33 @@
         "Batching"
       ],
       "url": "https://github.com/vllm-project/vllm-metal",
-      "description": "Apple Silicon port экосистемы serving vLLM через Metal/MLX."
+      "description": "Apple Silicon port экосистемы serving vLLM через Metal/MLX.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "linear-attention",
+          "hybrid"
+        ],
+        "directions": [
+          "kv-management",
+          "kernel-execution",
+          "scheduling",
+          "alternative-state"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "A versioned plugin was tested with Gemma 4 on an M5 Pro.",
+        "ru": "Версия плагина проверена с Gemma 4 на M5 Pro.",
+        "url": "https://vllm.ai/blog/2026-09-22-vllm-metal-v0-28-0"
+      },
+      "architecture_sources": [
+        "https://github.com/vllm-project/vllm-metal/blob/f2717e69c87fdb8fb91937883a4d11053100c951/vllm_metal/v1/model_runner.py#L1551-L1565"
+      ]
     },
     {
       "id": "nano-vllm",
@@ -423,7 +789,28 @@
         "Educational"
       ],
       "url": "https://github.com/GeeeekExplorer/nano-vllm",
-      "description": "Компактная реализация vLLM-подобного scheduler, полезная для изучения."
+      "description": "Компактная реализация vLLM-подобного scheduler, полезная для изучения.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "scheduling",
+          "kv-management",
+          "kernel-execution",
+          "parallelism"
+        ],
+        "maturity": "experimental"
+      },
+      "maturity_evidence": {
+        "en": "The learning implementation includes a Qwen3 offline batch experiment.",
+        "ru": "Учебная реализация включает офлайн-эксперимент с пакетом запросов Qwen3.",
+        "url": "https://github.com/GeeeekExplorer/nano-vllm/blob/bb823b3e06983d71485a8e1f23715ebd87d98ef8/README.md#L61-L66"
+      }
     },
     {
       "id": "vllm",
@@ -444,7 +831,31 @@
         "Speculative decoding"
       ],
       "url": "https://github.com/vllm-project/vllm",
-      "description": "Production runtime с paged KV, continuous batching и широкой системой backend plugin."
+      "description": "Production runtime с paged KV, continuous batching и широкой системой backend plugin.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "ssm"
+        ],
+        "directions": [
+          "scheduling",
+          "kv-management",
+          "alternative-state"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Documented serving architecture, scheduler and supported backend configurations.",
+        "ru": "Документированы серверная архитектура, планировщик и конфигурации backend.",
+        "url": "https://github.com/vllm-project/vllm/blob/631b64c5e3a0a8fea7faeafe4031960b913d33f5/README.md"
+      },
+      "architecture_sources": [
+        "https://github.com/vllm-project/vllm/blob/631b64c5e3a0a8fea7faeafe4031960b913d33f5/vllm/v1/core/sched/scheduler.py#L732-L776"
+      ]
     },
     {
       "id": "sglang",
@@ -464,7 +875,28 @@
         "Speculative decoding"
       ],
       "url": "https://github.com/sgl-project/sglang",
-      "description": "Serving stack с быстрым повторным использованием префиксов и structured generation."
+      "description": "Serving stack с быстрым повторным использованием префиксов и structured generation.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "scheduling",
+          "kv-management",
+          "speculation",
+          "token-constraints"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Serving documentation, model registry and published runtime code.",
+        "ru": "Опубликованы документация сервера и код исполняющей системы.",
+        "url": "https://github.com/sgl-project/sglang/blob/21ef22b439ad573d7c0ead8cd38dc6b8bfdcb179/README.md"
+      }
     },
     {
       "id": "tensorrt-llm",
@@ -483,7 +915,33 @@
         "Batching"
       ],
       "url": "https://github.com/NVIDIA/TensorRT-LLM",
-      "description": "NVIDIA-оптимизированный serving runtime с собственными kernels и compiler/runtime layer."
+      "description": "NVIDIA-оптимизированный serving runtime с собственными kernels и compiler/runtime layer.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe",
+          "linear-attention"
+        ],
+        "directions": [
+          "scheduling",
+          "kv-management",
+          "kernel-execution",
+          "alternative-state"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "NVIDIA documents a DeepSeek-R1 latency study on eight B200s.",
+        "ru": "NVIDIA описывает измерение задержки DeepSeek-R1 на восьми B200.",
+        "url": "https://github.com/NVIDIA/TensorRT-LLM/blob/926e8c5cf8c73314ba5eff957c8a3062eca5fcf4/docs/source/blogs/tech_blog/blog01_Pushing_Latency_Boundaries_Optimizing_DeepSeek-R1_Performance_on_NVIDIA_B200_GPUs.md#L42-L53"
+      },
+      "architecture_sources": [
+        "https://github.com/NVIDIA/TensorRT-LLM/blob/926e8c5cf8c73314ba5eff957c8a3062eca5fcf4/cpp/tensorrt_llm/batch_manager/kvCacheManager.cpp#L549-L560"
+      ]
     },
     {
       "id": "nvidia-dynamo",
@@ -502,7 +960,26 @@
         "KV cache"
       ],
       "url": "https://github.com/ai-dynamo/dynamo",
-      "description": "Кластерная платформа, раздельно масштабирует prefill/decode и KV traffic."
+      "description": "Кластерная платформа, раздельно масштабирует prefill/decode и KV traffic.",
+      "facets": {
+        "type": "orchestrator",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "scheduling",
+          "parallelism"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The router implements worker selection using prefix ownership.",
+        "ru": "Маршрутизатор выбирает исполнителя с учётом размещения префикса.",
+        "url": "https://github.com/ai-dynamo/dynamo/blob/0ef99274abd4cdb4521c77638b9f3c56e8b6d17f/lib/llm/src/kv_router/indexer/mod.rs#L13-L24"
+      }
     },
     {
       "id": "lmdeploy",
@@ -522,7 +999,26 @@
         "Quantization"
       ],
       "url": "https://github.com/InternLM/lmdeploy",
-      "description": "Inference toolkit с C++ TurboMind и PyTorch engines."
+      "description": "Inference toolkit с C++ TurboMind и PyTorch engines.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "kv-management",
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Both the PyTorch engine and TurboMind have published model runs.",
+        "ru": "Опубликованы запуски моделей на движках PyTorch и TurboMind.",
+        "url": "https://github.com/InternLM/lmdeploy/blob/3d6f0bbfceda3095d7959c72d534f9bb385f15ae/README.md#L49-L60"
+      }
     },
     {
       "id": "aphrodite-engine",
@@ -541,7 +1037,31 @@
         "Batching"
       ],
       "url": "https://github.com/dphnAI/sonar",
-      "description": "vLLM-derived serving для open models и генерации."
+      "description": "vLLM-derived serving для open models и генерации.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "ssm"
+        ],
+        "directions": [
+          "scheduling",
+          "kv-management",
+          "alternative-state"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The Sonar tree ships benchmarks alongside the scheduler.",
+        "ru": "В дереве Sonar вместе с планировщиком опубликованы бенчмарки.",
+        "url": "https://github.com/dphnAI/sonar/blob/ae6ff77175f2696e08bb9b5ea9da181d95fd467c/benchmarks/README.md"
+      },
+      "architecture_sources": [
+        "https://github.com/dphnAI/sonar/blob/ae6ff77175f2696e08bb9b5ea9da181d95fd467c/sonar/v1/core/sched/scheduler.py#L555-L566"
+      ]
     },
     {
       "id": "hugging-face-tgi",
@@ -559,7 +1079,26 @@
         "Quantization"
       ],
       "url": "https://github.com/huggingface/text-generation-inference",
-      "description": "Исторически крупный production inference server; важно проверять maintenance status."
+      "description": "Исторически крупный production inference server; важно проверять maintenance status.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "scheduling",
+          "parallelism"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "A benchmark client exercises a deployed router and generation workers.",
+        "ru": "Клиент нагрузки работает с развёрнутым маршрутизатором и исполнителями генерации.",
+        "url": "https://github.com/huggingface/text-generation-inference/blob/b4adbf2f6e2e721280bd0ea5f91d70f7d033f5ed/benchmark/README.md"
+      }
     },
     {
       "id": "deepspeed-inference",
@@ -577,7 +1116,25 @@
         "Fused kernels"
       ],
       "url": "https://github.com/deepspeedai/DeepSpeed",
-      "description": "Optimization stack для inference/training, kernel injection и параллелизм."
+      "description": "Optimization stack для inference/training, kernel injection и параллелизм.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "parallelism"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The paper evaluates model-parallel and heterogeneous inference paths.",
+        "ru": "В статье проверены модельный параллелизм и гетерогенный путь инференса.",
+        "url": "https://arxiv.org/abs/2207.00032"
+      }
     },
     {
       "id": "triton-inference-server",
@@ -597,7 +1154,27 @@
         "Batching"
       ],
       "url": "https://github.com/triton-inference-server/server",
-      "description": "Многоформатный server с batching и ансамблями моделей."
+      "description": "Многоформатный server с batching и ансамблями моделей.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "parallelism",
+          "pipeline",
+          "scheduling"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The serving toolchain documents client-side measurements for deployed endpoints.",
+        "ru": "Для развёрнутых серверных endpoint документированы клиентские измерения.",
+        "url": "https://github.com/triton-inference-server/server/blob/fb8165365403b8cc53aa076fdccffa9ce62b1dcf/docs/perf_benchmark/genai_perf.rst"
+      }
     },
     {
       "id": "modular-max",
@@ -616,7 +1193,25 @@
         "Mojo kernels"
       ],
       "url": "https://github.com/modular/modular",
-      "description": "Inference serving поверх графового компилятора и kernel stack Mojo."
+      "description": "Inference serving поверх графового компилятора и kernel stack Mojo.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "kv-management"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The benchmark guide specifies measurements for prompt throughput and first-token latency.",
+        "ru": "Руководство описывает измерение скорости промпта и задержки первого токена.",
+        "url": "https://github.com/modular/modular/blob/b99fef14a316f28977b46f0775deeadd3bb7407b/max/docs/max-benchmarking.md#L107-L118"
+      }
     },
     {
       "id": "deepinfer",
@@ -635,7 +1230,26 @@
         "Expert parallelism"
       ],
       "url": "https://github.com/deepseek-ai/DeepInfer",
-      "description": "Специализированный high-throughput DeepSeek serving runtime."
+      "description": "Специализированный high-throughput DeepSeek serving runtime.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "speculation"
+        ],
+        "maturity": "experimental"
+      },
+      "maturity_evidence": {
+        "en": "The offline release reports prefill and decode runs on SM100 GPUs.",
+        "ru": "Для офлайн-реализации опубликованы запуски prefill и decode на SM100.",
+        "url": "https://github.com/deepseek-ai/DeepInfer/blob/a679bb86ce36e883a98a97733492b686e5b9a08e/README.md#L83-L94"
+      }
     },
     {
       "id": "lightllm",
@@ -653,7 +1267,26 @@
         "Batching"
       ],
       "url": "https://github.com/ModelTC/LightLLM",
-      "description": "Python inference serving с fine-grained управлением KV slots."
+      "description": "Python inference serving с fine-grained управлением KV slots.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "scheduling",
+          "kv-management"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The serving guide supplies a client workload and tokenizer configuration.",
+        "ru": "Руководство сервера задаёт клиентскую нагрузку и конфигурацию токенизатора.",
+        "url": "https://github.com/ModelTC/LightLLM/blob/e2eefc62639ad8ec1efccedacbaab4fec9d02a25/benchmark.md#L12-L23"
+      }
     },
     {
       "id": "rtp-llm",
@@ -672,7 +1305,25 @@
         "P/D disaggregation"
       ],
       "url": "https://github.com/alibaba/rtp-llm",
-      "description": "Кластерный serving Alibaba с C++ scheduler и P/D separation."
+      "description": "Кластерный serving Alibaba с C++ scheduler и P/D separation.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "kv-management"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The project publishes instructions for benchmarking the serving path.",
+        "ru": "Опубликованы инструкции для измерения серверного пути.",
+        "url": "https://github.com/alibaba/rtp-llm/blob/256c3a84a0a9a7725f961f2fe650dad182dc37f4/docs/benchmark/benchmark.md"
+      }
     },
     {
       "id": "atom-amd",
@@ -690,7 +1341,28 @@
         "Serving"
       ],
       "url": "https://github.com/ROCm/ATOM",
-      "description": "AMD-serving engine вокруг AITER kernels; не путать с AMD NPU runtime."
+      "description": "AMD-serving engine вокруг AITER kernels; не путать с AMD NPU runtime.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "scheduling",
+          "kv-management",
+          "parallelism",
+          "kernel-execution"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The authors tested fused decode kernels on MI355X.",
+        "ru": "Авторы испытали слитые ядра decode на MI355X.",
+        "url": "https://github.com/ROCm/ATOM/blob/27529b88965121a4bac5c119a1b7f3920222eae4/README.md#L16-L27"
+      }
     },
     {
       "id": "fastdeploy",
@@ -709,7 +1381,27 @@
         "VLM"
       ],
       "url": "https://github.com/PaddlePaddle/FastDeploy",
-      "description": "PaddlePaddle inference server для LLM/VLM и неоднородных ускорителей."
+      "description": "PaddlePaddle inference server для LLM/VLM и неоднородных ускорителей.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "scheduling",
+          "kv-management",
+          "parallelism"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The serving recipe defines an EBChat workload and client latency metrics.",
+        "ru": "В примере обслуживания заданы нагрузка EBChat и клиентские метрики задержки.",
+        "url": "https://github.com/PaddlePaddle/FastDeploy/blob/d923caf15e1eb0da8e2efd75b0152e65cefeeddd/docs/benchmark.md#L37-L48"
+      }
     },
     {
       "id": "chitu",
@@ -728,7 +1420,27 @@
         "Hybrid execution"
       ],
       "url": "https://github.com/thu-pacman/chitu",
-      "description": "Университетский высокопроизводительный serving stack."
+      "description": "Университетский высокопроизводительный serving stack.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "scheduling",
+          "placement"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The authors report a Qwen3-32B run on three accelerator types.",
+        "ru": "Авторы приводят запуски Qwen3-32B на трёх типах ускорителей.",
+        "url": "https://github.com/thu-pacman/chitu/blob/1978d155a453d273372771c544f862a82299154b/docs/en/PERFORMANCE.md#L17-L28"
+      }
     },
     {
       "id": "arcint",
@@ -748,7 +1460,34 @@
         "Expert cache"
       ],
       "url": "https://github.com/marfrit/arcint",
-      "description": "Сервер на базе llama.cpp для Intel Arc A770 и Arc Pro B60. Использует собственные ядра OpenCL и размещает экспертов MoE в видеопамяти и оперативной памяти."
+      "description": "Сервер на базе llama.cpp для Intel Arc A770 и Arc Pro B60. Использует собственные ядра OpenCL и размещает экспертов MoE в видеопамяти и оперативной памяти.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe",
+          "linear-attention"
+        ],
+        "directions": [
+          "kv-management",
+          "expert-offload",
+          "speculation",
+          "scheduling",
+          "alternative-state"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Hardware-specific tests exercise host expert caching on Intel Arc.",
+        "ru": "В аппаратных тестах проверен кэш экспертов в RAM для Intel Arc.",
+        "url": "https://github.com/marfrit/arcint/blob/9474ba0b85819bdf6ec6c3f1c609cda4b06cb959/README.md#L12-L23"
+      },
+      "architecture_sources": [
+        "https://github.com/marfrit/arcint/blob/9474ba0b85819bdf6ec6c3f1c609cda4b06cb959/README.md"
+      ]
     },
     {
       "id": "legion",
@@ -768,7 +1507,37 @@
         "GGUF and safetensors"
       ],
       "url": "https://github.com/eelgaev/Legion",
-      "description": "Движок на Rust для MoE-моделей на системах NVIDIA с объединённой памятью. Загружает GGUF и safetensors напрямую и поддерживает непрерывный batching и кэширование префиксов."
+      "description": "Движок на Rust для MoE-моделей на системах NVIDIA с объединённой памятью. Загружает GGUF и safetensors напрямую и поддерживает непрерывный batching и кэширование префиксов.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe",
+          "hybrid",
+          "ssm",
+          "linear-attention"
+        ],
+        "directions": [
+          "scheduling",
+          "kv-management",
+          "placement",
+          "speculation",
+          "expert-offload",
+          "alternative-state"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The comparison documents speculative decoding configurations for its GPU engine.",
+        "ru": "В сравнении описаны конфигурации спекулятивного декодирования GPU-движка.",
+        "url": "https://github.com/eelgaev/Legion/blob/0d7ee416f518d6f15ff6df0dc1b4daff1bca0244/README.md#L98-L109"
+      },
+      "architecture_sources": [
+        "https://github.com/eelgaev/Legion/blob/0d7ee416f518d6f15ff6df0dc1b4daff1bca0244/README.md"
+      ]
     },
     {
       "id": "strata",
@@ -789,7 +1558,28 @@
         "Expert cache"
       ],
       "url": "https://github.com/Niko1221/Strata",
-      "description": "MoE runtime с иерархией VRAM/RAM/SSD и оптимизациями expert residency."
+      "description": "MoE runtime с иерархией VRAM/RAM/SSD и оптимизациями expert residency.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "expert-offload",
+          "placement",
+          "expert-routing"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The published operating points identify the cache and expert-memory settings.",
+        "ru": "В опубликованных режимах запуска указаны настройки кэша и памяти экспертов.",
+        "url": "https://github.com/Niko1221/Strata/blob/8db8753d55850a1e36cf61db19faf8f08fa90f30/docs/bench-results/2026-09-27-kv-q4/README.md"
+      }
     },
     {
       "id": "edge0",
@@ -810,7 +1600,32 @@
         "Prerouting"
       ],
       "url": "https://github.com/Edge0-AI/Edge0",
-      "description": "Сочетает специально обученные модели и runtime; для крупных моделей использует Strata-derived backend."
+      "description": "Сочетает специально обученные модели и runtime; для крупных моделей использует Strata-derived backend.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "moe",
+          "linear-attention",
+          "hybrid"
+        ],
+        "directions": [
+          "expert-offload",
+          "expert-routing",
+          "alternative-state"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "The research release includes a model-specific evaluation on RTX 5090 D.",
+        "ru": "В исследовательском релизе приведена оценка модели на RTX 5090 D.",
+        "url": "https://github.com/Edge0-AI/Edge0/blob/31cd70cf741bb6d041ab6e19400525f894297154/README.md#L103-L114"
+      },
+      "architecture_sources": [
+        "https://github.com/Edge0-AI/Edge0/blob/31cd70cf741bb6d041ab6e19400525f894297154/README.md"
+      ]
     },
     {
       "id": "splash",
@@ -829,7 +1644,29 @@
         "MoE"
       ],
       "url": "https://github.com/incoai/splash",
-      "description": "Apple Silicon engine с model-specific acceleration, prefix reuse и memory planning."
+      "description": "Apple Silicon engine с model-specific acceleration, prefix reuse и memory planning.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "kv-management",
+          "expert-offload",
+          "placement",
+          "speculation"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Apple Silicon runs document the model and the interactive workload.",
+        "ru": "В запусках на Apple Silicon указаны модель и интерактивная нагрузка.",
+        "url": "https://github.com/incoai/splash/blob/63603d4664ba5d77f448324db714bd9642095a08/docs/performance.md#L20-L31"
+      }
     },
     {
       "id": "kapitsa",
@@ -849,7 +1686,36 @@
         "SSD offload"
       ],
       "url": "https://github.com/nace-ai/kapitsa",
-      "description": "Экспериментальный inference с собственной model-specific ускоряющей техникой."
+      "description": "Экспериментальный inference с собственной model-specific ускоряющей техникой.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe",
+          "ssm",
+          "hybrid"
+        ],
+        "directions": [
+          "agent-aware",
+          "kv-management",
+          "quantization",
+          "expert-offload",
+          "placement",
+          "alternative-state"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The hardware report compares sessions under specified power settings.",
+        "ru": "В аппаратном отчёте сравниваются сессии в указанных режимах питания.",
+        "url": "https://github.com/nace-ai/kapitsa/blob/4f3ec6b9c05d00535a3a7752436734af8fc322e2/docs/benchmarks.md#L41-L52"
+      },
+      "architecture_sources": [
+        "https://github.com/nace-ai/kapitsa/blob/4f3ec6b9c05d00535a3a7752436734af8fc322e2/README.md"
+      ]
     },
     {
       "id": "freetoken",
@@ -869,7 +1735,30 @@
         "Memory elasticity"
       ],
       "url": "https://github.com/FlashML-org/FreeToken",
-      "description": "Гибкий expert cache, CPU/GPU co-execution и регулирование использования VRAM."
+      "description": "Гибкий expert cache, CPU/GPU co-execution и регулирование использования VRAM.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe",
+          "hybrid"
+        ],
+        "directions": [
+          "kv-management",
+          "expert-offload",
+          "placement",
+          "scheduling"
+        ],
+        "maturity": "experimental"
+      },
+      "maturity_evidence": {
+        "en": "The artifact exposes a transfer-bypass control for its experiments.",
+        "ru": "Артефакт предоставляет экспериментальное отключение передачи данных.",
+        "url": "https://github.com/FlashML-org/FreeToken/blob/81c162be35aebccd295aaaa1ba8645670cefac04/docs/performance/decode.md#L38-L49"
+      }
     },
     {
       "id": "tandem-cpp",
@@ -889,7 +1778,33 @@
         "Expert cache"
       ],
       "url": "https://github.com/ewhacc/tandem.cpp",
-      "description": "Fork llama.cpp с собственными политиками expert residency и CPU/GPU execution."
+      "description": "Fork llama.cpp с собственными политиками expert residency и CPU/GPU execution.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe",
+          "linear-attention"
+        ],
+        "directions": [
+          "expert-offload",
+          "placement",
+          "speculation",
+          "alternative-state"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The comparisons document the checkpoint and draft configuration.",
+        "ru": "В сравнениях указаны чекпойнт и конфигурация чернового декодера.",
+        "url": "https://github.com/ewhacc/tandem.cpp/blob/8d077f9fac33cc5f5646c56115d956fb260e4090/docs/results.md#L70-L81"
+      },
+      "architecture_sources": [
+        "https://github.com/ewhacc/tandem.cpp/blob/8d077f9fac33cc5f5646c56115d956fb260e4090/tandem.patch#L988-L999"
+      ]
     },
     {
       "id": "inferssd",
@@ -910,7 +1825,27 @@
         "MoE"
       ],
       "url": "https://github.com/wici-ai/inferssd",
-      "description": "SSD-native streaming для GGUF, предназначен для ограниченной RAM."
+      "description": "SSD-native streaming для GGUF, предназначен для ограниченной RAM.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "expert-offload",
+          "placement"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The benchmark protocol records prompt tokens for the SSD-backed runtime.",
+        "ru": "Протокол измерений фиксирует токены промпта для исполнения с SSD.",
+        "url": "https://github.com/wici-ai/inferssd/blob/947667b03a969fa405f65658a5379eefdcccfd28/docs/benchmark.md#L81-L92"
+      }
     },
     {
       "id": "dwarfstar-ds4",
@@ -930,7 +1865,32 @@
         "Model-specific"
       ],
       "url": "https://github.com/antirez/ds4",
-      "description": "Специализированный runtime для больших моделей с SSD-подгрузкой."
+      "description": "Специализированный runtime для больших моделей с SSD-подгрузкой.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe",
+          "linear-attention"
+        ],
+        "directions": [
+          "kv-management",
+          "deployment",
+          "alternative-state"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The project reports generation at multiple prompt lengths on M5 Max.",
+        "ru": "Проект приводит результаты генерации при разных длинах промпта на M5 Max.",
+        "url": "https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/docs/PERFORMANCE.md#L44-L55"
+      },
+      "architecture_sources": [
+        "https://github.com/antirez/ds4/blob/b3f50180ec2c7324892be1f50bc83555ccb8d5e7/ds4.c#L45-L56"
+      ]
     },
     {
       "id": "ktransformers",
@@ -950,7 +1910,27 @@
         "AMX"
       ],
       "url": "https://github.com/kvcache-ai/ktransformers",
-      "description": "Heterogeneous MoE inference, интенсивно использует CPU vector и GPU."
+      "description": "Heterogeneous MoE inference, интенсивно использует CPU vector и GPU.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "placement",
+          "expert-offload"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The evaluation separates output-only throughput from total token processing.",
+        "ru": "В опубликованных измерениях раздельно учитываются выходные токены и общая обработка.",
+        "url": "https://github.com/kvcache-ai/ktransformers/blob/45c914a8b6fbbe0a610c00579ebfee47800cc7fb/README.md#L98-L109"
+      }
     },
     {
       "id": "moe-infinity",
@@ -971,7 +1951,26 @@
         "MoE"
       ],
       "url": "https://github.com/EfficientMoE/MoE-Infinity",
-      "description": "Usage-aware expert caching и prefetch, опирающиеся на маршруты предыдущих запросов."
+      "description": "Usage-aware expert caching и prefetch, опирающиеся на маршруты предыдущих запросов.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "expert-offload"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "The research evaluation measures token latency on expert-access traces.",
+        "ru": "В исследовании измерена задержка токена на трассах обращений к экспертам.",
+        "url": "https://arxiv.org/abs/2401.14361"
+      }
     },
     {
       "id": "airllm",
@@ -991,7 +1990,25 @@
         "SSD offload"
       ],
       "url": "https://github.com/lyogavin/airllm",
-      "description": "Layer-by-layer и expert-by-expert offload для запуска моделей сверх VRAM."
+      "description": "Layer-by-layer и expert-by-expert offload для запуска моделей сверх VRAM.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "placement"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The loader releases one layer before moving on to the next.",
+        "ru": "Загрузчик освобождает слой перед переходом к следующему.",
+        "url": "https://github.com/lyogavin/airllm/blob/b9a0e5b36e4057095894064aad408b4ffa407e3d/air_llm/airllm/airllm_base.py#L58-L69"
+      }
     },
     {
       "id": "mollm",
@@ -1011,7 +2028,27 @@
         "SSD offload"
       ],
       "url": "https://github.com/TencentYoutuResearch/Palm-Infra",
-      "description": "Исследовательский проект локального MoE inference с offload."
+      "description": "Исследовательский проект локального MoE inference с offload.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "expert-offload",
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The converted-model path was checked against generated token sequences.",
+        "ru": "Путь конвертированной модели проверен по последовательностям сгенерированных токенов.",
+        "url": "https://github.com/TencentYoutuResearch/Palm-Infra/blob/b764c3a356bab469c51ff11af03a3ed0335207b1/docs/performance.md#L76-L87"
+      }
     },
     {
       "id": "colibri",
@@ -1031,7 +2068,26 @@
         "Low RAM"
       ],
       "url": "https://github.com/JustVugg/colibri",
-      "description": "Небольшой native runtime: большие MoE при ограниченной RAM через SSD/CPU."
+      "description": "Небольшой native runtime: большие MoE при ограниченной RAM через SSD/CPU.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "expert-offload"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Published experiments distinguish resident experts from multi-GPU placement.",
+        "ru": "В экспериментах раздельно рассмотрены резидентность экспертов и размещение на нескольких GPU.",
+        "url": "https://github.com/JustVugg/colibri/blob/e479104ae01bdc40ce81e675299b1d230891b321/docs/benchmarks.md#L10-L21"
+      }
     },
     {
       "id": "pulsar",
@@ -1051,7 +2107,33 @@
         "MoE"
       ],
       "url": "https://github.com/giannisanni/pulsar",
-      "description": "MoE offload и expert execution исследовательской ветки."
+      "description": "MoE offload и expert execution исследовательской ветки.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe",
+          "linear-attention",
+          "hybrid"
+        ],
+        "directions": [
+          "expert-offload",
+          "placement",
+          "alternative-state"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The project publishes a long-context retrieval fixture.",
+        "ru": "Опубликован проверочный пример извлечения информации из длинного контекста.",
+        "url": "https://github.com/giannisanni/pulsar/blob/18f990094e1091ee2ef3078f20be418f8c162f03/README.md#L31-L42"
+      },
+      "architecture_sources": [
+        "https://github.com/giannisanni/pulsar/blob/18f990094e1091ee2ef3078f20be418f8c162f03/README.md"
+      ]
     },
     {
       "id": "ssd-llama",
@@ -1072,7 +2154,25 @@
         "Hybrid execution"
       ],
       "url": "https://arxiv.org/abs/2609.18110",
-      "description": "Исследовательский SSD→RAM→GPU pipeline для trillion-scale MoE."
+      "description": "Исследовательский SSD→RAM→GPU pipeline для trillion-scale MoE.",
+      "facets": {
+        "type": "prototype",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "moe"
+        ],
+        "directions": [
+          "expert-offload"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "The authors evaluated three MoE families with RAM and NVMe backing.",
+        "ru": "Авторы проверили три семейства MoE с размещением в RAM и NVMe.",
+        "url": "https://arxiv.org/html/2609.18110v1"
+      }
     },
     {
       "id": "flashmoe",
@@ -1092,7 +2192,25 @@
         "ML replacement policy"
       ],
       "url": "https://arxiv.org/abs/2601.17063",
-      "description": "Обучаемая политика замещения кеша экспертов для edge MoE offload."
+      "description": "Обучаемая политика замещения кеша экспертов для edge MoE offload.",
+      "facets": {
+        "type": "prototype",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "moe"
+        ],
+        "directions": [
+          "expert-offload"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "The prototype is evaluated on an RTX 5070 Ti with NVMe-backed experts.",
+        "ru": "Прототип проверен на RTX 5070 Ti с экспертами на NVMe.",
+        "url": "https://arxiv.org/html/2601.17063v2"
+      }
     },
     {
       "id": "bevy",
@@ -1111,7 +2229,26 @@
         "MoE"
       ],
       "url": "https://arxiv.org/abs/2611.04794",
-      "description": "Обходит риск ошибочного prefetch через runahead execution готовых запросов."
+      "description": "Обходит риск ошибочного prefetch через runahead execution готовых запросов.",
+      "facets": {
+        "type": "prototype",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "moe"
+        ],
+        "directions": [
+          "scheduling",
+          "expert-offload"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "The study reports 512-step decode trials on Mac mini and Jetson.",
+        "ru": "В исследовании приведены прогоны по 512 шагов decode на Mac mini и Jetson.",
+        "url": "https://arxiv.org/html/2611.04794v1"
+      }
     },
     {
       "id": "mira",
@@ -1130,7 +2267,25 @@
         "Expert prediction"
       ],
       "url": "https://arxiv.org/abs/2609.38090",
-      "description": "Два отдельных expert tiers для долгосрочно горячих и прогнозируемых экспертов."
+      "description": "Два отдельных expert tiers для долгосрочно горячих и прогнозируемых экспертов.",
+      "facets": {
+        "type": "prototype",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "moe"
+        ],
+        "directions": [
+          "expert-offload"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "The authors evaluate the predictor and transfer path together on an A5000.",
+        "ru": "Авторы совместно проверяют предиктор и путь передачи на A5000.",
+        "url": "https://arxiv.org/html/2609.38090v1"
+      }
     },
     {
       "id": "fastflowlm",
@@ -1149,7 +2304,26 @@
         "NPU"
       ],
       "url": "https://github.com/ROCm/FastFlowLM",
-      "description": "Оптимизированный LLM runtime для AMD Ryzen AI XDNA2 NPU."
+      "description": "Оптимизированный LLM runtime для AMD Ryzen AI XDNA2 NPU.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "kernel-execution",
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The benchmark documentation lists prompt and decode runs for Qwen and Gemma.",
+        "ru": "Документация приводит замеры prefill и decode для Qwen и Gemma.",
+        "url": "https://github.com/ROCm/FastFlowLM/blob/2a29fac1fafa02a3dc2ff659d0933663c9b60946/docs/benchmarks.md#L28-L39"
+      }
     },
     {
       "id": "amd-iron",
@@ -1168,7 +2342,25 @@
         "NPU"
       ],
       "url": "https://github.com/amd/IRON",
-      "description": "Низкоуровневый MLIR/Python toolkit для генерации XDNA compute."
+      "description": "Низкоуровневый MLIR/Python toolkit для генерации XDNA compute.",
+      "facets": {
+        "type": "sdk",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "kernel-execution"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "CI records device-specific performance checks on two NPU generations.",
+        "ru": "CI фиксирует проверки производительности на двух поколениях NPU.",
+        "url": "https://github.com/amd/IRON/blob/de1a5497c290df8cfa6acc1ecb123482ed391e1e/docs/performance-checks.md#L14-L25"
+      }
     },
     {
       "id": "ryzen-ai-software",
@@ -1188,7 +2380,27 @@
       ],
       "url": "https://ryzenai.docs.amd.com/",
       "description": "Модельные пайплайны и execution на AMD NPU/CPU/iGPU.",
-      "repository_url": "https://github.com/amd/RyzenAI-SW"
+      "facets": {
+        "type": "sdk",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "placement",
+          "compilation",
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "repository_url": "https://github.com/amd/RyzenAI-SW",
+      "maturity_evidence": {
+        "en": "AMD documents a hybrid RAG workload with input and output counts.",
+        "ru": "AMD описывает гибридный RAG-пример с длинами входа и ответа.",
+        "url": "https://www.amd.com/en/developer/resources/technical-articles/2025/rag-with-hybrid-llm-on-amd-ryzen-ai-processors.html"
+      }
     },
     {
       "id": "openvino-genai",
@@ -1209,7 +2421,32 @@
         "GenAI"
       ],
       "url": "https://github.com/openvinotoolkit/openvino.genai",
-      "description": "Интеграционный GenAI runtime для Intel NPU/GPU/CPU."
+      "description": "Интеграционный GenAI runtime для Intel NPU/GPU/CPU.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "linear-attention"
+        ],
+        "directions": [
+          "scheduling",
+          "deployment",
+          "pipeline",
+          "alternative-state"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The toolkit includes a comparison tool for checking generated outputs.",
+        "ru": "В комплекте есть инструмент сравнения результатов генерации с эталоном.",
+        "url": "https://github.com/openvinotoolkit/openvino.genai/blob/de3f60c7d2be38eba3abfc8c2427a905529d4679/tools/who_what_benchmark/README.md#L60-L71"
+      },
+      "architecture_sources": [
+        "https://github.com/openvinotoolkit/openvino.genai/blob/de3f60c7d2be38eba3abfc8c2427a905529d4679/src/python/py_continuous_batching_pipeline.cpp#L25-L36"
+      ]
     },
     {
       "id": "intel-openvino",
@@ -1229,7 +2466,26 @@
         "Quantization"
       ],
       "url": "https://github.com/openvinotoolkit/openvino",
-      "description": "Высокоуровневый compiler/runtime для Intel CPU/GPU/NPU."
+      "description": "Высокоуровневый compiler/runtime для Intel CPU/GPU/NPU.",
+      "facets": {
+        "type": "sdk",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "compilation",
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The benchmark application runs a compiled network on a selected device.",
+        "ru": "Утилита измерений исполняет скомпилированную сеть на выбранном устройстве.",
+        "url": "https://github.com/openvinotoolkit/openvino/blob/94ecfb7cf6db44ea636efee18f002fcb268ef327/tools/benchmark_tool/README.md#L1-L12"
+      }
     },
     {
       "id": "qualcomm-geniex",
@@ -1251,7 +2507,25 @@
       ],
       "url": "https://aihub.qualcomm.com/geniex",
       "description": "Гибридный inference с Qualcomm NPU ускорением и portable fallback.",
-      "repository_url": "https://github.com/qualcomm/GenieX"
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "repository_url": "https://github.com/qualcomm/GenieX",
+      "maturity_evidence": {
+        "en": "Qualcomm supplies a SEA-LION model card with device measurements.",
+        "ru": "У Qualcomm есть карточка SEA-LION с измерениями на устройстве.",
+        "url": "https://aihub.qualcomm.com/compute/models/llama_v3_1_sea_lion_3_5_8b_r"
+      }
     },
     {
       "id": "qualcomm-qairt-qnn",
@@ -1270,7 +2544,26 @@
         "Quantization"
       ],
       "url": "https://www.qualcomm.com/developer/software/qualcomm-ai-engine-direct-sdk",
-      "description": "Низкоуровневый Qualcomm AI SDK/runtime для Hexagon NPU."
+      "description": "Низкоуровневый Qualcomm AI SDK/runtime для Hexagon NPU.",
+      "facets": {
+        "type": "sdk",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "compilation",
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Documentation explains how to prepare a context on x64 for HTP execution.",
+        "ru": "Документация описывает подготовку контекста на x64 для исполнения на HTP.",
+        "url": "https://onnxruntime.ai/docs/execution-providers/QNN-ExecutionProvider.html"
+      }
     },
     {
       "id": "apple-core-ml-core-ai",
@@ -1289,7 +2582,25 @@
         "Model compilation"
       ],
       "url": "https://developer.apple.com/documentation/coreml",
-      "description": "Аппаратно-специализированный compiler/runtime для Apple Neural Engine и GPU."
+      "description": "Аппаратно-специализированный compiler/runtime для Apple Neural Engine и GPU.",
+      "facets": {
+        "type": "sdk",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Apple publishes a stateful Llama 3.1 example on M1 Max.",
+        "ru": "Apple публикует пример Llama 3.1 с сохранением состояния на M1 Max.",
+        "url": "https://machinelearning.apple.com/research/core-ml-on-device-llama"
+      }
     },
     {
       "id": "anemll",
@@ -1308,7 +2619,26 @@
         "Low-bit"
       ],
       "url": "https://github.com/Anemll/Anemll",
-      "description": "Исследовательский inference LLM на Apple Neural Engine с подготовленными артефактами."
+      "description": "Исследовательский inference LLM на Apple Neural Engine с подготовленными артефактами.",
+      "facets": {
+        "type": "compiler",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "compilation",
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The conversion report checks Gemma outputs against reference outputs.",
+        "ru": "В отчёте о конвертации результаты Gemma сверены с эталоном.",
+        "url": "https://github.com/Anemll/Anemll/blob/8d2791c5790f9945f574f81f56315fa2b5c6a4f1/README.md#L466-L477"
+      }
     },
     {
       "id": "anemll-forge",
@@ -1327,7 +2657,28 @@
         "Model compilation"
       ],
       "url": "https://github.com/Anemll/anemll-forge",
-      "description": "Набор инструментов подготовки моделей под ANE."
+      "description": "Набор инструментов подготовки моделей под ANE.",
+      "facets": {
+        "type": "prototype",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "placement",
+          "quantization",
+          "kernel-execution",
+          "deployment"
+        ],
+        "maturity": "experimental"
+      },
+      "maturity_evidence": {
+        "en": "The research fixture measures Core AI kernels on M5 Max.",
+        "ru": "Исследовательский стенд измеряет ядра Core AI на M5 Max.",
+        "url": "https://github.com/Anemll/anemll-forge/blob/703131ebaa8fb43180926e2fbe4480ceaa445bdf/RESULTS_M5_MAX.md#L18-L29"
+      }
     },
     {
       "id": "hailort-genai",
@@ -1345,7 +2696,26 @@
         "Compiler"
       ],
       "url": "https://github.com/hailo-ai/hailort",
-      "description": "On-device inference стек Hailo включая специализированное GenAI направление."
+      "description": "On-device inference стек Hailo включая специализированное GenAI направление.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "deployment",
+          "pipeline"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The CLI can benchmark a compiled device-network artifact.",
+        "ru": "CLI запускает бенчмарк скомпилированной сети на устройстве.",
+        "url": "https://github.com/hailo-ai/hailort/blob/e7727f7482477e448f4c93b33dc62f9e5a30c3e7/hailort/hailortcli/benchmark_command.cpp"
+      }
     },
     {
       "id": "tt-metalium",
@@ -1363,7 +2733,27 @@
         "Tiled compute"
       ],
       "url": "https://github.com/tenstorrent/tt-metal",
-      "description": "Низкоуровневое управление вычислением и данными на чипах Tenstorrent."
+      "description": "Низкоуровневое управление вычислением и данными на чипах Tenstorrent.",
+      "facets": {
+        "type": "sdk",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "kernel-execution",
+          "placement",
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The release evaluation includes a multi-device Llama 3.3 run.",
+        "ru": "В оценке релиза приведён запуск Llama 3.3 на нескольких устройствах.",
+        "url": "https://github.com/tenstorrent/tt-metal/blob/fd2f1209496e574a33a5fd6d0c46f1169bfba600/README.md#L43-L54"
+      }
     },
     {
       "id": "rkllm-rknn",
@@ -1381,7 +2771,31 @@
         "Edge"
       ],
       "url": "https://github.com/airockchip/rknn-llm",
-      "description": "LLM toolchain для Rockchip NPU и edge SoC."
+      "description": "LLM toolchain для Rockchip NPU и edge SoC.",
+      "facets": {
+        "type": "sdk",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "linear-attention"
+        ],
+        "directions": [
+          "compilation",
+          "deployment",
+          "alternative-state"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The project publishes measurements for specific SoCs and converted precisions.",
+        "ru": "Опубликованы измерения для конкретных SoC и форматов конвертации.",
+        "url": "https://github.com/airockchip/rknn-llm/blob/f7390530443bf84f0394255a449d7cbe81e69d1c/benchmark.md#L11-L22"
+      },
+      "architecture_sources": [
+        "https://github.com/airockchip/rknn-llm/blob/f7390530443bf84f0394255a449d7cbe81e69d1c/README.md"
+      ]
     },
     {
       "id": "iree",
@@ -1404,7 +2818,26 @@
         "Portability"
       ],
       "url": "https://github.com/iree-org/iree",
-      "description": "Компилятор и runtime для кроссплатформенной deployment ML-графов."
+      "description": "Компилятор и runtime для кроссплатформенной deployment ML-графов.",
+      "facets": {
+        "type": "compiler",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "kernel-execution",
+          "compilation"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The toolchain includes a benchmark for compiled modules on a selected device.",
+        "ru": "В комплекте есть бенчмарк скомпилированного модуля на выбранном устройстве.",
+        "url": "https://github.com/iree-org/iree/blob/a0737873efec7ae83f9e922fad542687b9afe2ea/docs/website/docs/developers/performance/benchmarking.md"
+      }
     },
     {
       "id": "tvm",
@@ -1426,7 +2859,26 @@
         "Kernels"
       ],
       "url": "https://github.com/apache/tvm",
-      "description": "Compiler stack для automatic codegen и tuning tensor workloads."
+      "description": "Compiler stack для automatic codegen и tuning tensor workloads.",
+      "facets": {
+        "type": "compiler",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "kernel-execution",
+          "compilation"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The published evaluation executes compiled workloads across targets.",
+        "ru": "В опубликованной оценке скомпилированные программы исполняются на разных устройствах.",
+        "url": "https://arxiv.org/abs/1802.04799"
+      }
     },
     {
       "id": "mlir",
@@ -1446,7 +2898,25 @@
         "Compiler IR"
       ],
       "url": "https://github.com/llvm/llvm-project",
-      "description": "Многоуровневый промежуточный язык и framework для compiler transformations."
+      "description": "Многоуровневый промежуточный язык и framework для compiler transformations.",
+      "facets": {
+        "type": "compiler",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "compilation"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The dialect conversion API implements target legality checks.",
+        "ru": "API конвертации диалектов проверяет допустимость операций для целевой платформы.",
+        "url": "https://github.com/llvm/llvm-project/blob/f685be6e12014f4dad01379d5b160667157f527d/mlir/lib/Transforms/Utils/DialectConversion.cpp#L344-L355"
+      }
     },
     {
       "id": "xla-openxla",
@@ -1466,7 +2936,27 @@
         "Distributed execution"
       ],
       "url": "https://github.com/openxla/xla",
-      "description": "Optimizing compiler для linear algebra с поддержкой accelerator backends."
+      "description": "Optimizing compiler для linear algebra с поддержкой accelerator backends.",
+      "facets": {
+        "type": "compiler",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "kernel-execution",
+          "placement",
+          "compilation"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The repository includes compiler and runtime benchmarks.",
+        "ru": "В репозитории есть бенчмарки компилятора и среды исполнения.",
+        "url": "https://github.com/openxla/xla/blob/ad05c7af948056de3f0ef381576075634585f624/xla/benchmarks/README.md"
+      }
     },
     {
       "id": "onnx-runtime",
@@ -1488,7 +2978,26 @@
         "Portability"
       ],
       "url": "https://onnxruntime.ai/",
-      "description": "Runtime execution provider архитектура, позволяющая разные ускорители."
+      "description": "Runtime execution provider архитектура, позволяющая разные ускорители.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "compilation",
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The design documents how a session partitions a graph across execution providers.",
+        "ru": "В документации описано, как сессия распределяет граф между исполнителями.",
+        "url": "https://onnxruntime.ai/docs/reference/high-level-design.html"
+      }
     },
     {
       "id": "onnx-runtime-genai",
@@ -1509,7 +3018,27 @@
         "KV cache"
       ],
       "url": "https://onnxruntime.ai/docs/genai/",
-      "description": "LLM generation API на базе ONNX Runtime и execution providers."
+      "description": "LLM generation API на базе ONNX Runtime и execution providers.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "placement",
+          "deployment",
+          "pipeline"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The GenAI benchmark separates prompt append and generation steps.",
+        "ru": "Бенчмарк GenAI раздельно измеряет добавление промпта и шаги генерации.",
+        "url": "https://onnxruntime.ai/docs/genai/api/python.html"
+      }
     },
     {
       "id": "migraphx",
@@ -1527,7 +3056,26 @@
         "AMD GPU"
       ],
       "url": "https://github.com/ROCm/AMDMIGraphX",
-      "description": "AMD graph optimizer и compiler для GPU inference."
+      "description": "AMD graph optimizer и compiler для GPU inference.",
+      "facets": {
+        "type": "compiler",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "placement",
+          "compilation"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The supplied tooling measures the compiled graph.",
+        "ru": "Инструменты проекта позволяют измерять исполнение скомпилированного графа.",
+        "url": "https://github.com/ROCm/AMDMIGraphX/blob/93a7cbf148957b4c795c84973d0c619793ae3fc7/docs/how-to/model-performance-tuning.rst"
+      }
     },
     {
       "id": "nvidia-tensorrt",
@@ -1545,7 +3093,25 @@
         "FP8"
       ],
       "url": "https://github.com/NVIDIA/TensorRT",
-      "description": "Компиляция сетей и графов под NVIDIA Tensor Cores."
+      "description": "Компиляция сетей и графов под NVIDIA Tensor Cores.",
+      "facets": {
+        "type": "compiler",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "compilation"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The engine has tooling for measuring inference with configured execution contexts.",
+        "ru": "В комплекте есть средства измерения инференса с настроенными контекстами исполнения.",
+        "url": "https://developer.nvidia.com/blog/nlu-with-tensorrt-bert"
+      }
     },
     {
       "id": "modular-mojo",
@@ -1566,7 +3132,26 @@
         "Mojo"
       ],
       "url": "https://github.com/modular/modular",
-      "description": "Programming stack для ускоренных kernels и backend optimizations."
+      "description": "Programming stack для ускоренных kernels и backend optimizations.",
+      "facets": {
+        "type": "compiler",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "kernel-execution",
+          "compilation"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The standard library includes a harness for timing specialized primitives.",
+        "ru": "В стандартной библиотеке есть инструменты измерения специализированных примитивов.",
+        "url": "https://github.com/modular/modular/blob/b99fef14a316f28977b46f0775deeadd3bb7407b/Mojo/stdlib/benchmarks/README.md"
+      }
     },
     {
       "id": "zml",
@@ -1588,7 +3173,27 @@
         "Compiler"
       ],
       "url": "https://github.com/zml/zml",
-      "description": "Zig-first compiler/runtime поверх MLIR для inference."
+      "description": "Zig-first compiler/runtime поверх MLIR для inference.",
+      "facets": {
+        "type": "compiler",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "deployment",
+          "placement",
+          "compilation"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "A model example exercises the PJRT placement path.",
+        "ru": "Пример модели использует путь размещения через PJRT.",
+        "url": "https://github.com/zml/zml/blob/4985c747c30614a70fbe874ac0c884930385873e/README.md"
+      }
     },
     {
       "id": "onednn",
@@ -1607,7 +3212,26 @@
         "AMX"
       ],
       "url": "https://github.com/uxlfoundation/oneDNN",
-      "description": "Оптимизированные CPU/GPU вычислительные примитивы, особенно Intel."
+      "description": "Оптимизированные CPU/GPU вычислительные примитивы, особенно Intel.",
+      "facets": {
+        "type": "kernel",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "kernel-execution",
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The library includes primitive-level performance tooling.",
+        "ru": "В библиотеке есть инструменты измерения отдельных примитивов.",
+        "url": "https://github.com/uxlfoundation/oneDNN/blob/31076c76b50aa3a63a1af404b114853cd84a31a8/doc/performance/vtune.md"
+      }
     },
     {
       "id": "windows-ml",
@@ -1629,7 +3253,25 @@
         "NPU"
       ],
       "url": "https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/overview",
-      "description": "Windows abstraction и orchestration execution providers для локального ML."
+      "description": "Windows abstraction и orchestration execution providers для локального ML.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Deployment documentation covers acquisition of a matching execution provider.",
+        "ru": "Документация по развёртыванию описывает получение подходящего исполнителя.",
+        "url": "https://learn.microsoft.com/en-us/windows/ai/new-windows-ml/supported-execution-providers"
+      }
     },
     {
       "id": "flashinfer",
@@ -1648,7 +3290,26 @@
         "MoE kernels"
       ],
       "url": "https://github.com/flashinfer-ai/flashinfer",
-      "description": "CUDA kernel library для attention, MoE, MLA и serving workloads."
+      "description": "CUDA kernel library для attention, MoE, MLA и serving workloads.",
+      "facets": {
+        "type": "kernel",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "kv-management",
+          "kernel-execution"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The CLI measures individual attention operator invocations.",
+        "ru": "CLI измеряет отдельные вызовы операций внимания.",
+        "url": "https://github.com/flashinfer-ai/flashinfer/blob/46522d43a321685d409e7c277bce076287b6bf97/benchmarks/README.md#L185-L196"
+      }
     },
     {
       "id": "flashattention",
@@ -1666,7 +3327,25 @@
         "Prefill"
       ],
       "url": "https://github.com/Dao-AILab/flash-attention",
-      "description": "Attention implementation, уменьшающая HBM traffic через tiling."
+      "description": "Attention implementation, уменьшающая HBM traffic через tiling.",
+      "facets": {
+        "type": "kernel",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "kernel-execution"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The published evaluation exercises the tiled attention kernels.",
+        "ru": "В опубликованной оценке проверены блочные ядра внимания.",
+        "url": "https://arxiv.org/abs/2205.14135"
+      }
     },
     {
       "id": "triton-language",
@@ -1685,7 +3364,26 @@
         "Compiler"
       ],
       "url": "https://github.com/triton-lang/triton",
-      "description": "DSL для высокопроизводительных GPU kernels и autotuning."
+      "description": "DSL для высокопроизводительных GPU kernels и autotuning.",
+      "facets": {
+        "type": "compiler",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "kernel-execution",
+          "compilation"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The project provides matrix-kernel examples with benchmarking instructions.",
+        "ru": "Проект предоставляет примеры матричных ядер с инструкциями по измерению.",
+        "url": "https://openai.com/index/triton/"
+      }
     },
     {
       "id": "cutlass",
@@ -1704,7 +3402,25 @@
         "Tensor Cores"
       ],
       "url": "https://github.com/NVIDIA/cutlass",
-      "description": "NVIDIA templates и kernels для GEMM и связанных операций."
+      "description": "NVIDIA templates и kernels для GEMM и связанных операций.",
+      "facets": {
+        "type": "kernel",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "kernel-execution"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The profiler documents GEMM measurements by shape and dispatch.",
+        "ru": "Для профилировщика описаны измерения GEMM по форме и варианту запуска.",
+        "url": "https://github.com/NVIDIA/cutlass/blob/5c179edeb3e2abd0dd1da18bd1aa88ee98e4f8ee/media/docs/cpp/gemm_performance_measurement_methodology_guidelines.md#L11-L22"
+      }
     },
     {
       "id": "deepgemm",
@@ -1722,7 +3438,25 @@
         "MoE kernels"
       ],
       "url": "https://github.com/deepseek-ai/DeepGEMM",
-      "description": "Специализированные GEMM kernels DeepSeek для NVIDIA GPU."
+      "description": "Специализированные GEMM kernels DeepSeek для NVIDIA GPU.",
+      "facets": {
+        "type": "kernel",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "kernel-execution"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The repository publishes low-precision matrix-kernel measurements.",
+        "ru": "В репозитории опубликованы измерения низкоточных матричных ядер.",
+        "url": "https://github.com/deepseek-ai/DeepGEMM/blob/09e7d8e7edfb12b84042526bff814844b2c1dbbf/README.md#L27-L38"
+      }
     },
     {
       "id": "deepep",
@@ -1740,7 +3474,26 @@
         "Communication"
       ],
       "url": "https://github.com/deepseek-ai/DeepEP",
-      "description": "Обмен данными экспертов для MoE и distributed execution."
+      "description": "Обмен данными экспертов для MoE и distributed execution.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "moe"
+        ],
+        "directions": [
+          "parallelism",
+          "expert-routing"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The project reports dispatch and combine under specified interconnects.",
+        "ru": "Проект приводит измерения dispatch и combine для указанных межсоединений.",
+        "url": "https://github.com/deepseek-ai/DeepEP/blob/091d508330867de3e77c00c2c1afda14bb6e1219/README.md#L3-L14"
+      }
     },
     {
       "id": "bitblas",
@@ -1759,7 +3512,26 @@
         "Auto tuning"
       ],
       "url": "https://github.com/microsoft/BitBLAS",
-      "description": "Kernel generation и оптимизация низкобитного матричного умножения."
+      "description": "Kernel generation и оптимизация низкобитного матричного умножения.",
+      "facets": {
+        "type": "kernel",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "kernel-execution",
+          "quantization"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The evaluation compares low-bit matrix-vector and matrix-matrix operations.",
+        "ru": "В оценке сравниваются низкобитные операции матрица–вектор и матрица–матрица.",
+        "url": "https://github.com/microsoft/BitBLAS/blob/0c51e34ac52747aa3f41f8157a253c2d489d2b11/README.md#L13-L24"
+      }
     },
     {
       "id": "xformers",
@@ -1777,7 +3549,26 @@
         "Memory efficient"
       ],
       "url": "https://github.com/facebookresearch/xformers",
-      "description": "Коллекция memory-efficient transformer ops."
+      "description": "Коллекция memory-efficient transformer ops.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "kernel-execution",
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The project reports measurements for its memory-efficient attention operators.",
+        "ru": "Проект приводит измерения для своих экономящих память операций внимания.",
+        "url": "https://github.com/facebookresearch/xformers/blob/bad12945ea525f3f93cfac6cc3c043cceaaf1470/README.md#L75-L86"
+      }
     },
     {
       "id": "marlin",
@@ -1795,7 +3586,26 @@
         "GEMM"
       ],
       "url": "https://github.com/IST-DASLab/marlin",
-      "description": "Специализированные low-bit CUDA inference GEMM kernels."
+      "description": "Специализированные low-bit CUDA inference GEMM kernels.",
+      "facets": {
+        "type": "kernel",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "kernel-execution",
+          "quantization"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The authors benchmark the packed INT4 kernel at multiple workloads.",
+        "ru": "Авторы измеряют упакованное ядро INT4 на нескольких нагрузках.",
+        "url": "https://github.com/IST-DASLab/marlin/blob/1f25790bdd49fba53106164a24666dade68d7c90/README.md#L41-L52"
+      }
     },
     {
       "id": "gptqmodel",
@@ -1814,7 +3624,26 @@
         "Format backend"
       ],
       "url": "https://github.com/ModelCloud/GPTQModel",
-      "description": "Экосистема низкобитного квантования и выбора inference kernels."
+      "description": "Экосистема низкобитного квантования и выбора inference kernels.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "quantization",
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The toolkit documents a benchmark methodology for quantized checkpoints.",
+        "ru": "В комплекте описана методика измерения квантизованных чекпойнтов.",
+        "url": "https://github.com/ModelCloud/GPTQModel/blob/a4bfb71603b92805d8f56ea464f311a891f4cfba/docs/benchmark-methodology.md#L30-L41"
+      }
     },
     {
       "id": "awq",
@@ -1832,7 +3661,25 @@
         "Activation-aware"
       ],
       "url": "https://github.com/mit-han-lab/llm-awq",
-      "description": "Activation-aware weight quantization для LLM."
+      "description": "Activation-aware weight quantization для LLM.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "quantization"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The project evaluates quantized models together with the serving implementation.",
+        "ru": "В проекте квантизованные модели проверены вместе с исполняющей реализацией.",
+        "url": "https://github.com/mit-han-lab/llm-awq/blob/d6e797a42b9ef7778de8ee2352116e0f48a78d61/README.md#L20-L31"
+      }
     },
     {
       "id": "hqq",
@@ -1850,7 +3697,25 @@
         "Quantization"
       ],
       "url": "https://github.com/dropbox/hqq",
-      "description": "Half-Quadratic Quantization, универсальные алгоритмы квантования."
+      "description": "Half-Quadratic Quantization, универсальные алгоритмы квантования.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "quantization"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The documentation identifies the kernels needed to run packed groups.",
+        "ru": "Документация указывает ядра для исполнения упакованных групп.",
+        "url": "https://github.com/dropbox/hqq/blob/ed6ec3e19cfb20f2352d1cbf4d60edf43059e7cf/Readme.md#L153-L164"
+      }
     },
     {
       "id": "bitsandbytes",
@@ -1870,7 +3735,25 @@
         "Optimizer"
       ],
       "url": "https://github.com/bitsandbytes-foundation/bitsandbytes",
-      "description": "8-bit/4-bit weight formats и low-bit linear layers."
+      "description": "8-bit/4-bit weight formats и low-bit linear layers.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "quantization"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The project documents model and backend requirements for its quantized paths.",
+        "ru": "В документации указаны требования к модели и backend для квантизованных путей.",
+        "url": "https://github.com/bitsandbytes-foundation/bitsandbytes/blob/d6755b6c7fd6e8b1130bbcbe5788985877c4d1b6/benchmarking/README.md#L12-L23"
+      }
     },
     {
       "id": "torchao",
@@ -1889,7 +3772,25 @@
         "PyTorch"
       ],
       "url": "https://github.com/pytorch/ao",
-      "description": "PyTorch-native low-bit и optimization ecosystem."
+      "description": "PyTorch-native low-bit и optimization ecosystem.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "quantization"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The published INT4 evaluation identifies a model and execution configuration.",
+        "ru": "В опубликованной оценке INT4 указаны модель и конфигурация исполнения.",
+        "url": "https://github.com/pytorch/ao/blob/0a49cd7b6d287379c2d9da89c433fefd69366fe0/README.md#L25-L36"
+      }
     },
     {
       "id": "bitnet-cpp",
@@ -1907,7 +3808,26 @@
         "CPU kernels"
       ],
       "url": "https://github.com/microsoft/BitNet",
-      "description": "Inference, оптимизированный под 1.58-bit BitNet-like архитектуры."
+      "description": "Inference, оптимизированный под 1.58-bit BitNet-like архитектуры.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "kernel-execution",
+          "quantization"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The project reports native low-bit inference runs on CPU.",
+        "ru": "Проект приводит запуски нативного низкобитного инференса на CPU.",
+        "url": "https://github.com/microsoft/BitNet/blob/0b341e582afbf9e1011f24744b554c96a3477eb5/README.md#L21-L32"
+      }
     },
     {
       "id": "nixl",
@@ -1926,7 +3846,25 @@
         "Network"
       ],
       "url": "https://github.com/ai-dynamo/nixl",
-      "description": "Абстракция низкоуровневой передачи inference state/KV между устройствами."
+      "description": "Абстракция низкоуровневой передачи inference state/KV между устройствами.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "parallelism"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "KVBench runs transfers against registered buffers.",
+        "ru": "KVBench проверяет передачу данных между зарегистрированными буферами.",
+        "url": "https://github.com/ai-dynamo/nixl/blob/143fe06df806398dfd30a7311a47415fc7369f5d/benchmark/kvbench/README.md"
+      }
     },
     {
       "id": "lmcache",
@@ -1947,7 +3885,25 @@
         "Prefix cache"
       ],
       "url": "https://github.com/LMCache/LMCache",
-      "description": "KV-cache persistence/reuse и многоуровневое хранение для serving."
+      "description": "KV-cache persistence/reuse и многоуровневое хранение для serving.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "kv-management"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The published Qwen QA example exercises eviction and restoration with vLLM.",
+        "ru": "В примере Qwen QA с vLLM проверены выгрузка и восстановление.",
+        "url": "https://github.com/LMCache/LMCache/blob/fb0accc17cba3d6012270f2d6b27858a0698ff2d/docs/source/getting_started/benchmarking.rst#L146-L157"
+      }
     },
     {
       "id": "mooncake",
@@ -1967,7 +3923,27 @@
         "Distributed storage"
       ],
       "url": "https://github.com/kvcache-ai/Mooncake",
-      "description": "Дисагрегированное хранение и перенос KV state через RDMA/сетевые механизмы."
+      "description": "Дисагрегированное хранение и перенос KV state через RDMA/сетевые механизмы.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "scheduling",
+          "kv-management",
+          "parallelism"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The published system evaluation separates traces and serving measurements.",
+        "ru": "В опубликованной оценке системы разделены трассы и серверные измерения.",
+        "url": "https://arxiv.org/abs/2407.00079"
+      }
     },
     {
       "id": "cacheblend",
@@ -1987,7 +3963,25 @@
       ],
       "url": "https://arxiv.org/abs/2405.16444",
       "description": "Композиция кешей различных кусков контекста с частичным пересчётом KV.",
-      "repository_url": "https://github.com/YaoJiayi/CacheBlend"
+      "facets": {
+        "type": "prototype",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "kv-management"
+        ],
+        "maturity": "research"
+      },
+      "repository_url": "https://github.com/YaoJiayi/CacheBlend",
+      "maturity_evidence": {
+        "en": "The research prototype was evaluated on a host with two A40 GPUs.",
+        "ru": "Исследовательский прототип проверен на узле с двумя GPU A40.",
+        "url": "https://arxiv.org/html/2405.16444v3"
+      }
     },
     {
       "id": "exo",
@@ -2008,7 +4002,26 @@
         "Peer-to-peer"
       ],
       "url": "https://github.com/exo-explore/exo",
-      "description": "Разделение inference между несколькими пользовательскими компьютерами."
+      "description": "Разделение inference между несколькими пользовательскими компьютерами.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "placement",
+          "parallelism"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "An external evaluation ran the distributed path on M4 Pro Macs.",
+        "ru": "Во внешней оценке распределённый путь запущен на компьютерах Mac с M4 Pro.",
+        "url": "https://arxiv.org/html/2609.19169"
+      }
     },
     {
       "id": "petals",
@@ -2028,7 +4041,26 @@
         "Layer distribution"
       ],
       "url": "https://github.com/bigscience-workshop/petals",
-      "description": "Децентрализованное распределение слоёв больших моделей по участникам сети."
+      "description": "Децентрализованное распределение слоёв больших моделей по участникам сети.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "placement",
+          "parallelism"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The project reports peer-served generation with Llama 2 and Falcon.",
+        "ru": "Проект приводит сетевые запуски генерации Llama 2 и Falcon.",
+        "url": "https://github.com/bigscience-workshop/petals/blob/22afba627a7eb4fcfe9418c49472c6a51334b8ac/README.md#L86-L97"
+      }
     },
     {
       "id": "llama-cpp-rpc",
@@ -2049,7 +4081,25 @@
         "GGUF"
       ],
       "url": "https://github.com/ggml-org/llama.cpp",
-      "description": "Распределение inference через встроенный RPC backend llama.cpp."
+      "description": "Распределение inference через встроенный RPC backend llama.cpp.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "parallelism"
+        ],
+        "maturity": "experimental"
+      },
+      "maturity_evidence": {
+        "en": "The remote-backend example explicitly identifies its proof-of-concept scope.",
+        "ru": "В примере удалённого backend прямо указан статус прототипа.",
+        "url": "https://github.com/ggml-org/llama.cpp/blob/0f72a8695adfe759481a4e2f46b440e71fd255f2/tools/rpc/README.md#L4-L15"
+      }
     },
     {
       "id": "distributed-llama",
@@ -2067,7 +4117,25 @@
         "Distributed inference"
       ],
       "url": "https://github.com/b4rtaz/distributed-llama",
-      "description": "Tensor/layer splitting моделей по нескольким узлам без больших GPU."
+      "description": "Tensor/layer splitting моделей по нескольким узлам без больших GPU.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "parallelism"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "A documented run splits Llama 3.3 across four Mac minis.",
+        "ru": "Описан запуск Llama 3.3 на четырёх Mac mini.",
+        "url": "https://github.com/b4rtaz/distributed-llama/blob/56b665c9bd36d57c1559f3e0644f528b66552cfa/README.md#L23-L34"
+      }
     },
     {
       "id": "swarmllm",
@@ -2086,7 +4154,33 @@
         "Browser"
       ],
       "url": "https://github.com/Pendia/SwarmLLM-P2P-AI",
-      "description": "P2P execution и исследования распределённого inference на пользовательских устройствах."
+      "description": "P2P execution и исследования распределённого inference на пользовательских устройствах.",
+      "facets": {
+        "type": "prototype",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "linear-attention",
+          "hybrid"
+        ],
+        "directions": [
+          "placement",
+          "parallelism",
+          "deployment",
+          "alternative-state"
+        ],
+        "maturity": "experimental"
+      },
+      "maturity_evidence": {
+        "en": "A browser demonstration splits one sequence across a MacBook and iPhone.",
+        "ru": "В браузерном примере одна последовательность исполняется на MacBook и iPhone.",
+        "url": "https://github.com/Pendia/SwarmLLM-P2P-AI/blob/a0a09aa46b8ad6100fade3b5a0ab4463097fb99e/README.md#L22-L33"
+      },
+      "architecture_sources": [
+        "https://github.com/Pendia/SwarmLLM-P2P-AI/blob/a0a09aa46b8ad6100fade3b5a0ab4463097fb99e/engine/qwen35.js#L5-L16"
+      ]
     },
     {
       "id": "webllm",
@@ -2105,7 +4199,25 @@
         "KV cache"
       ],
       "url": "https://github.com/mlc-ai/web-llm",
-      "description": "LLM inference полностью в браузере с GPU acceleration."
+      "description": "LLM inference полностью в браузере с GPU acceleration.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The authors evaluate browser inference against native execution on the same device.",
+        "ru": "Авторы сравнивают браузерное и нативное исполнение на одном устройстве.",
+        "url": "https://arxiv.org/abs/2412.15803"
+      }
     },
     {
       "id": "transformers-js",
@@ -2124,7 +4236,26 @@
         "ONNX"
       ],
       "url": "https://github.com/huggingface/transformers.js",
-      "description": "JS inference стэк для моделей в браузере и Node."
+      "description": "JS inference стэк для моделей в браузере и Node.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "deployment",
+          "pipeline"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "An external browser comparison exercised a released version on Whisper-tiny.",
+        "ru": "Во внешнем браузерном сравнении релиз проверен на Whisper-tiny.",
+        "url": "https://github.com/anshitsinha/kiln/blob/3b5ca9437a9a4593cf8597dadbe271aafc032a6c/README.md#L21-L32"
+      }
     },
     {
       "id": "wllama",
@@ -2143,7 +4274,25 @@
         "GGUF"
       ],
       "url": "https://github.com/ngxson/wllama",
-      "description": "GGUF inference через WASM в браузере."
+      "description": "GGUF inference через WASM в браузере.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The v4 release documents GPU support and changes in model loading.",
+        "ru": "В релизе v4 описаны поддержка GPU и изменения загрузки моделей.",
+        "url": "https://github.com/ngxson/wllama/blob/eab61b0383f6d1995d4948e4f66e9059bc184af7/README.md#L17-L28"
+      }
     },
     {
       "id": "executorch",
@@ -2163,7 +4312,26 @@
         "On-device"
       ],
       "url": "https://github.com/pytorch/executorch",
-      "description": "PyTorch edge runtime с backend-плагинами."
+      "description": "PyTorch edge runtime с backend-плагинами.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "compilation",
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Meta reports on-device Llama 3.2 evaluation on OnePlus 12.",
+        "ru": "Meta публикует результаты Llama 3.2 на OnePlus 12.",
+        "url": "https://ai.meta.com/blog/meta-llama-quantized-lightweight-models/"
+      }
     },
     {
       "id": "mnn",
@@ -2183,7 +4351,26 @@
         "Edge"
       ],
       "url": "https://github.com/alibaba/MNN",
-      "description": "Кроссплатформенная mobile inference framework."
+      "description": "Кроссплатформенная mobile inference framework.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "placement",
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The team documents an on-device MNN-Pocket generation run.",
+        "ru": "Команда описывает запуск генерации MNN-Pocket на телефоне.",
+        "url": "https://github.com/alibaba/MNN/blob/36f8d1ab0bc6a2a996cf481a2fc5408a41b82dd7/README.md#L17-L28"
+      }
     },
     {
       "id": "ncnn",
@@ -2202,7 +4389,25 @@
         "Edge"
       ],
       "url": "https://github.com/Tencent/ncnn",
-      "description": "Лёгкий high-performance mobile inference framework."
+      "description": "Лёгкий high-performance mobile inference framework.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "A tagged release includes CPU measurements with a named model and device.",
+        "ru": "Для релиза опубликованы CPU-измерения с указанием модели и устройства.",
+        "url": "https://github.com/Tencent/ncnn/blob/e8a008917ed6e477b14abf48ccb3a95fe6a778f6/benchmark/README.md#L8625-L8636"
+      }
     },
     {
       "id": "litert",
@@ -2222,7 +4427,26 @@
         "Edge"
       ],
       "url": "https://github.com/google-ai-edge/LiteRT",
-      "description": "Android/on-device runtime следующего поколения TensorFlow Lite."
+      "description": "Android/on-device runtime следующего поколения TensorFlow Lite.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "compilation",
+          "deployment"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The model benchmark accepts a converted artifact and accelerator configuration.",
+        "ru": "Бенчмарк принимает конвертированный артефакт и настройки ускорителя.",
+        "url": "https://github.com/google-ai-edge/LiteRT/blob/9daf7a3adf4458ea942d0fd08065f0019445722e/tflite/tools/benchmark/README.md"
+      }
     },
     {
       "id": "gemma-cpp",
@@ -2240,7 +4464,26 @@
         "Educational"
       ],
       "url": "https://github.com/google/gemma.cpp",
-      "description": "Компактный C++ CPU inference для семейства Gemma."
+      "description": "Компактный C++ CPU inference для семейства Gemma.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "kernel-execution",
+          "quantization"
+        ],
+        "maturity": "experimental"
+      },
+      "maturity_evidence": {
+        "en": "The experimental C++ implementation exposes a batched Gemma generator.",
+        "ru": "Экспериментальная реализация C++ предоставляет пакетный генератор Gemma.",
+        "url": "https://github.com/google/gemma.cpp/blob/3ed403e28707c0e3eb5f48b0e487b63a446d8e2e/README.md"
+      }
     },
     {
       "id": "comfyui",
@@ -2260,7 +4503,26 @@
         "Node graph"
       ],
       "url": "https://github.com/Comfy-Org/ComfyUI",
-      "description": "Графовое выполнение генеративных image/video workflows."
+      "description": "Графовое выполнение генеративных image/video workflows.",
+      "facets": {
+        "type": "application",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "placement",
+          "pipeline"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Execution manages loaded model memory across graph nodes.",
+        "ru": "Исполнитель управляет памятью загруженных моделей между узлами графа.",
+        "url": "https://github.com/Comfy-Org/ComfyUI/blob/77a66bf383752e8de414fded865bbe72d27e7e7f/comfy/model_management.py#L744-L755"
+      }
     },
     {
       "id": "diffusers",
@@ -2280,7 +4542,27 @@
         "Model pipelines"
       ],
       "url": "https://github.com/huggingface/diffusers",
-      "description": "Библиотека пайплайнов image/video/audio diffusion."
+      "description": "Библиотека пайплайнов image/video/audio diffusion.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "iterative"
+        ],
+        "architecture": [
+          "convolutional",
+          "transformer"
+        ],
+        "directions": [
+          "pipeline",
+          "placement"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The performance guide describes pipeline execution and offload policies.",
+        "ru": "Руководство описывает исполнение pipeline и политики выгрузки.",
+        "url": "https://github.com/huggingface/diffusers/blob/08d5de30ed6ccde08f27ef2884e9c4c971cc3bbb/docs/source/en/optimization/speed-memory-optims.md"
+      }
     },
     {
       "id": "nunchaku",
@@ -2298,7 +4580,27 @@
         "Diffusion kernels"
       ],
       "url": "https://github.com/nunchux-ai/nunchaku",
-      "description": "Низкобитные kernels и runtimes для image diffusion на GPU."
+      "description": "Низкобитные kernels и runtimes для image diffusion на GPU.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "iterative"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "kernel-execution",
+          "quantization",
+          "pipeline"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The authors evaluate FLUX.1-dev with SVDQuant on a laptop GPU.",
+        "ru": "Авторы проверяют FLUX.1-dev с SVDQuant на GPU ноутбука.",
+        "url": "https://arxiv.org/abs/2411.05007"
+      }
     },
     {
       "id": "sglang-diffusion",
@@ -2316,7 +4618,26 @@
         "Batching"
       ],
       "url": "https://github.com/sgl-project/sglang",
-      "description": "Serving оптимизации для diffusion/video workloads."
+      "description": "Serving оптимизации для diffusion/video workloads.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "iterative"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "pipeline",
+          "scheduling"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "A regression fixture records FLUX1 latency references on B200.",
+        "ru": "В регрессионном примере зафиксированы эталоны задержки FLUX1 на B200.",
+        "url": "https://github.com/sgl-project/sglang/blob/21ef22b439ad573d7c0ead8cd38dc6b8bfdcb179/python/sglang/multimodal_gen/test/runner/PERFORMANCE.md#L32-L43"
+      }
     },
     {
       "id": "stable-diffusion-cpp",
@@ -2338,7 +4659,28 @@
         "GGML"
       ],
       "url": "https://github.com/leejet/stable-diffusion.cpp",
-      "description": "Portable CPU/GPU native diffusion inference."
+      "description": "Portable CPU/GPU native diffusion inference.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "iterative"
+        ],
+        "architecture": [
+          "convolutional",
+          "transformer"
+        ],
+        "directions": [
+          "quantization",
+          "deployment",
+          "pipeline"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The project documents repeated image-generation runs on CUDA.",
+        "ru": "Проект описывает повторные запуски генерации изображений на CUDA.",
+        "url": "https://github.com/leejet/stable-diffusion.cpp/blob/b3319c02f7a7cd724fb17aa4463f03ce981aa886/docs/guides/performance.md#L17-L28"
+      }
     },
     {
       "id": "whisper-cpp",
@@ -2358,7 +4700,28 @@
         "SIMD"
       ],
       "url": "https://github.com/ggml-org/whisper.cpp",
-      "description": "Эффективная speech transcription на C/C++."
+      "description": "Эффективная speech transcription на C/C++.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "placement",
+          "quantization",
+          "deployment",
+          "pipeline"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "An external comparison identifies the release, model and beam settings.",
+        "ru": "Во внешнем сравнении указаны релиз, модель и параметры лучевого поиска.",
+        "url": "https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/README.md#L25-L36"
+      }
     },
     {
       "id": "faster-whisper",
@@ -2377,7 +4740,25 @@
         "CTranslate2"
       ],
       "url": "https://github.com/SYSTRAN/faster-whisper",
-      "description": "Accelerated Whisper transcription через CTranslate2."
+      "description": "Accelerated Whisper transcription через CTranslate2.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "pipeline"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The project reports batched and single-stream transcription on RTX 3070 Ti.",
+        "ru": "Опубликованы замеры пакетного и однопоточного распознавания на RTX 3070 Ti.",
+        "url": "https://github.com/SYSTRAN/faster-whisper/blob/6cb639e70786aea42b9233006ae60eaf07190bdb/README.md#L27-L38"
+      }
     },
     {
       "id": "vllm-omni",
@@ -2397,7 +4778,29 @@
         "Omni"
       ],
       "url": "https://github.com/vllm-project/vllm-omni",
-      "description": "Omni-modal serving для vision, audio и генеративных архитектур."
+      "description": "Omni-modal serving для vision, audio и генеративных архитектур.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive",
+          "iterative"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "placement",
+          "parallelism",
+          "pipeline",
+          "scheduling"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The authors exercised concurrent Qwen3-TTS requests on H20-3e.",
+        "ru": "Авторы проверили параллельные запросы Qwen3-TTS на H20-3e.",
+        "url": "https://github.com/vllm-project/vllm-omni/blob/8656334235dcd1c034dc61443fbcf6e3c4550ce3/benchmarks/tts/README.md#L342-L353"
+      }
     },
     {
       "id": "kiln",
@@ -2416,7 +4819,26 @@
         "Speech-to-text"
       ],
       "url": "https://github.com/anshitsinha/kiln",
-      "description": "Движок на WebGPU запускает Whisper для распознавания речи прямо в браузере. Вычисления выполняют WGSL-ядра."
+      "description": "Движок на WebGPU запускает Whisper для распознавания речи прямо в браузере. Вычисления выполняют WGSL-ядра.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "deployment",
+          "kernel-execution"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The browser runtime was evaluated on Whisper-tiny with a fixed utterance set.",
+        "ru": "Браузерный runtime проверен на Whisper-tiny с фиксированным набором записей.",
+        "url": "https://github.com/anshitsinha/kiln/blob/3b5ca9437a9a4593cf8597dadbe271aafc032a6c/README.md#L21-L32"
+      }
     },
     {
       "id": "basalt",
@@ -2438,7 +4860,28 @@
         "DSpark"
       ],
       "url": "https://github.com/jesdga95/basalt",
-      "description": "Форк Strata для NVIDIA Blackwell. Для Inkling 2 Mini движок сохраняет экспертов в NVFP4 и MXFP8 и использует DSpark для черновой генерации. Для DGX Spark с GB10 выпускается отдельная сборка под Linux Arm64."
+      "description": "Форк Strata для NVIDIA Blackwell. Для Inkling 2 Mini движок сохраняет экспертов в NVFP4 и MXFP8 и использует DSpark для черновой генерации. Для DGX Spark с GB10 выпускается отдельная сборка под Linux Arm64.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe",
+          "hybrid"
+        ],
+        "directions": [
+          "speculation",
+          "expert-offload"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "A community run identifies the commit, model pack and Blackwell hardware.",
+        "ru": "В запуске сообщества указаны коммит, набор модели и оборудование Blackwell.",
+        "url": "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/docs/community/runs/qwen3.8-flash-next/0133995298fd.json"
+      }
     },
     {
       "id": "adamant",
@@ -2459,7 +4902,26 @@
         "sm_89"
       ],
       "url": "https://github.com/nixcat-dev/adamant",
-      "description": "Форк Basalt для Qwen3.8-Flash-Next на Ada и Ampere. Эксперты, которым не хватает VRAM, остаются в RAM. На RTX 4090 авторы прогнали тесты под Linux. Для Ampere подтверждена сборка."
+      "description": "Форк Basalt для Qwen3.8-Flash-Next на Ada и Ampere. Эксперты, которым не хватает VRAM, остаются в RAM. На RTX 4090 авторы прогнали тесты под Linux. Для Ampere подтверждена сборка.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "expert-offload"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The project reports an RTX 4090 run with device and pinned-host experts.",
+        "ru": "Описан запуск на RTX 4090 с экспертами в GPU и закреплённой памяти хоста.",
+        "url": "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/README.md#L72-L86"
+      }
     },
     {
       "id": "basalt-ampere",
@@ -2479,7 +4941,28 @@
         "MMQ"
       ],
       "url": "https://github.com/penchopenchov/basalt-ampere",
-      "description": "Форк Basalt для RTX 3090 (sm_86). Использует квантованные ядра MMVQ/MMQ и поэтапное вычисление рекуррентного состояния на Ampere."
+      "description": "Форк Basalt для RTX 3090 (sm_86). Использует квантованные ядра MMVQ/MMQ и поэтапное вычисление рекуррентного состояния на Ampere.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "kernel-execution",
+          "quantization",
+          "expert-offload"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The RTX 3090 evaluation distinguishes prompt processing from generation.",
+        "ru": "В оценке на RTX 3090 раздельно измерены обработка промпта и генерация.",
+        "url": "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/docs/ampere.md#L226-L270"
+      }
     },
     {
       "id": "project-maya",
@@ -2501,7 +4984,27 @@
         "Inkling"
       ],
       "url": "https://github.com/mw00/project-maya",
-      "description": "Производная Strata с отдельными движками для GLM, DeepSeek и других MoE-семейств. Часто используемые эксперты остаются в VRAM, остальные распределяются между RAM и NVMe."
+      "description": "Производная Strata с отдельными движками для GLM, DeepSeek и других MoE-семейств. Часто используемые эксперты остаются в VRAM, остальные распределяются между RAM и NVMe.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "expert-offload",
+          "speculation"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "A three-GPU run documents pack choice and the DFlash2 verifier.",
+        "ru": "В запуске на трёх GPU указаны пакет модели и использование DFlash2.",
+        "url": "https://github.com/mw00/project-maya/blob/38f1b77fdf4230abe6cffd8d6ea2a4b59ec01dda/README.md#L124-L135"
+      }
     },
     {
       "id": "xolotl",
@@ -2522,7 +5025,26 @@
         "Speculative decoding"
       ],
       "url": "https://github.com/Indras-Mirror/Xolotl",
-      "description": "Движок на базе Strata и llama.cpp. В опыте с GLM-5.3-Flash на RTX 4090 предварительная загрузка экспертов в RAM увеличила время старта, зато сократила обращения к накопителю при генерации."
+      "description": "Движок на базе Strata и llama.cpp. В опыте с GLM-5.3-Flash на RTX 4090 предварительная загрузка экспертов в RAM увеличила время старта, зато сократила обращения к накопителю при генерации.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "expert-offload"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The maintainer evaluates single-GPU execution and a second expert device.",
+        "ru": "Автор сравнивает один GPU и конфигурацию с отдельным устройством экспертов.",
+        "url": "https://github.com/Indras-Mirror/Xolotl/blob/5ab8b16a1d1b021a4feb327fae724efbeb16d31b/README.md#L28-L39"
+      }
     },
     {
       "id": "polystrata",
@@ -2543,7 +5065,27 @@
         "Expert placement"
       ],
       "url": "https://github.com/simplexai-labs/PolyStrata",
-      "description": "Сохраняет движок Strata для Qwen3.8-Flash-Next. Второй движок, strata-poly, использует загрузчик GGUF и ядра Strata, добавляя код для Ornith 1.5 и других архитектур и распределение экспертов между GPU и CPU."
+      "description": "Сохраняет движок Strata для Qwen3.8-Flash-Next. Второй движок, strata-poly, использует загрузчик GGUF и ядра Strata, добавляя код для Ornith 1.5 и других архитектур и распределение экспертов между GPU и CPU.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "placement",
+          "expert-pruning"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The release includes greedy-output parity checks against llama.cpp.",
+        "ru": "Приведена сверка результатов жадного декодирования с llama.cpp.",
+        "url": "https://github.com/simplexai-labs/PolyStrata/blob/0d73bb2946e2d2276cd92cffdd2c65c7505931c1/docs/FAQ.md#L26-L37"
+      }
     },
     {
       "id": "faststrata",
@@ -2564,7 +5106,27 @@
         "Agent serving"
       ],
       "url": "https://github.com/Jarson1408/FastStrata",
-      "description": "Форк PolyStrata для ноутбуков с небольшим объёмом VRAM. Для Qwen3.6-35B-A3B и Ornith 1.5 добавляет квантованный KV-кэш и на время обработки промпта отдаёт часть памяти кэша экспертов под рабочие буферы."
+      "description": "Форк PolyStrata для ноутбуков с небольшим объёмом VRAM. Для Qwen3.6-35B-A3B и Ornith 1.5 добавляет квантованный KV-кэш и на время обработки промпта отдаёт часть памяти кэша экспертов под рабочие буферы.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "kv-management",
+          "placement"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The author evaluates several KV precisions on a 6 GB laptop GPU.",
+        "ru": "Автор проверил несколько точностей KV на мобильном GPU с 6 ГБ.",
+        "url": "https://github.com/Jarson1408/FastStrata/blob/df9158276e4bccb1ff13c42cc23311d2cd7fb62d/docs/RESULTS.md#L24-L35"
+      }
     },
     {
       "id": "strata-rdna3",
@@ -2585,7 +5147,26 @@
         "gfx1100"
       ],
       "url": "https://github.com/nicejunjie/Strata-rdna3",
-      "description": "Форк Strata с HIP-ядрами для Radeon RDNA3. При генерации на двух RX 7900 XTX обе карты работают над каждым слоем, разделяя головы внимания и маршрутизируемых экспертов."
+      "description": "Форк Strata с HIP-ядрами для Radeon RDNA3. При генерации на двух RX 7900 XTX обе карты работают над каждым слоем, разделяя головы внимания и маршрутизируемых экспертов.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "parallelism"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The fork reports one- and two-card runs on RX 7900 XTX.",
+        "ru": "В форке описаны запуски на одной и двух RX 7900 XTX.",
+        "url": "https://github.com/nicejunjie/Strata-rdna3/blob/0c3df0ef9e9cee9031920c5ec4aa16e13e6fdbfd/README.md#L28-L75"
+      }
     },
     {
       "id": "strata-mac",
@@ -2606,7 +5187,33 @@
         "Apple GPU"
       ],
       "url": "https://github.com/dennis-akimov/Strata",
-      "description": "Независимый форк Niko1221/Strata для Apple Silicon. На macOS движок использует Metal, а на Linux с ядром Asahi обращается к тому же GPU через Vulkan. Автор приводит замеры на M1."
+      "description": "Независимый форк Niko1221/Strata для Apple Silicon. На macOS движок использует Metal, а на Linux с ядром Asahi обращается к тому же GPU через Vulkan. Автор приводит замеры на M1.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe",
+          "linear-attention",
+          "hybrid"
+        ],
+        "directions": [
+          "deployment",
+          "speculation",
+          "alternative-state"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The Metal port reports GPT-OSS decoding with and without drafting.",
+        "ru": "Для Metal-порта приведены запуски GPT-OSS с черновым декодированием и без него.",
+        "url": "https://github.com/dennis-akimov/Strata/blob/53822ec10fc917f1fb77916426696d189444dccf/README.md#L29-L40"
+      },
+      "architecture_sources": [
+        "https://github.com/dennis-akimov/Strata/blob/53822ec10fc917f1fb77916426696d189444dccf/metal/strata_metal.cpp#L1-L12"
+      ]
     },
     {
       "id": "talus",
@@ -2627,7 +5234,25 @@
         "Unified memory"
       ],
       "url": "https://github.com/nsbradley88/talus-public",
-      "description": "Форк Strata для AMD Strix Halo (gfx1151). Хост и HTTP-сервер перенесены на Rust, а модельные HIP-ядра настроены под Radeon 8060S с общей памятью."
+      "description": "Форк Strata для AMD Strix Halo (gfx1151). Хост и HTTP-сервер перенесены на Rust, а модельные HIP-ядра настроены под Radeon 8060S с общей памятью.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "kv-management"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "A versioned release reports an HTTP workload on Strix Halo.",
+        "ru": "Для конкретного релиза приведён запуск HTTP-нагрузки на Strix Halo.",
+        "url": "https://github.com/nsbradley88/talus-public/blob/e5edb0e9eb2b505e3f936702706a344b6abb81b6/README.md#L25-L36"
+      }
     },
     {
       "id": "pancake-strata",
@@ -2648,7 +5273,27 @@
         "Agent serving"
       ],
       "url": "https://github.com/rocktboy1982/pancake-strata",
-      "description": "Экспериментальный форк Strata для обслуживания одного агента на RX 7900 XT. В main перенесены переключаемые оптимизации, включая wave32-ядра из Strata-rdna3. Автор ведёт журнал замеров. Отдельная ветка испытаний RDNA3 приостановлена."
+      "description": "Экспериментальный форк Strata для обслуживания одного агента на RX 7900 XT. В main перенесены переключаемые оптимизации, включая wave32-ядра из Strata-rdna3. Автор ведёт журнал замеров. Отдельная ветка испытаний RDNA3 приостановлена.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "agent-aware",
+          "kernel-execution"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The protocol fixes one ROCm device, checkpoint and cold-prompt settings.",
+        "ru": "Протокол фиксирует устройство ROCm, чекпойнт и настройки холодного промпта.",
+        "url": "https://github.com/rocktboy1982/pancake-strata/blob/cb1f6b72bc9f1993f50fdc2c4649a86b63245e76/README.md#L73-L84"
+      }
     },
     {
       "id": "ninfer",
@@ -2669,7 +5314,29 @@
         "Expert offload"
       ],
       "url": "https://github.com/Neroued/ninfer",
-      "description": "C++/CUDA-движок использует CUDA Graphs при генерации и переиспользует общие префиксы запросов. Выбор оборудования зависит от модели. Для GLM-5.3-Flash указаны два DGX Spark, для Inkling 2 Mini — RTX 5090."
+      "description": "C++/CUDA-движок использует CUDA Graphs при генерации и переиспользует общие префиксы запросов. Выбор оборудования зависит от модели. Для GLM-5.3-Flash указаны два DGX Spark, для Inkling 2 Mini — RTX 5090.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "expert-offload",
+          "placement",
+          "speculation",
+          "parallelism"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "A published sweep exercises the packed checkpoint on one and two Spark devices.",
+        "ru": "Опубликована серия запусков упакованного чекпойнта на одном и двух Spark.",
+        "url": "https://github.com/Neroued/ninfer/blob/22c225b6017d228ed21c9bf1464d3d9ff24b46de/README.md#L184-L195"
+      }
     },
     {
       "id": "infernix",
@@ -2689,7 +5356,30 @@
         "Recurrent state"
       ],
       "url": "https://github.com/Wallawalla47/Infernix",
-      "description": "Форк NInfer для агентных сессий на одной RTX 5090. Вместе с KV-блоками сохраняет состояние рекуррентных слоёв Qwen, чтобы продолжать длинные запросы даже после перезапуска сервера."
+      "description": "Форк NInfer для агентных сессий на одной RTX 5090. Вместе с KV-блоками сохраняет состояние рекуррентных слоёв Qwen, чтобы продолжать длинные запросы даже после перезапуска сервера.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe",
+          "hybrid"
+        ],
+        "directions": [
+          "agent-aware",
+          "kv-management",
+          "placement",
+          "expert-offload"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The maintainer publishes a coding-session replay on an RTX 5090.",
+        "ru": "Автор публикует воспроизведение сессий программирования на RTX 5090.",
+        "url": "https://github.com/Wallawalla47/Infernix/blob/b36614cac8c55d36e5d0a32a11c39681faf980da/README.md#L61-L72"
+      }
     },
     {
       "id": "gufo",
@@ -2710,7 +5400,27 @@
         "Agent cache"
       ],
       "url": "https://github.com/gufo-org/gufo",
-      "description": "Движок для Radeon 8060S использует отдельные HIP-ядра для поддерживаемых моделей и кэширует длинную историю агентных диалогов. Один сервер обслуживает текст, эмбеддинги, речь, изображения и видео."
+      "description": "Движок для Radeon 8060S использует отдельные HIP-ядра для поддерживаемых моделей и кэширует длинную историю агентных диалогов. Один сервер обслуживает текст, эмбеддинги, речь, изображения и видео.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "hybrid"
+        ],
+        "directions": [
+          "kv-management",
+          "kernel-execution"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The author reports HTTP generation on gfx1151 at controlled prefix depths.",
+        "ru": "Автор приводит запуски HTTP-генерации на gfx1151 при заданной длине префикса.",
+        "url": "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/docs/internal/models/qwen3.8-flash-next/BENCHMARKS.md#L1-L23"
+      }
     },
     {
       "id": "gufo-xdna2",
@@ -2731,7 +5441,26 @@
         "Qwen3.8-Flash-Next"
       ],
       "url": "https://github.com/mikealanni/gufo",
-      "description": "Форк Gufo совмещает вычисления Radeon 8060S и XDNA2 при обработке промпта. На Ryzen AI MAX+ 395 автор проверил Qwen3.8-Flash-Next UD-IQ4_XS, передав NPU часть матричных проекций."
+      "description": "Форк Gufo совмещает вычисления Radeon 8060S и XDNA2 при обработке промпта. На Ryzen AI MAX+ 395 автор проверил Qwen3.8-Flash-Next UD-IQ4_XS, передав NPU часть матричных проекций.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "kernel-execution",
+          "placement"
+        ],
+        "maturity": "experimental"
+      },
+      "maturity_evidence": {
+        "en": "A second operator reports the revision, required fix and a failing mode.",
+        "ru": "Второй оператор указывает ревизию, нужное исправление и сбойный режим.",
+        "url": "https://github.com/mikealanni/gufo/blob/f83230e05da28460a203e9bc3f9419eeb270329f/README.md#L103-L121"
+      }
     },
     {
       "id": "tubo",
@@ -2752,7 +5481,25 @@
         "Qwen3.8-27B"
       ],
       "url": "https://github.com/Cold-Serve-Labs/tubo",
-      "description": "Форк Gufo для Strix Halo с 32 ГБ общей памяти. Опциональный 6-битный KV-кэш turbo6 и уменьшенная модель apex дали автору возможность обработать промпт на 128 тыс. токенов."
+      "description": "Форк Gufo для Strix Halo с 32 ГБ общей памяти. Опциональный 6-битный KV-кэш turbo6 и уменьшенная модель apex дали автору возможность обработать промпт на 128 тыс. токенов.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "kv-management"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "A 32 GB laptop test holds the target weights and KV precision fixed.",
+        "ru": "В тесте на ноутбуке с 32 ГБ зафиксированы целевые веса и точность KV.",
+        "url": "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/BENCHMARKS.md#L38-L66"
+      }
     },
     {
       "id": "avalon",
@@ -2773,7 +5520,26 @@
         "GGUF"
       ],
       "url": "https://github.com/freriadoc/Avalon",
-      "description": "Форк llama.cpp для Qwen3.8-Flash-Next на Radeon RDNA3. Держит часто используемых экспертов в VRAM и выделяет остальным собственный кэш в RAM, чтобы снизить зависимость от системного файлового кэша."
+      "description": "Форк llama.cpp для Qwen3.8-Flash-Next на Radeon RDNA3. Держит часто используемых экспертов в VRAM и выделяет остальным собственный кэш в RAM, чтобы снизить зависимость от системного файлового кэша.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "expert-offload"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The author reports host-capacity comparisons on RX 7900 XT.",
+        "ru": "Автор сравнивает конфигурации с разным объёмом RAM на RX 7900 XT.",
+        "url": "https://github.com/freriadoc/Avalon/blob/dd02d7d97cee24cca4c263b2823eb6cd6a6d7836/README.md#L5-L16"
+      }
     },
     {
       "id": "locals",
@@ -2794,7 +5560,529 @@
         "Agent serving"
       ],
       "url": "https://github.com/Generated-Computers/Locals",
-      "description": "Сервер на MLX для параллельных агентных сессий на Mac. В Inkling 2 Mini группирует строки по выбранному эксперту, чтобы за одно чтение весов обслужить несколько запросов."
+      "description": "Сервер на MLX для параллельных агентных сессий на Mac. В Inkling 2 Mini группирует строки по выбранному эксперту, чтобы за одно чтение весов обслужить несколько запросов.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe"
+        ],
+        "directions": [
+          "scheduling",
+          "kernel-execution",
+          "expert-routing"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "The project reports client-counted throughput with concurrent API requests.",
+        "ru": "Проект измеряет выдачу токенов у клиента при параллельных API-запросах.",
+        "url": "https://github.com/Generated-Computers/Locals/blob/fb11ab988367820bec76083fe5f8d225231957fa/docs/benchmarks/README.md#L24-L35"
+      }
+    },
+    {
+      "id": "dinfer",
+      "name": "dInfer",
+      "category": "serving",
+      "layer": 3,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "unknown",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "diffusion",
+        "block-diffusion",
+        "alternative-generation"
+      ],
+      "url": "https://github.com/inclusionAI/dInfer",
+      "description": "Диффузионная модель за один проход оценивает целое окно пропусков. dInfer превращает эти оценки в правило генерации для семейства LLaDA и предоставляет разные пути исполнения для плотных моделей и MoE.",
+      "description_en": "A diffusion checkpoint can score a window of missing words in one forward pass. dInfer turns those scores into an executable policy for the LLaDA family and exposes different execution paths for dense and MoE checkpoints.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "diffusion",
+          "block-diffusion"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "alternative-generation"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Model-specific launch recipes and generation tests",
+        "ru": "Для конкретных моделей опубликованы команды запуска и тесты генерации",
+        "url": "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/tests/test_generate.py"
+      }
+    },
+    {
+      "id": "diffulex",
+      "name": "Diffulex",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "unknown",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "diffusion",
+        "block-diffusion",
+        "alternative-generation",
+        "scheduling"
+      ],
+      "url": "https://github.com/SJTU-DENG-Lab/Diffulex",
+      "description": "Diffulex обслуживает несколько диффузионных стратегий через Python и HTTP. У запроса есть изменяемые блоки, поэтому оставшаяся работа зависит от занятых страниц кэша и выбранной стратегии.",
+      "description_en": "Diffulex serves several diffusion strategies through one Python and HTTP interface. A request can carry mutable blocks, so its pending work depends on both occupied cache pages and the current strategy.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "diffusion",
+          "block-diffusion"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "alternative-generation",
+          "scheduling"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Documented Python and HTTP examples for LLaDA2-mini",
+        "ru": "Есть примеры Python и HTTP для LLaDA2-mini",
+        "url": "https://github.com/SJTU-DENG-Lab/Diffulex/blob/37b1f7f818df3df24e72a278f2f21b687174d3e6/docs/get_started/quickstart.md"
+      }
+    },
+    {
+      "id": "sangam",
+      "name": "Sangam",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "unknown",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "diffusion",
+        "alternative-generation",
+        "scheduling"
+      ],
+      "url": "https://github.com/UT-InfraAI/sangam",
+      "description": "Двунаправленное внимание связывает начало и конец промпта. Sangam планирует полные prefill вместе с повторными проходами по маскам, чтобы длинный промпт не занял весь поток коротких запросов.",
+      "description_en": "Bidirectional attention couples the two ends of a prompt. Sangam schedules complete prefills alongside repeated block denoising so a long prompt need not monopolize a stream of short requests.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "diffusion"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "alternative-generation",
+          "scheduling"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "Serving artifact includes a trace driver and scheduler tests",
+        "ru": "Есть серверный артефакт, драйвер нагрузки и тесты планировщика",
+        "url": "https://github.com/UT-InfraAI/sangam/blob/bf5f000511ba69557b83ed4fc44e8df670eda025/tests/test_hybrid_scheduler.py"
+      }
+    },
+    {
+      "id": "retroinfer",
+      "name": "RetroInfer",
+      "category": "kv",
+      "layer": 3,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "unknown",
+      "platforms": [
+        "CUDA",
+        "CPU"
+      ],
+      "tags": [
+        "autoregressive",
+        "sparse-context",
+        "microsoft/RetrievalAttention"
+      ],
+      "url": "https://github.com/microsoft/RetrievalAttention",
+      "description": "Длинная история помещается в RAM, но чтение всех ключей для каждого нового слова обходится дорого. RetroInfer группирует историю и по текущему запросу выбирает участки, для которых стоит переслать точные KV.",
+      "description_en": "A long history can fit in host RAM while reading every key for every generated word remains expensive. RetroInfer organizes the history into clusters and uses each new query to choose where exact attention is worth the transfer.",
+      "facets": {
+        "type": "prototype",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "sparse-context"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "Research artifact with a runnable long-context example and native kernels",
+        "ru": "Исследовательский артефакт с примером длинного контекста и нативными ядрами",
+        "url": "https://github.com/microsoft/RetrievalAttention/blob/03f912c6e917c380d9d90c5ec85bb0f161ba53ef/simple_test.py"
+      }
+    },
+    {
+      "id": "minference",
+      "name": "MInference",
+      "category": "kernel",
+      "layer": 1,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "unknown",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "autoregressive",
+        "sparse-context"
+      ],
+      "url": "https://github.com/microsoft/MInference",
+      "description": "На длинном промпте плотный prefill вычисляет много слабых взаимодействий. MInference меняет внимание в модели-хосте: выбранные головы следуют разреженному шаблону, а интерфейс генерации остаётся прежним.",
+      "description_en": "Long prompts make dense causal prefill compute many weak interactions. MInference patches a host model so selected heads follow sparse patterns during the prompt pass, retaining the host generation interface.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "sparse-context"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Documented model patch API and per-model configurations",
+        "ru": "Документированы API подмены внимания и конфигурации для моделей",
+        "url": "https://github.com/microsoft/MInference/blob/eaa226e211caf3ae2d523e5abc3805b354b2770f/README.md"
+      }
+    },
+    {
+      "id": "sparda",
+      "name": "SparDA (NOSI backend)",
+      "category": "kv",
+      "layer": 3,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "unknown",
+      "platforms": [
+        "CUDA",
+        "CPU"
+      ],
+      "tags": [
+        "autoregressive",
+        "sparse-context"
+      ],
+      "url": "https://github.com/NVlabs/SparDA",
+      "description": "SparDA исследует, какие блоки истории понадобятся до вычисления внимания. В репозитории есть обучение индексатора и исполняемый путь NOSA/NOSI для проверки предсказаний на реальных передачах.",
+      "description_en": "SparDA studies how to predict which history blocks a decoder will need before attention consumes them. The repository includes indexer training and a NOSA/NOSI inference path for testing predictions against actual transfers.",
+      "facets": {
+        "type": "prototype",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "sparse-context"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "Artifact includes native extensions, training and an evaluation driver",
+        "ru": "Артефакт включает нативные расширения, обучение и драйвер оценки",
+        "url": "https://github.com/NVlabs/SparDA/blob/c8e235bacc3ead8dd19b4ff7a37dce8f09f05e9d/README.md"
+      }
+    },
+    {
+      "id": "fastserve",
+      "name": "FastServe",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "unknown",
+      "platforms": [
+        "CUDA",
+        "CPU"
+      ],
+      "tags": [
+        "autoregressive",
+        "scheduling"
+      ],
+      "url": "https://github.com/LLMServe/FastServe",
+      "description": "Пока один запрос генерирует длинный ответ, короткие ждут исполнителя. FastServe пересматривает очередь между итерациями и может освобождать память GPU за счёт блоков KV приостановленного запроса.",
+      "description_en": "A request with a long answer can occupy a worker while short requests wait. FastServe makes scheduling decisions between iterations and can move paused KV blocks out of scarce GPU memory.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "scheduling"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "Research serving system with offline and API entry points",
+        "ru": "Исследовательская система с офлайн-примером и API-сервером",
+        "url": "https://github.com/LLMServe/FastServe/blob/187a2742bd3eb8514d8609d80ad98e105621feed/README.md"
+      }
+    },
+    {
+      "id": "fast-dllm",
+      "name": "Fast-dLLM",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "unknown",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "diffusion",
+        "block-diffusion",
+        "alternative-generation"
+      ],
+      "url": "https://github.com/NVlabs/Fast-dLLM",
+      "description": "Если раскрыть несколько позиций сразу, предсказанные слова могут противоречить друг другу. В пути LLaDA v1 Fast-dLLM выбирает, какие слова принять вместе, и повторно использует часть состояния внимания между проходами.",
+      "description_en": "Denoising multiple positions together can commit words that disagree with one another. Fast-dLLM's v1 LLaDA implementation selects which predictions to accept together and reuses parts of the attention state between passes.",
+      "facets": {
+        "type": "prototype",
+        "generation": [
+          "diffusion",
+          "block-diffusion"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "alternative-generation"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "Paper artifact with versioned model families and runnable chat recipes",
+        "ru": "Артефакт статьи с версиями семейств моделей и примерами запуска чата",
+        "url": "https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/README.md"
+      }
+    },
+    {
+      "id": "rwkv-cpp",
+      "name": "rwkv.cpp",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "unknown",
+      "platforms": [
+        "CPU",
+        "cuBLAS"
+      ],
+      "tags": [
+        "autoregressive",
+        "alternative-state"
+      ],
+      "url": "https://github.com/RWKV/rwkv.cpp",
+      "description": "rwkv.cpp переносит модель RWKV от BlinkDL на ggml для потоковой генерации на CPU из нативного приложения. Каждый выбранный токен поступает на следующий шаг вместе с компактным буфером состояния.",
+      "description_en": "rwkv.cpp ports BlinkDL's RWKV model to ggml so native applications can stream a recurrent language model on a CPU. Each sampled token feeds the next step along with a compact state buffer.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "recurrent"
+        ],
+        "directions": [
+          "alternative-state"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Published C API, conversion instructions and generation examples",
+        "ru": "Опубликованы API на C, инструкции конвертации и примеры генерации",
+        "url": "https://github.com/RWKV/rwkv.cpp/blob/14663c83b6aba4885a47c1fba91204efc74a49d3/rwkv.h"
+      }
+    },
+    {
+      "id": "web-rwkv",
+      "name": "web-rwkv",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "unknown",
+      "platforms": [
+        "WebGPU",
+        "WASM"
+      ],
+      "tags": [
+        "autoregressive",
+        "alternative-state"
+      ],
+      "url": "https://github.com/cryscan/web-rwkv",
+      "description": "web-rwkv исполняет RWKV через Rust и WebGPU, в том числе из WebAssembly. Клиент хранит рекуррентные тензоры потока на GPU, получает логиты, выбирает следующий токен и передаёт его обратно.",
+      "description_en": "web-rwkv runs RWKV through Rust and WebGPU, including a WebAssembly path. A client can keep a stream's recurrent tensors on the GPU while sampling logits and supplying the next token.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "recurrent"
+        ],
+        "directions": [
+          "alternative-state"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Published Rust crate with chat and batch examples",
+        "ru": "Опубликован Rust crate с примерами чата и пакетного исполнения",
+        "url": "https://github.com/cryscan/web-rwkv/blob/7d917a9acf80198bdbd67715283b9fd81f824e56/README.md"
+      }
+    },
+    {
+      "id": "vattention",
+      "name": "vAttention",
+      "category": "kv",
+      "layer": 1,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "unknown",
+      "platforms": [
+        "CUDA",
+        "Linux"
+      ],
+      "tags": [
+        "autoregressive",
+        "memory-virtualization"
+      ],
+      "url": "https://github.com/microsoft/vattention",
+      "description": "При допуске запроса сервер редко знает длину будущего ответа. vAttention резервирует непрерывный виртуальный диапазон KV и подкрепляет его физическими страницами GPU по мере генерации. Ядро внимания по-прежнему обращается к тензору по смещениям.",
+      "description_en": "Serving systems rarely know a request's final length at admission. vAttention gives each request a contiguous virtual KV range and backs it with physical GPU pages as decoding advances. A conventional contiguous attention kernel can keep using tensor offsets.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "memory-virtualization"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "Authors publish a trace harness and identify the artifact as a research prototype",
+        "ru": "Авторы публикуют сценарии с трассами и указывают исследовательский статус артефакта",
+        "url": "https://github.com/microsoft/vattention/blob/71a0e91aa46ff8fa985bcca3327efe0ab9929a39/README.md"
+      }
+    },
+    {
+      "id": "sarathi-serve",
+      "name": "Sarathi-Serve",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "unknown",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "autoregressive",
+        "scheduling"
+      ],
+      "url": "https://github.com/microsoft/sarathi-serve",
+      "description": "Sarathi-Serve исследует конкуренцию обработки промпта и потоковой выдачи токенов. Планировщик делит длинный causal prefill на части, чтобы уже генерирующие запросы могли продвигаться в пределах ограниченной итерации.",
+      "description_en": "Sarathi-Serve studies interference between prompt processing and token streaming. Its scheduler cuts long causal prefills into pieces so that decoding requests can continue to advance within a bounded iteration.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "scheduling"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "Research prototype with an OSDI artifact and per-figure drivers",
+        "ru": "Исследовательский прототип с артефактом OSDI и отдельными сценариями воспроизведения",
+        "url": "https://github.com/microsoft/sarathi-serve/blob/bf7ddaf1d3464aec61d0fb6b9d1312b3b149dc8a/README.md"
+      }
+    },
+    {
+      "id": "layerskip",
+      "name": "LayerSkip",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "unknown",
+      "platforms": [
+        "CUDA",
+        "PyTorch"
+      ],
+      "tags": [
+        "self-speculative decoding",
+        "early exit",
+        "layer skipping"
+      ],
+      "url": "https://github.com/facebookresearch/LayerSkip",
+      "description": "LayerSkip получает черновые токены неглубоким проходом той же языковой модели. Старшие слои проверяют группу кандидатов, поэтому исполнитель переиспользует и веса, и промежуточные активации.",
+      "description_en": "LayerSkip uses a shallow pass through the same language model to draft tokens. Later layers verify a group of proposals, so the runtime can reuse both weights and intermediate activations.",
+      "facets": {
+        "type": "prototype",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "layer-skipping",
+          "speculation"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "Paper artifact supplies generation, benchmark and correctness drivers.",
+        "ru": "Авторы статьи публикуют скрипты генерации, бенчмарка и проверки корректности.",
+        "url": "https://github.com/facebookresearch/LayerSkip/blob/494752e5fbb0a82989f6cb384841684b1c2ef5c3/README.md"
+      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 """Validate the curated code-lineage dataset."""
 from urllib.parse import urlsplit
-TYPES = {'fork', 'derived', 'uses', 'extension', 'borrows', 'inspired'}
+TYPES = {'fork', 'derived', 'uses', 'extension', 'borrows', 'inspired', 'backend'}
 
 def validate_relationships(data, catalog):
     if data.get('version') != 1:

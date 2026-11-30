@@ -131,6 +131,87 @@
         "strata",
         "project-maya"
       ]
+    },
+    {
+      "id": "diffusion-language",
+      "title": {
+        "en": "Diffusion language inference",
+        "ru": "Диффузионная генерация текста"
+      },
+      "description": {
+        "en": "These engines work on masked positions. Arrows identify individual code relationships.",
+        "ru": "Эти движки работают с масками в тексте. Стрелки показывают конкретные связи по коду."
+      },
+      "roots": [
+        "dinfer"
+      ],
+      "projects": [
+        "dinfer",
+        "diffulex",
+        "sangam",
+        "fast-dllm",
+        "sglang",
+        "vllm",
+        "flashinfer"
+      ]
+    },
+    {
+      "id": "sparse-context",
+      "title": {
+        "en": "Sparse context inference",
+        "ru": "Разреженный контекст"
+      },
+      "description": {
+        "en": "Compare selecting prompt interactions with fetching history at decode.",
+        "ru": "Сопоставьте выбор взаимодействий на промпте и загрузку истории при decode."
+      },
+      "roots": [
+        "retroinfer"
+      ],
+      "projects": [
+        "retroinfer",
+        "minference",
+        "sparda"
+      ]
+    },
+    {
+      "id": "recurrent",
+      "title": {
+        "en": "Recurrent inference",
+        "ru": "Рекуррентный инференс"
+      },
+      "description": {
+        "en": "RWKV implementations maintain a running state. The graph records their individual backends.",
+        "ru": "Реализации RWKV ведут рекуррентное состояние. Граф показывает их отдельные backend."
+      },
+      "roots": [
+        "rwkv-cpp"
+      ],
+      "projects": [
+        "rwkv-cpp",
+        "web-rwkv",
+        "ggml"
+      ]
+    },
+    {
+      "id": "virtual-memory",
+      "title": {
+        "en": "Memory virtualization",
+        "ru": "Виртуализация памяти"
+      },
+      "description": {
+        "en": "Compare the layer that translates logical positions into physical GPU storage. FastServe illustrates a separate scheduling decision.",
+        "ru": "Сравните, на каком уровне логические позиции сопоставляются физической памяти GPU. FastServe иллюстрирует отдельное решение планировщика."
+      },
+      "roots": [
+        "vattention"
+      ],
+      "projects": [
+        "vattention",
+        "vllm",
+        "fastserve",
+        "sarathi-serve"
+      ]
     }
   ],
   "edges": [
@@ -741,6 +822,102 @@
       "Credits vLLM for design ideas in its serving system",
       "Авторы серверного движка указывают vLLM среди источников идей",
       "https://github.com/alibaba/rtp-llm/blob/256c3a84a0a9a7725f961f2fe650dad182dc37f4/README.md#L77-L88"
+    ],
+    [
+      "sglang",
+      "dinfer",
+      "backend",
+      "DiffusionAlgorithm adapter calls SGLang ModelRunner.",
+      "Адаптер DiffusionAlgorithm вызывает ModelRunner SGLang.",
+      "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/python/dinfer/into_sglang/algorithm.py"
+    ],
+    [
+      "vllm",
+      "dinfer",
+      "uses",
+      "Fused OLMoE imports vLLM parallel linear and MoE layers.",
+      "Fused OLMoE использует параллельные слои и MoE из vLLM.",
+      "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/python/dinfer/model/modeling_fused_olmoe.py"
+    ],
+    [
+      "fast-dllm",
+      "sangam",
+      "borrows",
+      "Authors credit model, cache and sampling code.",
+      "Авторы указывают заимствование кода моделей, кэша и семплирования.",
+      "https://github.com/UT-InfraAI/sangam/blob/bf5f000511ba69557b83ed4fc44e8df670eda025/README.md"
+    ],
+    [
+      "flashinfer",
+      "sangam",
+      "uses",
+      "Paged KV invokes FlashInfer.",
+      "Страничный KV использует FlashInfer.",
+      "https://github.com/UT-InfraAI/sangam/blob/bf5f000511ba69557b83ed4fc44e8df670eda025/src/sangam/kv_cache/paged_kv_cache.py"
+    ],
+    [
+      "minference",
+      "retroinfer",
+      "uses",
+      "Optional prefill adapter imports sparse kernels.",
+      "Дополнительный адаптер prefill импортирует разреженные ядра.",
+      "https://github.com/microsoft/RetrievalAttention/blob/03f912c6e917c380d9d90c5ec85bb0f161ba53ef/attn_hub/minfer.py"
+    ],
+    [
+      "ggml",
+      "rwkv-cpp",
+      "uses",
+      "The C interface builds the RWKV computation with ggml.",
+      "Реализация интерфейса C строит вычисления RWKV через ggml.",
+      "https://github.com/RWKV/rwkv.cpp/blob/14663c83b6aba4885a47c1fba91204efc74a49d3/README.md"
+    ],
+    [
+      "vllm",
+      "fastserve",
+      "inspired",
+      "Authors credit vLLM as an architectural inspiration.",
+      "Авторы указывают vLLM как источник архитектурных идей.",
+      "https://github.com/LLMServe/FastServe/blob/187a2742bd3eb8514d8609d80ad98e105621feed/README.md"
+    ],
+    [
+      "vllm",
+      "sarathi-serve",
+      "fork",
+      "Sarathi-Serve records its origin as a vLLM fork.",
+      "Авторы Sarathi-Serve указывают форк vLLM как начало проекта.",
+      "https://github.com/microsoft/sarathi-serve/blob/bf7ddaf1d3464aec61d0fb6b9d1312b3b149dc8a/README.md"
+    ],
+    [
+      "sarathi-serve",
+      "vattention",
+      "fork",
+      "The repository began as a Sarathi-Serve fork; sarathi-lean carries the integration.",
+      "Репозиторий начался с форка Sarathi-Serve. Интеграция находится в sarathi-lean.",
+      "https://github.com/microsoft/vattention/blob/71a0e91aa46ff8fa985bcca3327efe0ab9929a39/README.md"
+    ],
+    [
+      "flashinfer",
+      "vattention",
+      "backend",
+      "Experimental wrapper runs single prefill with KV cache.",
+      "Экспериментальная обёртка запускает единичный prefill с KV.",
+      "https://github.com/microsoft/vattention/blob/71a0e91aa46ff8fa985bcca3327efe0ab9929a39/README.md"
+    ],
+    [
+      "vllm",
+      "diffulex",
+      "uses",
+      "The compatibility layer imports distributed groups and vLLM configuration for selected execution paths.",
+      "Слой совместимости импортирует группы распределённого исполнения и конфигурацию vLLM для отдельных путей.",
+      "https://github.com/SJTU-DENG-Lab/Diffulex/blob/37b1f7f818df3df24e72a278f2f21b687174d3e6/diffulex/vllm_compat.py"
+    ],
+    [
+      "vllm",
+      "minference",
+      "extension",
+      "The optional vLLM path patches attention and imports paged-attention and parallel-state APIs.",
+      "Дополнительный путь расширяет внимание vLLM и использует API страничного внимания и распределённого состояния.",
+      "https://github.com/microsoft/MInference/blob/eaa226e211caf3ae2d523e5abc3805b354b2770f/minference/modules/minference_forward.py"
     ]
   ],
   "source_review": {
@@ -1202,6 +1379,78 @@
         "to": "rtp-llm",
         "kind": "inspired",
         "source": "https://github.com/alibaba/rtp-llm/blob/256c3a84a0a9a7725f961f2fe650dad182dc37f4/README.md#L77-L88"
+      },
+      {
+        "from": "sglang",
+        "to": "dinfer",
+        "kind": "backend",
+        "source": "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/python/dinfer/into_sglang/algorithm.py"
+      },
+      {
+        "from": "vllm",
+        "to": "dinfer",
+        "kind": "uses",
+        "source": "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/python/dinfer/model/modeling_fused_olmoe.py"
+      },
+      {
+        "from": "fast-dllm",
+        "to": "sangam",
+        "kind": "borrows",
+        "source": "https://github.com/UT-InfraAI/sangam/blob/bf5f000511ba69557b83ed4fc44e8df670eda025/README.md"
+      },
+      {
+        "from": "flashinfer",
+        "to": "sangam",
+        "kind": "uses",
+        "source": "https://github.com/UT-InfraAI/sangam/blob/bf5f000511ba69557b83ed4fc44e8df670eda025/src/sangam/kv_cache/paged_kv_cache.py"
+      },
+      {
+        "from": "minference",
+        "to": "retroinfer",
+        "kind": "uses",
+        "source": "https://github.com/microsoft/RetrievalAttention/blob/03f912c6e917c380d9d90c5ec85bb0f161ba53ef/attn_hub/minfer.py"
+      },
+      {
+        "from": "ggml",
+        "to": "rwkv-cpp",
+        "kind": "uses",
+        "source": "https://github.com/RWKV/rwkv.cpp/blob/14663c83b6aba4885a47c1fba91204efc74a49d3/README.md"
+      },
+      {
+        "from": "vllm",
+        "to": "fastserve",
+        "kind": "inspired",
+        "source": "https://github.com/LLMServe/FastServe/blob/187a2742bd3eb8514d8609d80ad98e105621feed/README.md"
+      },
+      {
+        "from": "vllm",
+        "to": "sarathi-serve",
+        "kind": "fork",
+        "source": "https://github.com/microsoft/sarathi-serve/blob/bf7ddaf1d3464aec61d0fb6b9d1312b3b149dc8a/README.md"
+      },
+      {
+        "from": "sarathi-serve",
+        "to": "vattention",
+        "kind": "fork",
+        "source": "https://github.com/microsoft/vattention/blob/71a0e91aa46ff8fa985bcca3327efe0ab9929a39/README.md"
+      },
+      {
+        "from": "flashinfer",
+        "to": "vattention",
+        "kind": "backend",
+        "source": "https://github.com/microsoft/vattention/blob/71a0e91aa46ff8fa985bcca3327efe0ab9929a39/README.md"
+      },
+      {
+        "from": "vllm",
+        "to": "diffulex",
+        "kind": "uses",
+        "source": "https://github.com/SJTU-DENG-Lab/Diffulex/blob/37b1f7f818df3df24e72a278f2f21b687174d3e6/diffulex/vllm_compat.py"
+      },
+      {
+        "from": "vllm",
+        "to": "minference",
+        "kind": "extension",
+        "source": "https://github.com/microsoft/MInference/blob/eaa226e211caf3ae2d523e5abc3805b354b2770f/minference/modules/minference_forward.py"
       }
     ]
   }
