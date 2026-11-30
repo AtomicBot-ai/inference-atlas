@@ -4,15 +4,21 @@
     "decisions": [
       {
         "title": "A model can straddle CPU and GPU",
-        "body": "The runtime can assign selected layers to an accelerator while keeping other weights in system memory. GGUF carries model metadata alongside quantized weights, so the same package can be tried on several supported backends."
+        "body": "The runtime can assign selected layers to an accelerator while keeping other weights in system memory. GGUF carries model metadata alongside quantized weights, so the same package can be tried on several supported backends.",
+        "id": "d01",
+        "legacy_anchor": "decision-a-model-can-straddle-cpu-and-gpu"
       },
       {
         "title": "One engine can expose a local serving API",
-        "body": "The server implements OpenAI-compatible routes around native llama.cpp execution. It can load a local GGUF and expose token generation without requiring a separate Python service."
+        "body": "The server implements OpenAI-compatible routes around native llama.cpp execution. It can load a local GGUF and expose token generation without requiring a separate Python service.",
+        "id": "d02",
+        "legacy_anchor": "decision-one-engine-can-expose-a-local-serving-api"
       },
       {
         "title": "Verify a draft against the target in one batch",
-        "body": "In the two-model path, a small model proposes a continuation. The target evaluates those candidate positions together. A greedy verifier keeps the matching prefix, emits the target choice at the first mismatch and drops the remaining guesses. A long accepted prefix amortizes a target pass over several output tokens. A weak draft still costs time to run and memory to keep beside the target."
+        "body": "In the two-model path, a small model proposes a continuation. The target evaluates those candidate positions together. A greedy verifier keeps the matching prefix, emits the target choice at the first mismatch and drops the remaining guesses. A long accepted prefix amortizes a target pass over several output tokens. A weak draft still costs time to run and memory to keep beside the target.",
+        "id": "d03",
+        "legacy_anchor": "decision-verify-a-draft-against-the-target-in-one-batch"
       }
     ],
     "fit": "A runnable local baseline with a CLI and HTTP server. First check the model architecture and GGUF tensor types against the chosen backend. For two-model decoding, budget both models and their state. Compare against ordinary decode on the same prompt, sampling policy and offload configuration.",
@@ -36,11 +42,15 @@
     "decisions": [
       {
         "title": "Quantization and kernel layout are tuned together",
-        "body": "Its IQK paths pair low-bit formats with specialized matrix kernels and weight repacking. The fork also exposes selectable expert placement and dynamic expert caching for MoE models."
+        "body": "Its IQK paths pair low-bit formats with specialized matrix kernels and weight repacking. The fork also exposes selectable expert placement and dynamic expert caching for MoE models.",
+        "id": "d01",
+        "legacy_anchor": "decision-quantization-and-kernel-layout-are-tuned-together"
       },
       {
         "title": "Expert residency can adapt during decode",
-        "body": "The fork can reload expert tensors on demand and keep an expert cache. This targets uneven expert reuse, independently of its quantized matrix kernels."
+        "body": "The fork can reload expert tensors on demand and keep an expert cache. This targets uneven expert reuse, independently of its quantized matrix kernels.",
+        "id": "d02",
+        "legacy_anchor": "decision-expert-residency-can-adapt-during-decode"
       }
     ],
     "fit": "Worth reading when a model partly fits in VRAM and CPU execution matters. Fork-specific formats and offload options require checking compatibility before reusing a model file or a flag.",
@@ -60,11 +70,15 @@
     "decisions": [
       {
         "title": "A compact tensor graph on multiple backends",
-        "body": "The library builds graphs from tensor operators and provides quantized tensor types. Backend implementations supply device-specific execution, letting a model runtime reuse a mathematical graph across hardware."
+        "body": "The library builds graphs from tensor operators and provides quantized tensor types. Backend implementations supply device-specific execution, letting a model runtime reuse a mathematical graph across hardware.",
+        "id": "d01",
+        "legacy_anchor": "decision-a-compact-tensor-graph-on-multiple-backends"
       },
       {
         "title": "Represent weights without expanding the entire model",
-        "body": "GGML defines packed numerical formats as well as ordinary dense types. Backends can operate on the compact representation through specialized kernels when they support the format."
+        "body": "GGML defines packed numerical formats as well as ordinary dense types. Backends can operate on the compact representation through specialized kernels when they support the format.",
+        "id": "d02",
+        "legacy_anchor": "decision-represent-weights-without-expanding-the-entire-model"
       }
     ],
     "fit": "Inspect this layer for tensor storage, operator implementation or backend portability. Tokenization, sampling and a serving API belong to model-specific applications built above it.",
@@ -80,15 +94,21 @@
     "decisions": [
       {
         "title": "Unified memory and lazy execution",
-        "body": "MLX arrays can be used by the CPU and GPU through shared memory. Operations build a graph and evaluation can be deferred, giving the framework an opportunity to schedule work without requiring explicit transfers for every device change."
+        "body": "MLX arrays can be used by the CPU and GPU through shared memory. Operations build a graph and evaluation can be deferred, giving the framework an opportunity to schedule work without requiring explicit transfers for every device change.",
+        "id": "d01",
+        "legacy_anchor": "decision-unified-memory-and-lazy-execution"
       },
       {
         "title": "Compose automatic differentiation with array execution",
-        "body": "MLX exposes transformations such as gradients and compiled functions, so inference and fine-tuning can share array operations. Lazy evaluation also means timing needs an explicit evaluation boundary."
+        "body": "MLX exposes transformations such as gradients and compiled functions, so inference and fine-tuning can share array operations. Lazy evaluation also means timing needs an explicit evaluation boundary.",
+        "id": "d02",
+        "legacy_anchor": "decision-compose-automatic-differentiation-with-array-execution"
       },
       {
         "title": "Evaluate a dependency graph at a deliberate boundary",
-        "body": "Array expressions record dependencies until a result is needed. For example, timing only the construction of two matrix expressions omits their deferred execution. Evaluate the final array inside the timed region. Reading a scalar into Python can also force evaluation. Too many such reads split useful work into small submissions, while a long deferred loop grows the pending graph."
+        "body": "Array expressions record dependencies until a result is needed. For example, timing only the construction of two matrix expressions omits their deferred execution. Evaluate the final array inside the timed region. Reading a scalar into Python can also force evaluation. Too many such reads split useful work into small submissions, while a long deferred loop grows the pending graph.",
+        "id": "d03",
+        "legacy_anchor": "decision-evaluate-a-dependency-graph-at-a-deliberate-boundary"
       }
     ],
     "fit": "MLX supplies array operations and device execution for applications such as MLX LM. On Apple Silicon shared physical memory can avoid a copy, while producer and consumer still need an execution order. Measure an evaluated result before using an array-level timing to reason about token latency.",
@@ -108,11 +128,15 @@
     "decisions": [
       {
         "title": "A model toolchain around one runtime",
-        "body": "The same library handles loading checkpoints, converting and quantizing weights, and generating output. Reusable prompt state and batched generation then give services a higher-level interface to MLX arrays."
+        "body": "The same library handles loading checkpoints, converting and quantizing weights, and generating output. Reusable prompt state and batched generation then give services a higher-level interface to MLX arrays.",
+        "id": "d01",
+        "legacy_anchor": "decision-a-model-toolchain-around-one-runtime"
       },
       {
         "title": "Prompt caching and weight conversion solve different problems",
-        "body": "The prompt cache reuses earlier model computation during generation. The conversion tool prepares smaller model weights ahead of time, which reduces the model footprint whether prompts repeat or not."
+        "body": "The prompt cache reuses earlier model computation during generation. The conversion tool prepares smaller model weights ahead of time, which reduces the model footprint whether prompts repeat or not.",
+        "id": "d02",
+        "legacy_anchor": "decision-prompt-caching-and-weight-conversion-solve-different-problems"
       }
     ],
     "fit": "Use it to inspect or prototype local model execution. A multi-user service can build on these primitives, as oMLX does with its scheduler and cache.",
@@ -128,11 +152,15 @@
     "decisions": [
       {
         "title": "A weight format built for its own kernels",
-        "body": "EXL3 represents weights with trellis-coded quantization and pairs that representation with GPU kernels designed to decode it during inference. Compression and the execution path are designed together."
+        "body": "EXL3 represents weights with trellis-coded quantization and pairs that representation with GPU kernels designed to decode it during inference. Compression and the execution path are designed together.",
+        "id": "d01",
+        "legacy_anchor": "decision-a-weight-format-built-for-its-own-kernels"
       },
       {
         "title": "Keep a serving integration distinct from the kernel library",
-        "body": "The project documents an inference API around its kernels and formats. Loading EXL3, choosing an execution path and serving multiple inputs are responsibilities above the quantization transform itself."
+        "body": "The project documents an inference API around its kernels and formats. Loading EXL3, choosing an execution path and serving multiple inputs are responsibilities above the quantization transform itself.",
+        "id": "d02",
+        "legacy_anchor": "decision-keep-a-serving-integration-distinct-from-the-kernel-library"
       }
     ],
     "fit": "Interesting when reducing VRAM for open-weight LLMs on NVIDIA hardware. A generic GGUF loader does not implement the EXL3 format.",
@@ -152,11 +180,15 @@
     "decisions": [
       {
         "title": "Expert cache meets the CUDA execution graph",
-        "body": "Its documented expert cache routes on GPU, retains selected MoE weights in VRAM, and fills misses from host memory. Cache bookkeeping is designed to coexist with CUDA Graph execution."
+        "body": "Its documented expert cache routes on GPU, retains selected MoE weights in VRAM, and fills misses from host memory. Cache bookkeeping is designed to coexist with CUDA Graph execution.",
+        "id": "d01",
+        "legacy_anchor": "decision-expert-cache-meets-the-cuda-execution-graph"
       },
       {
         "title": "Hybrid paths can leave expert execution on the CPU",
-        "body": "The project documents how to split selected computations between CPU and GPU, alongside the CUDA expert-cache path. This creates two levers for limited VRAM: reduce transfers or give some computations to the host."
+        "body": "The project documents how to split selected computations between CPU and GPU, alongside the CUDA expert-cache path. This creates two levers for limited VRAM: reduce transfers or give some computations to the host.",
+        "id": "d02",
+        "legacy_anchor": "decision-hybrid-paths-can-leave-expert-execution-on-the-cpu"
       }
     ],
     "fit": "Useful for studying CPU/GPU hybrid serving when some experts fit on the device. Compatibility depends on the model, quantization and chosen backend.",
@@ -176,11 +208,15 @@
     "decisions": [
       {
         "title": "Place neurons by how often they activate",
-        "body": "The original design profiles activation sparsity and keeps frequently active neurons on the GPU. Less frequently used work stays with the CPU, reducing transfers for models that exhibit usable activation locality."
+        "body": "The original design profiles activation sparsity and keeps frequently active neurons on the GPU. Less frequently used work stays with the CPU, reducing transfers for models that exhibit usable activation locality.",
+        "id": "d01",
+        "legacy_anchor": "decision-place-neurons-by-how-often-they-activate"
       },
       {
         "title": "Source activation placement from observation",
-        "body": "The original project’s approach depends on neuron-activation patterns and includes tools around that model-specific information. The same CPU/GPU plan is not automatically optimal for every checkpoint."
+        "body": "The original project’s approach depends on neuron-activation patterns and includes tools around that model-specific information. The same CPU/GPU plan is not automatically optimal for every checkpoint.",
+        "id": "d02",
+        "legacy_anchor": "decision-source-activation-placement-from-observation"
       }
     ],
     "fit": "Read it for heterogeneous placement below the layer level. Its original assumptions about sparse activations are important when judging whether a model is a good fit.",
@@ -196,11 +232,15 @@
     "decisions": [
       {
         "title": "A Modelfile packages runtime choices",
-        "body": "A Modelfile combines a base model reference with a prompt template, system instructions and generation parameters. That makes a local model configuration shareable independently of the application that calls it."
+        "body": "A Modelfile combines a base model reference with a prompt template, system instructions and generation parameters. That makes a local model configuration shareable independently of the application that calls it.",
+        "id": "d01",
+        "legacy_anchor": "decision-a-modelfile-packages-runtime-choices"
       },
       {
         "title": "Manage which models stay loaded",
-        "body": "The API supports a keep-alive setting for how long a model remains in memory after a request. This controls the tradeoff between cheaper repeated requests and releasing memory for other work."
+        "body": "The API supports a keep-alive setting for how long a model remains in memory after a request. This controls the tradeoff between cheaper repeated requests and releasing memory for other work.",
+        "id": "d02",
+        "legacy_anchor": "decision-manage-which-models-stay-loaded"
       }
     ],
     "fit": "Useful when the goal is a repeatable local model endpoint. Lower-level kernel and scheduler experiments are better studied in the runtimes underneath.",
@@ -224,11 +264,15 @@
     "decisions": [
       {
         "title": "One application, separately packaged runtimes",
-        "body": "LM Studio exposes a common UI and API while runtimes handle execution. Its docs describe loading GGUF with llama.cpp or MLX models through the appropriate runtime and running requests locally."
+        "body": "LM Studio exposes a common UI and API while runtimes handle execution. Its docs describe loading GGUF with llama.cpp or MLX models through the appropriate runtime and running requests locally.",
+        "id": "d01",
+        "legacy_anchor": "decision-one-application-separately-packaged-runtimes"
       },
       {
         "title": "Separate the desktop interface from the serving process",
-        "body": "A headless LM Studio daemon can serve a model without the desktop app running. This lets the same model management approach support a workstation interface and a service-style deployment."
+        "body": "A headless LM Studio daemon can serve a model without the desktop app running. This lets the same model management approach support a workstation interface and a service-style deployment.",
+        "id": "d02",
+        "legacy_anchor": "decision-separate-the-desktop-interface-from-the-serving-process"
       }
     ],
     "fit": "Fits interactive model selection and local API prototyping. Runtime and format still determine which models and hardware work.",
@@ -248,7 +292,9 @@
     "decisions": [
       {
         "title": "A packaged runtime for interactive generation",
-        "body": "The project bundles its ggml/llama.cpp-derived inference code and KoboldAI Lite behind a launcher, with controls for context handling and accelerator offload. The result can run a model and expose a UI in one process."
+        "body": "The project bundles its ggml/llama.cpp-derived inference code and KoboldAI Lite behind a launcher, with controls for context handling and accelerator offload. The result can run a model and expose a UI in one process.",
+        "id": "d01",
+        "legacy_anchor": "decision-a-packaged-runtime-for-interactive-generation"
       }
     ],
     "fit": "Useful for story generation and local chat where packaging and generation controls matter. It occupies a different layer from a bare tensor or kernel library.",
@@ -264,11 +310,15 @@
     "decisions": [
       {
         "title": "A shared API over heterogeneous backends",
-        "body": "LocalAI dispatches requests to backend implementations configured per model. An application can use a common API even when text generation, speech and image generation are served by different engines."
+        "body": "LocalAI dispatches requests to backend implementations configured per model. An application can use a common API even when text generation, speech and image generation are served by different engines.",
+        "id": "d01",
+        "legacy_anchor": "decision-a-shared-api-over-heterogeneous-backends"
       },
       {
         "title": "Declare backend settings per model",
-        "body": "Model definitions connect a requested model name with its backend and execution settings. Switching engines can be a deployment change while callers retain a single API contract."
+        "body": "Model definitions connect a requested model name with its backend and execution settings. Switching engines can be a deployment change while callers retain a single API contract.",
+        "id": "d02",
+        "legacy_anchor": "decision-declare-backend-settings-per-model"
       }
     ],
     "fit": "Read it for a replacement endpoint and backend integration. Each backend has its own hardware, format and installation requirements.",
@@ -284,11 +334,15 @@
     "decisions": [
       {
         "title": "A model distribution can be one file",
-        "body": "Its portable-executable approach combines a runtime with model assets, so a recipient can start an engine and local server without setting up a language runtime or separately downloading weights."
+        "body": "Its portable-executable approach combines a runtime with model assets, so a recipient can start an engine and local server without setting up a language runtime or separately downloading weights.",
+        "id": "d01",
+        "legacy_anchor": "decision-a-model-distribution-can-be-one-file"
       },
       {
         "title": "Bundle an interaction surface with the model",
-        "body": "A llamafile can launch a local server as well as run a model from the terminal. This makes the executable useful for handing someone a working offline demo, not just a checkpoint."
+        "body": "A llamafile can launch a local server as well as run a model from the terminal. This makes the executable useful for handing someone a working offline demo, not just a checkpoint.",
+        "id": "d02",
+        "legacy_anchor": "decision-bundle-an-interaction-surface-with-the-model"
       }
     ],
     "fit": "Most interesting as a distribution format for demos, offline deployments and reproducible handoffs. Check OS limits and accelerator support for the actual binary.",
@@ -304,7 +358,9 @@
     "decisions": [
       {
         "title": "Reusable sessions inside the app",
-        "body": "A chat session owns a loaded model and can be reused across requests. The library handles model acquisition and configuration, and uses Apple unified memory for execution."
+        "body": "A chat session owns a loaded model and can be reused across requests. The library handles model acquisition and configuration, and uses Apple unified memory for execution.",
+        "id": "d01",
+        "legacy_anchor": "decision-reusable-sessions-inside-the-app"
       }
     ],
     "fit": "A fit for developers shipping on-device experiences. Loading multiple models remains a memory decision inside the app, especially on mobile devices.",
@@ -320,11 +376,15 @@
     "decisions": [
       {
         "title": "Build and package for the target device",
-        "body": "Its TVM-based pipeline compiles model operations for a target while converting and quantizing the weights into a runtime package. The runtime supplies generation services around those compiled operations."
+        "body": "Its TVM-based pipeline compiles model operations for a target while converting and quantizing the weights into a runtime package. The runtime supplies generation services around those compiled operations.",
+        "id": "d01",
+        "legacy_anchor": "decision-build-and-package-for-the-target-device"
       },
       {
         "title": "Separate native runtimes from the browser distribution",
-        "body": "The compiler stack feeds multiple runtime environments. WebLLM applies a browser-specific runtime and WebGPU artifacts to the same general model-deployment approach."
+        "body": "The compiler stack feeds multiple runtime environments. WebLLM applies a browser-specific runtime and WebGPU artifacts to the same general model-deployment approach.",
+        "id": "d02",
+        "legacy_anchor": "decision-separate-native-runtimes-from-the-browser-distribution"
       }
     ],
     "fit": "Useful when the same model family has to ship across devices. A target-specific package and compatible compilation setup are part of deployment.",
@@ -340,19 +400,27 @@
     "decisions": [
       {
         "title": "Start new requests while a batch is already running",
-        "body": "oMLX uses MLX LM’s BatchGenerator for continuous batching. Requests can enter an active batch as other sequences finish instead of waiting for a fixed group to complete. The concurrency cap is configurable, so an operator can trade capacity against memory pressure."
+        "body": "oMLX uses MLX LM’s BatchGenerator for continuous batching. Requests can enter an active batch as other sequences finish instead of waiting for a fixed group to complete. The concurrency cap is configurable, so an operator can trade capacity against memory pressure.",
+        "id": "d01",
+        "legacy_anchor": "decision-start-new-requests-while-a-batch-is-already-running"
       },
       {
         "title": "Prompt state can survive a restart",
-        "body": "Shared KV blocks stay hot in RAM or spill to SSD as safetensors. When a later request has the same prefix, the server can restore previously computed state instead of repeating prefill, even after a restart."
+        "body": "Shared KV blocks stay hot in RAM or spill to SSD as safetensors. When a later request has the same prefix, the server can restore previously computed state instead of repeating prefill, even after a restart.",
+        "id": "d02",
+        "legacy_anchor": "decision-prompt-state-can-survive-a-restart"
       },
       {
         "title": "Manage model residency separately from prompt state",
-        "body": "The server can pin frequently used models, evict inactive ones and enforce a process-memory budget. Those controls decide which model weights stay loaded while tiered KV caching decides which computation can be reused."
+        "body": "The server can pin frequently used models, evict inactive ones and enforce a process-memory budget. Those controls decide which model weights stay loaded while tiered KV caching decides which computation can be reused.",
+        "id": "d03",
+        "legacy_anchor": "decision-manage-model-residency-separately-from-prompt-state"
       },
       {
         "title": "Evict a model when the engine pool needs room",
-        "body": "A request for model B can arrive while model A occupies the Mac’s shared memory. The engine pool can unload a least-recently-used model under memory pressure. Pinning protects a frequently used model but reduces the pool available to others. Returning to an evicted model incurs a weight reload even when its prompt KV blocks survived on SSD."
+        "body": "A request for model B can arrive while model A occupies the Mac’s shared memory. The engine pool can unload a least-recently-used model under memory pressure. Pinning protects a frequently used model but reduces the pool available to others. Returning to an evicted model incurs a weight reload even when its prompt KV blocks survived on SSD.",
+        "id": "d04",
+        "legacy_anchor": "decision-evict-a-model-when-the-engine-pool-needs-room"
       }
     ],
     "fit": "A packaged local server for multiple model endpoints on Apple Silicon. Separate three cases when timing a request: resident weights with a hot prefix, resident weights with a prefix restored from SSD, and weights that must be reloaded. A single warm run measures only the first case when its prefix is already cached.",
@@ -380,11 +448,15 @@
     "decisions": [
       {
         "title": "Reuse vLLM scheduling, replace the attention path",
-        "body": "Upstream vLLM handles the API, scheduling and paged block manager. MLX LM supplies model layers, while the plugin implements request-aware paged attention in Metal."
+        "body": "Upstream vLLM handles the API, scheduling and paged block manager. MLX LM supplies model layers, while the plugin implements request-aware paged attention in Metal.",
+        "id": "d01",
+        "legacy_anchor": "decision-reuse-vllm-scheduling-replace-the-attention-path"
       },
       {
         "title": "Allow idle servers to give memory back",
-        "body": "The project describes sleep mode for returning resources to other desktop applications without shutting down the whole server. This addresses competition for unified memory outside active inference."
+        "body": "The project describes sleep mode for returning resources to other desktop applications without shutting down the whole server. This addresses competition for unified memory outside active inference.",
+        "id": "d02",
+        "legacy_anchor": "decision-allow-idle-servers-to-give-memory-back"
       }
     ],
     "fit": "Useful when you want vLLM’s serving model on a Mac. Compatibility and kernel performance follow the Metal plugin’s support rather than the CUDA backend’s.",
@@ -400,11 +472,15 @@
     "decisions": [
       {
         "title": "Production scheduling concepts in a compact codebase",
-        "body": "Prefix caching and tensor parallelism are organized in a short implementation. The narrow scope makes it possible to trace a request from scheduling to its GPU batch."
+        "body": "Prefix caching and tensor parallelism are organized in a short implementation. The narrow scope makes it possible to trace a request from scheduling to its GPU batch.",
+        "id": "d01",
+        "legacy_anchor": "decision-production-scheduling-concepts-in-a-compact-codebase"
       },
       {
         "title": "Reduce repeated launch overhead with CUDA Graphs",
-        "body": "Capturing eligible execution patterns cuts repeated CPU-side launch work. This is separate from prefix caching, which changes how much model computation is needed."
+        "body": "Capturing eligible execution patterns cuts repeated CPU-side launch work. This is separate from prefix caching, which changes how much model computation is needed.",
+        "id": "d02",
+        "legacy_anchor": "decision-reduce-repeated-launch-overhead-with-cuda-graphs"
       }
     ],
     "fit": "Read it as a learning and experimentation vehicle. Its model coverage and deployment surface are intentionally smaller than those of upstream vLLM.",
@@ -420,19 +496,27 @@
     "decisions": [
       {
         "title": "Paged attention makes KV memory shareable",
-        "body": "PagedAttention separates the logical token sequence from physical KV blocks. The engine allocates capacity as requests grow and can reuse prompt blocks, which helps continuous batches share limited device memory."
+        "body": "PagedAttention separates the logical token sequence from physical KV blocks. The engine allocates capacity as requests grow and can reuse prompt blocks, which helps continuous batches share limited device memory.",
+        "id": "d01",
+        "legacy_anchor": "decision-paged-attention-makes-kv-memory-shareable"
       },
       {
         "title": "Continuous batching keeps the scheduler moving",
-        "body": "The worker processes a changing set of requests across generation steps. It can admit new work as sequences complete, so heterogeneous output lengths do not force all requests to wait for the slowest one."
+        "body": "The worker processes a changing set of requests across generation steps. It can admit new work as sequences complete, so heterogeneous output lengths do not force all requests to wait for the slowest one.",
+        "id": "d02",
+        "legacy_anchor": "decision-continuous-batching-keeps-the-scheduler-moving"
       },
       {
         "title": "Spend the remaining token budget on pieces of long prompts",
-        "body": "In the documented V1 chunked-prefill policy, the scheduler serves pending decode tokens first. It spends the rest of each iteration’s token budget on waiting prompts and can resume a partially processed prompt later. Shorter iterations protect the time between output tokens of active streams. A long prompt may wait through more iterations before its first token."
+        "body": "In the documented V1 chunked-prefill policy, the scheduler serves pending decode tokens first. It spends the rest of each iteration’s token budget on waiting prompts and can resume a partially processed prompt later. Shorter iterations protect the time between output tokens of active streams. A long prompt may wait through more iterations before its first token.",
+        "id": "d03",
+        "legacy_anchor": "decision-spend-the-remaining-token-budget-on-pieces-of-long-prompts"
       },
       {
         "title": "Store cached keys and values at lower precision",
-        "body": "On supported attention backends, the engine can store keys and values in FP8 and interpret them with quantization scales. Compared with FP16, fewer bytes per cached element leave room for more live tokens. Page metadata and other buffers remain. Check the scaling method, backend and accuracy on long-context tasks before attributing a latency gain to the smaller cache."
+        "body": "On supported attention backends, the engine can store keys and values in FP8 and interpret them with quantization scales. Compared with FP16, fewer bytes per cached element leave room for more live tokens. Page metadata and other buffers remain. Check the scaling method, backend and accuracy on long-context tasks before attributing a latency gain to the smaller cache.",
+        "id": "d04",
+        "legacy_anchor": "decision-store-cached-keys-and-values-at-lower-precision"
       }
     ],
     "fit": "The original serving paper explains block allocation and sharing. The V1 tuning guide describes the later scheduling policy. For a workload mixing short replies with long documents, record time to first token and gaps between output tokens under the same arrival pattern. A single throughput number hides who waited.",
@@ -464,19 +548,27 @@
     "decisions": [
       {
         "title": "Reuse prompts through a radix tree",
-        "body": "RadixAttention represents cached token sequences as a radix tree. Requests sharing a prefix can reuse the corresponding KV state; scheduling can take that locality into account."
+        "body": "RadixAttention represents cached token sequences as a radix tree. Requests sharing a prefix can reuse the corresponding KV state; scheduling can take that locality into account.",
+        "id": "d01",
+        "legacy_anchor": "decision-reuse-prompts-through-a-radix-tree"
       },
       {
         "title": "Reuse is useful beyond the chat endpoint",
-        "body": "The paper connects prefix reuse to a front end for structured programs that issue multiple model calls. Branches sharing a long prefix can benefit from cached state even if their generated outputs diverge."
+        "body": "The paper connects prefix reuse to a front end for structured programs that issue multiple model calls. Branches sharing a long prefix can benefit from cached state even if their generated outputs diverge.",
+        "id": "d02",
+        "legacy_anchor": "decision-reuse-is-useful-beyond-the-chat-endpoint"
       },
       {
         "title": "Use a checkpoint’s multi-token predictor as the draft",
-        "body": "For supported MTP checkpoints, the serving engine uses trained prediction weights associated with the target to propose future token positions. The speculative path verifies candidates before committing them to the sequence. This removes the need to choose an unrelated draft model for that configuration. The runtime must implement the particular checkpoint’s predictor, and low acceptance still wastes work."
+        "body": "For supported MTP checkpoints, the serving engine uses trained prediction weights associated with the target to propose future token positions. The speculative path verifies candidates before committing them to the sequence. This removes the need to choose an unrelated draft model for that configuration. The runtime must implement the particular checkpoint’s predictor, and low acceptance still wastes work.",
+        "id": "d03",
+        "legacy_anchor": "decision-use-a-checkpoint-s-multi-token-predictor-as-the-draft"
       },
       {
         "title": "Restrict the next token to legal grammar transitions",
-        "body": "The SGLang paper compiles a regular expression into a finite-state machine. During decoding, the current state limits which tokens can be sampled. A token can span several characters, so transitions have to account for the tokenizer. The paper compresses paths with forced continuations to reduce decoding overhead. This can enforce the shape of a structured field. A syntactically valid identifier can still point to the wrong object."
+        "body": "The SGLang paper compiles a regular expression into a finite-state machine. During decoding, the current state limits which tokens can be sampled. A token can span several characters, so transitions have to account for the tokenizer. The paper compresses paths with forced continuations to reduce decoding overhead. This can enforce the shape of a structured field. A syntactically valid identifier can still point to the wrong object.",
+        "id": "d04",
+        "legacy_anchor": "decision-restrict-the-next-token-to-legal-grammar-transitions"
       }
     ],
     "fit": "For agent workloads, test two requests with the same tokenized instructions and different final questions, then move the difference to the beginning. The second experiment shortens the reusable prefix. The original paper documents the radix tree and constrained decoding. MTP model support belongs to the current runtime documentation.",
@@ -504,19 +596,27 @@
     "decisions": [
       {
         "title": "Reduce overhead at the serving and kernel layers",
-        "body": "Its documented stack combines in-flight batching and a paged KV cache with accelerator-specific kernels and lower-precision formats. Distributed configurations can split model work across GPUs."
+        "body": "Its documented stack combines in-flight batching and a paged KV cache with accelerator-specific kernels and lower-precision formats. Distributed configurations can split model work across GPUs.",
+        "id": "d01",
+        "legacy_anchor": "decision-reduce-overhead-at-the-serving-and-kernel-layers"
       },
       {
         "title": "Run different lengths without padding every request to the longest",
-        "body": "In-flight batching and packed request layouts let a serving batch contain requests in different generation phases. This targets wasted device work separately from reducing the size of weights."
+        "body": "In-flight batching and packed request layouts let a serving batch contain requests in different generation phases. This targets wasted device work separately from reducing the size of weights.",
+        "id": "d02",
+        "legacy_anchor": "decision-run-different-lengths-without-padding-every-request-to-the-longest"
       },
       {
         "title": "Fuse rotary embeddings into generation attention",
-        "body": "In the documented GPT attention operator, masked generation attention can apply positional rotation to query and key elements inside the kernel. Keeping these intermediate values on chip avoids a separate launch and round trip to device memory. The context phase has its own dispatch path. The exact fusion depends on operator, precision and GPU."
+        "body": "In the documented GPT attention operator, masked generation attention can apply positional rotation to query and key elements inside the kernel. Keeping these intermediate values on chip avoids a separate launch and round trip to device memory. The context phase has its own dispatch path. The exact fusion depends on operator, precision and GPU.",
+        "id": "d03",
+        "legacy_anchor": "decision-fuse-rotary-embeddings-into-generation-attention"
       },
       {
         "title": "Let multiple query heads reference one KV head",
-        "body": "For a model trained with grouped-query attention, several query heads read a shared key/value head. Cache storage per token therefore depends on the number of KV heads. TensorRT-LLM documents specialized generation kernels for grouped-query and multi-query attention. Shape, cache format and device capability influence kernel selection."
+        "body": "For a model trained with grouped-query attention, several query heads read a shared key/value head. Cache storage per token therefore depends on the number of KV heads. TensorRT-LLM documents specialized generation kernels for grouped-query and multi-query attention. Shape, cache format and device capability influence kernel selection.",
+        "id": "d04",
+        "legacy_anchor": "decision-let-multiple-query-heads-reference-one-kv-head"
       }
     ],
     "fit": "Read these decisions as properties of the documented NVIDIA GPT attention implementation. Model architecture determines head sharing. The installed backend and GPU determine which optimized path can run. Verify both for the deployment before comparing the operator with a portable runtime.",
@@ -536,11 +636,15 @@
     "decisions": [
       {
         "title": "Route toward the worker with reusable KV state",
-        "body": "Dynamo’s router considers both worker load and existing KV overlap. Disaggregated deployments can also separate prefill from decode and move KV state between them."
+        "body": "Dynamo’s router considers both worker load and existing KV overlap. Disaggregated deployments can also separate prefill from decode and move KV state between them.",
+        "id": "d01",
+        "legacy_anchor": "decision-route-toward-the-worker-with-reusable-kv-state"
       },
       {
         "title": "Scale prompt processing and token generation separately",
-        "body": "Separate worker pools can be tuned for the parallel computation of prefill and the memory demands of decode. Moving KV between them costs bandwidth, so disaggregation makes sense only when it solves a real cluster bottleneck."
+        "body": "Separate worker pools can be tuned for the parallel computation of prefill and the memory demands of decode. Moving KV between them costs bandwidth, so disaggregation makes sense only when it solves a real cluster bottleneck.",
+        "id": "d02",
+        "legacy_anchor": "decision-scale-prompt-processing-and-token-generation-separately"
       }
     ],
     "fit": "Makes sense when there are multiple workers to choose from and prompts share state. An individual worker still needs an inference engine.",
@@ -564,11 +668,15 @@
     "decisions": [
       {
         "title": "Quantize the growing cache as well as model weights",
-        "body": "TurboMind documents online INT8 and INT4 KV quantization. Reducing cache storage per token targets long contexts and concurrent requests even when the model weights are already quantized."
+        "body": "TurboMind documents online INT8 and INT4 KV quantization. Reducing cache storage per token targets long contexts and concurrent requests even when the model weights are already quantized.",
+        "id": "d01",
+        "legacy_anchor": "decision-quantize-the-growing-cache-as-well-as-model-weights"
       },
       {
         "title": "Choose the backend by model and hardware",
-        "body": "TurboMind and the PyTorch engine expose different optimized execution paths under the same deployment toolkit. That distinction is important when reading model coverage and device-specific recipes."
+        "body": "TurboMind and the PyTorch engine expose different optimized execution paths under the same deployment toolkit. That distinction is important when reading model coverage and device-specific recipes.",
+        "id": "d02",
+        "legacy_anchor": "decision-choose-the-backend-by-model-and-hardware"
       }
     ],
     "fit": "Compare it when KV capacity sets the serving limit. The model and runtime backend determine whether a particular quantization mode is available.",
@@ -584,7 +692,9 @@
     "decisions": [
       {
         "title": "A vLLM-derived serving core with expanded compatibility",
-        "body": "The repository’s successor retains continuous batching and paged KV management while developing additional sampling, quantization and backend choices. Those additions are the relevant differences to check for a particular workload."
+        "body": "The repository’s successor retains continuous batching and paged KV management while developing additional sampling, quantization and backend choices. Those additions are the relevant differences to check for a particular workload.",
+        "id": "d01",
+        "legacy_anchor": "decision-a-vllm-derived-serving-core-with-expanded-compatibility"
       }
     ],
     "fit": "Compare its current format and model support if an upstream configuration lacks a needed sampler or quantization path.",
@@ -600,7 +710,9 @@
     "decisions": [
       {
         "title": "Separate request routing from model execution",
-        "body": "The API and routing layer handles streaming and batching around inference workers, which can use tensor parallelism and optimized attention. That separation makes it possible to follow how requests enter and leave the GPU batch."
+        "body": "The API and routing layer handles streaming and batching around inference workers, which can use tensor parallelism and optimized attention. That separation makes it possible to follow how requests enter and leave the GPU batch.",
+        "id": "d01",
+        "legacy_anchor": "decision-separate-request-routing-from-model-execution"
       }
     ],
     "fit": "Relevant for existing TGI installations and as a reference architecture. The README directs new projects toward actively developed engines.",
@@ -616,7 +728,9 @@
     "decisions": [
       {
         "title": "Replace expensive Transformer subgraphs with optimized kernels",
-        "body": "DeepSpeed Inference documents kernel injection and tensor parallel inference. Supported model layers can use optimized implementations while work is spread across accelerator devices."
+        "body": "DeepSpeed Inference documents kernel injection and tensor parallel inference. Supported model layers can use optimized implementations while work is spread across accelerator devices.",
+        "id": "d01",
+        "legacy_anchor": "decision-replace-expensive-transformer-subgraphs-with-optimized-kernels"
       }
     ],
     "fit": "Useful for PyTorch deployments that need device-level partitioning or integration with the DeepSpeed ecosystem. Kernel injection depends on an appropriate model policy.",
@@ -636,11 +750,15 @@
     "decisions": [
       {
         "title": "Model configuration controls batching and pipelines",
-        "body": "Triton can batch compatible requests by policy and connect model stages through ensembles in the model repository. Backends execute the individual models while Triton handles their serving lifecycle."
+        "body": "Triton can batch compatible requests by policy and connect model stages through ensembles in the model repository. Backends execute the individual models while Triton handles their serving lifecycle.",
+        "id": "d01",
+        "legacy_anchor": "decision-model-configuration-controls-batching-and-pipelines"
       },
       {
         "title": "Give models independent lifecycle settings",
-        "body": "The model repository and configurations control versions, backend parameters and instance placement. Deploying a second model does not require changing the backend used by the first."
+        "body": "The model repository and configurations control versions, backend parameters and instance placement. Deploying a second model does not require changing the backend used by the first.",
+        "id": "d02",
+        "legacy_anchor": "decision-give-models-independent-lifecycle-settings"
       }
     ],
     "fit": "A fit for production systems mixing model types or wanting common monitoring and version management. An LLM backend still supplies generation-specific scheduling.",
@@ -656,7 +774,9 @@
     "decisions": [
       {
         "title": "A serving stack connected to a programmable kernel layer",
-        "body": "MAX connects graph compilation and serving with operations implemented using Mojo. Engineers can work below the model graph when a backend requires a device-specific implementation."
+        "body": "MAX connects graph compilation and serving with operations implemented using Mojo. Engineers can work below the model graph when a backend requires a device-specific implementation.",
+        "id": "d01",
+        "legacy_anchor": "decision-a-serving-stack-connected-to-a-programmable-kernel-layer"
       }
     ],
     "fit": "Useful when evaluating a compiled serving pipeline and the ability to extend its operators. Check the model, accelerator and operating-system support matrix first.",
@@ -672,11 +792,15 @@
     "decisions": [
       {
         "title": "Confidence can control speculative verification",
-        "body": "The documented DSpark path proposes draft tokens and schedules verification using confidence estimates. CPU scheduling can overlap device execution, and the release documents a batch-invariance mode for supported configurations."
+        "body": "The documented DSpark path proposes draft tokens and schedules verification using confidence estimates. CPU scheduling can overlap device execution, and the release documents a batch-invariance mode for supported configurations.",
+        "id": "d01",
+        "legacy_anchor": "decision-confidence-can-control-speculative-verification"
       },
       {
         "title": "Keep results stable across batch composition",
-        "body": "The optional batch-invariant execution mode targets the reproducibility problem that can arise when another request changes the kernel’s effective batch shape. The README describes this as a distinct feature with device restrictions."
+        "body": "The optional batch-invariant execution mode targets the reproducibility problem that can arise when another request changes the kernel’s effective batch shape. The README describes this as a distinct feature with device restrictions.",
+        "id": "d02",
+        "legacy_anchor": "decision-keep-results-stable-across-batch-composition"
       }
     ],
     "fit": "Useful for studying how DeepSeek implements model execution. The repository lists services such as a complete KV system as components needed around the offline release.",
@@ -692,11 +816,15 @@
     "decisions": [
       {
         "title": "Token-granular memory and a deadline-aware scheduler",
-        "body": "The project documents token-level KV management and publishes a request scheduler aimed at service-level guarantees. That makes the workload’s temporal behavior a first-class issue alongside GPU utilization."
+        "body": "The project documents token-level KV management and publishes a request scheduler aimed at service-level guarantees. That makes the workload’s temporal behavior a first-class issue alongside GPU utilization.",
+        "id": "d01",
+        "legacy_anchor": "decision-token-granular-memory-and-a-deadline-aware-scheduler"
       },
       {
         "title": "Send cached prefixes across data-parallel ranks",
-        "body": "The documented rank-to-rank cache transfer path allows another worker to retrieve reusable prompt state. The serving scheduler must weigh moving the state against doing prefill again."
+        "body": "The documented rank-to-rank cache transfer path allows another worker to retrieve reusable prompt state. The serving scheduler must weigh moving the state against doing prefill again.",
+        "id": "d02",
+        "legacy_anchor": "decision-send-cached-prefixes-across-data-parallel-ranks"
       }
     ],
     "fit": "Useful for researching schedulers and request latency objectives. The backend and traffic pattern determine whether a chosen policy improves a deployment.",
@@ -712,11 +840,15 @@
     "decisions": [
       {
         "title": "Reuse repeated system prompts and dialogue prefixes",
-        "body": "Its contextual prefix cache targets repeated multi-turn context while a separate system-prompt cache serves common instruction strings. The engine combines these with adaptive KV quantization and distributed tensor parallelism."
+        "body": "Its contextual prefix cache targets repeated multi-turn context while a separate system-prompt cache serves common instruction strings. The engine combines these with adaptive KV quantization and distributed tensor parallelism.",
+        "id": "d01",
+        "legacy_anchor": "decision-reuse-repeated-system-prompts-and-dialogue-prefixes"
       },
       {
         "title": "Tune how much memory KV occupies",
-        "body": "Adaptive KV quantization targets cache footprint, while the prefix and system-prompt caches target reuse. A service can face either limit, and the two mechanisms address different parts of it."
+        "body": "Adaptive KV quantization targets cache footprint, while the prefix and system-prompt caches target reuse. A service can face either limit, and the two mechanisms address different parts of it.",
+        "id": "d02",
+        "legacy_anchor": "decision-tune-how-much-memory-kv-occupies"
       }
     ],
     "fit": "Interesting for a service whose traffic repeats instructions or conversation prefixes. Deployments with unique contexts depend more heavily on batching and kernel efficiency.",
@@ -732,11 +864,15 @@
     "decisions": [
       {
         "title": "Co-design the engine for the accelerator",
-        "body": "The native implementation works with AMD-specific kernels and quantized execution paths. The vLLM integration lets operators retain the serving interface while selecting ATOM’s optimized model execution path."
+        "body": "The native implementation works with AMD-specific kernels and quantized execution paths. The vLLM integration lets operators retain the serving interface while selecting ATOM’s optimized model execution path.",
+        "id": "d01",
+        "legacy_anchor": "decision-co-design-the-engine-for-the-accelerator"
       },
       {
         "title": "Move KV between split serving stages",
-        "body": "ATOM documents a prefill/decode split with Mooncake for supported models. This connects AMD-specific compute paths to distributed KV transfer when a workload warrants separate workers."
+        "body": "ATOM documents a prefill/decode split with Mooncake for supported models. This connects AMD-specific compute paths to distributed KV transfer when a workload warrants separate workers.",
+        "id": "d02",
+        "legacy_anchor": "decision-move-kv-between-split-serving-stages"
       }
     ],
     "fit": "Relevant when investigating Instinct deployment, especially when model-specific kernels and prefill/decode transfer matter. Available optimizations depend on the model and GPU.",
@@ -752,11 +888,15 @@
     "decisions": [
       {
         "title": "Treat KV cache as shared infrastructure",
-        "body": "The project documents a global KV cache pool, prefix reuse and a prefill/decode split. These let deployment operators reason about cache reuse beyond an individual request batch."
+        "body": "The project documents a global KV cache pool, prefix reuse and a prefill/decode split. These let deployment operators reason about cache reuse beyond an individual request batch.",
+        "id": "d01",
+        "legacy_anchor": "decision-treat-kv-cache-as-shared-infrastructure"
       },
       {
         "title": "Make a long prompt schedulable in pieces",
-        "body": "Its documented chunked-prefill path divides prompt processing into work units. This gives the engine more flexibility when prompt work competes with token generation."
+        "body": "Its documented chunked-prefill path divides prompt processing into work units. This gives the engine more flexibility when prompt work competes with token generation.",
+        "id": "d02",
+        "legacy_anchor": "decision-make-a-long-prompt-schedulable-in-pieces"
       }
     ],
     "fit": "Useful for studying a deployment on hardware supported by the Paddle ecosystem. Verify which backend supports the exact model and disaggregated mode.",
@@ -772,11 +912,15 @@
     "decisions": [
       {
         "title": "Separate admission limits from scheduling policy",
-        "body": "Chitu exposes a global limit on concurrent inference tasks across data-parallel ranks and configurable scheduler policies. Its documented stride policy uses request priorities when choosing work, while memory and demand determine the size of a particular batch."
+        "body": "Chitu exposes a global limit on concurrent inference tasks across data-parallel ranks and configurable scheduler policies. Its documented stride policy uses request priorities when choosing work, while memory and demand determine the size of a particular batch.",
+        "id": "d01",
+        "legacy_anchor": "decision-separate-admission-limits-from-scheduling-policy"
       },
       {
         "title": "Choose deployment tactics per accelerator",
-        "body": "The project documents parallel execution and optimized kernels for serving large models. Its hardware-specific deployment recipes show how a particular model is paired with a backend instead of assuming one build and execution path covers every accelerator."
+        "body": "The project documents parallel execution and optimized kernels for serving large models. Its hardware-specific deployment recipes show how a particular model is paired with a backend instead of assuming one build and execution path covers every accelerator.",
+        "id": "d02",
+        "legacy_anchor": "decision-choose-deployment-tactics-per-accelerator"
       }
     ],
     "fit": "Read the recipe for the exact model and hardware combination before assuming portability. This is infrastructure for serving workloads across accelerators.",
@@ -796,11 +940,15 @@
     "decisions": [
       {
         "title": "Experts can span GPU and host memory",
-        "body": "The OpenCL backend caches experts in VRAM and uses host RAM for models that exceed the capacity of the card. The project ships its Intel kernels as patches to llama.cpp."
+        "body": "The OpenCL backend caches experts in VRAM and uses host RAM for models that exceed the capacity of the card. The project ships its Intel kernels as patches to llama.cpp.",
+        "id": "d01",
+        "legacy_anchor": "decision-experts-can-span-gpu-and-host-memory"
       },
       {
         "title": "The server can resume from a context checkpoint",
-        "body": "arcint manages chat state around libllama. Its checkpoints allow follow-up requests and edited messages to reuse earlier context. Supported models can also use their own multi-token prediction head for speculative decoding."
+        "body": "arcint manages chat state around libllama. Its checkpoints allow follow-up requests and edited messages to reuse earlier context. Supported models can also use their own multi-token prediction head for speculative decoding.",
+        "id": "d02",
+        "legacy_anchor": "decision-the-server-can-resume-from-a-context-checkpoint"
       }
     ],
     "fit": "A focused serving option for a single Intel Arc workstation. Check the documented model and card combinations before choosing a GGUF file.",
@@ -820,11 +968,15 @@
     "decisions": [
       {
         "title": "Both weight formats use the same serving path",
-        "body": "GGUF and safetensors models share the scheduler and KV cache. The serving path supports continuous batching and speculative decoding for supported models."
+        "body": "GGUF and safetensors models share the scheduler and KV cache. The serving path supports continuous batching and speculative decoding for supported models.",
+        "id": "d01",
+        "legacy_anchor": "decision-both-weight-formats-use-the-same-serving-path"
       },
       {
         "title": "Prefix reuse includes recurrent state",
-        "body": "A radix tree indexes cached prompt prefixes. For supported hybrid architectures, Legion also saves recurrent state so a follow-up request can resume from a cached prefix."
+        "body": "A radix tree indexes cached prompt prefixes. For supported hybrid architectures, Legion also saves recurrent state so a follow-up request can resume from a cached prefix.",
+        "id": "d02",
+        "legacy_anchor": "decision-prefix-reuse-includes-recurrent-state"
       }
     ],
     "fit": "A candidate for single-machine MoE serving on NVIDIA hardware. Check model architecture and GPU support when choosing a checkpoint.",
@@ -844,15 +996,21 @@
     "decisions": [
       {
         "title": "Expert delivery is a first-class pipeline",
-        "body": "The engine has paths for reading experts in place from GGUF, staging them from host memory and retaining hot weights on the device. Its controls distinguish memory budgets, read profiles and routing choices."
+        "body": "The engine has paths for reading experts in place from GGUF, staging them from host memory and retaining hot weights on the device. Its controls distinguish memory budgets, read profiles and routing choices.",
+        "id": "d01",
+        "legacy_anchor": "decision-expert-delivery-is-a-first-class-pipeline"
       },
       {
         "title": "Choose the routing policy with output fidelity in mind",
-        "body": "The project exposes controls that can change which expert work is performed. Cache and I/O optimizations can be evaluated separately from approximate routing choices by keeping the routing policy fixed."
+        "body": "The project exposes controls that can change which expert work is performed. Cache and I/O optimizations can be evaluated separately from approximate routing choices by keeping the routing policy fixed.",
+        "id": "d02",
+        "legacy_anchor": "decision-choose-the-routing-policy-with-output-fidelity-in-mind"
       },
       {
         "title": "Reserve GPU slots for frequently routed experts",
-        "body": "After the router selects an expert, a resident copy can supply its weights immediately. A miss uses the selected host or storage path to bring weights into reach of the compute kernel. Increasing the number of resident experts can reduce transfers, but it also competes with KV state and temporary allocations. Repeat comparisons at fixed context length, cache budget and routing policy."
+        "body": "After the router selects an expert, a resident copy can supply its weights immediately. A miss uses the selected host or storage path to bring weights into reach of the compute kernel. Increasing the number of resident experts can reduce transfers, but it also competes with KV state and temporary allocations. Repeat comparisons at fixed context length, cache budget and routing policy.",
+        "id": "d03",
+        "legacy_anchor": "decision-reserve-gpu-slots-for-frequently-routed-experts"
       }
     ],
     "fit": "Use this engine to study a sparse model whose complete expert set exceeds device memory. Separate cold loads from steady-state reuse and report the source of misses. The design notes describe multiple selectable paths. Changing expert selection during a cache experiment also changes the computation whose quality is being measured.",
@@ -876,11 +1034,15 @@
     "decisions": [
       {
         "title": "Train the router prediction used for storage reads",
-        "body": "The authors train a predictor to anticipate which experts will be needed. The runtime can begin weight reads before a layer executes, so useful computation and storage I/O can overlap."
+        "body": "The authors train a predictor to anticipate which experts will be needed. The runtime can begin weight reads before a layer executes, so useful computation and storage I/O can overlap.",
+        "id": "d01",
+        "legacy_anchor": "decision-train-the-router-prediction-used-for-storage-reads"
       },
       {
         "title": "One GGML-based engine replaces several platform implementations",
-        "body": "The documented edge0-infer release consolidates a native C++ API across supported devices. This makes the runtime available beyond the specific checkpoints and hardware used to study routing prediction."
+        "body": "The documented edge0-infer release consolidates a native C++ API across supported devices. This makes the runtime available beyond the specific checkpoints and hardware used to study routing prediction.",
+        "id": "d02",
+        "legacy_anchor": "decision-one-ggml-based-engine-replaces-several-platform-implementations"
       }
     ],
     "fit": "The method is most relevant when SSD transfer is on the critical path. Distinguish existing checkpoints and supported engines from the broader research idea.",
@@ -900,11 +1062,15 @@
     "decisions": [
       {
         "title": "Memory planning is part of model specialization",
-        "body": "The planner budgets a model’s working set and context against unified memory, with configuration for memory and context limits. That brings the sizing decision into the runtime rather than relying on a fixed context limit for every machine."
+        "body": "The planner budgets a model’s working set and context against unified memory, with configuration for memory and context limits. That brings the sizing decision into the runtime rather than relying on a fixed context limit for every machine.",
+        "id": "d01",
+        "legacy_anchor": "decision-memory-planning-is-part-of-model-specialization"
       },
       {
         "title": "Speculation and memory limits need to work together",
-        "body": "Its server can use model-specific speculative decode and cached prefixes. A memory planner sizes the context and buffers, because additional draft or cache state can compete for unified memory."
+        "body": "Its server can use model-specific speculative decode and cached prefixes. A memory planner sizes the context and buffers, because additional draft or cache state can compete for unified memory.",
+        "id": "d02",
+        "legacy_anchor": "decision-speculation-and-memory-limits-need-to-work-together"
       }
     ],
     "fit": "Useful on Macs where model weights and a long context compete for unified memory. Available features and speculation strategies depend on the model.",
@@ -920,11 +1086,15 @@
     "decisions": [
       {
         "title": "Persist prompts, then split prefill across devices",
-        "body": "The project documents an SSD prefix cache that can resume a matching prompt after restart. It also documents sharing parts of prefill between the GPU and Neural Engine for supported paths."
+        "body": "The project documents an SSD prefix cache that can resume a matching prompt after restart. It also documents sharing parts of prefill between the GPU and Neural Engine for supported paths.",
+        "id": "d01",
+        "legacy_anchor": "decision-persist-prompts-then-split-prefill-across-devices"
       },
       {
         "title": "Expose the local model where coding agents already connect",
-        "body": "The project provides a local serving endpoint for supported agent clients. The practical workflow combines a repeated-prefix workload with a server that can be used without replacing the agent front end."
+        "body": "The project provides a local serving endpoint for supported agent clients. The practical workflow combines a repeated-prefix workload with a server that can be used without replacing the agent front end.",
+        "id": "d02",
+        "legacy_anchor": "decision-expose-the-local-model-where-coding-agents-already-connect"
       }
     ],
     "fit": "Interesting when a coding agent revisits long histories and prompt starts dominate latency. Cache benefits rely on reuse; hardware and model support vary by path.",
@@ -940,11 +1110,15 @@
     "decisions": [
       {
         "title": "Let KV state and experts share a changing VRAM budget",
-        "body": "FreeToken can reallocate VRAM between cached expert weights and KV state while running. It also documents bandwidth-aware CPU/GPU execution and semantic cache checkpoints for agent context edits."
+        "body": "FreeToken can reallocate VRAM between cached expert weights and KV state while running. It also documents bandwidth-aware CPU/GPU execution and semantic cache checkpoints for agent context edits.",
+        "id": "d01",
+        "legacy_anchor": "decision-let-kv-state-and-experts-share-a-changing-vram-budget"
       },
       {
         "title": "Reuse checkpoints after some context edits",
-        "body": "FreeToken describes semantic anchors for KV or recurrent state so some edits can resume from a reusable point. This targets agent sessions that alter prompt content, separately from reallocating VRAM under pressure."
+        "body": "FreeToken describes semantic anchors for KV or recurrent state so some edits can resume from a reusable point. This targets agent sessions that alter prompt content, separately from reallocating VRAM under pressure.",
+        "id": "d02",
+        "legacy_anchor": "decision-reuse-checkpoints-after-some-context-edits"
       }
     ],
     "fit": "Relevant when workload phases change which data deserves fast memory. A changing split is valuable only if the runtime can keep transfers and evictions from dominating.",
@@ -960,11 +1134,15 @@
     "decisions": [
       {
         "title": "Loan VRAM from the expert cache to prefill",
-        "body": "On its CUDA path, the engine can remap GPU memory in place as larger prefill buffers are needed, then return it to the expert cache for decode. The pressure on memory is different in the two phases."
+        "body": "On its CUDA path, the engine can remap GPU memory in place as larger prefill buffers are needed, then return it to the expert cache for decode. The pressure on memory is different in the two phases.",
+        "id": "d01",
+        "legacy_anchor": "decision-loan-vram-from-the-expert-cache-to-prefill"
       },
       {
         "title": "Keep experts on SSD if host RAM is also limited",
-        "body": "Its store and expert-cache options retain only a working subset of experts in fast memory. Staging the rest through slower tiers addresses whether the model can fit, while prefill remapping addresses competition within VRAM."
+        "body": "Its store and expert-cache options retain only a working subset of experts in fast memory. Staging the rest through slower tiers addresses whether the model can fit, while prefill remapping addresses competition within VRAM.",
+        "id": "d02",
+        "legacy_anchor": "decision-keep-experts-on-ssd-if-host-ram-is-also-limited"
       }
     ],
     "fit": "Useful for studying hybrid inference where both long prompts and steady token generation matter. The documented remapping behavior is backend-specific.",
@@ -980,15 +1158,21 @@
     "decisions": [
       {
         "title": "Read routed expert rows when a token needs them",
-        "body": "The runtime holds other weights in memory but can leave the largest routed expert tensors on disk. A memory-budget check accounts for weights, KV cache and working space before loading."
+        "body": "The runtime holds other weights in memory but can leave the largest routed expert tensors on disk. A memory-budget check accounts for weights, KV cache and working space before loading.",
+        "id": "d01",
+        "legacy_anchor": "decision-read-routed-expert-rows-when-a-token-needs-them"
       },
       {
         "title": "Account for temporary memory before loading",
-        "body": "The launcher checks runtime working space and KV cache alongside model weights. A machine can have enough memory for weights while still failing under a requested context and work buffer size."
+        "body": "The launcher checks runtime working space and KV cache alongside model weights. A machine can have enough memory for weights while still failing under a requested context and work buffer size.",
+        "id": "d02",
+        "legacy_anchor": "decision-account-for-temporary-memory-before-loading"
       },
       {
         "title": "Translate a router choice into a byte range",
-        "body": "An index maps a layer and expert to slices of the checkpoint or a matching expert pack. The runtime can read the selected quantized bytes into host cache and execute the expert on a supported path. Prompt tokens routed to the same expert can share a weight read. A lone decode token with a cold route has no such batch over which to amortize the read."
+        "body": "An index maps a layer and expert to slices of the checkpoint or a matching expert pack. The runtime can read the selected quantized bytes into host cache and execute the expert on a supported path. Prompt tokens routed to the same expert can share a weight read. A lone decode token with a cold route has no such batch over which to amortize the read.",
+        "id": "d03",
+        "legacy_anchor": "decision-translate-a-router-choice-into-a-byte-range"
       }
     ],
     "fit": "A runnable llama.cpp derivative for supported sparse GGUF models. Its host and GPU paths differ by backend. To interpret a result, record the checkpoint, execution backend, cold versus warm cache, input length and storage device. A successful load establishes capacity, while generation gaps expose the cost of expert misses.",
@@ -1008,7 +1192,9 @@
     "decisions": [
       {
         "title": "Use model-specific KV layouts for long contexts",
-        "body": "The engine targets a narrow model family and builds execution around its attention and cache structures. Compressed cache state and SSD-backed reuse are part of the local long-context design."
+        "body": "The engine targets a narrow model family and builds execution around its attention and cache structures. Compressed cache state and SSD-backed reuse are part of the local long-context design.",
+        "id": "d01",
+        "legacy_anchor": "decision-use-model-specific-kv-layouts-for-long-contexts"
       }
     ],
     "fit": "Worth reading for how a narrow target simplifies runtime choices. Check the model version and backend; coverage is intentionally narrower than a general GGUF runtime.",
@@ -1024,11 +1210,15 @@
     "decisions": [
       {
         "title": "Give expert compute to the CPU instead of moving every expert to the GPU",
-        "body": "Its optimized CPU expert kernels allow routed weights to remain in host memory while other work stays on an accelerator. The design trades host compute for less movement of large expert buffers."
+        "body": "Its optimized CPU expert kernels allow routed weights to remain in host memory while other work stays on an accelerator. The design trades host compute for less movement of large expert buffers.",
+        "id": "d01",
+        "legacy_anchor": "decision-give-expert-compute-to-the-cpu-instead-of-moving-every-expert-to-the-gpu"
       },
       {
         "title": "Reuse heterogeneous expert compute in adapter fine-tuning",
-        "body": "KTransformers documents LoRA fine-tuning paths as well as inference. CPU/GPU co-execution changes the memory requirements around a trainable adapter while the base model is kept separately."
+        "body": "KTransformers documents LoRA fine-tuning paths as well as inference. CPU/GPU co-execution changes the memory requirements around a trainable adapter while the base model is kept separately.",
+        "id": "d02",
+        "legacy_anchor": "decision-reuse-heterogeneous-expert-compute-in-adapter-fine-tuning"
       }
     ],
     "fit": "Useful when system RAM exceeds VRAM and CPU compute is adequate. The CPU instruction set, memory bandwidth and GPU split are workload-specific constraints.",
@@ -1044,11 +1234,15 @@
     "decisions": [
       {
         "title": "Cache experts by activation patterns",
-        "body": "The project moves expert weights through host RAM and SSD while keeping useful experts resident on GPU. Activation-aware caching and prefetching aim to reduce misses along the token path."
+        "body": "The project moves expert weights through host RAM and SSD while keeping useful experts resident on GPU. Activation-aware caching and prefetching aim to reduce misses along the token path.",
+        "id": "d01",
+        "legacy_anchor": "decision-cache-experts-by-activation-patterns"
       },
       {
         "title": "Add an execution backend to a familiar model interface",
-        "body": "The public implementation is designed to load supported models via a Hugging Face-oriented interface. That helps separate the experiments in expert residency from switching the surrounding application to a new API."
+        "body": "The public implementation is designed to load supported models via a Hugging Face-oriented interface. That helps separate the experiments in expert residency from switching the surrounding application to a new API.",
+        "id": "d02",
+        "legacy_anchor": "decision-add-an-execution-backend-to-a-familiar-model-interface"
       }
     ],
     "fit": "A good reference for runtime-level MoE placement. The project distinguishes the public implementation from the version evaluated in its original paper.",
@@ -1064,7 +1258,9 @@
     "decisions": [
       {
         "title": "Load a layer at a time",
-        "body": "The library reorganizes checkpoint data for layer-wise execution, bringing the necessary weights into the working set and releasing them as execution proceeds. This reduces the peak footprint at the cost of data movement."
+        "body": "The library reorganizes checkpoint data for layer-wise execution, bringing the necessary weights into the working set and releasing them as execution proceeds. This reduces the peak footprint at the cost of data movement.",
+        "id": "d01",
+        "legacy_anchor": "decision-load-a-layer-at-a-time"
       }
     ],
     "fit": "Useful if merely fitting the model is the first constraint. Layer streaming makes bandwidth and storage behavior central to per-token latency.",
@@ -1080,7 +1276,9 @@
     "decisions": [
       {
         "title": "Bundle the graph, weights and tokenizer into a single model package",
-        "body": "The conversion flow combines execution metadata and weights into a .mollm artifact. The runtime pairs that layout with packed low-bit kernels and experiments with SSD expert offload."
+        "body": "The conversion flow combines execution metadata and weights into a .mollm artifact. The runtime pairs that layout with packed low-bit kernels and experiments with SSD expert offload.",
+        "id": "d01",
+        "legacy_anchor": "decision-bundle-the-graph-weights-and-tokenizer-into-a-single-model-package"
       }
     ],
     "fit": "Relevant for reproducible local deployment and researching how model packaging constrains the execution path. Use the project’s published model and backend matrix.",
@@ -1096,7 +1294,9 @@
     "decisions": [
       {
         "title": "Treat expert placement as a hierarchy",
-        "body": "Colibri keeps a working set and frequently used experts close to execution while placing colder weights in cheaper storage. Its documented design tries to preserve router choices when moving data between tiers."
+        "body": "Colibri keeps a working set and frequently used experts close to execution while placing colder weights in cheaper storage. Its documented design tries to preserve router choices when moving data between tiers.",
+        "id": "d01",
+        "legacy_anchor": "decision-treat-expert-placement-as-a-hierarchy"
       }
     ],
     "fit": "Interesting when exact execution semantics matter and throughput can be traded for capacity. Look at the tested model and cache sizing for the relevant hardware.",
@@ -1112,11 +1312,15 @@
     "decisions": [
       {
         "title": "Fetch misses without stalling every stage",
-        "body": "Hot experts can reside on spare cards or in the primary GPU cache, with a secondary cache in host RAM. Disk misses use asynchronous direct I/O, and completed reads can be transferred while other reads are still outstanding."
+        "body": "Hot experts can reside on spare cards or in the primary GPU cache, with a secondary cache in host RAM. Disk misses use asynchronous direct I/O, and completed reads can be transferred while other reads are still outstanding.",
+        "id": "d01",
+        "legacy_anchor": "decision-fetch-misses-without-stalling-every-stage"
       },
       {
         "title": "Measure and place workloads across consumer GPUs",
-        "body": "Pulsar documents using measured device and link properties to place hot experts and related work. Multi-drive storage is also supported for split GGUF files, so physical topology can change both the disk and GPU stages."
+        "body": "Pulsar documents using measured device and link properties to place hot experts and related work. Multi-drive storage is also supported for split GGUF files, so physical topology can change both the disk and GPU stages.",
+        "id": "d02",
+        "legacy_anchor": "decision-measure-and-place-workloads-across-consumer-gpus"
       }
     ],
     "fit": "Useful as a storage-engineering case study. PCIe topology, disk queue depth and how often the expert tiers hit are all material.",
@@ -1136,7 +1340,9 @@
     "decisions": [
       {
         "title": "Coordinate three memory tiers without skipping experts",
-        "body": "The design combines expert-oriented SSD reads, dynamic retention in RAM and VRAM, and CPU/GPU co-execution. The paper explicitly executes every expert selected by the original router."
+        "body": "The design combines expert-oriented SSD reads, dynamic retention in RAM and VRAM, and CPU/GPU co-execution. The paper explicitly executes every expert selected by the original router.",
+        "id": "d01",
+        "legacy_anchor": "decision-coordinate-three-memory-tiers-without-skipping-experts"
       }
     ],
     "fit": "A reference for exact offloaded execution above RAM capacity. The paper explores tested model and hardware configurations, so treat its results as workload-specific.",
@@ -1152,7 +1358,9 @@
     "decisions": [
       {
         "title": "Use a learned cache eviction policy",
-        "body": "FlashMoE combines signals about how recently and how often experts are used instead of committing to a single LRU or LFU rule. The learned policy tries to preserve experts whose reuse would avoid disk reads."
+        "body": "FlashMoE combines signals about how recently and how often experts are used instead of committing to a single LRU or LFU rule. The learned policy tries to preserve experts whose reuse would avoid disk reads.",
+        "id": "d01",
+        "legacy_anchor": "decision-use-a-learned-cache-eviction-policy"
       }
     ],
     "fit": "Interesting if cache misses and storage I/O dominate. The reported advantages depend on the expert access traces and hardware evaluated in the paper.",
@@ -1168,11 +1376,15 @@
     "decisions": [
       {
         "title": "Reveal future experts by running ready requests ahead",
-        "body": "A request whose experts are available can advance while other requests wait. That advancement exposes actual future expert requests, allowing fetches to overlap with useful computation. A layer scheduler regroups ready requests to limit repeated reads."
+        "body": "A request whose experts are available can advance while other requests wait. That advancement exposes actual future expert requests, allowing fetches to overlap with useful computation. A layer scheduler regroups ready requests to limit repeated reads.",
+        "id": "d01",
+        "legacy_anchor": "decision-reveal-future-experts-by-running-ready-requests-ahead"
       },
       {
         "title": "Group ready requests by layer to recover weight reuse",
-        "body": "Suppose A is waiting for an expert at one layer while B can run. Advancing B reveals its next actual routing decision and allows the fetch to overlap A’s work once A becomes ready. Advancing every stream independently would reread shared weights in separate kernels. The paper’s scheduler regroups ready requests at the same layer and gives lagging requests priority."
+        "body": "Suppose A is waiting for an expert at one layer while B can run. Advancing B reveals its next actual routing decision and allows the fetch to overlap A’s work once A becomes ready. Advancing every stream independently would reread shared weights in separate kernels. The paper’s scheduler regroups ready requests at the same layer and gives lagging requests priority.",
+        "id": "d02",
+        "legacy_anchor": "decision-group-ready-requests-by-layer-to-recover-weight-reuse"
       }
     ],
     "fit": "A research system evaluated by its authors for concurrent, expert-offloaded inference. Its opportunity depends on a ready request existing while another blocks. A one-request benchmark cannot exercise that scheduling advantage. The paper’s results apply to its workloads and memory hierarchy.",
@@ -1188,7 +1400,9 @@
     "decisions": [
       {
         "title": "Predict and stage experts before their layer is reached",
-        "body": "Per-layer predictors estimate routing two layers ahead. Mira separates frequently used experts from predicted arrivals in its GPU cache and uses a compact representation to reduce transfer volume."
+        "body": "Per-layer predictors estimate routing two layers ahead. Mira separates frequently used experts from predicted arrivals in its GPU cache and uses a compact representation to reduce transfer volume.",
+        "id": "d01",
+        "legacy_anchor": "decision-predict-and-stage-experts-before-their-layer-is-reached"
       }
     ],
     "fit": "Read it alongside Bevy for two different approaches to hiding I/O. Mira’s benefits depend on prediction quality and the cost of fetching experts that are not used.",
@@ -1204,15 +1418,21 @@
     "decisions": [
       {
         "title": "Use device-specific kernels for the NPU tile array",
-        "body": "FastFlowLM’s host runtime works with optimized kernels built using AMD’s IRON and AIE-MLIR stack. Model support is tied to the kernel packages available for the accelerator."
+        "body": "FastFlowLM’s host runtime works with optimized kernels built using AMD’s IRON and AIE-MLIR stack. Model support is tied to the kernel packages available for the accelerator.",
+        "id": "d01",
+        "legacy_anchor": "decision-use-device-specific-kernels-for-the-npu-tile-array"
       },
       {
         "title": "Accelerator libraries are separate deployable assets",
-        "body": "The engine’s host code and optimized NPU binaries are distributed separately. A developer evaluating portability should distinguish the runtime implementation from availability of kernels for a specific model."
+        "body": "The engine’s host code and optimized NPU binaries are distributed separately. A developer evaluating portability should distinguish the runtime implementation from availability of kernels for a specific model.",
+        "id": "d02",
+        "legacy_anchor": "decision-accelerator-libraries-are-separate-deployable-assets"
       },
       {
         "title": "Match the model package to the accelerator path",
-        "body": "The NPU path needs a supported Ryzen AI device, working driver and optimized kernels for the chosen model. The host loads the model resources and invokes device-specific work. Having a checkpoint and enough system RAM alone does not supply an NPU program for its operators. The project distributes the optimized NPU binaries separately from its public host code."
+        "body": "The NPU path needs a supported Ryzen AI device, working driver and optimized kernels for the chosen model. The host loads the model resources and invokes device-specific work. Having a checkpoint and enough system RAM alone does not supply an NPU program for its operators. The project distributes the optimized NPU binaries separately from its public host code.",
+        "id": "d03",
+        "legacy_anchor": "decision-match-the-model-package-to-the-accelerator-path"
       }
     ],
     "fit": "A packaged runtime for listed Ryzen AI configurations. The project also documents iGPU support. Identify the path actually used, driver and model package before interpreting a result. A claim about energy per token requires measurements for that device, load and output length.",
@@ -1232,11 +1452,15 @@
     "decisions": [
       {
         "title": "Build compute workers around accelerator kernels",
-        "body": "IRON exposes a Python programming layer for orchestrating workers that invoke compute kernels on the XDNA tile array. The compiler maps those workers onto the selected tile resources."
+        "body": "IRON exposes a Python programming layer for orchestrating workers that invoke compute kernels on the XDNA tile array. The compiler maps those workers onto the selected tile resources.",
+        "id": "d01",
+        "legacy_anchor": "decision-build-compute-workers-around-accelerator-kernels"
       },
       {
         "title": "Give memory movement its own abstraction",
-        "body": "Object FIFOs describe data exchange between workers and memory tiles. This lets a kernel author reason about producer-consumer flow and buffering separately from arithmetic within a tile."
+        "body": "Object FIFOs describe data exchange between workers and memory tiles. This lets a kernel author reason about producer-consumer flow and buffering separately from arithmetic within a tile.",
+        "id": "d02",
+        "legacy_anchor": "decision-give-memory-movement-its-own-abstraction"
       }
     ],
     "fit": "Useful for building or studying accelerator operators. A higher-level engine still handles model loading, generation and request management.",
@@ -1252,7 +1476,9 @@
     "decisions": [
       {
         "title": "Convert and compile a trained model for a specific device",
-        "body": "The toolchain documents quantization, compilation and deployment through ONNX Runtime execution providers. Its GenAI paths describe supported prepared models and how the application reaches the accelerator."
+        "body": "The toolchain documents quantization, compilation and deployment through ONNX Runtime execution providers. Its GenAI paths describe supported prepared models and how the application reaches the accelerator.",
+        "id": "d01",
+        "legacy_anchor": "decision-convert-and-compile-a-trained-model-for-a-specific-device"
       }
     ],
     "fit": "Start with its supported configuration and operator lists when deploying to Ryzen AI PCs. Execution depends on the model artifact as well as the hardware.",
@@ -1272,11 +1498,15 @@
     "decisions": [
       {
         "title": "Package token generation as a pipeline",
-        "body": "The GenAI APIs combine tokenization, model execution, decoding and streaming around OpenVINO’s optimized models. Continuous batching and device-specific execution can sit behind a common language-model interface."
+        "body": "The GenAI APIs combine tokenization, model execution, decoding and streaming around OpenVINO’s optimized models. Continuous batching and device-specific execution can sit behind a common language-model interface.",
+        "id": "d01",
+        "legacy_anchor": "decision-package-token-generation-as-a-pipeline"
       },
       {
         "title": "Continuous batching lives above graph inference",
-        "body": "The GenAI library exposes a scheduling pipeline for multiple generation requests, while OpenVINO underneath runs prepared graphs. Deployments can evaluate serving policy separately from the hardware plugin."
+        "body": "The GenAI library exposes a scheduling pipeline for multiple generation requests, while OpenVINO underneath runs prepared graphs. Deployments can evaluate serving policy separately from the hardware plugin.",
+        "id": "d02",
+        "legacy_anchor": "decision-continuous-batching-lives-above-graph-inference"
       }
     ],
     "fit": "Useful for an application targeting Intel CPU, GPU or NPU. Read the pipeline and device support tables before assuming equivalent features on each.",
@@ -1292,11 +1522,15 @@
     "decisions": [
       {
         "title": "Delegate inference to a device plugin",
-        "body": "OpenVINO routes a compiled model to a CPU, GPU or NPU plugin supported on the host. This lets an application choose a target without expressing each hardware operation itself."
+        "body": "OpenVINO routes a compiled model to a CPU, GPU or NPU plugin supported on the host. This lets an application choose a target without expressing each hardware operation itself.",
+        "id": "d01",
+        "legacy_anchor": "decision-delegate-inference-to-a-device-plugin"
       },
       {
         "title": "Support a common graph-conversion toolchain across devices",
-        "body": "A model can be prepared by OpenVINO conversion tools and compiled by the runtime for a supported target. Device compatibility remains important even when the conversion workflow is shared."
+        "body": "A model can be prepared by OpenVINO conversion tools and compiled by the runtime for a supported target. Device compatibility remains important even when the conversion workflow is shared.",
+        "id": "d02",
+        "legacy_anchor": "decision-support-a-common-graph-conversion-toolchain-across-devices"
       }
     ],
     "fit": "The relevant layer for graph conversion, placement and device support. For tokenization and generation APIs, see the separate OpenVINO GenAI library.",
@@ -1312,7 +1546,9 @@
     "decisions": [
       {
         "title": "One application API for optimized and community model formats",
-        "body": "GenieX presents Qualcomm-optimized QAIRT models and community GGUF models through one inference layer, with CPU, GPU and NPU execution paths. The supported target depends on the installed model package."
+        "body": "GenieX presents Qualcomm-optimized QAIRT models and community GGUF models through one inference layer, with CPU, GPU and NPU execution paths. The supported target depends on the installed model package.",
+        "id": "d01",
+        "legacy_anchor": "decision-one-application-api-for-optimized-and-community-model-formats"
       }
     ],
     "fit": "Useful for mobile and embedded app developers. Verify the exact model and hardware backend rather than extrapolating from general Snapdragon support.",
@@ -1328,7 +1564,9 @@
     "decisions": [
       {
         "title": "Prepare an accelerator context ahead of deployment",
-        "body": "A QNN graph can be prepared into a context binary for a backend such as the Hexagon Tensor Processor. This moves graph preparation out of application startup and ties the artifact to backend capabilities."
+        "body": "A QNN graph can be prepared into a context binary for a backend such as the Hexagon Tensor Processor. This moves graph preparation out of application startup and ties the artifact to backend capabilities.",
+        "id": "d01",
+        "legacy_anchor": "decision-prepare-an-accelerator-context-ahead-of-deployment"
       }
     ],
     "fit": "Relevant for application packaging and device-specific acceleration. Quantization, operators and binary compatibility need to be checked against the exact SDK and target.",
@@ -1348,7 +1586,9 @@
     "decisions": [
       {
         "title": "Select eligible compute units instead of hand-writing an accelerator backend",
-        "body": "Core ML exposes CPU, GPU and Neural Engine compute-unit choices and compiles prepared model artifacts for execution. The graph and platform determine which operations can actually use each device."
+        "body": "Core ML exposes CPU, GPU and Neural Engine compute-unit choices and compiles prepared model artifacts for execution. The graph and platform determine which operations can actually use each device.",
+        "id": "d01",
+        "legacy_anchor": "decision-select-eligible-compute-units-instead-of-hand-writing-an-accelerator-backend"
       }
     ],
     "fit": "Useful when model execution belongs inside a macOS or iOS app. A compute-unit setting describes eligible devices; it does not establish that every operator executes on the Neural Engine.",
@@ -1368,11 +1608,15 @@
     "decisions": [
       {
         "title": "Adapt the model package to fit the accelerator",
-        "body": "The project converts checkpoints into Core ML packages and documents monolithic and split forms alongside its inference tools. Its Swift runtime uses carefully managed buffers and serialized prediction to support device execution."
+        "body": "The project converts checkpoints into Core ML packages and documents monolithic and split forms alongside its inference tools. Its Swift runtime uses carefully managed buffers and serialized prediction to support device execution.",
+        "id": "d01",
+        "legacy_anchor": "decision-adapt-the-model-package-to-fit-the-accelerator"
       },
       {
         "title": "Buffer conventions can affect model correctness",
-        "body": "The Swift execution paths document serialized prediction and reusable IOSurface-backed buffers. Those choices matter separately from the split or monolithic form of the converted model."
+        "body": "The Swift execution paths document serialized prediction and reusable IOSurface-backed buffers. Those choices matter separately from the split or monolithic form of the converted model.",
+        "id": "d02",
+        "legacy_anchor": "decision-buffer-conventions-can-affect-model-correctness"
       }
     ],
     "fit": "Read it for conversion, state and buffer constraints on Apple hardware. Supported architectures and device versions are part of the deployment contract.",
@@ -1388,11 +1632,15 @@
     "decisions": [
       {
         "title": "Co-design three-bit weight lookup with model preparation",
-        "body": "Its documented releases combine lookup-table weights in MLP matrices with rotation and quantization-aware model preparation. The target is to make a larger model viable on the ANE while retaining useful outputs."
+        "body": "Its documented releases combine lookup-table weights in MLP matrices with rotation and quantization-aware model preparation. The target is to make a larger model viable on the ANE while retaining useful outputs.",
+        "id": "d01",
+        "legacy_anchor": "decision-co-design-three-bit-weight-lookup-with-model-preparation"
       },
       {
         "title": "Compilation can be cached between runs",
-        "body": "Model packages must be compiled for the accelerator on first use. Keeping the compiled artifacts enables subsequent launches to avoid repeating that work on the same supported configuration."
+        "body": "Model packages must be compiled for the accelerator on first use. Keeping the compiled artifacts enables subsequent launches to avoid repeating that work on the same supported configuration.",
+        "id": "d02",
+        "legacy_anchor": "decision-compilation-can-be-cached-between-runs"
       }
     ],
     "fit": "Relevant when evaluating a tightly coupled model-and-device bundle. The research releases target specific Apple hardware and transformed checkpoints.",
@@ -1408,7 +1656,9 @@
     "decisions": [
       {
         "title": "Expose the accelerator through a compiled model and stream interface",
-        "body": "The project provides device control, inference and statistics through a runtime API and CLI. A compiled Hailo artifact defines what the device can execute, while host code manages input and output streams."
+        "body": "The project provides device control, inference and statistics through a runtime API and CLI. A compiled Hailo artifact defines what the device can execute, while host code manages input and output streams.",
+        "id": "d01",
+        "legacy_anchor": "decision-expose-the-accelerator-through-a-compiled-model-and-stream-interface"
       }
     ],
     "fit": "Useful for embedded inference integration. Confirm generative model and device support in the appropriate SDK; the runtime repository also covers general accelerator workloads.",
@@ -1424,7 +1674,9 @@
     "decisions": [
       {
         "title": "Program data movement separately from math",
-        "body": "Metalium examples expose compute kernels and data-movement kernels, letting engineers control how tiles move through local buffers and across cores. Its higher-level stack builds tensor operations on those primitives."
+        "body": "Metalium examples expose compute kernels and data-movement kernels, letting engineers control how tiles move through local buffers and across cores. Its higher-level stack builds tensor operations on those primitives.",
+        "id": "d01",
+        "legacy_anchor": "decision-program-data-movement-separately-from-math"
       }
     ],
     "fit": "A reference for device programming and memory scheduling. Use a runtime built on top when the task is to serve a complete model.",
@@ -1440,7 +1692,9 @@
     "decisions": [
       {
         "title": "Convert on a workstation and execute a prepared asset on the board",
-        "body": "RKLLM Toolkit transforms a trained checkpoint for the target, then the board-side C API loads and runs that package. The driver and runtime together mediate access to the device."
+        "body": "RKLLM Toolkit transforms a trained checkpoint for the target, then the board-side C API loads and runs that package. The driver and runtime together mediate access to the device.",
+        "id": "d01",
+        "legacy_anchor": "decision-convert-on-a-workstation-and-execute-a-prepared-asset-on-the-board"
       }
     ],
     "fit": "Fits constrained devices with supported Rockchip SOCs. Check the current architecture, quantization and board compatibility tables before porting a model.",
@@ -1456,15 +1710,21 @@
     "decisions": [
       {
         "title": "Compile model execution into a runtime artifact",
-        "body": "IREE lowers graph and tensor operations through multiple representations, producing target-specific executable code and a module that a lightweight runtime can load. The hardware abstraction keeps device command execution distinct from graph compilation."
+        "body": "IREE lowers graph and tensor operations through multiple representations, producing target-specific executable code and a module that a lightweight runtime can load. The hardware abstraction keeps device command execution distinct from graph compilation.",
+        "id": "d01",
+        "legacy_anchor": "decision-compile-model-execution-into-a-runtime-artifact"
       },
       {
         "title": "Make dispatch and buffers visible to a thin runtime",
-        "body": "IREE’s runtime uses a hardware abstraction to submit commands and manage device memory. That is distinct from the model compiler deciding which operations to fuse or lower together."
+        "body": "IREE’s runtime uses a hardware abstraction to submit commands and manage device memory. That is distinct from the model compiler deciding which operations to fuse or lower together.",
+        "id": "d02",
+        "legacy_anchor": "decision-make-dispatch-and-buffers-visible-to-a-thin-runtime"
       },
       {
         "title": "Form dispatch regions before generating device code",
-        "body": "During dispatch creation the compiler groups compatible tensor operations. An elementwise consumer fused with its producer can use an intermediate inside one dispatch, avoiding a materialized tensor between launches. Later phases schedule resource use and generate target executables. The VM module carries the program for the runtime. Inspect the dispatch-creation IR to see whether a candidate fusion happened."
+        "body": "During dispatch creation the compiler groups compatible tensor operations. An elementwise consumer fused with its producer can use an intermediate inside one dispatch, avoiding a materialized tensor between launches. Later phases schedule resource use and generate target executables. The VM module carries the program for the runtime. Inspect the dispatch-creation IR to see whether a candidate fusion happened.",
+        "id": "d03",
+        "legacy_anchor": "decision-form-dispatch-regions-before-generating-device-code"
       }
     ],
     "fit": "A compiler and runtime toolchain for a supported input dialect and target backend. An imported graph, generated dispatches and a loadable VM module establish different parts of the deployment path. Inspect those artifacts before assigning an observed cost to compilation or steady-state execution.",
@@ -1484,11 +1744,15 @@
     "decisions": [
       {
         "title": "Joint graph and tensor-program optimization",
-        "body": "TVM separates high-level graph representation from tensor-level implementation. Its scheduling infrastructure can search and tune choices such as tiling, memory placement and parallelism for a specific device."
+        "body": "TVM separates high-level graph representation from tensor-level implementation. Its scheduling infrastructure can search and tune choices such as tiling, memory placement and parallelism for a specific device.",
+        "id": "d01",
+        "legacy_anchor": "decision-joint-graph-and-tensor-program-optimization"
       },
       {
         "title": "Tune tensor schedules without changing the model interface",
-        "body": "The operator’s mathematical definition can stay constant while schedules explore alternative tiling and parallel execution. This gives a way to compare candidate implementations for the same target."
+        "body": "The operator’s mathematical definition can stay constant while schedules explore alternative tiling and parallel execution. This gives a way to compare candidate implementations for the same target.",
+        "id": "d02",
+        "legacy_anchor": "decision-tune-tensor-schedules-without-changing-the-model-interface"
       }
     ],
     "fit": "Relevant when portability needs to coexist with tuned kernels. Tuning results depend on target hardware and workload shapes.",
@@ -1504,7 +1768,9 @@
     "decisions": [
       {
         "title": "Lower through dialects rather than flattening everything at once",
-        "body": "A dialect defines operations and types with domain-specific meaning. Passes can progressively convert them through intermediate representations while retaining the information needed for transformations at each level."
+        "body": "A dialect defines operations and types with domain-specific meaning. Passes can progressively convert them through intermediate representations while retaining the information needed for transformations at each level.",
+        "id": "d01",
+        "legacy_anchor": "decision-lower-through-dialects-rather-than-flattening-everything-at-once"
       }
     ],
     "fit": "The foundation for compilers such as IREE and OpenXLA components. MLIR supplies representations and tooling; deployment still needs an actual compiler pipeline and runtime.",
@@ -1524,7 +1790,9 @@
     "decisions": [
       {
         "title": "Fuse operations before materializing their intermediates",
-        "body": "XLA optimizes a graph expressed in high-level operations and can combine operations into a device kernel. Buffer analysis and target lowering decide how the resulting computations map to the accelerator."
+        "body": "XLA optimizes a graph expressed in high-level operations and can combine operations into a device kernel. Buffer analysis and target lowering decide how the resulting computations map to the accelerator.",
+        "id": "d01",
+        "legacy_anchor": "decision-fuse-operations-before-materializing-their-intermediates"
       }
     ],
     "fit": "Useful for graph execution where intermediate memory traffic or dispatch overhead dominates. Inspect the compiler’s actual lowered program for a workload with dynamic shapes.",
@@ -1544,11 +1812,15 @@
     "decisions": [
       {
         "title": "Partition one graph across execution providers",
-        "body": "Execution providers advertise the graph pieces they can run. ONNX Runtime assigns supported subgraphs to those providers, while remaining operators can use another provider such as CPU execution."
+        "body": "Execution providers advertise the graph pieces they can run. ONNX Runtime assigns supported subgraphs to those providers, while remaining operators can use another provider such as CPU execution.",
+        "id": "d01",
+        "legacy_anchor": "decision-partition-one-graph-across-execution-providers"
       },
       {
         "title": "Keep CPU fallback visible in profiling",
-        "body": "A model may run successfully even when some operators fall back to the CPU. Profiling which provider receives each costly graph region helps distinguish model compatibility from actual accelerator use."
+        "body": "A model may run successfully even when some operators fall back to the CPU. Profiling which provider receives each costly graph region helps distinguish model compatibility from actual accelerator use.",
+        "id": "d02",
+        "legacy_anchor": "decision-keep-cpu-fallback-visible-in-profiling"
       }
     ],
     "fit": "Suitable when the same application ships to several devices. Operator fallback can preserve functionality but materially change observed performance.",
@@ -1568,7 +1840,9 @@
     "decisions": [
       {
         "title": "Ship the generation loop with the model configuration",
-        "body": "It provides tokenization, logits processing, sampling and KV cache handling around an ONNX model. A prepared model package specifies which execution provider and generation settings to use."
+        "body": "It provides tokenization, logits processing, sampling and KV cache handling around an ONNX model. A prepared model package specifies which execution provider and generation settings to use.",
+        "id": "d01",
+        "legacy_anchor": "decision-ship-the-generation-loop-with-the-model-configuration"
       }
     ],
     "fit": "Useful for apps wanting a consistent generation API across devices. The model must be prepared for the relevant provider; a generic ONNX file may not be sufficient.",
@@ -1584,7 +1858,9 @@
     "decisions": [
       {
         "title": "Optimize the graph before committing to GPU operators",
-        "body": "MIGraphX imports model graphs, applies transformations and numerical optimizations, then lowers them to a GPU target. Its compiled graph organizes operator and memory execution around ROCm."
+        "body": "MIGraphX imports model graphs, applies transformations and numerical optimizations, then lowers them to a GPU target. Its compiled graph organizes operator and memory execution around ROCm.",
+        "id": "d01",
+        "legacy_anchor": "decision-optimize-the-graph-before-committing-to-gpu-operators"
       }
     ],
     "fit": "Useful when the bottleneck is an entire model graph on AMD hardware. Check supported operators and input shapes before relying on the compiled path.",
@@ -1604,11 +1880,15 @@
     "decisions": [
       {
         "title": "Build time selects tactics for runtime execution",
-        "body": "The builder can choose kernels and fusion strategies, set lower precisions and use optimization profiles for input shapes. It serializes the resulting engine for execution."
+        "body": "The builder can choose kernels and fusion strategies, set lower precisions and use optimization profiles for input shapes. It serializes the resulting engine for execution.",
+        "id": "d01",
+        "legacy_anchor": "decision-build-time-selects-tactics-for-runtime-execution"
       },
       {
         "title": "Model dynamic input sizes through profiles",
-        "body": "Optimization profiles describe supported input ranges and a preferred shape. They let one engine accept several input sizes while giving the builder enough information to choose tactics."
+        "body": "Optimization profiles describe supported input ranges and a preferred shape. They let one engine accept several input sizes while giving the builder enough information to choose tactics.",
+        "id": "d02",
+        "legacy_anchor": "decision-model-dynamic-input-sizes-through-profiles"
       }
     ],
     "fit": "Useful when a known graph and shape range warrant a deployment artifact tailored to a GPU. Engine compatibility and optimization profiles matter when hardware or inputs change.",
@@ -1624,7 +1904,9 @@
     "decisions": [
       {
         "title": "Express tiling and memory access in kernel code",
-        "body": "Mojo provides typed low-level abstractions for writing device kernels and scheduling data movement with explicit layouts. Its kernels can be integrated into MAX graphs, giving practitioners a route from custom operators to deployed execution."
+        "body": "Mojo provides typed low-level abstractions for writing device kernels and scheduling data movement with explicit layouts. Its kernels can be integrated into MAX graphs, giving practitioners a route from custom operators to deployed execution.",
+        "id": "d01",
+        "legacy_anchor": "decision-express-tiling-and-memory-access-in-kernel-code"
       }
     ],
     "fit": "Read it when an operation needs custom hardware code. MAX provides the surrounding graph and serving runtime.",
@@ -1644,7 +1926,9 @@
     "decisions": [
       {
         "title": "Use compiler backends through a portable runtime boundary",
-        "body": "ZML uses Zig API code to express tensor programs for compilation and connects to accelerator runtimes through PJRT plugins. That separates the application’s structure from the selected device implementation."
+        "body": "ZML uses Zig API code to express tensor programs for compilation and connects to accelerator runtimes through PJRT plugins. That separates the application’s structure from the selected device implementation.",
+        "id": "d01",
+        "legacy_anchor": "decision-use-compiler-backends-through-a-portable-runtime-boundary"
       }
     ],
     "fit": "Useful for studying a lower-level alternative to Python-first deployment. Even with a portable interface, each compiled graph needs a compatible backend and operator set.",
@@ -1660,11 +1944,15 @@
     "decisions": [
       {
         "title": "Choose an optimized data layout at the primitive boundary",
-        "body": "Primitives expose operations such as matrix multiplication, convolution and normalization with implementation-dependent layouts. Graph support can fuse compatible regions so intermediate tensors need fewer conversions."
+        "body": "Primitives expose operations such as matrix multiplication, convolution and normalization with implementation-dependent layouts. Graph support can fuse compatible regions so intermediate tensors need fewer conversions.",
+        "id": "d01",
+        "legacy_anchor": "decision-choose-an-optimized-data-layout-at-the-primitive-boundary"
       },
       {
         "title": "Describe fused work as a graph partition",
-        "body": "The graph API can compile partitions of compatible operators into an executable unit. Fusing a convolution and a post-operation can avoid writing an otherwise temporary tensor."
+        "body": "The graph API can compile partitions of compatible operators into an executable unit. Fusing a convolution and a post-operation can avoid writing an otherwise temporary tensor.",
+        "id": "d02",
+        "legacy_anchor": "decision-describe-fused-work-as-a-graph-partition"
       }
     ],
     "fit": "Useful as a substrate under an inference framework, especially when CPU kernel choice and layout conversion matter. Model loading and serving stay with the layers above it.",
@@ -1680,7 +1968,9 @@
     "decisions": [
       {
         "title": "Let Windows distribute the accelerator providers",
-        "body": "Windows ML uses ONNX Runtime and manages optional vendor execution providers for CPUs, GPUs and NPUs. An app can select an appropriate provider without bundling each vendor’s implementation."
+        "body": "Windows ML uses ONNX Runtime and manages optional vendor execution providers for CPUs, GPUs and NPUs. An app can select an appropriate provider without bundling each vendor’s implementation.",
+        "id": "d01",
+        "legacy_anchor": "decision-let-windows-distribute-the-accelerator-providers"
       }
     ],
     "fit": "Useful for applications that need to deploy to heterogeneous Windows PCs. Actual acceleration still depends on operators, model preparation and provider availability.",
@@ -1696,15 +1986,21 @@
     "decisions": [
       {
         "title": "Specialize attention for paged and ragged batches",
-        "body": "The caller passes a page-index array, offsets delimiting each request’s part of that array, and the valid length of each final page. Attention can walk a logical sequence whose physical pages are scattered. A packed prompt batch instead uses offsets into concatenated tokens. Passing the wrong layout changes what data the kernel reads."
+        "body": "The caller passes a page-index array, offsets delimiting each request’s part of that array, and the valid length of each final page. Attention can walk a logical sequence whose physical pages are scattered. A packed prompt batch instead uses offsets into concatenated tokens. Passing the wrong layout changes what data the kernel reads.",
+        "id": "d01",
+        "legacy_anchor": "decision-specialize-attention-for-paged-and-ragged-batches"
       },
       {
         "title": "Plan once for repeated kernel execution",
-        "body": "The plan/run interface separates some layout setup from the execution calls. This matters for serving integration when a runtime manages batches and invokes attention repeatedly."
+        "body": "The plan/run interface separates some layout setup from the execution calls. This matters for serving integration when a runtime manages batches and invokes attention repeatedly.",
+        "id": "d02",
+        "legacy_anchor": "decision-plan-once-for-repeated-kernel-execution"
       },
       {
         "title": "Keep decode buffers stable for CUDA Graph replay",
-        "body": "The paged decode wrapper accepts caller-owned workspace and page-table buffers. The engine plans the batch outside capture and records eligible GPU operations once. Later steps can update data in the same buffers before replay. The capture-compatible wrapper fixes the batch size and restricts dynamic kernel selection. A different batch shape may need a different graph."
+        "body": "The paged decode wrapper accepts caller-owned workspace and page-table buffers. The engine plans the batch outside capture and records eligible GPU operations once. Later steps can update data in the same buffers before replay. The capture-compatible wrapper fixes the batch size and restricts dynamic kernel selection. A different batch shape may need a different graph.",
+        "id": "d03",
+        "legacy_anchor": "decision-keep-decode-buffers-stable-for-cuda-graph-replay"
       }
     ],
     "fit": "This is a library API. The serving engine still owns request admission, page allocation and buffer lifetime. Choose the wrapper for the actual prefill or decode layout. Compare eager dispatch with graph replay under the same sequence-length distribution.",
@@ -1728,11 +2024,15 @@
     "decisions": [
       {
         "title": "Compute softmax in tiles without writing the full attention matrix",
-        "body": "The algorithm streams blocks through fast on-chip memory and updates normalization as it goes. This avoids materializing the entire score matrix in device memory while preserving the standard attention calculation."
+        "body": "The algorithm streams blocks through fast on-chip memory and updates normalization as it goes. This avoids materializing the entire score matrix in device memory while preserving the standard attention calculation.",
+        "id": "d01",
+        "legacy_anchor": "decision-compute-softmax-in-tiles-without-writing-the-full-attention-matrix"
       },
       {
         "title": "Combine tile statistics before writing the output",
-        "body": "Each query row needs a softmax over all eligible keys. For each key tile, keep a running maximum, a sum of exponentials and a weighted value accumulator. When a later tile raises the maximum, rescale the earlier partial sums before merging. The final division gives the normalized output. Dense prefill still scores the eligible pairs, and decode still needs access to historical keys and values."
+        "body": "Each query row needs a softmax over all eligible keys. For each key tile, keep a running maximum, a sum of exponentials and a weighted value accumulator. When a later tile raises the maximum, rescale the earlier partial sums before merging. The final division gives the normalized output. Dense prefill still scores the eligible pairs, and decode still needs access to historical keys and values.",
+        "id": "d02",
+        "legacy_anchor": "decision-combine-tile-statistics-before-writing-the-output"
       }
     ],
     "fit": "The paper gives an exact dense algorithm in real arithmetic. Floating-point operation order can change rounding. Kernel releases have separate hardware and shape requirements. For long prompts, distinguish temporary attention workspace from persistent KV storage when interpreting a memory measurement.",
@@ -1756,7 +2056,9 @@
     "decisions": [
       {
         "title": "Program blocks and let the compiler map work to threads",
-        "body": "The programmer expresses operations on tiled blocks, memory loads and masks. The compiler handles much of the low-level mapping, while the author can tune launch and tile parameters."
+        "body": "The programmer expresses operations on tiled blocks, memory loads and masks. The compiler handles much of the low-level mapping, while the author can tune launch and tile parameters.",
+        "id": "d01",
+        "legacy_anchor": "decision-program-blocks-and-let-the-compiler-map-work-to-threads"
       }
     ],
     "fit": "Useful when implementing a fused operator without writing all of its CUDA machinery by hand. Target support and tuning remain kernel-specific.",
@@ -1772,11 +2074,15 @@
     "decisions": [
       {
         "title": "Compose data movement and math from reusable tiles",
-        "body": "CUTLASS and CuTe expose layouts, copy primitives and matrix instructions as composable abstractions. A kernel author can specialize the tiling, pipeline and final output operations to fit the GPU and problem."
+        "body": "CUTLASS and CuTe expose layouts, copy primitives and matrix instructions as composable abstractions. A kernel author can specialize the tiling, pipeline and final output operations to fit the GPU and problem.",
+        "id": "d01",
+        "legacy_anchor": "decision-compose-data-movement-and-math-from-reusable-tiles"
       },
       {
         "title": "Design the kernel epilogue alongside the main loop",
-        "body": "The epilogue transforms accumulator values and writes results. Folding related operations into it can avoid another trip through device memory, independently of how the multiply loop is tiled."
+        "body": "The epilogue transforms accumulator values and writes results. Folding related operations into it can avoid another trip through device memory, independently of how the multiply loop is tiled.",
+        "id": "d02",
+        "legacy_anchor": "decision-design-the-kernel-epilogue-alongside-the-main-loop"
       }
     ],
     "fit": "Relevant for production-grade custom GPU kernels. Templates give extensive control, with the cost of selecting and testing architecture-specific configurations.",
@@ -1792,11 +2098,15 @@
     "decisions": [
       {
         "title": "Group products and generate device code for the workload",
-        "body": "The library includes grouped GEMMs used for routed expert batches, along with low-precision scaling layouts and specialized model primitives. Its JIT path generates kernels for supported targets and problem shapes."
+        "body": "The library includes grouped GEMMs used for routed expert batches, along with low-precision scaling layouts and specialized model primitives. Its JIT path generates kernels for supported targets and problem shapes.",
+        "id": "d01",
+        "legacy_anchor": "decision-group-products-and-generate-device-code-for-the-workload"
       },
       {
         "title": "Match quantization scaling to matrix layout",
-        "body": "Its FP8 and FP4 paths document scale and layout constraints. Input formats are part of the performance contract, so kernels with different supported layouts are not interchangeable by dtype alone."
+        "body": "Its FP8 and FP4 paths document scale and layout constraints. Input formats are part of the performance contract, so kernels with different supported layouts are not interchangeable by dtype alone.",
+        "id": "d02",
+        "legacy_anchor": "decision-match-quantization-scaling-to-matrix-layout"
       }
     ],
     "fit": "Useful when ordinary dense matrix multiplication is a poor fit for small, uneven expert workloads. Dtype, layout and accelerator generation constrain which path is available.",
@@ -1812,11 +2122,15 @@
     "decisions": [
       {
         "title": "Make token dispatch and collect into dedicated operations",
-        "body": "Tokens are dispatched to the GPUs holding their selected experts, and results are combined afterward. The library focuses on communication layouts and low-latency execution for that repeated transfer pattern."
+        "body": "Tokens are dispatched to the GPUs holding their selected experts, and results are combined afterward. The library focuses on communication layouts and low-latency execution for that repeated transfer pattern.",
+        "id": "d01",
+        "legacy_anchor": "decision-make-token-dispatch-and-collect-into-dedicated-operations"
       },
       {
         "title": "Separate latency-sensitive exchange from bandwidth-oriented execution",
-        "body": "Expert communication can behave differently during prefill and per-token decode. The library exposes modes that support different workloads rather than assuming one execution pattern fits both phases."
+        "body": "Expert communication can behave differently during prefill and per-token decode. The library exposes modes that support different workloads rather than assuming one execution pattern fits both phases.",
+        "id": "d02",
+        "legacy_anchor": "decision-separate-latency-sensitive-exchange-from-bandwidth-oriented-execution"
       }
     ],
     "fit": "Important when the cross-device exchange dominates expert execution. Benefit depends on the interconnect, topology and token routing distribution.",
@@ -1832,7 +2146,9 @@
     "decisions": [
       {
         "title": "Generate a kernel around the actual packed datatype",
-        "body": "BitBLAS models mixed-precision layouts such as INT4 weights with FP16 activations and generates kernels for them. The kernel can consume compact weights directly rather than expanding a full weight tensor in advance."
+        "body": "BitBLAS models mixed-precision layouts such as INT4 weights with FP16 activations and generates kernels for them. The kernel can consume compact weights directly rather than expanding a full weight tensor in advance.",
+        "id": "d01",
+        "legacy_anchor": "decision-generate-a-kernel-around-the-actual-packed-datatype"
       }
     ],
     "fit": "Useful for testing whether a quantized representation produces execution savings in addition to reducing storage. Weight packing and backend compatibility are part of the interface.",
@@ -1848,11 +2164,15 @@
     "decisions": [
       {
         "title": "Expose interchangeable memory-efficient attention kernels",
-        "body": "The library supplies a shared operation interface with optimized backends and dispatch based on supported tensor properties. Components can be used independently inside a larger model."
+        "body": "The library supplies a shared operation interface with optimized backends and dispatch based on supported tensor properties. Components can be used independently inside a larger model.",
+        "id": "d01",
+        "legacy_anchor": "decision-expose-interchangeable-memory-efficient-attention-kernels"
       },
       {
         "title": "Query what an attention implementation actually supports",
-        "body": "Operators can vary in device, mask and shape support. The shared interface makes it possible to switch kernels while checking which optimized paths are available for particular input tensors."
+        "body": "Operators can vary in device, mask and shape support. The shared interface makes it possible to switch kernels while checking which optimized paths are available for particular input tensors.",
+        "id": "d02",
+        "legacy_anchor": "decision-query-what-an-attention-implementation-actually-supports"
       }
     ],
     "fit": "Useful as an operator library for research and application runtimes. Dtype, device, attention mask and build determine which kernel gets used.",
@@ -1868,15 +2188,21 @@
     "decisions": [
       {
         "title": "Keep compressed weights useful beyond batch size one",
-        "body": "Marlin coordinates cache, register and shared-memory reuse so low-bit weight traffic can help across more than a single token stream. It fuses unpacking into the matrix multiplication path."
+        "body": "Marlin coordinates cache, register and shared-memory reuse so low-bit weight traffic can help across more than a single token stream. It fuses unpacking into the matrix multiplication path.",
+        "id": "d01",
+        "legacy_anchor": "decision-keep-compressed-weights-useful-beyond-batch-size-one"
       },
       {
         "title": "Choose a format that the kernel can consume directly",
-        "body": "The packed weight layout and its fused dequantization path are designed together. Converting an arbitrary INT4 checkpoint requires compatible packing rather than a dtype change alone."
+        "body": "The packed weight layout and its fused dequantization path are designed together. Converting an arbitrary INT4 checkpoint requires compatible packing rather than a dtype change alone.",
+        "id": "d02",
+        "legacy_anchor": "decision-choose-a-format-that-the-kernel-can-consume-directly"
       },
       {
         "title": "Overlap packed weight loads with tile computation",
-        "body": "The original kernel reshuffles low-bit weights and group scales offline. At execution it streams packed tiles from device memory, reuses activations across output work and interleaves dequantization with tensor-core instructions. Expanding the complete matrix into device memory beforehand would reintroduce the bandwidth cost the kernel is meant to remove."
+        "body": "The original kernel reshuffles low-bit weights and group scales offline. At execution it streams packed tiles from device memory, reuses activations across output work and interleaves dequantization with tensor-core instructions. Expanding the complete matrix into device memory beforehand would reintroduce the bandwidth cost the kernel is meant to remove.",
+        "id": "d03",
+        "legacy_anchor": "decision-overlap-packed-weight-loads-with-tile-computation"
       }
     ],
     "fit": "The original implementation is a specialized FP16 × INT4 linear kernel. Its kernel timings describe selected shapes and hardware. For end-to-end decode, include attention, KV movement, scheduling and any conversion step outside the measured steady-state loop.",
@@ -1896,7 +2222,9 @@
     "decisions": [
       {
         "title": "Tie calibration and packed formats to their inference kernels",
-        "body": "The project supplies quantization workflows and several packed execution backends. It can select a compatible kernel path based on the quantization format and device, linking an offline compression choice to runtime behavior."
+        "body": "The project supplies quantization workflows and several packed execution backends. It can select a compatible kernel path based on the quantization format and device, linking an offline compression choice to runtime behavior.",
+        "id": "d01",
+        "legacy_anchor": "decision-tie-calibration-and-packed-formats-to-their-inference-kernels"
       }
     ],
     "fit": "Useful when the same checkpoint must be compared on quality, size and serving cost. Confirm that the target runtime supports the exact resulting format.",
@@ -1912,11 +2240,15 @@
     "decisions": [
       {
         "title": "Use activations to identify which weight channels need protection",
-        "body": "AWQ observes activations on calibration samples and searches channel scaling before quantizing weights. The scaling preserves sensitive channels without storing a separate high-precision weight tensor for every outlier."
+        "body": "AWQ observes activations on calibration samples and searches channel scaling before quantizing weights. The scaling preserves sensitive channels without storing a separate high-precision weight tensor for every outlier.",
+        "id": "d01",
+        "legacy_anchor": "decision-use-activations-to-identify-which-weight-channels-need-protection"
       },
       {
         "title": "Move the channel scale before rounding the weights",
-        "body": "For a linear projection, multiplying one weight channel by a factor and dividing its input activation by the same factor preserves its contribution before quantization. AWQ estimates useful channel scales from calibration activations. Once the rescaled group is rounded, the transformation can change which errors dominate the output. The delivered checkpoint requires a kernel that understands its packing and scales."
+        "body": "For a linear projection, multiplying one weight channel by a factor and dividing its input activation by the same factor preserves its contribution before quantization. AWQ estimates useful channel scales from calibration activations. Once the rescaled group is rounded, the transformation can change which errors dominate the output. The delivered checkpoint requires a kernel that understands its packing and scales.",
+        "id": "d02",
+        "legacy_anchor": "decision-move-the-channel-scale-before-rounding-the-weights"
       }
     ],
     "fit": "A post-training weight quantization method with a reference implementation. Evaluate output quality on representative inputs and runtime on a compatible kernel as separate experiments. Weight-only quantization leaves the attention KV representation as a separate deployment choice.",
@@ -1940,7 +2272,9 @@
     "decisions": [
       {
         "title": "Optimize the weight approximation directly",
-        "body": "Half-Quadratic Quantization uses an iterative objective based on the weights themselves. Its linear dequantization can be paired with compatible fused kernels for serving."
+        "body": "Half-Quadratic Quantization uses an iterative objective based on the weights themselves. Its linear dequantization can be paired with compatible fused kernels for serving.",
+        "id": "d01",
+        "legacy_anchor": "decision-optimize-the-weight-approximation-directly"
       }
     ],
     "fit": "A fit when calibration data is unavailable or rapid conversion is valuable. Measure quality and runtime on the selected bit width rather than assuming either from file size.",
@@ -1956,7 +2290,9 @@
     "decisions": [
       {
         "title": "Route outliers through a more precise path",
-        "body": "The documented LLM.int8 approach handles the usual matrix operations in low precision while treating large outlier contributions separately. Its 4-bit layers are also used for memory-constrained adapter fine-tuning."
+        "body": "The documented LLM.int8 approach handles the usual matrix operations in low precision while treating large outlier contributions separately. Its 4-bit layers are also used for memory-constrained adapter fine-tuning.",
+        "id": "d01",
+        "legacy_anchor": "decision-route-outliers-through-a-more-precise-path"
       }
     ],
     "fit": "Useful for making an existing Transformers workflow fit into memory. Supported hardware, quantization modes and performance depend on the selected backend.",
@@ -1972,11 +2308,15 @@
     "decisions": [
       {
         "title": "Keep quantization inside the PyTorch execution stack",
-        "body": "TorchAO represents low-precision data and exposes transformations for modules and tensors. Its integration with PyTorch compilation lets an application connect a quantization scheme to optimized execution paths."
+        "body": "TorchAO represents low-precision data and exposes transformations for modules and tensors. Its integration with PyTorch compilation lets an application connect a quantization scheme to optimized execution paths.",
+        "id": "d01",
+        "legacy_anchor": "decision-keep-quantization-inside-the-pytorch-execution-stack"
       },
       {
         "title": "Pick weight-only or activation-aware compression explicitly",
-        "body": "TorchAO exposes separate configurations for weight-only and dynamic activation quantization. They trade memory, numerical error and available acceleration differently."
+        "body": "TorchAO exposes separate configurations for weight-only and dynamic activation quantization. They trade memory, numerical error and available acceleration differently.",
+        "id": "d02",
+        "legacy_anchor": "decision-pick-weight-only-or-activation-aware-compression-explicitly"
       }
     ],
     "fit": "Useful to prototype precision choices without moving to a separate runtime. The hardware support and accuracy of each recipe still need validation.",
@@ -1992,7 +2332,9 @@
     "decisions": [
       {
         "title": "Exploit ternary model weights in dedicated kernels",
-        "body": "BitNet b1.58 models use weights in three values. The engine uses representations and kernels tailored to that format, with optimized paths for supported CPU targets."
+        "body": "BitNet b1.58 models use weights in three values. The engine uses representations and kernels tailored to that format, with optimized paths for supported CPU targets.",
+        "id": "d01",
+        "legacy_anchor": "decision-exploit-ternary-model-weights-in-dedicated-kernels"
       }
     ],
     "fit": "Relevant when evaluating models trained for low precision from the start. Converting an arbitrary checkpoint to a generic 4-bit format does not make it a BitNet model.",
@@ -2008,11 +2350,15 @@
     "decisions": [
       {
         "title": "Give the runtime a common interface to multiple transports",
-        "body": "NIXL abstracts point-to-point transfers through backends for different interconnects and memory types. A caller can register memory and issue operations without embedding each transport implementation in its serving logic."
+        "body": "NIXL abstracts point-to-point transfers through backends for different interconnects and memory types. A caller can register memory and issue operations without embedding each transport implementation in its serving logic.",
+        "id": "d01",
+        "legacy_anchor": "decision-give-the-runtime-a-common-interface-to-multiple-transports"
       },
       {
         "title": "Register memory before the request path moves it",
-        "body": "The caller describes memory regions and submits transfers against their registrations. Keeping the transport and registration machinery below the scheduler avoids coupling placement decisions to one interconnect."
+        "body": "The caller describes memory regions and submits transfers against their registrations. Keeping the transport and registration machinery below the scheduler avoids coupling placement decisions to one interconnect.",
+        "id": "d02",
+        "legacy_anchor": "decision-register-memory-before-the-request-path-moves-it"
       }
     ],
     "fit": "Useful when separate inference workers need to exchange state. It moves buffers; placement, reuse and request scheduling are decisions made by layers above it.",
@@ -2028,15 +2374,21 @@
     "decisions": [
       {
         "title": "Store reusable KV outside the executing engine",
-        "body": "Connectors retrieve and offload KV state to host or other configured storage layers. A later request can restore matching state instead of running the full prompt through the model again."
+        "body": "Connectors retrieve and offload KV state to host or other configured storage layers. A later request can restore matching state instead of running the full prompt through the model again.",
+        "id": "d01",
+        "legacy_anchor": "decision-store-reusable-kv-outside-the-executing-engine"
       },
       {
         "title": "Connect storage without replacing the serving engine",
-        "body": "The integration layer plugs into supported engines and exposes local and remote storage choices. This lets a team change where cache lives while keeping the runtime responsible for model execution."
+        "body": "The integration layer plugs into supported engines and exposes local and remote storage choices. This lets a team change where cache lives while keeping the runtime responsible for model execution.",
+        "id": "d02",
+        "legacy_anchor": "decision-connect-storage-without-replacing-the-serving-engine"
       },
       {
         "title": "Compare cache restore time with the prefill it replaces",
-        "body": "In multiprocess mode a serving worker contacts an LMCache service to look up reusable state. A hit still requires moving the relevant KV into the worker’s usable cache before attention consumes it. On a partial prefix match the engine must compute the suffix. If a short prefix is cheap to recompute, lookup and transfer can outweigh the saved GPU work."
+        "body": "In multiprocess mode a serving worker contacts an LMCache service to look up reusable state. A hit still requires moving the relevant KV into the worker’s usable cache before attention consumes it. On a partial prefix match the engine must compute the suffix. If a short prefix is cheap to recompute, lookup and transfer can outweigh the saved GPU work.",
+        "id": "d03",
+        "legacy_anchor": "decision-compare-cache-restore-time-with-the-prefill-it-replaces"
       }
     ],
     "fit": "A serving-engine integration with release-specific connector support. Separate lookup latency, bytes restored, remaining prefill and time to first token. Compare equal prompts and model configurations with warm and cold storage. Hit counts alone assign the same value to a short prefix and a long one.",
@@ -2060,15 +2412,21 @@
     "decisions": [
       {
         "title": "Give prefill and decode access to a shared cache pool",
-        "body": "Mooncake separates stages and uses a transfer engine and distributed store so workers can relocate or retrieve KV state. This lets cache capacity follow the cluster rather than one worker’s GPU."
+        "body": "Mooncake separates stages and uses a transfer engine and distributed store so workers can relocate or retrieve KV state. This lets cache capacity follow the cluster rather than one worker’s GPU.",
+        "id": "d01",
+        "legacy_anchor": "decision-give-prefill-and-decode-access-to-a-shared-cache-pool"
       },
       {
         "title": "Transfer data and manage shared storage as separate pieces",
-        "body": "The project provides both a transfer engine and a distributed object store. The store supplies long-lived reusable capacity while the transfer layer handles the underlying movement of buffers."
+        "body": "The project provides both a transfer engine and a distributed object store. The store supplies long-lived reusable capacity while the transfer layer handles the underlying movement of buffers.",
+        "id": "d02",
+        "legacy_anchor": "decision-transfer-data-and-manage-shared-storage-as-separate-pieces"
       },
       {
         "title": "Treat KV handoff as part of the first decode step",
-        "body": "In the paper’s serving architecture a prefill worker computes prompt state. A decode worker needs that state locally accessible to continue the same sequence. The scheduler must account for where reusable KV lives as well as available compute. Sending a long prompt’s state across a busy link can delay decode even when a decode GPU is idle."
+        "body": "In the paper’s serving architecture a prefill worker computes prompt state. A decode worker needs that state locally accessible to continue the same sequence. The scheduler must account for where reusable KV lives as well as available compute. Sending a long prompt’s state across a busy link can delay decode even when a decode GPU is idle.",
+        "id": "d03",
+        "legacy_anchor": "decision-treat-kv-handoff-as-part-of-the-first-decode-step"
       }
     ],
     "fit": "The authors describe a deployed serving system. The open-source transfer engine and object store are reusable components of that design. Compare queueing, prefix reuse and KV transfer time separately when judging whether two worker pools suit a particular cluster.",
@@ -2088,7 +2446,9 @@
     "decisions": [
       {
         "title": "Reuse context chunks that appear after the prefix",
-        "body": "CacheBlend restores precomputed KV from chunks and selectively recomputes some tokens to account for interactions with preceding text. The paper overlaps retrieval of stored state with that corrective computation."
+        "body": "CacheBlend restores precomputed KV from chunks and selectively recomputes some tokens to account for interactions with preceding text. The paper overlaps retrieval of stored state with that corrective computation.",
+        "id": "d01",
+        "legacy_anchor": "decision-reuse-context-chunks-that-appear-after-the-prefix"
       }
     ],
     "fit": "A fit for RAG pipelines with frequently reused documents in different order or positions. Compare quality and latency on the actual retrieval workload.",
@@ -2104,11 +2464,15 @@
     "decisions": [
       {
         "title": "Model placement follows the topology",
-        "body": "The project discovers devices and uses information about the interconnect and available devices to choose how to partition a model. It offers tensor-parallel execution for supported configurations."
+        "body": "The project discovers devices and uses information about the interconnect and available devices to choose how to partition a model. It offers tensor-parallel execution for supported configurations.",
+        "id": "d01",
+        "legacy_anchor": "decision-model-placement-follows-the-topology"
       },
       {
         "title": "Pay for collective communication at layer boundaries",
-        "body": "With tensor-parallel placement, devices hold shards of the same layer. Each computes a partial result and the participants exchange information to assemble the activation required downstream. In the MLX path, distributed communication uses the selected interconnect. Combining memory can make a model fit while a slow collective on every token still lengthens decode."
+        "body": "With tensor-parallel placement, devices hold shards of the same layer. Each computes a partial result and the participants exchange information to assemble the activation required downstream. In the MLX path, distributed communication uses the selected interconnect. Combining memory can make a model fit while a slow collective on every token still lengthens decode.",
+        "id": "d02",
+        "legacy_anchor": "decision-pay-for-collective-communication-at-layer-boundaries"
       }
     ],
     "fit": "A runnable cluster system with automatic discovery and topology-aware placement. Compare one node and multiple nodes at equal precision only when both fit the model. Otherwise report the capacity gain separately. Record the actual link type because discovery alone says little about collective latency.",
@@ -2128,7 +2492,9 @@
     "decisions": [
       {
         "title": "Chain remote layers across hosts",
-        "body": "Different peers load different blocks of the model and the client routes forward passes through the available servers. A participant only needs memory for the portion it hosts."
+        "body": "Different peers load different blocks of the model and the client routes forward passes through the available servers. A participant only needs memory for the portion it hosts.",
+        "id": "d01",
+        "legacy_anchor": "decision-chain-remote-layers-across-hosts"
       }
     ],
     "fit": "A research reference for shared inference and cross-host layer placement. Network reliability, latency and trust boundaries matter when using peers you do not control.",
@@ -2144,7 +2510,9 @@
     "decisions": [
       {
         "title": "Present remote devices as part of the same executor",
-        "body": "The coordinator can split weights and KV state across local and remote devices according to available memory or configured ratios. RPC backends handle remote execution and optionally use a faster transport where supported."
+        "body": "The coordinator can split weights and KV state across local and remote devices according to available memory or configured ratios. RPC backends handle remote execution and optionally use a faster transport where supported.",
+        "id": "d01",
+        "legacy_anchor": "decision-present-remote-devices-as-part-of-the-same-executor"
       }
     ],
     "fit": "Useful for experimentation on a trusted network. Upstream describes the backend as a proof of concept and cautions against exposing it to untrusted networks.",
@@ -2160,7 +2528,9 @@
     "decisions": [
       {
         "title": "The root assigns each worker a tensor slice",
-        "body": "One root loads the model, assigns slices to workers and synchronizes their state. Workers execute their share, so the system distributes work inside the model rather than simply handling independent requests."
+        "body": "One root loads the model, assigns slices to workers and synchronizes their state. Workers execute their share, so the system distributes work inside the model rather than simply handling independent requests.",
+        "id": "d01",
+        "legacy_anchor": "decision-the-root-assigns-each-worker-a-tensor-slice"
       }
     ],
     "fit": "Useful for examining what home networking does to distributed inference. Available bandwidth and synchronization cost limit the benefit of adding slower machines.",
@@ -2176,7 +2546,9 @@
     "decisions": [
       {
         "title": "Give each browser only the layers it will run",
-        "body": "Peers download their assigned layers and use the project’s WGSL compute kernels for local execution. Model execution work is split among participants rather than forwarded to a central model host."
+        "body": "Peers download their assigned layers and use the project’s WGSL compute kernels for local execution. Model execution work is split among participants rather than forwarded to a central model host.",
+        "id": "d01",
+        "legacy_anchor": "decision-give-each-browser-only-the-layers-it-will-run"
       }
     ],
     "fit": "Interesting as a browser-distribution experiment. It depends on capable browsers, reasonable peer connectivity and enough memory for each assigned shard.",
@@ -2192,11 +2564,15 @@
     "decisions": [
       {
         "title": "Run model generation directly on WebGPU",
-        "body": "The engine runs compiled model artifacts on the device. It exposes generation through an OpenAI-style JavaScript interface with streaming so the surrounding application does not need its own token protocol."
+        "body": "The engine runs compiled model artifacts on the device. It exposes generation through an OpenAI-style JavaScript interface with streaming so the surrounding application does not need its own token protocol.",
+        "id": "d01",
+        "legacy_anchor": "decision-run-model-generation-directly-on-webgpu"
       },
       {
         "title": "Produce tokens away from the UI thread",
-        "body": "Worker integration moves inference out of the page’s main scripting thread and forwards outputs to the application. This can improve responsiveness even when device compute throughput is unchanged."
+        "body": "Worker integration moves inference out of the page’s main scripting thread and forwards outputs to the application. This can improve responsiveness even when device compute throughput is unchanged.",
+        "id": "d02",
+        "legacy_anchor": "decision-produce-tokens-away-from-the-ui-thread"
       }
     ],
     "fit": "Useful for local web chat or offline-first apps. Browser feature coverage, model download size and device memory constrain which models can run.",
@@ -2212,11 +2588,15 @@
     "decisions": [
       {
         "title": "An ONNX-backed pipeline covers several task types",
-        "body": "The library pairs tokenizers and task-specific preprocessing with ONNX Runtime, using CPU through WASM or a WebGPU device where supported. The API can cover embeddings, classification, audio and generation."
+        "body": "The library pairs tokenizers and task-specific preprocessing with ONNX Runtime, using CPU through WASM or a WebGPU device where supported. The API can cover embeddings, classification, audio and generation.",
+        "id": "d01",
+        "legacy_anchor": "decision-an-onnx-backed-pipeline-covers-several-task-types"
       },
       {
         "title": "Include non-generation pipelines in the browser runtime",
-        "body": "The task API prepares inputs and interprets results for operations such as embedding, image classification and speech processing. Model hosting and processor assets are part of a web deployment."
+        "body": "The task API prepares inputs and interprets results for operations such as embedding, image classification and speech processing. Model hosting and processor assets are part of a web deployment.",
+        "id": "d02",
+        "legacy_anchor": "decision-include-non-generation-pipelines-in-the-browser-runtime"
       }
     ],
     "fit": "Useful when a web application needs a task-level model API. Export availability, quantization and supported operators still govern model choice.",
@@ -2232,7 +2612,9 @@
     "decisions": [
       {
         "title": "Package a native-style engine behind web APIs",
-        "body": "The project wraps llama.cpp through WebAssembly and documents WebGPU execution in newer releases. This brings GGUF and the familiar runtime concepts into a web app without a remote generation service."
+        "body": "The project wraps llama.cpp through WebAssembly and documents WebGPU execution in newer releases. This brings GGUF and the familiar runtime concepts into a web app without a remote generation service.",
+        "id": "d01",
+        "legacy_anchor": "decision-package-a-native-style-engine-behind-web-apis"
       }
     ],
     "fit": "A fit when a web app already depends on GGUF assets and llama.cpp behavior. Startup download, browser memory limits and accelerator support still matter.",
@@ -2248,11 +2630,15 @@
     "decisions": [
       {
         "title": "Export a portable program and delegate selected parts",
-        "body": "The export and lowering pipeline can partition execution across backends for on-device accelerators while keeping portable operators available. Device apps load prepared program artifacts rather than shipping the full PyTorch development stack."
+        "body": "The export and lowering pipeline can partition execution across backends for on-device accelerators while keeping portable operators available. Device apps load prepared program artifacts rather than shipping the full PyTorch development stack.",
+        "id": "d01",
+        "legacy_anchor": "decision-export-a-portable-program-and-delegate-selected-parts"
       },
       {
         "title": "Prepare fallback operators for unsupported device regions",
-        "body": "Programs can delegate portions to a supported accelerator and keep portable operators for other parts. This influences runtime coverage even before differences in latency and power are measured."
+        "body": "Programs can delegate portions to a supported accelerator and keep portable operators for other parts. This influences runtime coverage even before differences in latency and power are measured.",
+        "id": "d02",
+        "legacy_anchor": "decision-prepare-fallback-operators-for-unsupported-device-regions"
       }
     ],
     "fit": "Useful for production mobile integration, including workloads beyond chat. Backend delegation depends on exported shapes, operators and device-specific support.",
@@ -2268,7 +2654,9 @@
     "decisions": [
       {
         "title": "A general model runtime can power an entire mobile demo",
-        "body": "The project combines model import and execution backends with task-specific builders and applications. Its mobile LLM examples connect that runtime to packaged products and multiple input types."
+        "body": "The project combines model import and execution backends with task-specific builders and applications. Its mobile LLM examples connect that runtime to packaged products and multiple input types.",
+        "id": "d01",
+        "legacy_anchor": "decision-a-general-model-runtime-can-power-an-entire-mobile-demo"
       }
     ],
     "fit": "Useful when comparing lightweight runtimes that support both ordinary neural networks and local GenAI. Check converter coverage and the app’s chosen hardware path.",
@@ -2284,11 +2672,15 @@
     "decisions": [
       {
         "title": "Keep the deployed runtime small while supporting Vulkan",
-        "body": "The native runtime supports CPU inference and a Vulkan GPU backend without a separate machine-learning framework dependency. This is useful when integration size and cross-platform portability matter."
+        "body": "The native runtime supports CPU inference and a Vulkan GPU backend without a separate machine-learning framework dependency. This is useful when integration size and cross-platform portability matter.",
+        "id": "d01",
+        "legacy_anchor": "decision-keep-the-deployed-runtime-small-while-supporting-vulkan"
       },
       {
         "title": "Convert a PyTorch graph into a compact target representation",
-        "body": "The project provides pnnx conversion for supported PyTorch and ONNX workflows. Separating conversion from execution lets a device application avoid bundling the training stack."
+        "body": "The project provides pnnx conversion for supported PyTorch and ONNX workflows. Separating conversion from execution lets a device application avoid bundling the training stack.",
+        "id": "d02",
+        "legacy_anchor": "decision-convert-a-pytorch-graph-into-a-compact-target-representation"
       }
     ],
     "fit": "A practical option for portable vision and other compact model graphs. Graph conversion and operator availability decide whether a checkpoint fits the runtime.",
@@ -2304,7 +2696,9 @@
     "decisions": [
       {
         "title": "Compile a graph for available device acceleration",
-        "body": "LiteRT offers model conversion and accelerator paths for GPUs and NPUs, plus CPU execution. Its compiled model interfaces let application code work with prepared graphs and device-friendly buffers."
+        "body": "LiteRT offers model conversion and accelerator paths for GPUs and NPUs, plus CPU execution. Its compiled model interfaces let application code work with prepared graphs and device-friendly buffers.",
+        "id": "d01",
+        "legacy_anchor": "decision-compile-a-graph-for-available-device-acceleration"
       }
     ],
     "fit": "Useful when shipping supported models across edge devices. A generic model asset does not guarantee identical acceleration on every platform.",
@@ -2320,7 +2714,9 @@
     "decisions": [
       {
         "title": "Couple packed weights to portable SIMD",
-        "body": "The engine uses packed numerical formats and portable SIMD kernels to reduce memory traffic on CPU. Its thread and tensor-parallel machinery takes processor topology into account."
+        "body": "The engine uses packed numerical formats and portable SIMD kernels to reduce memory traffic on CPU. Its thread and tensor-parallel machinery takes processor topology into account.",
+        "id": "d01",
+        "legacy_anchor": "decision-couple-packed-weights-to-portable-simd"
       }
     ],
     "fit": "Useful as a CPU-offline baseline and a compact source reference. It targets supported Gemma variants rather than acting as a universal model importer.",
@@ -2336,11 +2732,15 @@
     "decisions": [
       {
         "title": "Make the generation pipeline explicit as a graph",
-        "body": "Models, text encoders, samplers, control inputs and post-processing are nodes with typed connections. A workflow can be serialized and reopened or submitted through an API."
+        "body": "Models, text encoders, samplers, control inputs and post-processing are nodes with typed connections. A workflow can be serialized and reopened or submitted through an API.",
+        "id": "d01",
+        "legacy_anchor": "decision-make-the-generation-pipeline-explicit-as-a-graph"
       },
       {
         "title": "The same graph can become an API workload",
-        "body": "Serialized workflows describe the stages an application submits to the server. Reuse still depends on the external node implementations and weights a workflow references."
+        "body": "Serialized workflows describe the stages an application submits to the server. Reuse still depends on the external node implementations and weights a workflow references.",
+        "id": "d02",
+        "legacy_anchor": "decision-the-same-graph-can-become-an-api-workload"
       }
     ],
     "fit": "Useful for sharing or experimenting with multi-stage generative pipelines. A workflow remains dependent on its checkpoints, custom nodes and their versions.",
@@ -2356,11 +2756,15 @@
     "decisions": [
       {
         "title": "Separate denoising policy from model components",
-        "body": "Pipelines compose reusable modules such as text encoders, denoisers and autoencoders with a scheduler that controls the sampling steps. Developers can change that policy while retaining compatible model components."
+        "body": "Pipelines compose reusable modules such as text encoders, denoisers and autoencoders with a scheduler that controls the sampling steps. Developers can change that policy while retaining compatible model components.",
+        "id": "d01",
+        "legacy_anchor": "decision-separate-denoising-policy-from-model-components"
       },
       {
         "title": "Load and recombine compatible model components",
-        "body": "Reusable pipeline modules allow a caller to swap a compatible scheduler or load adapters. A change to the sampling setup does not require rebuilding the image-generation application itself."
+        "body": "Reusable pipeline modules allow a caller to swap a compatible scheduler or load adapters. A change to the sampling setup does not require rebuilding the image-generation application itself.",
+        "id": "d02",
+        "legacy_anchor": "decision-load-and-recombine-compatible-model-components"
       }
     ],
     "fit": "Useful for prototyping, comparing and composing generation workflows. Its Python ecosystem and execution backends differ from a small standalone native engine.",
@@ -2376,11 +2780,15 @@
     "decisions": [
       {
         "title": "Move outliers into a low-rank branch before quantization",
-        "body": "SVDQuant isolates hard-to-quantize behavior in a separate branch and quantizes the remaining operation. Nunchaku supplies fused kernels so the extra branch does not require a separate large activation pass."
+        "body": "SVDQuant isolates hard-to-quantize behavior in a separate branch and quantizes the remaining operation. Nunchaku supplies fused kernels so the extra branch does not require a separate large activation pass.",
+        "id": "d01",
+        "legacy_anchor": "decision-move-outliers-into-a-low-rank-branch-before-quantization"
       },
       {
         "title": "Adapter support is part of serving the compressed model",
-        "body": "The project documents workflows for compatible LoRA adapters and integration with tools such as ComfyUI. This matters when compression must coexist with real image-generation workflows rather than a single fixed checkpoint."
+        "body": "The project documents workflows for compatible LoRA adapters and integration with tools such as ComfyUI. This matters when compression must coexist with real image-generation workflows rather than a single fixed checkpoint.",
+        "id": "d02",
+        "legacy_anchor": "decision-adapter-support-is-part-of-serving-the-compressed-model"
       }
     ],
     "fit": "Useful for fitting compatible diffusion models into smaller GPU memory budgets. The checkpoint, hardware and integration must support the specialized format.",
@@ -2400,7 +2808,9 @@
     "decisions": [
       {
         "title": "Give denoising pipelines their own runtime optimizations",
-        "body": "The diffusion path applies its own execution controls for repeated denoising steps, with model-specific kernels, caching and parallel deployment options. This targets a different execution pattern from a token-by-token text model."
+        "body": "The diffusion path applies its own execution controls for repeated denoising steps, with model-specific kernels, caching and parallel deployment options. This targets a different execution pattern from a token-by-token text model.",
+        "id": "d01",
+        "legacy_anchor": "decision-give-denoising-pipelines-their-own-runtime-optimizations"
       }
     ],
     "fit": "Useful for serving supported diffusion models through a managed endpoint. Verify the exact pipeline and parallelism configuration before applying a text-serving assumption.",
@@ -2420,7 +2830,9 @@
     "decisions": [
       {
         "title": "Run quantized diffusion weights without a Python model stack",
-        "body": "A native GGML-based implementation loads supported formats and uses CPU or one of its accelerator backends. Lower-precision weights can reduce memory usage for large denoisers."
+        "body": "A native GGML-based implementation loads supported formats and uses CPU or one of its accelerator backends. Lower-precision weights can reduce memory usage for large denoisers.",
+        "id": "d01",
+        "legacy_anchor": "decision-run-quantized-diffusion-weights-without-a-python-model-stack"
       }
     ],
     "fit": "Fits locally packaged media generation and memory-constrained experiments. Exact feature compatibility depends on the model architecture and backend.",
@@ -2436,11 +2848,15 @@
     "decisions": [
       {
         "title": "Place audio encoding and decoding on different compute paths",
-        "body": "On compatible Apple devices, the documented Core ML option can run the encoder through the Neural Engine while the native runtime handles the rest. Other builds use CPU or available GPU backends."
+        "body": "On compatible Apple devices, the documented Core ML option can run the encoder through the Neural Engine while the native runtime handles the rest. Other builds use CPU or available GPU backends.",
+        "id": "d01",
+        "legacy_anchor": "decision-place-audio-encoding-and-decoding-on-different-compute-paths"
       },
       {
         "title": "Reduce the model footprint for deployment",
-        "body": "The runtime documents quantized models alongside its accelerator paths. A smaller model artifact helps with storage and memory even when the encoder runs on a different device."
+        "body": "The runtime documents quantized models alongside its accelerator paths. A smaller model artifact helps with storage and memory even when the encoder runs on a different device.",
+        "id": "d02",
+        "legacy_anchor": "decision-reduce-the-model-footprint-for-deployment"
       }
     ],
     "fit": "Useful for embedding offline transcription into apps and devices. Check language, model size and timestamp requirements before choosing a build or model.",
@@ -2456,11 +2872,15 @@
     "decisions": [
       {
         "title": "Connect optimized execution to application-level batching",
-        "body": "The library exposes batched transcription, optional voice activity detection, and reduced-precision compute modes such as INT8. A service can skip silence and improve device utilization across input segments."
+        "body": "The library exposes batched transcription, optional voice activity detection, and reduced-precision compute modes such as INT8. A service can skip silence and improve device utilization across input segments.",
+        "id": "d01",
+        "legacy_anchor": "decision-connect-optimized-execution-to-application-level-batching"
       },
       {
         "title": "Skip audio spans before transcription",
-        "body": "The project integrates voice activity detection, which can exclude silence or non-speech before decoding. This changes the amount of work independently of the CTranslate2 compute type or batch size."
+        "body": "The project integrates voice activity detection, which can exclude silence or non-speech before decoding. This changes the amount of work independently of the CTranslate2 compute type or batch size.",
+        "id": "d02",
+        "legacy_anchor": "decision-skip-audio-spans-before-transcription"
       }
     ],
     "fit": "Useful for throughput-sensitive batch transcription and downstream streaming integrations. It should be evaluated with the same decoding settings and accuracy expectations as alternatives.",
@@ -2476,11 +2896,15 @@
     "decisions": [
       {
         "title": "Schedule different stages of one multimodal request",
-        "body": "Its staged architecture can connect token-generating components to other generation stages such as diffusion. Those stages have different execution patterns, so the system can configure their batching and processing independently."
+        "body": "Its staged architecture can connect token-generating components to other generation stages such as diffusion. Those stages have different execution patterns, so the system can configure their batching and processing independently.",
+        "id": "d01",
+        "legacy_anchor": "decision-schedule-different-stages-of-one-multimodal-request"
       },
       {
         "title": "Give the deployment recipe responsibility for stage placement",
-        "body": "A model-specific configuration defines how the stages are connected and placed. This allows a deployment to account for a separate denoiser or media decoder without making the text engine assume that every request has one."
+        "body": "A model-specific configuration defines how the stages are connected and placed. This allows a deployment to account for a separate denoiser or media decoder without making the text engine assume that every request has one.",
+        "id": "d02",
+        "legacy_anchor": "decision-give-the-deployment-recipe-responsibility-for-stage-placement"
       }
     ],
     "fit": "Useful for putting an end-to-end multimodal model behind a serving endpoint. Model recipes determine which stages, devices and media types are actually supported.",
@@ -2496,11 +2920,15 @@
     "decisions": [
       {
         "title": "Design around GPU dispatch and readback overhead",
-        "body": "Kiln uses WGSL kernels and coalesces GPU submissions, with a single-round-trip readback path. This brings browser-specific bottlenecks into view, especially at small batches where little compute amortizes the overhead."
+        "body": "Kiln uses WGSL kernels and coalesces GPU submissions, with a single-round-trip readback path. This brings browser-specific bottlenecks into view, especially at small batches where little compute amortizes the overhead.",
+        "id": "d01",
+        "legacy_anchor": "decision-design-around-gpu-dispatch-and-readback-overhead"
       },
       {
         "title": "Use distinct attention strategies for encoding and decoding",
-        "body": "The project describes fused tiled attention for the encoder and a key-parallel strategy for decode. Splitting the approaches reflects the very different amount of parallel work available in the two phases."
+        "body": "The project describes fused tiled attention for the encoder and a key-parallel strategy for decode. Splitting the approaches reflects the very different amount of parallel work available in the two phases.",
+        "id": "d02",
+        "legacy_anchor": "decision-use-distinct-attention-strategies-for-encoding-and-decoding"
       }
     ],
     "fit": "Useful for studying kernel and runtime design on the web. Its README documents the models and paths implemented so far, rather than promising general Transformer compatibility.",
@@ -2516,7 +2944,9 @@
     "decisions": [
       {
         "title": "Keep the model’s original expert formats",
-        "body": "In the default Inkling 2 Mini pack, routed experts in layers 0–19 retain their NVFP4 representation. Layers 20–23 retain MXFP8. The pack also includes the DSpark draft model for speculative decoding."
+        "body": "In the default Inkling 2 Mini pack, routed experts in layers 0–19 retain their NVFP4 representation. Layers 20–23 retain MXFP8. The pack also includes the DSpark draft model for speculative decoding.",
+        "id": "d01",
+        "legacy_anchor": "decision-keep-the-model-s-original-expert-formats"
       }
     ],
     "fit": "Desktop Blackwell uses the sm_120 build. DGX Spark uses the Linux Arm64 release for the integrated GB10 GPU (sm_121).",
@@ -2540,7 +2970,9 @@
     "decisions": [
       {
         "title": "Keep a second expert tier",
-        "body": "Experts can reside in system RAM when the primary GPU fills up. A second GPU can also hold experts, allowing the workstation to use its combined memory."
+        "body": "Experts can reside in system RAM when the primary GPU fills up. A second GPU can also hold experts, allowing the workstation to use its combined memory.",
+        "id": "d01",
+        "legacy_anchor": "decision-keep-a-second-expert-tier"
       }
     ],
     "fit": "The Ada port passes the authors’ Linux tests on an RTX 4090. Numerical quality and performance validation are ongoing. The sm_86 Ampere target builds and awaits hardware validation.",
@@ -2556,7 +2988,9 @@
     "decisions": [
       {
         "title": "Select kernels available on Ampere",
-        "body": "The sm_86 build uses quantized matrix-vector and matrix-matrix kernels (MMVQ and MMQ) and a staged recurrence path. Blackwell block-scaled FP4 kernels require instructions the 3090 lacks."
+        "body": "The sm_86 build uses quantized matrix-vector and matrix-matrix kernels (MMVQ and MMQ) and a staged recurrence path. Blackwell block-scaled FP4 kernels require instructions the 3090 lacks.",
+        "id": "d01",
+        "legacy_anchor": "decision-select-kernels-available-on-ampere"
       }
     ],
     "fit": "The setup guide records RTX 3090 validation and the memory requirements of the tested packs. Expert placement depends on both free VRAM and system RAM.",
@@ -2576,7 +3010,9 @@
     "decisions": [
       {
         "title": "Keep frequently used experts close to the GPU",
-        "body": "The runtime tracks which experts a conversation uses. It can keep the busiest weights in VRAM, hold a second tier in system RAM and fetch cold experts from NVMe."
+        "body": "The runtime tracks which experts a conversation uses. It can keep the busiest weights in VRAM, hold a second tier in system RAM and fetch cold experts from NVMe.",
+        "id": "d01",
+        "legacy_anchor": "decision-keep-frequently-used-experts-close-to-the-gpu"
       }
     ],
     "fit": "The project documents NVIDIA and AMD configurations by model. The applicable engine, memory budget and supported GPU count vary with the checkpoint.",
@@ -2592,7 +3028,9 @@
     "decisions": [
       {
         "title": "Pay the loading cost before decoding",
-        "body": "In the authors’ GLM experiment on an RTX 4090 with 24 GB of VRAM and 90 GB of DDR4, populating the arena prolonged startup but improved generation speed. Checking several speculative tokens could touch extra experts and trigger more reads."
+        "body": "In the authors’ GLM experiment on an RTX 4090 with 24 GB of VRAM and 90 GB of DDR4, populating the arena prolonged startup but improved generation speed. Checking several speculative tokens could touch extra experts and trigger more reads.",
+        "id": "d01",
+        "legacy_anchor": "decision-pay-the-loading-cost-before-decoding"
       }
     ],
     "fit": "The comparison with PolyStrata on the same model file separates time to load from steady-state generation. Both matter when a model is restarted between sessions.",
@@ -2612,7 +3050,9 @@
     "decisions": [
       {
         "title": "Reuse the reader and kernels across architectures",
-        "body": "The second engine reuses Strata’s GGUF reader, quantized kernels and drafting code. PolyStrata adds the model implementations and placement logic that chooses which experts stay in VRAM and which execute on the CPU."
+        "body": "The second engine reuses Strata’s GGUF reader, quantized kernels and drafting code. PolyStrata adds the model implementations and placement logic that chooses which experts stay in VRAM and which execute on the CPU.",
+        "id": "d01",
+        "legacy_anchor": "decision-reuse-the-reader-and-kernels-across-architectures"
       }
     ],
     "fit": "The README lists the NVIDIA and AMD paths separately. Ornith 1.5 belongs to the second engine, whose model and operating-system coverage differs from the original Strata engine.",
@@ -2632,7 +3072,9 @@
     "decisions": [
       {
         "title": "Share scarce VRAM between prompt processing and decode",
-        "body": "A quantized attention cache leaves more room for long contexts. During prefill the engine can borrow VRAM from the expert cache to process larger prompt batches."
+        "body": "A quantized attention cache leaves more room for long contexts. During prefill the engine can borrow VRAM from the expert cache to process larger prompt batches.",
+        "id": "d01",
+        "legacy_anchor": "decision-share-scarce-vram-between-prompt-processing-and-decode"
       }
     ],
     "fit": "Its HTTP benchmark extends a tool-enabled conversation over five turns. It measures reused and reread tokens and time to the first token at each turn, capturing the cost of continuing an agent session.",
@@ -2656,7 +3098,9 @@
     "decisions": [
       {
         "title": "Split a layer across both cards",
-        "body": "Tensor-parallel decode distributes attention heads and routed experts so that both GPUs contribute to the same decoding step. Prompt processing can use a different split according to its length."
+        "body": "Tensor-parallel decode distributes attention heads and routed experts so that both GPUs contribute to the same decoding step. Prompt processing can use a different split according to its length.",
+        "id": "d01",
+        "legacy_anchor": "decision-split-a-layer-across-both-cards"
       }
     ],
     "fit": "The fork reports its own two-card measurements and distinguishes tensor-parallel decode from its earlier pipelined layer split.",
@@ -2672,7 +3116,9 @@
     "decisions": [
       {
         "title": "Use the Mac GPU under both operating systems",
-        "body": "The macOS build uses Metal. On Linux with the Asahi kernel, the engine uses Mesa’s Vulkan driver. The fork documents measurements with Debian on an M1."
+        "body": "The macOS build uses Metal. On Linux with the Asahi kernel, the engine uses Mesa’s Vulkan driver. The fork documents measurements with Debian on an M1.",
+        "id": "d01",
+        "legacy_anchor": "decision-use-the-mac-gpu-under-both-operating-systems"
       }
     ],
     "fit": "Use the model-by-backend table to choose a checkpoint for a specific Mac and operating system.",
@@ -2688,7 +3134,9 @@
     "decisions": [
       {
         "title": "Measure each model through the server",
-        "body": "The release tables separate prompt processing from generation for different workloads. They identify the version, model configuration and test machine, including the Ryzen AI Max+ 395 with 128 GB of unified memory."
+        "body": "The release tables separate prompt processing from generation for different workloads. They identify the version, model configuration and test machine, including the Ryzen AI Max+ 395 with 128 GB of unified memory.",
+        "id": "d01",
+        "legacy_anchor": "decision-measure-each-model-through-the-server"
       }
     ],
     "fit": "The measurements describe the shipped configurations on that workstation. The project also credits ggml and llama.cpp for portions of its kernel and format support.",
@@ -2704,7 +3152,9 @@
     "decisions": [
       {
         "title": "Track each kernel change against a recorded run",
-        "body": "The fork includes wave32 kernels ported from Strata-rdna3. Its test ledger records the model, hardware, flags and repetitions so readers can identify the experiment behind a result."
+        "body": "The fork includes wave32 kernels ported from Strata-rdna3. Its test ledger records the model, hardware, flags and repetitions so readers can identify the experiment behind a result.",
+        "id": "d01",
+        "legacy_anchor": "decision-track-each-kernel-change-against-a-recorded-run"
       }
     ],
     "fit": "The maintainer paused the separate updated-strata-rdna3 comparison branch on November 20. The main branch and its experimental ports remain publicly available.",
@@ -2724,7 +3174,9 @@
     "decisions": [
       {
         "title": "Place context and weights according to the target",
-        "body": "The RTX 5090 path supports CPU expert offload for selected MoE models and can keep context in pinned host memory. Spark keeps context on the device and supports distributed execution for selected checkpoints."
+        "body": "The RTX 5090 path supports CPU expert offload for selected MoE models and can keep context in pinned host memory. Spark keeps context on the device and supports distributed execution for selected checkpoints.",
+        "id": "d01",
+        "legacy_anchor": "decision-place-context-and-weights-according-to-the-target"
       }
     ],
     "fit": "The project lists Qwen3.8-Flash-Next for RTX 5090 and one or two Sparks, GLM-5.3-Flash for two Sparks and Inkling 2 Mini for the RTX 5090.",
@@ -2740,7 +3192,9 @@
     "decisions": [
       {
         "title": "Persist enough state to resume a Qwen prefix",
-        "body": "The cache pairs 64-token KV blocks with snapshots of recurrent state. Entries can move across VRAM, RAM and disk, allowing later agent turns to reuse an earlier prefix across server restarts."
+        "body": "The cache pairs 64-token KV blocks with snapshots of recurrent state. Entries can move across VRAM, RAM and disk, allowing later agent turns to reuse an earlier prefix across server restarts.",
+        "id": "d01",
+        "legacy_anchor": "decision-persist-enough-state-to-resume-a-qwen-prefix"
       }
     ],
     "fit": "Basalt credits Infernix for CUDA kernels it adapted. Basalt identifies Strata as its parent project.",
@@ -2760,7 +3214,9 @@
     "decisions": [
       {
         "title": "Tune kernels per model and retain conversation state",
-        "body": "Gufo implements specialized GPU kernels for individual model architectures. Its agent cache lets a client resend a growing conversation while the server reuses earlier work."
+        "body": "Gufo implements specialized GPU kernels for individual model architectures. Its agent cache lets a client resend a growing conversation while the server reuses earlier work.",
+        "id": "d01",
+        "legacy_anchor": "decision-tune-kernels-per-model-and-retain-conversation-state"
       }
     ],
     "fit": "The same binary exposes text, embedding, speech, image and video models. Linux is the documented release test platform, and the project also supports native Windows.",
@@ -2776,7 +3232,9 @@
     "decisions": [
       {
         "title": "Schedule projections before the GPU needs them",
-        "body": "In the implementation reviewed by upstream, the NPU computed the shared expert’s gate and up projections while the GPU ran the router and routed experts. The GPU consumed the results before the down projection."
+        "body": "In the implementation reviewed by upstream, the NPU computed the shared expert’s gate and up projections while the GPU ran the router and routed experts. The GPU consumed the results before the down projection.",
+        "id": "d01",
+        "legacy_anchor": "decision-schedule-projections-before-the-gpu-needs-them"
       }
     ],
     "fit": "The fork reports GPU-only and GPU-plus-NPU prefill for Qwen3.8-Flash-Next UD-IQ4_XS. Upstream’s issue describes a code review and identifies the measurements as the fork author’s.",
@@ -2796,7 +3254,9 @@
     "decisions": [
       {
         "title": "Reduce memory use for long contexts",
-        "body": "The optional turbo6 format stores the attention cache in six bits. Together with the smaller apex model it let the authors run a 128K prompt in a retrieval experiment on the 32 GB machine."
+        "body": "The optional turbo6 format stores the attention cache in six bits. Together with the smaller apex model it let the authors run a 128K prompt in a retrieval experiment on the 32 GB machine.",
+        "id": "d01",
+        "legacy_anchor": "decision-reduce-memory-use-for-long-contexts"
       }
     ],
     "fit": "The README separates that long-context experiment from its matched Gufo comparison, which used the same model, draft weights and FP16 KV cache in both engines.",
@@ -2812,7 +3272,9 @@
     "decisions": [
       {
         "title": "Give expert weights a dedicated RAM tier",
-        "body": "A GPU cache retains hot experts. The host reserves memory for expert weights so unrelated filesystem activity is less likely to evict them before the GPU needs them."
+        "body": "A GPU cache retains hot experts. The host reserves memory for expert weights so unrelated filesystem activity is less likely to evict them before the GPU needs them.",
+        "id": "d01",
+        "legacy_anchor": "decision-give-expert-weights-a-dedicated-ram-tier"
       }
     ],
     "fit": "tandem.cpp independently compared Avalon on an RX 7900 XTX using greedy generation with MTP on GSM8K. Avalon used IQ3_KS and the other engines used IQ3_S, a material difference when interpreting the comparison.",
@@ -2832,7 +3294,9 @@
     "decisions": [
       {
         "title": "Measure the effect of grouping at fixed concurrency",
-        "body": "On a 24 GB M4 Pro, eight simultaneous Inkling 2 Mini requests generating 320 tokens each produced 81 tokens/s combined with MLX’s expert kernel and 95 tokens/s combined with Locals’ grouped kernel through the same server."
+        "body": "On a 24 GB M4 Pro, eight simultaneous Inkling 2 Mini requests generating 320 tokens each produced 81 tokens/s combined with MLX’s expert kernel and 95 tokens/s combined with Locals’ grouped kernel through the same server.",
+        "id": "d01",
+        "legacy_anchor": "decision-measure-the-effect-of-grouping-at-fixed-concurrency"
       }
     ],
     "fit": "Those figures measure throughput across all eight requests. The benchmark reports single-session decode separately by workload, including plain replies and tool calls.",

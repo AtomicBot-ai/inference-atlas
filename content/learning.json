@@ -18,17 +18,70 @@
       "implementations": [
         {
           "project_id": "vllm",
-          "decision_title": "Continuous batching keeps the scheduler moving"
+          "decision_title": "Continuous batching keeps the scheduler moving",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/vllm.html#decision-d02"
         },
         {
           "project_id": "omlx",
-          "decision_title": "Start new requests while a batch is already running"
+          "decision_title": "Start new requests while a batch is already running",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/omlx.html#decision-d01"
         },
         {
           "project_id": "tensorrt-llm",
-          "decision_title": "Run different lengths without padding every request to the longest"
+          "decision_title": "Run different lengths without padding every request to the longest",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/tensorrt-llm.html#decision-d02"
+        },
+        {
+          "project_id": "aphrodite-engine",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/aphrodite-engine.html#decision-d01"
+        },
+        {
+          "project_id": "openvino-genai",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/openvino-genai.html#decision-d02"
+        },
+        {
+          "project_id": "legion",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/legion.html#decision-d01"
         }
-      ]
+      ],
+      "kind": "runtime policy",
+      "aliases": [
+        "in-flight batching"
+      ],
+      "prerequisite": {
+        "en": "Step-level admission",
+        "ru": "Допуск на границах шага"
+      }
     },
     {
       "id": "paged-kv",
@@ -47,13 +100,51 @@
       "implementations": [
         {
           "project_id": "vllm",
-          "decision_title": "Paged attention makes KV memory shareable"
+          "decision_title": "Paged attention makes KV memory shareable",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/vllm.html#decision-d01"
         },
         {
           "project_id": "tensorrt-llm",
-          "decision_title": "Reduce overhead at the serving and kernel layers"
+          "decision_title": "Reduce overhead at the serving and kernel layers",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/tensorrt-llm.html#decision-d01"
+        },
+        {
+          "project_id": "vllm-metal",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/vllm-metal.html#decision-d01"
+        },
+        {
+          "project_id": "aphrodite-engine",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/aphrodite-engine.html#decision-d01"
         }
-      ]
+      ],
+      "kind": "runtime policy",
+      "aliases": [
+        "PagedAttention"
+      ],
+      "prerequisite": {
+        "en": "Block table and compatible attention kernel",
+        "ru": "Таблица блоков и совместимое ядро attention"
+      }
     },
     {
       "id": "prefix-reuse",
@@ -72,21 +163,162 @@
       "implementations": [
         {
           "project_id": "sglang",
-          "decision_title": "Reuse prompts through a radix tree"
+          "decision_title": "Reuse prompts through a radix tree",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/sglang.html#decision-d01"
         },
         {
           "project_id": "omlx",
-          "decision_title": "Prompt state can survive a restart"
+          "decision_title": "Prompt state can survive a restart",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/omlx.html#decision-d02"
         },
         {
           "project_id": "lmcache",
-          "decision_title": "Store reusable KV outside the executing engine"
+          "decision_title": "Store reusable KV outside the executing engine",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/lmcache.html#decision-d01"
         },
         {
           "project_id": "vllm",
-          "decision_title": "Paged attention makes KV memory shareable"
+          "decision_title": "Paged attention makes KV memory shareable",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/vllm.html#decision-d01"
+        },
+        {
+          "project_id": "mlx-lm",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/mlx-lm.html#decision-d02"
+        },
+        {
+          "project_id": "nano-vllm",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/nano-vllm.html#decision-d01"
+        },
+        {
+          "project_id": "lightllm",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/lightllm.html#decision-d02"
+        },
+        {
+          "project_id": "rtp-llm",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/rtp-llm.html#decision-d01"
+        },
+        {
+          "project_id": "fastdeploy",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/fastdeploy.html#decision-d01"
+        },
+        {
+          "project_id": "arcint",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/arcint.html#decision-d02"
+        },
+        {
+          "project_id": "legion",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/legion.html#decision-d02"
+        },
+        {
+          "project_id": "splash",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/splash.html#decision-d02"
+        },
+        {
+          "project_id": "kapitsa",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/kapitsa.html#decision-d01"
+        },
+        {
+          "project_id": "freetoken",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/freetoken.html#decision-d02"
+        },
+        {
+          "project_id": "infernix",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/infernix.html#decision-d01"
+        },
+        {
+          "project_id": "gufo",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/gufo.html#decision-d01"
         }
-      ]
+      ],
+      "kind": "runtime policy",
+      "aliases": [
+        "prefix caching",
+        "RadixAttention"
+      ],
+      "prerequisite": {
+        "en": "Identical reusable prefix under matching model and cache settings",
+        "ru": "Одинаковый префикс и совместимые настройки модели и кэша"
+      }
     },
     {
       "id": "tiered-kv",
@@ -105,17 +337,70 @@
       "implementations": [
         {
           "project_id": "lmcache",
-          "decision_title": "Store reusable KV outside the executing engine"
+          "decision_title": "Store reusable KV outside the executing engine",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/lmcache.html#decision-d01"
         },
         {
           "project_id": "omlx",
-          "decision_title": "Prompt state can survive a restart"
+          "decision_title": "Prompt state can survive a restart",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/omlx.html#decision-d02"
         },
         {
           "project_id": "mooncake",
-          "decision_title": "Give prefill and decode access to a shared cache pool"
+          "decision_title": "Give prefill and decode access to a shared cache pool",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/mooncake.html#decision-d01"
+        },
+        {
+          "project_id": "kapitsa",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/kapitsa.html#decision-d01"
+        },
+        {
+          "project_id": "dwarfstar-ds4",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/dwarfstar-ds4.html#decision-d01"
+        },
+        {
+          "project_id": "infernix",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/infernix.html#decision-d01"
         }
-      ]
+      ],
+      "kind": "runtime policy",
+      "aliases": [
+        "KV offload"
+      ],
+      "prerequisite": {
+        "en": "Compatible KV layout and a second storage tier",
+        "ru": "Совместимые раскладка KV и второй уровень хранения"
+      }
     },
     {
       "id": "flash-attention",
@@ -134,9 +419,23 @@
       "implementations": [
         {
           "project_id": "flashattention",
-          "decision_title": "Compute softmax in tiles without writing the full attention matrix"
+          "decision_title": "Compute softmax in tiles without writing the full attention matrix",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/flashattention.html#decision-d01"
         }
-      ]
+      ],
+      "kind": "algorithm",
+      "aliases": [
+        "online softmax"
+      ],
+      "prerequisite": {
+        "en": "Tiled implementation and a supported attention shape",
+        "ru": "Плиточное ядро и поддерживаемая форма attention"
+      }
     },
     {
       "id": "layout-aware-attention",
@@ -155,9 +454,23 @@
       "implementations": [
         {
           "project_id": "flashinfer",
-          "decision_title": "Specialize attention for paged and ragged batches"
+          "decision_title": "Specialize attention for paged and ragged batches",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/flashinfer.html#decision-d01"
         }
-      ]
+      ],
+      "kind": "kernel",
+      "aliases": [
+        "ragged attention"
+      ],
+      "prerequisite": {
+        "en": "Request lengths and layout metadata",
+        "ru": "Длины запросов и метаданные раскладки"
+      }
     },
     {
       "id": "expert-streaming",
@@ -176,21 +489,107 @@
       "implementations": [
         {
           "project_id": "strata",
-          "decision_title": "Expert delivery is a first-class pipeline"
+          "decision_title": "Expert delivery is a first-class pipeline",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/strata.html#decision-d01"
         },
         {
           "project_id": "inferssd",
-          "decision_title": "Read routed expert rows when a token needs them"
+          "decision_title": "Read routed expert rows when a token needs them",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/inferssd.html#decision-d01"
         },
         {
           "project_id": "ik-llama-cpp",
-          "decision_title": "Expert residency can adapt during decode"
+          "decision_title": "Expert residency can adapt during decode",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/ik-llama-cpp.html#decision-d02"
         },
         {
           "project_id": "bevy",
-          "decision_title": "Reveal future experts by running ready requests ahead"
+          "decision_title": "Reveal future experts by running ready requests ahead",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/bevy.html#decision-d01"
+        },
+        {
+          "project_id": "tandem-cpp",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/tandem-cpp.html#decision-d02"
+        },
+        {
+          "project_id": "moe-infinity",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/moe-infinity.html#decision-d01"
+        },
+        {
+          "project_id": "colibri",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/colibri.html#decision-d01"
+        },
+        {
+          "project_id": "pulsar",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/pulsar.html#decision-d01"
+        },
+        {
+          "project_id": "ssd-llama",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/ssd-llama.html#decision-d01"
+        },
+        {
+          "project_id": "project-maya",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/project-maya.html#decision-d01"
         }
-      ]
+      ],
+      "kind": "runtime policy",
+      "aliases": [
+        "expert offload"
+      ],
+      "prerequisite": {
+        "en": "Addressable expert weights and a data path to compute",
+        "ru": "Адресуемые веса экспертов и путь к исполнителю"
+      }
     },
     {
       "id": "hybrid-placement",
@@ -209,13 +608,87 @@
       "implementations": [
         {
           "project_id": "llama-cpp",
-          "decision_title": "A model can straddle CPU and GPU"
+          "decision_title": "A model can straddle CPU and GPU",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/llama-cpp.html#decision-d01"
         },
         {
           "project_id": "strata",
-          "decision_title": "Expert delivery is a first-class pipeline"
+          "decision_title": "Expert delivery is a first-class pipeline",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/strata.html#decision-d01"
+        },
+        {
+          "project_id": "fastllm",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/fastllm.html#decision-d02"
+        },
+        {
+          "project_id": "ktransformers",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/ktransformers.html#decision-d01"
+        },
+        {
+          "project_id": "whisper-cpp",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/whisper-cpp.html#decision-d01"
+        },
+        {
+          "project_id": "ninfer",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/ninfer.html#decision-d01"
+        },
+        {
+          "project_id": "polystrata",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/polystrata.html#decision-d01"
+        },
+        {
+          "project_id": "gufo-xdna2",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/gufo-xdna2.html#decision-d01"
         }
-      ]
+      ],
+      "kind": "runtime policy",
+      "aliases": [
+        "CPU/GPU split"
+      ],
+      "prerequisite": {
+        "en": "Backend support for each assigned operator",
+        "ru": "Поддержка назначенных операторов каждым бэкендом"
+      }
     },
     {
       "id": "weight-quantization",
@@ -234,17 +707,142 @@
       "implementations": [
         {
           "project_id": "awq",
-          "decision_title": "Use activations to identify which weight channels need protection"
+          "decision_title": "Use activations to identify which weight channels need protection",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/awq.html#decision-d01"
         },
         {
           "project_id": "marlin",
-          "decision_title": "Choose a format that the kernel can consume directly"
+          "decision_title": "Choose a format that the kernel can consume directly",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/marlin.html#decision-d02"
         },
         {
           "project_id": "ik-llama-cpp",
-          "decision_title": "Quantization and kernel layout are tuned together"
+          "decision_title": "Quantization and kernel layout are tuned together",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/ik-llama-cpp.html#decision-d01"
+        },
+        {
+          "project_id": "ggml",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/ggml.html#decision-d02"
+        },
+        {
+          "project_id": "mlx-lm",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/mlx-lm.html#decision-d02"
+        },
+        {
+          "project_id": "exllamav3",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/exllamav3.html#decision-d01"
+        },
+        {
+          "project_id": "mlc-llm",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/mlc-llm.html#decision-d01"
+        },
+        {
+          "project_id": "anemll-forge",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/anemll-forge.html#decision-d01"
+        },
+        {
+          "project_id": "gptqmodel",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/gptqmodel.html#decision-d01"
+        },
+        {
+          "project_id": "hqq",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/hqq.html#decision-d01"
+        },
+        {
+          "project_id": "torchao",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/torchao.html#decision-d02"
+        },
+        {
+          "project_id": "nunchaku",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/nunchaku.html#decision-d01"
+        },
+        {
+          "project_id": "stable-diffusion-cpp",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/stable-diffusion-cpp.html#decision-d01"
+        },
+        {
+          "project_id": "whisper-cpp",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/whisper-cpp.html#decision-d02"
         }
-      ]
+      ],
+      "kind": "algorithm",
+      "aliases": [
+        "weight-only quantization"
+      ],
+      "prerequisite": {
+        "en": "A supported weight format and accuracy tolerance",
+        "ru": "Поддержка формата весов и допустимая погрешность"
+      }
     },
     {
       "id": "fused-dequant",
@@ -263,9 +861,23 @@
       "implementations": [
         {
           "project_id": "marlin",
-          "decision_title": "Keep compressed weights useful beyond batch size one"
+          "decision_title": "Keep compressed weights useful beyond batch size one",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/marlin.html#decision-d01"
         }
-      ]
+      ],
+      "kind": "kernel",
+      "aliases": [
+        "fused dequantization"
+      ],
+      "prerequisite": {
+        "en": "A kernel matching the packing and scales",
+        "ru": "Ядро под конкретную упаковку и масштабы"
+      }
     },
     {
       "id": "disaggregation",
@@ -284,13 +896,51 @@
       "implementations": [
         {
           "project_id": "nvidia-dynamo",
-          "decision_title": "Scale prompt processing and token generation separately"
+          "decision_title": "Scale prompt processing and token generation separately",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/nvidia-dynamo.html#decision-d02"
         },
         {
           "project_id": "mooncake",
-          "decision_title": "Give prefill and decode access to a shared cache pool"
+          "decision_title": "Give prefill and decode access to a shared cache pool",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/mooncake.html#decision-d01"
+        },
+        {
+          "project_id": "atom-amd",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/atom-amd.html#decision-d02"
+        },
+        {
+          "project_id": "fastdeploy",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/fastdeploy.html#decision-d01"
         }
-      ]
+      ],
+      "kind": "runtime policy",
+      "aliases": [
+        "PD split"
+      ],
+      "prerequisite": {
+        "en": "Compatible workers and a KV transfer path",
+        "ru": "Совместимые воркеры и путь передачи KV"
+      }
     },
     {
       "id": "tensor-parallel",
@@ -309,9 +959,68 @@
       "implementations": [
         {
           "project_id": "exo",
-          "decision_title": "Model placement follows the topology"
+          "decision_title": "Model placement follows the topology",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/exo.html#decision-d01"
+        },
+        {
+          "project_id": "nano-vllm",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/nano-vllm.html#decision-d01"
+        },
+        {
+          "project_id": "hugging-face-tgi",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/hugging-face-tgi.html#decision-d01"
+        },
+        {
+          "project_id": "deepspeed-inference",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/deepspeed-inference.html#decision-d01"
+        },
+        {
+          "project_id": "distributed-llama",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/distributed-llama.html#decision-d01"
+        },
+        {
+          "project_id": "strata-rdna3",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/strata-rdna3.html#decision-d01"
         }
-      ]
+      ],
+      "kind": "algorithm",
+      "aliases": [
+        "TP"
+      ],
+      "prerequisite": {
+        "en": "Shardable operators and a collective transport",
+        "ru": "Разделяемые операторы и коллективный обмен"
+      }
     },
     {
       "id": "expert-communication",
@@ -330,9 +1039,24 @@
       "implementations": [
         {
           "project_id": "deepep",
-          "decision_title": "Make token dispatch and collect into dedicated operations"
+          "decision_title": "Make token dispatch and collect into dedicated operations",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/deepep.html#decision-d01"
         }
-      ]
+      ],
+      "kind": "transport",
+      "aliases": [
+        "expert dispatch",
+        "all-to-all"
+      ],
+      "prerequisite": {
+        "en": "A router, expert owners and dispatch buffers",
+        "ru": "Роутер, владельцы экспертов и буферы обмена"
+      }
     },
     {
       "id": "graph-lowering",
@@ -351,9 +1075,50 @@
       "implementations": [
         {
           "project_id": "iree",
-          "decision_title": "Compile model execution into a runtime artifact"
+          "decision_title": "Compile model execution into a runtime artifact",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/iree.html#decision-d01"
+        },
+        {
+          "project_id": "mlir",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/mlir.html#decision-d01"
+        },
+        {
+          "project_id": "migraphx",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/migraphx.html#decision-d01"
+        },
+        {
+          "project_id": "mlc-llm",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/mlc-llm.html#decision-d01"
         }
-      ]
+      ],
+      "kind": "algorithm",
+      "aliases": [
+        "IR lowering"
+      ],
+      "prerequisite": {
+        "en": "An input IR and target lowering passes",
+        "ru": "Входное IR и проходы преобразования"
+      }
     },
     {
       "id": "npu-kernels",
@@ -372,9 +1137,32 @@
       "implementations": [
         {
           "project_id": "fastflowlm",
-          "decision_title": "Use device-specific kernels for the NPU tile array"
+          "decision_title": "Use device-specific kernels for the NPU tile array",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/fastflowlm.html#decision-d01"
+        },
+        {
+          "project_id": "amd-iron",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/amd-iron.html#decision-d01"
         }
-      ]
+      ],
+      "kind": "kernel",
+      "aliases": [
+        "accelerator kernels"
+      ],
+      "prerequisite": {
+        "en": "A compatible accelerator and compiled kernels",
+        "ru": "Совместимый ускоритель и скомпилированные ядра"
+      }
     },
     {
       "id": "unified-memory",
@@ -393,9 +1181,41 @@
       "implementations": [
         {
           "project_id": "mlx",
-          "decision_title": "Unified memory and lazy execution"
+          "decision_title": "Unified memory and lazy execution",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/mlx.html#decision-d01"
+        },
+        {
+          "project_id": "uzu",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/uzu.html#decision-d01"
+        },
+        {
+          "project_id": "splash",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/splash.html#decision-d01"
         }
-      ]
+      ],
+      "kind": "hardware capability",
+      "aliases": [
+        "UMA"
+      ],
+      "prerequisite": {
+        "en": "A hardware memory domain accessible to both processors",
+        "ru": "Общая физическая память, доступная обоим процессорам"
+      }
     },
     {
       "id": "webgpu",
@@ -414,9 +1234,59 @@
       "implementations": [
         {
           "project_id": "webllm",
-          "decision_title": "Run model generation directly on WebGPU"
+          "decision_title": "Run model generation directly on WebGPU",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/webllm.html#decision-d01"
+        },
+        {
+          "project_id": "transformers-js",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/transformers-js.html#decision-d01"
+        },
+        {
+          "project_id": "wllama",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/wllama.html#decision-d01"
+        },
+        {
+          "project_id": "swarmllm",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/swarmllm.html#decision-d01"
+        },
+        {
+          "project_id": "kiln",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/kiln.html#decision-d01"
         }
-      ]
+      ],
+      "kind": "hardware API",
+      "aliases": [
+        "WebGPU"
+      ],
+      "prerequisite": {
+        "en": "Supported browser adapter and compute shaders",
+        "ru": "Совместимый браузерный адаптер и вычислительные шейдеры"
+      }
     },
     {
       "id": "speculative-decoding",
@@ -435,13 +1305,78 @@
       "implementations": [
         {
           "project_id": "llama-cpp",
-          "decision_title": "Verify a draft against the target in one batch"
+          "decision_title": "Verify a draft against the target in one batch",
+          "decision_id": "d03",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/llama-cpp.html#decision-d03"
         },
         {
           "project_id": "sglang",
-          "decision_title": "Use a checkpoint’s multi-token predictor as the draft"
+          "decision_title": "Use a checkpoint’s multi-token predictor as the draft",
+          "decision_id": "d03",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/sglang.html#decision-d03"
+        },
+        {
+          "project_id": "deepinfer",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/deepinfer.html#decision-d01"
+        },
+        {
+          "project_id": "arcint",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/arcint.html#decision-d02"
+        },
+        {
+          "project_id": "legion",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/legion.html#decision-d01"
+        },
+        {
+          "project_id": "splash",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/splash.html#decision-d02"
+        },
+        {
+          "project_id": "basalt",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/basalt.html#decision-d01"
         }
-      ]
+      ],
+      "kind": "algorithm",
+      "aliases": [
+        "draft verification"
+      ],
+      "prerequisite": {
+        "en": "A candidate generator and compatible target verification",
+        "ru": "Генератор кандидатов и совместимая целевая проверка"
+      }
     },
     {
       "id": "multi-token-prediction",
@@ -460,9 +1395,32 @@
       "implementations": [
         {
           "project_id": "sglang",
-          "decision_title": "Use a checkpoint’s multi-token predictor as the draft"
+          "decision_title": "Use a checkpoint’s multi-token predictor as the draft",
+          "decision_id": "d03",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/sglang.html#decision-d03"
+        },
+        {
+          "project_id": "arcint",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/arcint.html#decision-d02"
         }
-      ]
+      ],
+      "kind": "model architecture",
+      "aliases": [
+        "MTP"
+      ],
+      "prerequisite": {
+        "en": "A checkpoint trained with multi-token prediction heads",
+        "ru": "Чекпойнт с обученными головами MTP"
+      }
     },
     {
       "id": "chunked-prefill",
@@ -481,9 +1439,32 @@
       "implementations": [
         {
           "project_id": "vllm",
-          "decision_title": "Spend the remaining token budget on pieces of long prompts"
+          "decision_title": "Spend the remaining token budget on pieces of long prompts",
+          "decision_id": "d03",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/vllm.html#decision-d03"
+        },
+        {
+          "project_id": "fastdeploy",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/fastdeploy.html#decision-d02"
         }
-      ]
+      ],
+      "kind": "runtime policy",
+      "aliases": [
+        "prompt chunking"
+      ],
+      "prerequisite": {
+        "en": "Resumable prompt processing and an iteration budget",
+        "ru": "Возобновляемый prefill и бюджет итерации"
+      }
     },
     {
       "id": "cuda-graph-replay",
@@ -502,13 +1483,33 @@
       "implementations": [
         {
           "project_id": "flashinfer",
-          "decision_title": "Keep decode buffers stable for CUDA Graph replay"
+          "decision_title": "Keep decode buffers stable for CUDA Graph replay",
+          "decision_id": "d03",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/flashinfer.html#decision-d03"
         },
         {
           "project_id": "nano-vllm",
-          "decision_title": "Reduce repeated launch overhead with CUDA Graphs"
+          "decision_title": "Reduce repeated launch overhead with CUDA Graphs",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/nano-vllm.html#decision-d02"
         }
-      ]
+      ],
+      "kind": "runtime policy",
+      "aliases": [
+        "CUDA Graphs"
+      ],
+      "prerequisite": {
+        "en": "Replay-compatible execution and stable buffers",
+        "ru": "Совместимое с повтором исполнение и стабильные буферы"
+      }
     },
     {
       "id": "expert-cache",
@@ -527,13 +1528,159 @@
       "implementations": [
         {
           "project_id": "strata",
-          "decision_title": "Reserve GPU slots for frequently routed experts"
+          "decision_title": "Reserve GPU slots for frequently routed experts",
+          "decision_id": "d03",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/strata.html#decision-d03"
         },
         {
           "project_id": "inferssd",
-          "decision_title": "Translate a router choice into a byte range"
+          "decision_title": "Translate a router choice into a byte range",
+          "decision_id": "d03",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/inferssd.html#decision-d03"
+        },
+        {
+          "project_id": "ik-llama-cpp",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/ik-llama-cpp.html#decision-d02"
+        },
+        {
+          "project_id": "fastllm",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/fastllm.html#decision-d01"
+        },
+        {
+          "project_id": "arcint",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/arcint.html#decision-d01"
+        },
+        {
+          "project_id": "freetoken",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/freetoken.html#decision-d01"
+        },
+        {
+          "project_id": "tandem-cpp",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/tandem-cpp.html#decision-d02"
+        },
+        {
+          "project_id": "moe-infinity",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/moe-infinity.html#decision-d01"
+        },
+        {
+          "project_id": "colibri",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/colibri.html#decision-d01"
+        },
+        {
+          "project_id": "pulsar",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/pulsar.html#decision-d01"
+        },
+        {
+          "project_id": "ssd-llama",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/ssd-llama.html#decision-d01"
+        },
+        {
+          "project_id": "flashmoe",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/flashmoe.html#decision-d01"
+        },
+        {
+          "project_id": "mira",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/mira.html#decision-d01"
+        },
+        {
+          "project_id": "adamant",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/adamant.html#decision-d01"
+        },
+        {
+          "project_id": "project-maya",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/project-maya.html#decision-d01"
+        },
+        {
+          "project_id": "avalon",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/avalon.html#decision-d01"
         }
-      ]
+      ],
+      "kind": "runtime policy",
+      "aliases": [
+        "expert residency"
+      ],
+      "prerequisite": {
+        "en": "An eviction policy and addressable experts",
+        "ru": "Политика вытеснения и адресуемые эксперты"
+      }
     },
     {
       "id": "expert-runahead",
@@ -552,9 +1699,23 @@
       "implementations": [
         {
           "project_id": "bevy",
-          "decision_title": "Group ready requests by layer to recover weight reuse"
+          "decision_title": "Group ready requests by layer to recover weight reuse",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/bevy.html#decision-d02"
         }
-      ]
+      ],
+      "kind": "runtime policy",
+      "aliases": [
+        "request runahead"
+      ],
+      "prerequisite": {
+        "en": "Independent ready requests and a layer scheduler",
+        "ru": "Независимые готовые запросы и планировщик слоёв"
+      }
     },
     {
       "id": "kernel-fusion",
@@ -573,17 +1734,79 @@
       "implementations": [
         {
           "project_id": "iree",
-          "decision_title": "Form dispatch regions before generating device code"
+          "decision_title": "Form dispatch regions before generating device code",
+          "decision_id": "d03",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/iree.html#decision-d03"
         },
         {
           "project_id": "tensorrt-llm",
-          "decision_title": "Fuse rotary embeddings into generation attention"
+          "decision_title": "Fuse rotary embeddings into generation attention",
+          "decision_id": "d03",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/tensorrt-llm.html#decision-d03"
         },
         {
           "project_id": "marlin",
-          "decision_title": "Overlap packed weight loads with tile computation"
+          "decision_title": "Overlap packed weight loads with tile computation",
+          "decision_id": "d03",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/marlin.html#decision-d03"
+        },
+        {
+          "project_id": "xla-openxla",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/xla-openxla.html#decision-d01"
+        },
+        {
+          "project_id": "onednn",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/onednn.html#decision-d02"
+        },
+        {
+          "project_id": "cutlass",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/cutlass.html#decision-d02"
+        },
+        {
+          "project_id": "nunchaku",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/nunchaku.html#decision-d01"
         }
-      ]
+      ],
+      "kind": "kernel",
+      "aliases": [
+        "operator fusion"
+      ],
+      "prerequisite": {
+        "en": "Compatible operators and a fused implementation",
+        "ru": "Совместимые операторы и объединённая реализация"
+      }
     },
     {
       "id": "model-eviction",
@@ -602,9 +1825,32 @@
       "implementations": [
         {
           "project_id": "omlx",
-          "decision_title": "Evict a model when the engine pool needs room"
+          "decision_title": "Evict a model when the engine pool needs room",
+          "decision_id": "d04",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/omlx.html#decision-d04"
+        },
+        {
+          "project_id": "ollama",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/ollama.html#decision-d02"
         }
-      ]
+      ],
+      "kind": "runtime policy",
+      "aliases": [
+        "model unloading"
+      ],
+      "prerequisite": {
+        "en": "Reloadable models and an executor that can free them",
+        "ru": "Повторно загружаемые модели и освобождение ресурсов"
+      }
     },
     {
       "id": "kv-quantization",
@@ -623,9 +1869,59 @@
       "implementations": [
         {
           "project_id": "vllm",
-          "decision_title": "Store cached keys and values at lower precision"
+          "decision_title": "Store cached keys and values at lower precision",
+          "decision_id": "d04",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/vllm.html#decision-d04"
+        },
+        {
+          "project_id": "lmdeploy",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/lmdeploy.html#decision-d01"
+        },
+        {
+          "project_id": "rtp-llm",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/rtp-llm.html#decision-d02"
+        },
+        {
+          "project_id": "faststrata",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/faststrata.html#decision-d01"
+        },
+        {
+          "project_id": "tubo",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/tubo.html#decision-d01"
         }
-      ]
+      ],
+      "kind": "algorithm",
+      "aliases": [
+        "KV compression by quantization"
+      ],
+      "prerequisite": {
+        "en": "Supported KV dtype, scales and attention backend",
+        "ru": "Поддерживаемые тип KV, масштабы и бэкенд attention"
+      }
     },
     {
       "id": "lazy-evaluation",
@@ -644,9 +1940,23 @@
       "implementations": [
         {
           "project_id": "mlx",
-          "decision_title": "Evaluate a dependency graph at a deliberate boundary"
+          "decision_title": "Evaluate a dependency graph at a deliberate boundary",
+          "decision_id": "d03",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/mlx.html#decision-d03"
         }
-      ]
+      ],
+      "kind": "runtime policy",
+      "aliases": [
+        "deferred execution"
+      ],
+      "prerequisite": {
+        "en": "Deferred operations and an explicit evaluation boundary",
+        "ru": "Отложенные операции и явная граница вычисления"
+      }
     },
     {
       "id": "grouped-query-attention",
@@ -665,9 +1975,23 @@
       "implementations": [
         {
           "project_id": "tensorrt-llm",
-          "decision_title": "Let multiple query heads reference one KV head"
+          "decision_title": "Let multiple query heads reference one KV head",
+          "decision_id": "d04",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/tensorrt-llm.html#decision-d04"
         }
-      ]
+      ],
+      "kind": "model architecture",
+      "aliases": [
+        "GQA"
+      ],
+      "prerequisite": {
+        "en": "A model with fewer KV heads than query heads",
+        "ru": "Модель с меньшим числом голов KV, чем голов запросов"
+      }
     },
     {
       "id": "constrained-decoding",
@@ -686,9 +2010,1136 @@
       "implementations": [
         {
           "project_id": "sglang",
-          "decision_title": "Restrict the next token to legal grammar transitions"
+          "decision_title": "Restrict the next token to legal grammar transitions",
+          "decision_id": "d04",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/sglang.html#decision-d04"
         }
-      ]
+      ],
+      "kind": "algorithm",
+      "aliases": [
+        "grammar decoding"
+      ],
+      "prerequisite": {
+        "en": "A grammar state and compatible token masks",
+        "ru": "Состояние грамматики и совместимые маски токенов"
+      }
+    },
+    {
+      "id": "backend-dispatch",
+      "kind": "runtime policy",
+      "aliases": [],
+      "title": {
+        "en": "Backend selection",
+        "ru": "Выбор бэкенда"
+      },
+      "description": {
+        "en": "Dispatch a model or operation to a compatible implementation.",
+        "ru": "Направить модель или оператор совместимому исполнителю."
+      },
+      "tradeoff": {
+        "en": "Coverage depends on the model, shapes and installed backend.",
+        "ru": "Покрытие зависит от модели, форм тензоров и установленного бэкенда."
+      },
+      "implementations": [
+        {
+          "project_id": "ggml",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/ggml.html#decision-d01"
+        },
+        {
+          "project_id": "lm-studio",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/lm-studio.html#decision-d01"
+        },
+        {
+          "project_id": "localai",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/localai.html#decision-d02"
+        },
+        {
+          "project_id": "lmdeploy",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/lmdeploy.html#decision-d02"
+        },
+        {
+          "project_id": "intel-openvino",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/intel-openvino.html#decision-d01"
+        },
+        {
+          "project_id": "qualcomm-geniex",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/qualcomm-geniex.html#decision-d01"
+        },
+        {
+          "project_id": "apple-core-ml-core-ai",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/apple-core-ml-core-ai.html#decision-d01"
+        },
+        {
+          "project_id": "onnx-runtime",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/onnx-runtime.html#decision-d01"
+        },
+        {
+          "project_id": "windows-ml",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/windows-ml.html#decision-d01"
+        },
+        {
+          "project_id": "xformers",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/xformers.html#decision-d01"
+        },
+        {
+          "project_id": "gptqmodel",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/gptqmodel.html#decision-d01"
+        },
+        {
+          "project_id": "strata-mac",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/strata-mac.html#decision-d01"
+        }
+      ],
+      "prerequisite": {
+        "en": "A compatible provider for the selected operation",
+        "ru": "Совместимый провайдер для выбранного оператора"
+      }
+    },
+    {
+      "id": "model-packaging",
+      "kind": "product feature",
+      "aliases": [],
+      "title": {
+        "en": "Model packaging",
+        "ru": "Упаковка модели"
+      },
+      "description": {
+        "en": "Bundle model assets and execution metadata for deployment.",
+        "ru": "Собрать веса и метаданные исполнения для развёртывания."
+      },
+      "tradeoff": {
+        "en": "A packaged runtime or format limits interchangeable components.",
+        "ru": "Комплектный runtime или формат ограничивает замену компонентов."
+      },
+      "implementations": [
+        {
+          "project_id": "ollama",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/ollama.html#decision-d01"
+        },
+        {
+          "project_id": "koboldcpp",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/koboldcpp.html#decision-d01"
+        },
+        {
+          "project_id": "llamafile",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/llamafile.html#decision-d01"
+        },
+        {
+          "project_id": "mollm",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/mollm.html#decision-d01"
+        },
+        {
+          "project_id": "onnx-runtime-genai",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/onnx-runtime-genai.html#decision-d01"
+        }
+      ],
+      "prerequisite": {
+        "en": "A loader accepting the package and metadata",
+        "ru": "Загрузчик, поддерживающий пакет и метаданные"
+      }
+    },
+    {
+      "id": "aot-compilation",
+      "kind": "algorithm",
+      "aliases": [],
+      "title": {
+        "en": "Ahead-of-time compilation",
+        "ru": "Предварительная компиляция"
+      },
+      "description": {
+        "en": "Prepare a device-specific executable model before deployment.",
+        "ru": "Подготовить исполняемую модель для устройства до развёртывания."
+      },
+      "tradeoff": {
+        "en": "Target changes may require rebuilding the artifact.",
+        "ru": "При смене устройства может потребоваться пересборка."
+      },
+      "implementations": [
+        {
+          "project_id": "mlc-llm",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/mlc-llm.html#decision-d01"
+        },
+        {
+          "project_id": "ryzen-ai-software",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/ryzen-ai-software.html#decision-d01"
+        },
+        {
+          "project_id": "qualcomm-qairt-qnn",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/qualcomm-qairt-qnn.html#decision-d01"
+        },
+        {
+          "project_id": "rkllm-rknn",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/rkllm-rknn.html#decision-d01"
+        },
+        {
+          "project_id": "iree",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/iree.html#decision-d01"
+        },
+        {
+          "project_id": "nvidia-tensorrt",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/nvidia-tensorrt.html#decision-d01"
+        },
+        {
+          "project_id": "executorch",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/executorch.html#decision-d01"
+        },
+        {
+          "project_id": "litert",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/litert.html#decision-d01"
+        }
+      ],
+      "prerequisite": {
+        "en": "Known compilation target and supported model shapes",
+        "ru": "Известная цель компиляции и поддерживаемые формы модели"
+      }
+    },
+    {
+      "id": "expert-prefetch",
+      "kind": "runtime policy",
+      "aliases": [],
+      "title": {
+        "en": "Predictive expert prefetch",
+        "ru": "Предвыборка экспертов"
+      },
+      "description": {
+        "en": "Predict which weights to fetch before the router needs them.",
+        "ru": "Предсказать, какие веса загрузить до обращения роутера."
+      },
+      "tradeoff": {
+        "en": "A wrong prediction consumes bandwidth and cache capacity.",
+        "ru": "Ошибка предсказания занимает полосу пропускания и место в кэше."
+      },
+      "implementations": [
+        {
+          "project_id": "edge0",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/edge0.html#decision-d01"
+        },
+        {
+          "project_id": "mira",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/mira.html#decision-d01"
+        },
+        {
+          "project_id": "moe-infinity",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/moe-infinity.html#decision-d01"
+        }
+      ],
+      "prerequisite": {
+        "en": "A predictor and time to overlap reads",
+        "ru": "Предиктор и возможность совместить чтение с вычислением"
+      }
+    },
+    {
+      "id": "buffer-budget",
+      "kind": "runtime policy",
+      "aliases": [],
+      "title": {
+        "en": "Working-set budgeting",
+        "ru": "Бюджет рабочей памяти"
+      },
+      "description": {
+        "en": "Budget persistent state and temporary buffers across phases.",
+        "ru": "Распределять память между постоянным состоянием и временными буферами фаз."
+      },
+      "tradeoff": {
+        "en": "More workspace for one phase leaves less space for other residents.",
+        "ru": "Рост рабочих буферов одной фазы вытесняет другие данные."
+      },
+      "implementations": [
+        {
+          "project_id": "splash",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/splash.html#decision-d01"
+        },
+        {
+          "project_id": "freetoken",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/freetoken.html#decision-d01"
+        },
+        {
+          "project_id": "tandem-cpp",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/tandem-cpp.html#decision-d01"
+        },
+        {
+          "project_id": "inferssd",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/inferssd.html#decision-d02"
+        },
+        {
+          "project_id": "faststrata",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/faststrata.html#decision-d01"
+        }
+      ],
+      "prerequisite": {
+        "en": "Estimates of persistent and temporary buffers",
+        "ru": "Оценки постоянных и временных буферов"
+      }
+    },
+    {
+      "id": "kv-transfer",
+      "kind": "transport",
+      "aliases": [],
+      "title": {
+        "en": "KV transfer",
+        "ru": "Перенос KV"
+      },
+      "description": {
+        "en": "Move reusable KV state to a worker that can consume its layout.",
+        "ru": "Передать сохранённый KV исполнителю с совместимой раскладкой."
+      },
+      "tradeoff": {
+        "en": "Compare transfer and synchronization time with recomputing prefill.",
+        "ru": "Сопоставьте время передачи и синхронизации с повторным prefill."
+      },
+      "implementations": [
+        {
+          "project_id": "mooncake",
+          "decision_id": "d03",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/mooncake.html#decision-d03"
+        },
+        {
+          "project_id": "atom-amd",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/atom-amd.html#decision-d02"
+        },
+        {
+          "project_id": "lightllm",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/lightllm.html#decision-d02"
+        }
+      ],
+      "prerequisite": {
+        "en": "Compatible representations at sender and receiver",
+        "ru": "Совместимые представления у отправителя и получателя"
+      }
+    },
+    {
+      "id": "graph-partition",
+      "kind": "algorithm",
+      "aliases": [],
+      "title": {
+        "en": "Graph delegation",
+        "ru": "Делегирование подграфов"
+      },
+      "description": {
+        "en": "Assign supported graph regions to an execution provider.",
+        "ru": "Поручить совместимые участки графа провайдеру исполнения."
+      },
+      "tradeoff": {
+        "en": "Device boundaries introduce copies or synchronization.",
+        "ru": "Границы устройств добавляют копирование или синхронизацию."
+      },
+      "implementations": [
+        {
+          "project_id": "onnx-runtime",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/onnx-runtime.html#decision-d01"
+        },
+        {
+          "project_id": "executorch",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/executorch.html#decision-d02"
+        }
+      ],
+      "prerequisite": {
+        "en": "Provider declarations for supported subgraphs",
+        "ru": "Декларации поддерживаемых подграфов"
+      }
+    },
+    {
+      "id": "kernel-tiling",
+      "kind": "kernel",
+      "aliases": [],
+      "title": {
+        "en": "Kernel tiling",
+        "ru": "Плиточная обработка"
+      },
+      "description": {
+        "en": "Divide a tensor problem into blocks sized for the execution hardware.",
+        "ru": "Разделить тензорную задачу на блоки под ресурсы устройства."
+      },
+      "tradeoff": {
+        "en": "Tile shape affects reuse, occupancy and edge handling.",
+        "ru": "Форма плитки влияет на переиспользование, загрузку устройства и обработку краёв."
+      },
+      "implementations": [
+        {
+          "project_id": "modular-mojo",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/modular-mojo.html#decision-d01"
+        },
+        {
+          "project_id": "triton-language",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/triton-language.html#decision-d01"
+        },
+        {
+          "project_id": "cutlass",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/cutlass.html#decision-d01"
+        },
+        {
+          "project_id": "flashattention",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/flashattention.html#decision-d01"
+        },
+        {
+          "project_id": "marlin",
+          "decision_id": "d03",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/marlin.html#decision-d03"
+        },
+        {
+          "project_id": "tvm",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/tvm.html#decision-d02"
+        }
+      ],
+      "prerequisite": {
+        "en": "A tile fitting local storage and execution lanes",
+        "ru": "Плитка, помещающаяся в локальную память и вычислительные линии"
+      }
+    },
+    {
+      "id": "pipeline-placement",
+      "kind": "runtime policy",
+      "aliases": [],
+      "title": {
+        "en": "Layer partitioning",
+        "ru": "Размещение групп слоёв"
+      },
+      "description": {
+        "en": "Assign different layers to different devices and forward activations.",
+        "ru": "Разместить группы слоёв на разных устройствах и передавать активации."
+      },
+      "tradeoff": {
+        "en": "Transfers and slow stages can limit the pipeline.",
+        "ru": "Медленные стадии и обмен ограничивают конвейер."
+      },
+      "implementations": [
+        {
+          "project_id": "petals",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/petals.html#decision-d01"
+        },
+        {
+          "project_id": "swarmllm",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/swarmllm.html#decision-d01"
+        }
+      ],
+      "prerequisite": {
+        "en": "Transferable activations and a partitioned model",
+        "ru": "Передаваемые активации и разбитая на части модель"
+      }
+    },
+    {
+      "id": "workflow-composition",
+      "kind": "product feature",
+      "aliases": [],
+      "title": {
+        "en": "Composable model pipelines",
+        "ru": "Составные конвейеры моделей"
+      },
+      "description": {
+        "en": "Connect model stages and preprocessing through explicit interfaces.",
+        "ru": "Соединить стадии модели и предобработку через явные интерфейсы."
+      },
+      "tradeoff": {
+        "en": "Adjacent components must agree on tensor and metadata formats.",
+        "ru": "Соседние компоненты должны согласовать тензоры и метаданные."
+      },
+      "implementations": [
+        {
+          "project_id": "triton-inference-server",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/triton-inference-server.html#decision-d01"
+        },
+        {
+          "project_id": "transformers-js",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/transformers-js.html#decision-d02"
+        },
+        {
+          "project_id": "comfyui",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/comfyui.html#decision-d01"
+        },
+        {
+          "project_id": "diffusers",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/diffusers.html#decision-d01"
+        },
+        {
+          "project_id": "vllm-omni",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/vllm-omni.html#decision-d01"
+        }
+      ],
+      "prerequisite": {
+        "en": "Compatible stage interfaces",
+        "ru": "Совместимые интерфейсы стадий"
+      }
+    },
+    {
+      "id": "cache-aware-routing",
+      "kind": "runtime policy",
+      "aliases": [],
+      "title": {
+        "en": "Cache-aware request routing",
+        "ru": "Маршрутизация по состоянию кэша"
+      },
+      "description": {
+        "en": "Route requests using worker load and reusable prefix state.",
+        "ru": "Направлять запросы с учётом нагрузки и доступных префиксов."
+      },
+      "tradeoff": {
+        "en": "The worker with a cache hit can have the longest queue.",
+        "ru": "Воркер с нужным префиксом может иметь самую длинную очередь."
+      },
+      "implementations": [
+        {
+          "project_id": "nvidia-dynamo",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/nvidia-dynamo.html#decision-d01"
+        }
+      ],
+      "prerequisite": {
+        "en": "Worker load and cache-location metadata",
+        "ru": "Метаданные нагрузки и размещения кэша"
+      }
+    },
+    {
+      "id": "registered-transfer",
+      "kind": "transport",
+      "aliases": [],
+      "title": {
+        "en": "Registered buffer transfer",
+        "ru": "Передача зарегистрированных буферов"
+      },
+      "description": {
+        "en": "Register a memory region before submitting transport operations.",
+        "ru": "Зарегистрировать область памяти перед отправкой операций передачи."
+      },
+      "tradeoff": {
+        "en": "Buffer lifetime and transport support constrain reuse.",
+        "ru": "Переиспользование ограничивают время жизни буфера и возможности транспорта."
+      },
+      "implementations": [
+        {
+          "project_id": "nixl",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/nixl.html#decision-d02"
+        }
+      ],
+      "prerequisite": {
+        "en": "Registrable memory regions and a supported transport",
+        "ru": "Регистрируемые области памяти и совместимый транспорт"
+      }
+    },
+    {
+      "id": "chunk-reuse",
+      "kind": "algorithm",
+      "aliases": [],
+      "title": {
+        "en": "Non-prefix chunk reuse",
+        "ru": "Переиспользование фрагментов контекста"
+      },
+      "description": {
+        "en": "Restore cached chunks and recompute selected positions in the new context.",
+        "ru": "Восстановить сохранённые фрагменты и пересчитать выбранные позиции в новом контексте."
+      },
+      "tradeoff": {
+        "en": "Prior context affects attention and the required correction.",
+        "ru": "Предшествующий контекст меняет attention и объём коррекции."
+      },
+      "implementations": [
+        {
+          "project_id": "cacheblend",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/cacheblend.html#decision-d01"
+        }
+      ],
+      "prerequisite": {
+        "en": "Reusable chunks and a correction policy",
+        "ru": "Переиспользуемые фрагменты и политика коррекции"
+      }
+    },
+    {
+      "id": "grouped-gemm",
+      "kind": "kernel",
+      "aliases": [],
+      "title": {
+        "en": "Grouped matrix multiplication",
+        "ru": "Групповое умножение матриц"
+      },
+      "description": {
+        "en": "Group matrix products from different experts into a kernel workload.",
+        "ru": "Сгруппировать матричные умножения разных экспертов для запуска ядра."
+      },
+      "tradeoff": {
+        "en": "Small or uneven expert groups affect utilization.",
+        "ru": "Малые и неравные группы экспертов влияют на загрузку."
+      },
+      "implementations": [
+        {
+          "project_id": "deepgemm",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/deepgemm.html#decision-d01"
+        },
+        {
+          "project_id": "locals",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/locals.html#decision-d01"
+        }
+      ],
+      "prerequisite": {
+        "en": "Compatible operand layouts across groups",
+        "ru": "Совместимые раскладки операндов между группами"
+      }
+    },
+    {
+      "id": "activation-placement",
+      "kind": "algorithm",
+      "aliases": [],
+      "title": {
+        "en": "Activation-aware neuron placement",
+        "ru": "Размещение нейронов по активациям"
+      },
+      "description": {
+        "en": "Use observed activation frequency to place model neurons across devices.",
+        "ru": "По частоте активаций разместить нейроны на разных устройствах."
+      },
+      "tradeoff": {
+        "en": "Benefit depends on persistent activation locality.",
+        "ru": "Выигрыш зависит от устойчивой локальности активаций."
+      },
+      "implementations": [
+        {
+          "project_id": "powerinfer",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/powerinfer.html#decision-d01"
+        }
+      ],
+      "prerequisite": {
+        "en": "Measured activation patterns for the target model",
+        "ru": "Измеренные паттерны активаций целевой модели"
+      }
+    },
+    {
+      "id": "admission-control",
+      "kind": "runtime policy",
+      "aliases": [],
+      "title": {
+        "en": "Request admission control",
+        "ru": "Управление допуском"
+      },
+      "description": {
+        "en": "Limit active tasks before scheduling their execution.",
+        "ru": "Ограничить число активных запросов перед планированием."
+      },
+      "tradeoff": {
+        "en": "Tighter limits preserve memory and can lengthen the queue.",
+        "ru": "Строгие ограничения сохраняют запас памяти и могут удлинить очередь."
+      },
+      "implementations": [
+        {
+          "project_id": "chitu",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/chitu.html#decision-d01"
+        }
+      ],
+      "prerequisite": {
+        "en": "An active-request counter and a queue",
+        "ru": "Счётчик активных запросов и очередь"
+      }
+    },
+    {
+      "id": "layer-streaming",
+      "kind": "runtime policy",
+      "aliases": [],
+      "title": {
+        "en": "Layer streaming",
+        "ru": "Послойная загрузка"
+      },
+      "description": {
+        "en": "Load weights for the next layer and release layers that have finished.",
+        "ru": "Загружать веса следующего слоя и освобождать обработанные слои."
+      },
+      "tradeoff": {
+        "en": "Repeated reads can dominate long generations.",
+        "ru": "Повторные чтения могут стать основной затратой длинной генерации."
+      },
+      "implementations": [
+        {
+          "project_id": "airllm",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/airllm.html#decision-d01"
+        }
+      ],
+      "prerequisite": {
+        "en": "Weights accessible one layer at a time",
+        "ru": "Доступ к весам по отдельным слоям"
+      }
+    },
+    {
+      "id": "outlier-path",
+      "kind": "algorithm",
+      "aliases": [],
+      "title": {
+        "en": "Separate outlier computation",
+        "ru": "Выделенное вычисление выбросов"
+      },
+      "description": {
+        "en": "Handle exceptional values in a separate computational path during low-precision execution.",
+        "ru": "При низкой точности вычислять вклад выбросов по отдельному пути."
+      },
+      "tradeoff": {
+        "en": "Additional work must be combined with the ordinary low-precision product.",
+        "ru": "Дополнительный вклад нужно объединить с низкоточным произведением."
+      },
+      "implementations": [
+        {
+          "project_id": "bitsandbytes",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/bitsandbytes.html#decision-d01"
+        },
+        {
+          "project_id": "nunchaku",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/nunchaku.html#decision-d01"
+        }
+      ],
+      "prerequisite": {
+        "en": "An outlier criterion and compatible extra path",
+        "ru": "Критерий выбросов и совместимый дополнительный путь"
+      }
+    },
+    {
+      "id": "packed-matmul",
+      "kind": "kernel",
+      "aliases": [],
+      "title": {
+        "en": "Packed-weight multiplication",
+        "ru": "Умножение с упакованными весами"
+      },
+      "description": {
+        "en": "Use a matrix kernel designed around a packed weight representation.",
+        "ru": "Использовать матричное ядро под конкретное упакованное представление весов."
+      },
+      "tradeoff": {
+        "en": "Packing layout and instruction support constrain compatible devices.",
+        "ru": "Совместимость зависит от упаковки и набора инструкций."
+      },
+      "implementations": [
+        {
+          "project_id": "ggml",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/ggml.html#decision-d02"
+        },
+        {
+          "project_id": "exllamav3",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/exllamav3.html#decision-d01"
+        },
+        {
+          "project_id": "bitblas",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/bitblas.html#decision-d01"
+        },
+        {
+          "project_id": "bitnet-cpp",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/bitnet-cpp.html#decision-d01"
+        },
+        {
+          "project_id": "gemma-cpp",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/gemma-cpp.html#decision-d01"
+        },
+        {
+          "project_id": "marlin",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/marlin.html#decision-d02"
+        }
+      ],
+      "prerequisite": {
+        "en": "A supported packed format and device kernel",
+        "ru": "Поддерживаемый формат упаковки и ядро устройства"
+      }
+    },
+    {
+      "id": "async-dataflow",
+      "kind": "transport",
+      "aliases": [],
+      "title": {
+        "en": "Explicit data movement",
+        "ru": "Явное перемещение данных"
+      },
+      "description": {
+        "en": "Schedule transfers separately from compute work.",
+        "ru": "Планировать перенос данных отдельно от вычислений."
+      },
+      "tradeoff": {
+        "en": "Buffer ownership and synchronization become explicit responsibilities.",
+        "ru": "Нужно управлять владением буферами и синхронизацией."
+      },
+      "implementations": [
+        {
+          "project_id": "tt-metalium",
+          "decision_id": "d01",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/tt-metalium.html#decision-d01"
+        },
+        {
+          "project_id": "amd-iron",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/amd-iron.html#decision-d02"
+        }
+      ],
+      "prerequisite": {
+        "en": "Separate scheduling of copy and compute",
+        "ru": "Раздельное планирование передачи и вычисления"
+      }
+    },
+    {
+      "id": "speech-gating",
+      "kind": "algorithm",
+      "aliases": [],
+      "title": {
+        "en": "Voice activity gating",
+        "ru": "Отбор речевых интервалов"
+      },
+      "description": {
+        "en": "Skip non-speech spans before running the transcription model.",
+        "ru": "Пропускать неречевые интервалы до запуска модели распознавания."
+      },
+      "tradeoff": {
+        "en": "Detector errors can suppress useful speech.",
+        "ru": "Ошибка детектора может скрыть фрагмент речи."
+      },
+      "implementations": [
+        {
+          "project_id": "faster-whisper",
+          "decision_id": "d02",
+          "relation": "documents",
+          "evidence_kind": "editorial",
+          "status": "documented",
+          "provenance": "dossier-only",
+          "locator": "projects/faster-whisper.html#decision-d02"
+        }
+      ],
+      "prerequisite": {
+        "en": "A voice activity detector on the input audio",
+        "ru": "Детектор речи для входного аудио"
+      }
     }
   ],
   "stages": [
@@ -707,7 +3158,10 @@
         "prefix-reuse",
         "disaggregation",
         "chunked-prefill",
-        "model-eviction"
+        "model-eviction",
+        "model-packaging",
+        "cache-aware-routing",
+        "admission-control"
       ]
     },
     {
@@ -724,7 +3178,9 @@
         "flash-attention",
         "layout-aware-attention",
         "prefix-reuse",
-        "chunked-prefill"
+        "chunked-prefill",
+        "chunk-reuse",
+        "speech-gating"
       ]
     },
     {
@@ -750,7 +3206,8 @@
         "expert-runahead",
         "kv-quantization",
         "grouped-query-attention",
-        "constrained-decoding"
+        "constrained-decoding",
+        "expert-prefetch"
       ]
     },
     {
@@ -773,7 +3230,10 @@
         "expert-cache",
         "model-eviction",
         "kv-quantization",
-        "grouped-query-attention"
+        "grouped-query-attention",
+        "buffer-budget",
+        "kv-transfer",
+        "registered-transfer"
       ]
     },
     {
@@ -796,7 +3256,19 @@
         "cuda-graph-replay",
         "expert-runahead",
         "kernel-fusion",
-        "lazy-evaluation"
+        "lazy-evaluation",
+        "backend-dispatch",
+        "aot-compilation",
+        "graph-partition",
+        "kernel-tiling",
+        "pipeline-placement",
+        "workflow-composition",
+        "grouped-gemm",
+        "activation-placement",
+        "layer-streaming",
+        "outlier-path",
+        "packed-matmul",
+        "async-dataflow"
       ]
     }
   ],
@@ -820,7 +3292,10 @@
         "expert-cache",
         "model-eviction",
         "kv-quantization",
-        "grouped-query-attention"
+        "grouped-query-attention",
+        "buffer-budget",
+        "activation-placement",
+        "layer-streaming"
       ]
     },
     {
@@ -842,7 +3317,11 @@
         "expert-cache",
         "expert-runahead",
         "kernel-fusion",
-        "grouped-query-attention"
+        "grouped-query-attention",
+        "expert-prefetch",
+        "kernel-tiling",
+        "packed-matmul",
+        "async-dataflow"
       ]
     },
     {
@@ -865,7 +3344,10 @@
         "cuda-graph-replay",
         "kernel-fusion",
         "lazy-evaluation",
-        "constrained-decoding"
+        "constrained-decoding",
+        "grouped-gemm",
+        "outlier-path",
+        "speech-gating"
       ]
     },
     {
@@ -884,7 +3366,8 @@
         "tiered-kv",
         "flash-attention",
         "kv-quantization",
-        "grouped-query-attention"
+        "grouped-query-attention",
+        "chunk-reuse"
       ]
     },
     {
@@ -904,7 +3387,9 @@
         "layout-aware-attention",
         "chunked-prefill",
         "expert-runahead",
-        "model-eviction"
+        "model-eviction",
+        "cache-aware-routing",
+        "admission-control"
       ]
     },
     {
@@ -920,7 +3405,10 @@
       "mechanisms": [
         "tensor-parallel",
         "expert-communication",
-        "disaggregation"
+        "disaggregation",
+        "kv-transfer",
+        "pipeline-placement",
+        "registered-transfer"
       ]
     },
     {
@@ -937,7 +3425,12 @@
         "graph-lowering",
         "npu-kernels",
         "unified-memory",
-        "webgpu"
+        "webgpu",
+        "backend-dispatch",
+        "model-packaging",
+        "aot-compilation",
+        "graph-partition",
+        "workflow-composition"
       ]
     }
   ],
@@ -1016,5 +3509,145 @@
         "ru": "Низкоуровневые операторы и исполнение на ускорителях."
       }
     }
-  ]
+  ],
+  "coverage": {
+    "llama-cpp": "mapped",
+    "ik-llama-cpp": "mapped",
+    "ggml": "mapped",
+    "mlx": "mapped",
+    "mlx-lm": "mapped",
+    "exllamav3": "mapped",
+    "fastllm": "mapped",
+    "powerinfer": "mapped",
+    "ollama": "mapped",
+    "lm-studio": "mapped",
+    "koboldcpp": "mapped",
+    "localai": "mapped",
+    "llamafile": "mapped",
+    "uzu": "mapped",
+    "mlc-llm": "mapped",
+    "omlx": "mapped",
+    "vllm-metal": "mapped",
+    "nano-vllm": "mapped",
+    "vllm": "mapped",
+    "sglang": "mapped",
+    "tensorrt-llm": "mapped",
+    "nvidia-dynamo": "mapped",
+    "lmdeploy": "mapped",
+    "aphrodite-engine": "mapped",
+    "hugging-face-tgi": "mapped",
+    "deepspeed-inference": "mapped",
+    "triton-inference-server": "mapped",
+    "modular-max": "insufficient_evidence",
+    "deepinfer": "mapped",
+    "lightllm": "mapped",
+    "rtp-llm": "mapped",
+    "atom-amd": "mapped",
+    "fastdeploy": "mapped",
+    "chitu": "mapped",
+    "arcint": "mapped",
+    "legion": "mapped",
+    "strata": "mapped",
+    "edge0": "mapped",
+    "splash": "mapped",
+    "kapitsa": "mapped",
+    "freetoken": "mapped",
+    "tandem-cpp": "mapped",
+    "inferssd": "mapped",
+    "dwarfstar-ds4": "mapped",
+    "ktransformers": "mapped",
+    "moe-infinity": "mapped",
+    "airllm": "mapped",
+    "mollm": "mapped",
+    "colibri": "mapped",
+    "pulsar": "mapped",
+    "ssd-llama": "mapped",
+    "flashmoe": "mapped",
+    "bevy": "mapped",
+    "mira": "mapped",
+    "fastflowlm": "mapped",
+    "amd-iron": "mapped",
+    "ryzen-ai-software": "mapped",
+    "openvino-genai": "mapped",
+    "intel-openvino": "mapped",
+    "qualcomm-geniex": "mapped",
+    "qualcomm-qairt-qnn": "mapped",
+    "apple-core-ml-core-ai": "mapped",
+    "anemll": "insufficient_evidence",
+    "anemll-forge": "mapped",
+    "hailort-genai": "insufficient_evidence",
+    "tt-metalium": "mapped",
+    "rkllm-rknn": "mapped",
+    "iree": "mapped",
+    "tvm": "mapped",
+    "mlir": "mapped",
+    "xla-openxla": "mapped",
+    "onnx-runtime": "mapped",
+    "onnx-runtime-genai": "mapped",
+    "migraphx": "mapped",
+    "nvidia-tensorrt": "mapped",
+    "modular-mojo": "mapped",
+    "zml": "insufficient_evidence",
+    "onednn": "mapped",
+    "windows-ml": "mapped",
+    "flashinfer": "mapped",
+    "flashattention": "mapped",
+    "triton-language": "mapped",
+    "cutlass": "mapped",
+    "deepgemm": "mapped",
+    "deepep": "mapped",
+    "bitblas": "mapped",
+    "xformers": "mapped",
+    "marlin": "mapped",
+    "gptqmodel": "mapped",
+    "awq": "mapped",
+    "hqq": "mapped",
+    "bitsandbytes": "mapped",
+    "torchao": "mapped",
+    "bitnet-cpp": "mapped",
+    "nixl": "mapped",
+    "lmcache": "mapped",
+    "mooncake": "mapped",
+    "cacheblend": "mapped",
+    "exo": "mapped",
+    "petals": "mapped",
+    "llama-cpp-rpc": "insufficient_evidence",
+    "distributed-llama": "mapped",
+    "swarmllm": "mapped",
+    "webllm": "mapped",
+    "transformers-js": "mapped",
+    "wllama": "mapped",
+    "executorch": "mapped",
+    "mnn": "insufficient_evidence",
+    "ncnn": "insufficient_evidence",
+    "litert": "mapped",
+    "gemma-cpp": "mapped",
+    "comfyui": "mapped",
+    "diffusers": "mapped",
+    "nunchaku": "mapped",
+    "sglang-diffusion": "insufficient_evidence",
+    "stable-diffusion-cpp": "mapped",
+    "whisper-cpp": "mapped",
+    "faster-whisper": "mapped",
+    "vllm-omni": "mapped",
+    "kiln": "mapped",
+    "basalt": "mapped",
+    "adamant": "mapped",
+    "basalt-ampere": "insufficient_evidence",
+    "project-maya": "mapped",
+    "xolotl": "insufficient_evidence",
+    "polystrata": "mapped",
+    "faststrata": "mapped",
+    "strata-rdna3": "mapped",
+    "strata-mac": "mapped",
+    "talus": "insufficient_evidence",
+    "pancake-strata": "insufficient_evidence",
+    "ninfer": "mapped",
+    "infernix": "mapped",
+    "gufo": "mapped",
+    "gufo-xdna2": "mapped",
+    "tubo": "mapped",
+    "avalon": "mapped",
+    "locals": "mapped"
+  }
 }

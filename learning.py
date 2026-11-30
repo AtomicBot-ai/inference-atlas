@@ -3,6 +3,23 @@ from html import escape
 import re
 SLUG = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*')
 
+def decision_anchors(decision):
+    legacy = decision.get('legacy_anchor') or 'decision-' + re.sub(r'[^a-z0-9]+', '-', decision['title'].lower()).strip('-')
+    stable = 'decision-' + decision['id'] if decision.get('id') else legacy
+    return stable, legacy
+
+
+def resolve_evidence(link, dossier):
+    for decision in dossier['decisions']:
+        if link.get('decision_id') and decision.get('id') != link['decision_id']:
+            continue
+        if link.get('decision_title') and decision['title'] != link['decision_title']:
+            continue
+        if link.get('decision_id') or link.get('decision_title'):
+            return decision
+    raise ValueError(f"Unknown dossier decision: {link}")
+
+
 def validate_learning(data, catalog, dossiers):
     if data.get('version') != 1: raise ValueError('Unsupported learning schema')
     projects = {p['id'] for p in catalog['projects']}
@@ -16,14 +33,35 @@ def validate_learning(data, catalog, dossiers):
             ids.add(id)
             for key in ('title','description'): localized(row,key)
     mechanisms={m['id'] for m in data['mechanisms']}
+    mapped = set()
+    for pid, dossier in dossiers.items():
+        anchors = set()
+        for decision in dossier['decisions']:
+            names = set(decision_anchors(decision))
+            if anchors & names or any(not SLUG.fullmatch(name) for name in names):
+                raise ValueError(f'Invalid or duplicate decision anchor in {pid}')
+            anchors.update(names)
     for m in data['mechanisms']:
         localized(m,'tradeoff'); seen=set()
         for link in m['implementations']:
-            pid,title=link['project_id'],link['decision_title']
+            pid = link['project_id']
             if pid not in projects or pid not in dossiers: raise ValueError(f'Unknown project: {pid}')
-            if title not in {d['title'] for d in dossiers[pid]['decisions']}: raise ValueError(f'Unknown dossier decision: {pid} / {title}')
-            if (pid,title) in seen: raise ValueError(f'Duplicate evidence: {pid} / {title}')
-            seen.add((pid,title))
+            decision = resolve_evidence(link, dossiers[pid])
+            anchor = decision_anchors(decision)[0]
+            if (pid, anchor) in seen: raise ValueError(f'Duplicate evidence: {pid} / {anchor}')
+            seen.add((pid, anchor))
+            mapped.add(pid)
+            if 'decision_id' in link:
+                if link.get('locator') != f'projects/{pid}.html#{anchor}':
+                    raise ValueError(f'Invalid evidence locator: {pid}')
+                if link.get('relation') not in {'implements','supports','uses','researches','documents'} or link.get('status') not in {'documented','uncertain','historical'}:
+                    raise ValueError(f'Invalid evidence relation/status: {pid}')
+                if link.get('evidence_kind') not in {'editorial','code','paper','official_docs','author_benchmark','independent_reproduction'}:
+                    raise ValueError(f'Invalid evidence kind: {pid}')
+    if 'coverage' in data:
+        coverage = data['coverage']
+        if set(coverage) != projects or set(coverage.values()) - {'mapped','insufficient_evidence','not_applicable'} or {p for p,s in coverage.items() if s=='mapped'} != mapped:
+            raise ValueError('Coverage does not match reviewed projects and evidence')
     for group in ('stages','bottlenecks'):
         for row in data[group]:
             refs=row['mechanisms']

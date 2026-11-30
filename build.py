@@ -10,7 +10,7 @@ import shutil
 from string import Template
 from urllib.parse import quote, urlsplit
 from lecture import validate_lecture, validate_demos
-from learning import validate_learning, project_learning_links
+from learning import decision_anchors, resolve_evidence, validate_learning, project_learning_links
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "dist"
@@ -35,6 +35,12 @@ def build(standalone=False, report_base_url=None):
     validate_demos(demos, lecture, learning, catalog)
     validate_lecture(lecture, learning, catalog)
     validate_learning(learning, catalog, dossiers)
+
+    for mechanism in learning["mechanisms"]:
+        for edge in mechanism["implementations"]:
+            decision = resolve_evidence(edge, dossiers[edge["project_id"]])
+            edge["decision_title"] = decision["title"]
+            edge.setdefault("locator", f'projects/{edge["project_id"]}.html#{decision_anchors(decision)[0]}')
 
     date.fromisoformat(catalog["snapshot"])
     date.fromisoformat(signals["as_of"])
@@ -112,11 +118,12 @@ def build_dossiers(catalog, dossiers, learning):
             title, body = (escape(decision[field].strip()) for field in ("title", "body"))
             if not title or not body:
                 raise ValueError(f"Incomplete engineering decision: {project_id}")
-            anchor = "decision-" + re.sub(r"[^a-z0-9]+", "-", decision["title"].lower()).strip("-")
+            anchor, legacy = decision_anchors(decision)
+            alias = f'<span id="{legacy}"></span>' if legacy != anchor else ""
             if anchor in anchors:
                 raise ValueError(f"Duplicate decision anchor in {project_id}: {anchor}")
             anchors.add(anchor)
-            decisions.append(f'<div class="project-decision" id="{anchor}"><h3>{title}</h3><p>{body}</p></div>')
+            decisions.append(f'{alias}<div class="project-decision" id="{anchor}"><h3>{title}</h3><p>{body}</p></div>')
 
         links = []
         for label, url in dossier["sources"]:
