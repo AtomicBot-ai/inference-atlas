@@ -23,10 +23,7 @@ async function rehearse(page, base) {
   await page.locator('#neighbors a[href="projects/vllm.html#decision-d01"]').first().click();
   assert.ok(await page.locator(':target h3').isVisible());
   assert.ok(await page.locator('#sources + ul a[href="https://arxiv.org/abs/2309.06180"]').count());
-  await page.locator('a[href="../evolution.html"]').click();
-  await page.locator('#track').selectOption('memory');
-  assert.ok(await page.locator('#vllm-paper').isVisible());
-  await page.locator('a[href="compare.html"]').click();
+  await page.locator('.site-nav a[href="../compare.html"]').click();
   await page.locator('#mode').selectOption('scenario');
   await page.locator('#scenario').selectOption('serving');
   await page.waitForURL('**scenario=serving');

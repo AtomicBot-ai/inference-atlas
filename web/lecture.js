@@ -20,12 +20,14 @@
     }
     $('route').value = route;
     $('title').textContent = loc(scene.title);
+    $('scene-index').replaceChildren(...items.map((s,i)=>{const o=element('option',(i+1)+'. '+loc(s.title));o.value=s.id;return o;}));
+    $('scene-index').value=scene.id;
+    $('story-body').replaceChildren(...loc(ATLAS_LECTURE_STORY[scene.id]).map(p=>element('p',p)));
     $('position').textContent = (position + 1) + ' / ' + items.length + ' · ' + scene.minutes[route] + tr(' min',' мин');
     $('progress').max = items.length;
     $('progress').value = position + 1;
     $('objective').textContent = loc(scene.objective);
-    $('visual').hidden = Demos.demos.has(scene.id);
-    $('visual').replaceChildren(...loc(scene.visual).split(' → ').map(s => element('span', s)));
+    $('visual').hidden = !window.LectureDiagrams.render($('visual'),scene.id);
     $('note').textContent = loc(scene.speaker_notes);
     $('prev').disabled = !position;
     $('next').disabled = position === items.length - 1;
@@ -39,6 +41,7 @@
     const scene = items[position + offset];
     if (scene) move(scene.id);
   }
+  $('scene-index').onchange = e => move(e.target.value);
   $('prev').onclick = () => step(-1);
   $('next').onclick = () => step(1);
   $('route').onchange = event => {

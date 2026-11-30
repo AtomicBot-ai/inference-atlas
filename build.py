@@ -82,6 +82,7 @@ def build(standalone=False, report_base_url=None):
     if OUTPUT.exists():
         shutil.rmtree(OUTPUT)
     shutil.copytree(ROOT / "web", OUTPUT)
+    (OUTPUT / "history.html").unlink(missing_ok=True)
     if not report_base_url:
         shutil.copytree(ROOT / "research", OUTPUT / "research")
     architecture = read_json("architecture.json")
@@ -96,7 +97,16 @@ def build(standalone=False, report_base_url=None):
     graph = derive_graph(catalog, learning)
     (OUTPUT / "graph-data.js").write_text("window.ATLAS_GRAPH = " + json.dumps(graph) + ";\n", encoding="utf-8")
     (OUTPUT / "graph.json").write_text(json.dumps(graph, ensure_ascii=False), encoding="utf-8")
+    relationships = read_json("relationships.json")
+    from relationships import validate_relationships
+    validate_relationships(relationships, catalog)
+    (OUTPUT / "relationships-data.js").write_text(
+        "window.ATLAS_RELATIONSHIPS = " + json.dumps(relationships) + ";\n", encoding="utf-8")
+    lecture_story = read_json("lecture-story.json")
+    from site_navigation import validate_story, apply_site_navigation
+    validate_story(lecture_story, lecture)
     values = {
+        "ATLAS_LECTURE_STORY": lecture_story,
         "ATLAS_DATA": catalog,
         "ATLAS_SIGNALS": signals,
         "ATLAS_LEARNING": learning,
@@ -106,9 +116,9 @@ def build(standalone=False, report_base_url=None):
     }
     script = "\n".join(f"window.{name} = {json.dumps(value)};" for name, value in values.items())
     (OUTPUT / "content.js").write_text(script + "\n", encoding="utf-8")
+    apply_site_navigation(OUTPUT)
     if standalone:
-        build_standalone("index.html", "inference-atlas.html", "history.html", "inference-history.html")
-        build_standalone("history.html", "inference-history.html", "index.html", "inference-atlas.html")
+        build_standalone("index.html", "inference-atlas.html")
     print(f"Built Inference Atlas at {OUTPUT}")
 
 
@@ -161,11 +171,12 @@ def build_dossiers(catalog, dossiers, learning, architecture):
         project["dossier_url"] = f"projects/{project_id}.html"
 
 
-def build_standalone(source_page, output_page, linked_page, linked_output):
+def build_standalone(source_page, output_page):
     page = (OUTPUT / source_page).read_text(encoding="utf-8")
-    page = page.replace(f'href="{linked_page}"', f'href="{linked_output}"')
-    css = (OUTPUT / "styles.css").read_text(encoding="utf-8")
-    page = page.replace('<link rel="stylesheet" href="styles.css">', f"<style>\n{css}\n</style>")
+    def inline_style(match):
+        css = (OUTPUT / match[1]).read_text(encoding="utf-8")
+        return f"<style>\n{css}\n</style>"
+    page = re.sub(r'<link rel="stylesheet" href="([^"]+\.css)">', inline_style, page)
     scripts = []
 
     def inline_script(match):
@@ -181,7 +192,7 @@ def build_standalone(source_page, output_page, linked_page, linked_output):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--standalone", action="store_true", help="also create two self-contained HTML pages")
+    parser.add_argument("--standalone", action="store_true", help="also create the standalone atlas HTML")
     parser.add_argument("--report-base-url", help="link to reports at this URL instead of copying them")
     args = parser.parse_args()
     build(args.standalone, args.report_base_url)

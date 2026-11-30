@@ -2,12 +2,12 @@
   {
     "id": "latency",
     "title": {
-      "en": "Who is waiting?",
-      "ru": "Кто ждёт?"
+      "en": "What makes inference feel slow?",
+      "ru": "Почему инференс кажется медленным?"
     },
     "objective": {
-      "en": "Anna submitted a long prompt. Boris is already reading. Which clock captures each complaint?",
-      "ru": "Анна отправила длинный промпт. Борис уже читает ответ. Какими часами измерить их ожидание?"
+      "en": "A request is not one operation: it has a waiting phase, prompt processing and a stream of output tokens.",
+      "ru": "Запрос — не одна операция: есть ожидание, обработка входа и последовательная выдача токенов."
     },
     "visual_type": "flow",
     "visual": {
@@ -31,12 +31,12 @@
   {
     "id": "lifecycle",
     "title": {
-      "en": "Where does the first token come from?",
-      "ru": "Откуда берётся первый токен?"
+      "en": "From text to the first token",
+      "ru": "От текста до первого токена"
     },
     "objective": {
-      "en": "Follow one request from admission to the first sampled token.",
-      "ru": "Проследите запрос от допуска до выбора первого токена."
+      "en": "The model defines the mathematical computation; the runtime decides how to execute it.",
+      "ru": "Модель определяет математические вычисления, а runtime — как их исполнять."
     },
     "visual_type": "flow",
     "visual": {
@@ -60,12 +60,12 @@
   {
     "id": "prefill",
     "title": {
-      "en": "One prompt, many positions",
-      "ru": "Один промпт, много позиций"
+      "en": "Prefill and decode: two kinds of work",
+      "ru": "Prefill и decode: два типа работы"
     },
     "objective": {
-      "en": "Separate parallel work within a layer from dependence between output tokens.",
-      "ru": "Разберите параллелизм позиций внутри слоя и зависимость между выходными токенами."
+      "en": "The important distinction is what is known before the computation starts.",
+      "ru": "Ключевое различие — какие данные известны до начала вычисления."
     },
     "visual_type": "flow",
     "visual": {
@@ -89,12 +89,12 @@
   {
     "id": "kv-size",
     "title": {
-      "en": "Budget the KV cache",
-      "ru": "Рассчитайте объём KV"
+      "en": "Why the KV cache grows",
+      "ru": "Почему растёт KV-кэш"
     },
     "objective": {
-      "en": "Estimate one sequence with full history at every layer.",
-      "ru": "Оцените одну последовательность с полной историей в каждом слое."
+      "en": "KV is reusable attention state, not the model weights or a copy of the input text.",
+      "ru": "KV — повторно используемое состояние attention, а не веса модели или копия входного текста."
     },
     "visual_type": "formula",
     "visual": {
@@ -118,12 +118,12 @@
   {
     "id": "memory",
     "title": {
-      "en": "Which memory holds the state?",
-      "ru": "Где хранится состояние?"
+      "en": "Where model data lives",
+      "ru": "Где хранятся данные модели"
     },
     "objective": {
-      "en": "Track weights, live KV and temporary buffers separately.",
-      "ru": "Проследите отдельно веса, активный KV и временные буферы."
+      "en": "The runtime must budget weights, request state and temporary buffers separately.",
+      "ru": "Движок должен отдельно учитывать веса, состояние запросов и временные буферы."
     },
     "visual_type": "flow",
     "visual": {
@@ -147,12 +147,12 @@
   {
     "id": "pages",
     "title": {
-      "en": "Two pages for five tokens",
-      "ru": "Две страницы для пяти токенов"
+      "en": "PagedAttention: memory on demand",
+      "ru": "PagedAttention: память по мере необходимости"
     },
     "objective": {
-      "en": "Separate block allocation from prefix reuse and element precision.",
-      "ru": "Разберите выделение блоков, повторное использование префикса и точность элемента."
+      "en": "Reserve blocks as sequences grow, instead of reserving a large buffer for every request upfront.",
+      "ru": "Выделяем блоки по мере роста запросов вместо большого буфера для каждого заранее."
     },
     "visual_type": "flow",
     "visual": {
@@ -178,12 +178,12 @@
   {
     "id": "batch",
     "title": {
-      "en": "Spend ten token slots",
-      "ru": "Распределите десять токенов"
+      "en": "Serving many requests",
+      "ru": "Как обслуживать много запросов"
     },
     "objective": {
-      "en": "Decide who waits when two readers share a server with a new prompt.",
-      "ru": "Определите, кто ждёт, когда два читателя делят сервер с новым запросом."
+      "en": "Continuous batching and chunked prefill manage competing work at generation-step boundaries.",
+      "ru": "Continuous batching и chunked prefill управляют конкурирующей работой на границах шагов генерации."
     },
     "visual_type": "flow",
     "visual": {
@@ -208,12 +208,12 @@
   {
     "id": "kernels",
     "title": {
-      "en": "What crosses the memory bus?",
-      "ru": "Что проходит по шине памяти?"
+      "en": "Quantization and kernels",
+      "ru": "Квантование и вычислительные ядра"
     },
     "objective": {
-      "en": "Trace a compressed weight tile to its matrix instruction.",
-      "ru": "Проследите путь сжатой плитки весов до матричной инструкции."
+      "en": "Low-bit storage only helps speed when the execution path can exploit it.",
+      "ru": "Низкобитное хранение ускоряет вычисления только тогда, когда исполнитель умеет его использовать."
     },
     "visual_type": "flow",
     "visual": {
@@ -238,12 +238,12 @@
   {
     "id": "experts",
     "title": {
-      "en": "A routed expert misses the cache",
-      "ru": "Выбранного эксперта нет в кэше"
+      "en": "MoE: large models in limited memory",
+      "ru": "MoE: большие модели в ограниченной памяти"
     },
     "objective": {
-      "en": "Distinguish exact placement from changing the router decision.",
-      "ru": "Отделите размещение весов от изменения решения роутера."
+      "en": "Sparse activation does not mean all expert weights are small enough to fit on the GPU.",
+      "ru": "Разреженная активация не означает, что все веса экспертов помещаются на GPU."
     },
     "visual_type": "flow",
     "visual": {
@@ -268,12 +268,12 @@
   {
     "id": "speculation",
     "title": {
-      "en": "How much draft work survives?",
-      "ru": "Сколько черновых токенов остаётся?"
+      "en": "Speculative decoding",
+      "ru": "Спекулятивное декодирование"
     },
     "objective": {
-      "en": "Find the accepted prefix in a greedy verification example.",
-      "ru": "Найдите принятый префикс в примере жадной проверки."
+      "en": "Predict several candidate tokens cheaply, then verify them with the target model.",
+      "ru": "Дешевле предсказать несколько кандидатов, затем проверить их целевой моделью."
     },
     "visual_type": "flow",
     "visual": {
@@ -298,12 +298,12 @@
   {
     "id": "hardware",
     "title": {
-      "en": "Find the execution boundary",
-      "ru": "Найдите границу исполнения"
+      "en": "From one accelerator to a cluster",
+      "ru": "От одного ускорителя до кластера"
     },
     "objective": {
-      "en": "Identify the unit that moves when execution spans devices.",
-      "ru": "Что передаётся, когда вычисление разделено между устройствами?"
+      "en": "Different ways to split work create different communication costs.",
+      "ru": "Разные способы разделения вычислений создают разные затраты на обмен."
     },
     "visual_type": "flow",
     "visual": {
@@ -329,12 +329,12 @@
   {
     "id": "architectures",
     "title": {
-      "en": "Open an engineering decision",
-      "ru": "Откройте инженерное решение"
+      "en": "Why different engines exist",
+      "ru": "Почему существуют разные движки"
     },
     "objective": {
-      "en": "Trace a capability to its dossier and primary source.",
-      "ru": "Проследите возможность до решения в досье и первоисточника."
+      "en": "Compare an engine against the workload it was designed for, not a universal ranking.",
+      "ru": "Сравнивайте движок с нагрузкой, под которую он создан, а не с универсальным рейтингом."
     },
     "visual_type": "flow",
     "visual": {
@@ -359,12 +359,12 @@
   {
     "id": "experiment",
     "title": {
-      "en": "Design a falsifiable measurement",
-      "ru": "Предложите проверяемый замер"
+      "en": "How to measure an optimization",
+      "ru": "Как измерять оптимизацию"
     },
     "objective": {
-      "en": "A warm prefix improves TTFT, but ITL grows with concurrency. Isolate each cause.",
-      "ru": "Тёплый префикс улучшает TTFT, но ITL растёт с нагрузкой. Отделите причины."
+      "en": "A speed number is useful only when the comparison isolates the proposed mechanism.",
+      "ru": "Цифра скорости полезна, когда сравнение изолирует предполагаемый механизм."
     },
     "visual_type": "flow",
     "visual": {
@@ -388,12 +388,12 @@
   {
     "id": "questions",
     "title": {
-      "en": "Questions from the room",
-      "ru": "Вопросы аудитории"
+      "en": "Putting the pieces together",
+      "ru": "Собираем общую картину"
     },
     "objective": {
-      "en": "Choose a complaint, name the phase and propose one controlled change.",
-      "ru": "Выберите жалобу, назовите фазу и предложите одно контролируемое изменение."
+      "en": "Start with the workload, identify its limiting resource, then select mechanisms and a test.",
+      "ru": "Начните с нагрузки, найдите ограничивающий ресурс, затем выберите механизм и тест."
     },
     "visual_type": "flow",
     "visual": {
