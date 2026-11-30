@@ -53,18 +53,27 @@
     const candidates=sorted.filter(p=>[p.name,p.id].some(v=>v.toLowerCase().includes(search)) &&
       (!family||p.category===family) && (!platform||p.platforms.includes(platform)) && (!mid||has(p.id,mid)) &&
       (!applicable||applicable.mechanisms.some(id=>has(p.id,id))));
-    $('matches').textContent=tr('Matching projects','Подходящие проекты')+' · '+candidates.length;
+    const available=candidates.filter(p=>!selected.includes(p.id));
+    const activeFilters=[search,family,platform,mid,applicable].filter(Boolean).length;
+    $('filter-count').textContent=activeFilters?' ('+activeFilters+')':'';
+    $('matches').textContent=available.length
+      ? tr('Available to add or replace','Доступно для добавления или замены')+' · '+available.length
+      : tr('No other projects match these filters.','По этим фильтрам других проектов нет.');
+    const focusedSlot=[...$('slots').querySelectorAll('select')].indexOf(document.activeElement);
     $('slots').replaceChildren(...Array.from({length:Math.min(selected.length+1,4)},(_,i)=>{
-      const current=selected[i],label=element('label',tr('Project ','Проект ')+(i+1));
+      const current=selected[i];
+      const label=element('label',current?tr('Project ','Проект ')+(i+1):tr('Add project','Добавить проект'));
       const select=element('select');
-      if(!current || selected.length>2)select.append(option('',current?tr('Remove','Убрать'):tr('Add a project','Добавить проект')));
-      for(const p of sorted){
-        if(p.id===current || (candidates.includes(p) && !selected.includes(p.id)))select.append(option(p.id,p.name));
-      }
+      if(current)select.append(option(current,projects.get(current).name));
+      if(!current)select.append(option('',available.length?tr('Choose…','Выберите…'):tr('No matches','Нет результатов')));
+      if(current && selected.length>2)select.append(option('',tr('Remove','Убрать')));
+      for(const p of available)select.append(option(p.id,p.name));
       select.value=current||'';
+      select.disabled=select.options.length===1;
       select.onchange=()=>{const next=[...selected];if(select.value)next[i]=select.value;else next.splice(i,1);location.hash=url(next);};
       label.append(select);return label;
     }));
+    if(focusedSlot>=0)$('slots').querySelectorAll('select')[focusedSlot]?.focus();
   }
   const unknown=()=>element('span',tr('Unknown · no linked evidence','Неизвестно · нет привязанного свидетельства'));
   function decisions(pid,mid){

@@ -11,7 +11,45 @@
 .guide-links a,.guide-main article a,.demo a {text-decoration:underline;text-underline-offset:.22em}
 .guide-links {margin:1em 0}.flow {padding:1.2rem 0;align-items:stretch}
 .flow span {background:#181818;border-top:3px solid #e45149;padding:1rem;font-size:clamp(1.1rem,2.4vw,2rem);overflow-wrap:anywhere}
-#slots {margin:1rem 0}#slots label {max-width:min(100%,18rem)}
+.compare-page .compare-nav {display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.compare-page select {
+  appearance:none;
+  color-scheme:dark;
+  background-image:var(--select-chevron);
+  background-size:12px 8px;
+  background-repeat:no-repeat;
+  background-position:right 12px center;
+  padding-inline-end:36px;
+  margin:0;
+}
+.compare-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:.75rem;
+  align-items:end;
+}
+.compare-grid.filter-grid {grid-template-columns:repeat(5,minmax(0,1fr))}
+.compare-grid.view-grid {grid-template-columns:repeat(2,minmax(0,1fr));max-width:40rem}
+.compare-grid label {min-width:0}
+.compare-grid :is(input,select) {width:100%;height:2.75rem;min-width:0}
+#selection-title {font-size:1.05rem;margin:1.4rem 0 .6rem}
+.compare-page .candidate-filters {border-block:1px solid var(--line2);margin:.85rem 0;padding:.65rem 0}
+.candidate-filters summary {width:fit-content;cursor:pointer}
+.candidate-filters[open] summary {margin-bottom:.8rem}
+.candidate-filters #matches {color:var(--muted);margin:.65rem 0 0}
+#slots select:disabled {opacity:.65;cursor:default}
+@media(max-width:900px) {
+  .compare-grid.filter-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:700px) {
+  .compare-grid,.compare-grid.filter-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:480px) {
+  .compare-grid.filter-grid,.compare-grid.view-grid {grid-template-columns:minmax(0,1fr)}
+}
+@media(forced-colors:active) {
+  .compare-page select {appearance:auto;background-image:none}
+}
 #matrix td,#matrix th {min-width:10rem;max-width:28rem}#matrix a {text-decoration:underline}
 #matrix small {display:block;margin:.4rem 0;color:#aaa}#matrix summary {cursor:pointer}#matrix ul,#matrix ol {padding-left:1.4rem}
 .guide details {margin:1rem 0}.guide progress {width:min(100%,20rem);accent-color:#db4740}
