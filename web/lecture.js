@@ -8,7 +8,7 @@
   }
   function render() {
     const [requested, id] = location.hash.slice(1).split('/');
-    route = requested === 'short' ? 'short' : 'full';
+    route = ['short','alternative'].includes(requested) ? requested : 'full';
     items = scenes.filter(scene => scene.minutes[route] > 0);
     position = Math.max(0, items.findIndex(scene => scene.id === id));
     const scene = items[position];
@@ -27,7 +27,14 @@
     $('progress').max = items.length;
     $('progress').value = position + 1;
     $('objective').textContent = loc(scene.objective);
-    $('visual').hidden = !window.LectureDiagrams.render($('visual'),scene.id);
+    if (scene.diagram) {
+      const flow = element('ol', null, 'lecture-state-flow');
+      for (const step of scene.diagram) flow.append(element('li', loc(step)));
+      $('visual').replaceChildren(flow);
+      $('visual').hidden = false;
+    } else {
+      $('visual').hidden = !window.LectureDiagrams.render($('visual'),scene.id);
+    }
     $('note').textContent = loc(scene.speaker_notes);
     $('prev').disabled = !position;
     $('next').disabled = position === items.length - 1;
@@ -35,6 +42,7 @@
     const refs = scene.mechanisms.map(id => link('learn.html#mechanism-' + id, loc(mechanisms.get(id).title)));
     refs.push(link('learn.html#bottleneck-' + scene.bottleneck, tr('Bottleneck','Ограничение')),link(project.dossier_url,project.name));
     if (scene.id === 'architectures' || scene.id === 'experiment') refs.push(link('compare.html',tr('Compare architectures','Сравнить архитектуры')));
+    if (scene.id === 'architectures') refs.push(link('#alternative/serial-frontier',tr('Alternative inference architectures','Альтернативные архитектуры инференса')));
     $('refs').replaceChildren(...refs);
   }
   function step(offset) {

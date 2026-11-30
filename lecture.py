@@ -15,8 +15,14 @@ def validate_lecture(scenes, learning, catalog):
                 raise ValueError(f"Missing translation in {scene['id']}: {key}")
         if not scene["mechanisms"] or set(scene["mechanisms"]) - mechanisms or scene["bottleneck"] not in bottlenecks or scene["project"] not in projects:
             raise ValueError(f"Invalid lecture reference in {scene['id']}")
-        if any(type(scene["minutes"][route]) is not int or scene["minutes"][route] < minimum for route, minimum in (("full", 1), ("short", 0))):
+        if any(type(scene["minutes"][route]) is not int or scene["minutes"][route] < minimum for route, minimum in (("full", 0 if scene["minutes"].get("alternative") else 1), ("short", 0))):
             raise ValueError(f"Invalid duration in {scene['id']}")
+        if "alternative" in scene["minutes"]:
+            if type(scene["minutes"]["alternative"]) is not int or scene["minutes"]["alternative"] < 1:
+                raise ValueError(f"Invalid module duration in {scene['id']}")
+            if len(scene.get("diagram", [])) < 2 or any(
+                    not step.get(lang, "").strip() for step in scene["diagram"] for lang in ("en", "ru")):
+                raise ValueError(f"Missing module diagram in {scene['id']}")
     for route, total in (("full", 60), ("short", 20)):
         if sum(scene["minutes"][route] for scene in scenes) != total:
             raise ValueError(f"Invalid {route} route duration")

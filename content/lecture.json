@@ -414,5 +414,322 @@
     ],
     "bottleneck": "portability",
     "project": "mlx"
+  },
+  {
+    "id": "serial-frontier",
+    "title": {
+      "en": "The next token is a dependency",
+      "ru": "Следующий токен как зависимость"
+    },
+    "objective": {
+      "en": "For a causal decoder the next input is partly unknown until sampling finishes. Batching can keep a GPU busy without shortening this dependency for one reader.",
+      "ru": "В причинном декодере часть следующего входа неизвестна до окончания семплирования. Пакетная обработка загружает GPU, но у одного читателя зависимость между шагами сохраняется."
+    },
+    "speaker_notes": {
+      "en": "Distinguish time between tokens for A from aggregate tokens per second across A and B. Raising concurrency can improve the second while the first gets worse.",
+      "ru": "Различайте интервал между токенами A и число токенов в секунду суммарно для A и B. При росте конкурентности второй показатель может улучшиться, а первый ухудшиться."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "prefix P → sample red → P + red → logits",
+      "ru": "префикс P → выбор «красный» → P + «красный» → логиты"
+    },
+    "diagram": [
+      {
+        "en": "prefix P",
+        "ru": "префикс P"
+      },
+      {
+        "en": "sample red",
+        "ru": "выбор «красный»"
+      },
+      {
+        "en": "P + red → logits",
+        "ru": "P + «красный» → логиты"
+      }
+    ],
+    "minutes": {
+      "full": 0,
+      "short": 0,
+      "alternative": 2
+    },
+    "mechanisms": [
+      "continuous-batching"
+    ],
+    "bottleneck": "concurrency",
+    "project": "vllm"
+  },
+  {
+    "id": "masked-words",
+    "title": {
+      "en": "How does a masked answer take shape?",
+      "ru": "Как из масок получается ответ?"
+    },
+    "objective": {
+      "en": "A diffusion language model sees the visible context and a set of missing positions. One forward pass yields a distribution at each open position. The decoding policy decides how many proposed words become context for the next pass.",
+      "ru": "Диффузионная языковая модель видит контекст и набор пропусков. За один проход она оценивает словарь для каждой открытой позиции. Правило декодирования определяет, какие слова станут контекстом для следующего прохода."
+    },
+    "speaker_notes": {
+      "en": "Count model evaluations as well as emitted tokens. Relaxing the threshold can buy parallelism at the price of committing mutually inconsistent guesses.",
+      "ru": "Считайте проходы модели и выданные токены отдельно. Снижение порога увеличивает параллелизм, но позволяет зафиксировать несовместимые предсказания."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "□ □ □ □ → A □ □ D → A B C D",
+      "ru": "□ □ □ □ → A □ □ D → A B C D"
+    },
+    "diagram": [
+      {
+        "en": "□ □ □ □",
+        "ru": "□ □ □ □"
+      },
+      {
+        "en": "A □ □ D",
+        "ru": "A □ □ D"
+      },
+      {
+        "en": "A B C D",
+        "ru": "A B C D"
+      }
+    ],
+    "minutes": {
+      "full": 0,
+      "short": 0,
+      "alternative": 2
+    },
+    "mechanisms": [
+      "diffusion-decoding",
+      "confidence-unmasking",
+      "block-diffusion"
+    ],
+    "bottleneck": "compute",
+    "project": "dinfer"
+  },
+  {
+    "id": "state-stream",
+    "title": {
+      "en": "What must a recurrent decoder remember?",
+      "ru": "Что запоминает рекуррентный декодер?"
+    },
+    "objective": {
+      "en": "Full attention can address an earlier token's stored key and value. A pure RWKV decoder carries the result of a sequence of state updates. At a fixed model size its active state has a fixed shape, even when the conversation grows.",
+      "ru": "Полное внимание может обратиться к сохранённым ключу и значению раннего токена. Чистый декодер RWKV переносит результат последовательных обновлений. Для заданной модели форма активного состояния фиксирована даже при росте диалога."
+    },
+    "speaker_notes": {
+      "en": "Memory saved by recurrent layers changes which interactions are explicitly addressable. The checkpoint must be trained for that update rule.",
+      "ru": "Экономия памяти меняет то, к каким прошлым взаимодействиям можно обратиться напрямую. Чекпойнт должен быть обучен соответствующему правилу обновления."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "A + S₀ → B + S₁ → S₂ → C or D",
+      "ru": "A + S₀ → B + S₁ → S₂ → C или D"
+    },
+    "diagram": [
+      {
+        "en": "A + S₀",
+        "ru": "A + S₀"
+      },
+      {
+        "en": "B + S₁",
+        "ru": "B + S₁"
+      },
+      {
+        "en": "S₂ → C or D",
+        "ru": "S₂ → C или D"
+      }
+    ],
+    "minutes": {
+      "full": 0,
+      "short": 0,
+      "alternative": 2
+    },
+    "mechanisms": [
+      "recurrent-state",
+      "hybrid-state"
+    ],
+    "bottleneck": "capacity",
+    "project": "rwkv-cpp"
+  },
+  {
+    "id": "context-selection",
+    "title": {
+      "en": "Which parts of a long history get read?",
+      "ru": "Какие части длинной истории нужно прочитать?"
+    },
+    "objective": {
+      "en": "A sparse prefill kernel skips some query–key pairs while constructing prompt representations. A retrieval decoder already has history and must decide which parts to bring to the current query. The two decisions occur at different times.",
+      "ru": "Разреженный prefill пропускает часть пар запрос–ключ при построении представления промпта. У декодера с поиском история уже есть, и нужно выбрать, что подвести к текущему запросу. Эти решения принимаются в разные моменты."
+    },
+    "speaker_notes": {
+      "en": "Fewer KV bytes cross the bus, but ranking adds latency and a missed relevant token can change the answer. Measure recall and time spent selecting alongside bytes transferred.",
+      "ru": "Через шину проходит меньше KV, но ранжирование добавляет задержку, а пропуск важного токена меняет ответ. Вместе с трафиком измеряйте полноту поиска и время отбора."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "query × index → clusters 2, 7 → gather KV → attention",
+      "ru": "запрос × индекс → кластеры 2, 7 → сбор KV → внимание"
+    },
+    "diagram": [
+      {
+        "en": "query × index",
+        "ru": "запрос × индекс"
+      },
+      {
+        "en": "clusters 2, 7",
+        "ru": "кластеры 2, 7"
+      },
+      {
+        "en": "gather KV → attention",
+        "ru": "сбор KV → внимание"
+      }
+    ],
+    "minutes": {
+      "full": 0,
+      "short": 0,
+      "alternative": 2
+    },
+    "mechanisms": [
+      "sparse-prefill",
+      "retrieval-attention",
+      "selective-kv"
+    ],
+    "bottleneck": "bandwidth",
+    "project": "retroinfer"
+  },
+  {
+    "id": "latent-history",
+    "title": {
+      "en": "What gets smaller in MLA?",
+      "ru": "Что именно сжимает MLA?"
+    },
+    "objective": {
+      "en": "A model trained for multi-head latent attention projects each position into a compact representation shared across heads. The engine also keeps positional key information. Learned projections make the stored latent useful for computing attention.",
+      "ru": "Модель с multi-head latent attention проецирует каждую позицию в компактное представление, общее для нескольких голов. Исполнитель также хранит позиционную часть ключа. Обученные проекции позволяют применять сохранённый вектор при вычислении внимания."
+    },
+    "speaker_notes": {
+      "en": "A narrower record can reduce capacity and bandwidth requirements. Actual bytes depend on dimensions, cache precision and layout; the number of records still grows with context.",
+      "ru": "Более узкая запись сокращает потребность в памяти и полосе. Объём зависит от размерностей, точности и размещения. Число записей по-прежнему растёт вместе с контекстом."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "hidden hₜ → latent cₜ + rotary rₜ → append record t",
+      "ru": "активация hₜ → вектор cₜ + позиция rₜ → добавить запись t"
+    },
+    "diagram": [
+      {
+        "en": "hidden hₜ",
+        "ru": "активация hₜ"
+      },
+      {
+        "en": "latent cₜ + rotary rₜ",
+        "ru": "вектор cₜ + позиция rₜ"
+      },
+      {
+        "en": "append record t",
+        "ru": "добавить запись t"
+      }
+    ],
+    "minutes": {
+      "full": 0,
+      "short": 0,
+      "alternative": 2
+    },
+    "mechanisms": [
+      "latent-kv",
+      "kv-quantization"
+    ],
+    "bottleneck": "capacity",
+    "project": "llama-cpp"
+  },
+  {
+    "id": "virtual-kv",
+    "title": {
+      "en": "Whose job is address translation?",
+      "ru": "Кто переводит адреса KV?"
+    },
+    "objective": {
+      "en": "A serving runtime can expose a block table to its attention kernel or give the kernel a contiguous virtual tensor. Both approaches can allocate physical storage incrementally. The interface between the allocator and the kernel changes.",
+      "ru": "Сервер может передать ядру внимания таблицу блоков или предоставить непрерывный виртуальный тензор. В обоих случаях физическая память может выделяться постепенно. Различается интерфейс аллокатора и ядра."
+    },
+    "speaker_notes": {
+      "en": "Reserving address space can be much cheaper than backing it with VRAM. Mapping and reclaiming pages have costs of their own; measure memory committed and synchronization time.",
+      "ru": "Резервирование адресов может обойтись гораздо дешевле выделения VRAM. Отображение и возврат страниц требуют работы. Измеряйте объём подкреплённой памяти и время синхронизации."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "token 5 → virtual page 2 → physical page P",
+      "ru": "токен 5 → виртуальная стр. 2 → физическая стр. P"
+    },
+    "diagram": [
+      {
+        "en": "token 5",
+        "ru": "токен 5"
+      },
+      {
+        "en": "virtual page 2",
+        "ru": "виртуальная стр. 2"
+      },
+      {
+        "en": "physical page P",
+        "ru": "физическая стр. P"
+      }
+    ],
+    "minutes": {
+      "full": 0,
+      "short": 0,
+      "alternative": 2
+    },
+    "mechanisms": [
+      "gpu-vmm",
+      "paged-kv"
+    ],
+    "bottleneck": "capacity",
+    "project": "vattention"
+  },
+  {
+    "id": "specialized-engines",
+    "title": {
+      "en": "Why build a specialized engine?",
+      "ru": "Зачем нужен специализированный движок?"
+    },
+    "objective": {
+      "en": "Changing the unit of progress changes the scheduler's information. Counting emitted words hides unfinished denoising rounds. Counting tokens alone also misses transfers when moving a live cache between workers.",
+      "ru": "Когда меняется единица прогресса, планировщику нужны другие данные. Число выданных слов скрывает незавершённые раунды уточнения. Подсчёт токенов также упускает пересылку живого кэша между исполнителями."
+    },
+    "speaker_notes": {
+      "en": "Compare per-request delay, model evaluations and transfer traffic under the same arrival trace. A single-request decoding demo cannot characterize the queueing effect.",
+      "ru": "Сопоставляйте задержку запроса, число проходов модели и трафик на одной трассе поступления. Пример декодирования одного запроса не измеряет эффект очереди."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "A: 1 mask; B: prompt → place work → run or transfer KV",
+      "ru": "A: маска; B: промпт → выбор исполнителя → расчёт или передача KV"
+    },
+    "diagram": [
+      {
+        "en": "A: 1 mask; B: prompt",
+        "ru": "A: маска; B: промпт"
+      },
+      {
+        "en": "place work",
+        "ru": "выбор исполнителя"
+      },
+      {
+        "en": "run or transfer KV",
+        "ru": "расчёт или передача KV"
+      }
+    ],
+    "minutes": {
+      "full": 0,
+      "short": 0,
+      "alternative": 2
+    },
+    "mechanisms": [
+      "diffusion-batching",
+      "diffusion-cache",
+      "preemptive-scheduling"
+    ],
+    "bottleneck": "concurrency",
+    "project": "sangam"
   }
 ]
