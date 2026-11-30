@@ -1,0 +1,596 @@
+{
+  "vllm": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "request",
+        "label": "Decode + prompt"
+      },
+      {
+        "id": "n2",
+        "kind": "policy",
+        "label": "V1 token budget"
+      },
+      {
+        "id": "n3",
+        "kind": "work",
+        "label": "Decode + prompt chunk"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "admit"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "allocate"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://docs.vllm.ai/en/stable/configuration/optimization/#chunked-prefill"
+  },
+  "sglang": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Prompt tokens"
+      },
+      {
+        "id": "n2",
+        "kind": "index",
+        "label": "Radix tree"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Reusable KV"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "lookup"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "restore"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://arxiv.org/html/2312.07104"
+  },
+  "llama-cpp": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "model",
+        "label": "Draft model"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "Candidate tokens"
+      },
+      {
+        "id": "n3",
+        "kind": "model",
+        "label": "Target verifier"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "propose"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "verify"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md"
+  },
+  "strata": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "work",
+        "label": "Routed expert ID"
+      },
+      {
+        "id": "n2",
+        "kind": "index",
+        "label": "Resident slots"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Expert weights"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "lookup"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "read or refill"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/Niko1221/Strata/blob/main/docs/DETAILS.md#the-expert-cache-size-is-a-budget"
+  },
+  "inferssd": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "work",
+        "label": "Expert ID"
+      },
+      {
+        "id": "n2",
+        "kind": "index",
+        "label": "Tensor byte range"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Expert rows"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "resolve"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "read"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/wici-ai/inferssd/blob/main/docs/architecture.md"
+  },
+  "bevy": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "request",
+        "label": "Ready request"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Next router decision"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Pending expert fetch"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "advance"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "prefetch"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://arxiv.org/abs/2611.04794"
+  },
+  "mlx": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "work",
+        "label": "Array operations"
+      },
+      {
+        "id": "n2",
+        "kind": "index",
+        "label": "Dependency graph"
+      },
+      {
+        "id": "n3",
+        "kind": "work",
+        "label": "Evaluation"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "record"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "execute"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://ml-explore.github.io/mlx/build/html/usage/lazy_evaluation.html"
+  },
+  "omlx": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Prefix KV"
+      },
+      {
+        "id": "n2",
+        "kind": "memory",
+        "label": "RAM or SSD"
+      },
+      {
+        "id": "n3",
+        "kind": "request",
+        "label": "Matching prefix"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "persist"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "restore"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/jundot/omlx#tiered-kv-cache-hot--cold"
+  },
+  "lmcache": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "work",
+        "label": "Engine"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "KV connector"
+      },
+      {
+        "id": "n3",
+        "kind": "memory",
+        "label": "Cache tier"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "offload"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "store"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://docs.lmcache.ai/mp/index.html"
+  },
+  "mooncake": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "work",
+        "label": "Prefill worker"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "KV handoff"
+      },
+      {
+        "id": "n3",
+        "kind": "work",
+        "label": "Decode worker"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "produce"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "consume"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://arxiv.org/abs/2407.00079"
+  },
+  "iree": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "ir",
+        "label": "Model operators"
+      },
+      {
+        "id": "n2",
+        "kind": "ir",
+        "label": "Dispatch regions"
+      },
+      {
+        "id": "n3",
+        "kind": "work",
+        "label": "Device code"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "group"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "lower"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://iree.dev/developers/general/developer-tips/"
+  },
+  "flashinfer": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "index",
+        "label": "Page indices and lengths"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Paged attention"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Attention output"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "address"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "compute"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://docs.flashinfer.ai/tutorials/kv_layout.html"
+  },
+  "flashattention": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Q/K/V tiles"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "Row statistics"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Attention output"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "accumulate"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "normalize"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://arxiv.org/html/2205.14135"
+  },
+  "marlin": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Packed weight tiles"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Unpack and scale"
+      },
+      {
+        "id": "n3",
+        "kind": "work",
+        "label": "Matrix instruction"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "load"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "consume"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/IST-DASLab/marlin/blob/master/README.md"
+  },
+  "awq": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Calibration activations"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Channel scaling"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Quantized weights"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "estimate"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "round"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://arxiv.org/html/2306.00978"
+  },
+  "tensorrt-llm": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Queries and keys"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Rotary embedding"
+      },
+      {
+        "id": "n3",
+        "kind": "work",
+        "label": "Generation attention"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "rotate"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "fuse"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://nvidia.github.io/TensorRT-LLM/advanced/gpt-attention.html"
+  },
+  "fastflowlm": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Model package"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Host runtime"
+      },
+      {
+        "id": "n3",
+        "kind": "work",
+        "label": "NPU kernels"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "load"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "dispatch"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/ROCm/FastFlowLM/blob/main/README.md"
+  },
+  "exo": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Tensor shards"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Local partial results"
+      },
+      {
+        "id": "n3",
+        "kind": "work",
+        "label": "Collective exchange"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "compute"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "synchronize"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://ml-explore.github.io/mlx/build/html/usage/distributed.html"
+  }
+}

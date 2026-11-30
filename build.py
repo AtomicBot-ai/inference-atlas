@@ -9,6 +9,7 @@ import re
 import shutil
 from string import Template
 from urllib.parse import quote, urlsplit
+from architecture import diagram_html, validate_architecture
 from graph import derive_graph
 from lecture import validate_lecture, validate_demos
 from learning import decision_anchors, resolve_evidence, validate_learning, project_learning_links
@@ -79,7 +80,9 @@ def build(standalone=False, report_base_url=None):
     shutil.copytree(ROOT / "web", OUTPUT)
     if not report_base_url:
         shutil.copytree(ROOT / "research", OUTPUT / "research")
-    build_dossiers(catalog, dossiers, learning)
+    architecture = read_json("architecture.json")
+    validate_architecture(architecture, dossiers)
+    build_dossiers(catalog, dossiers, learning, architecture)
     (OUTPUT / "data.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     shutil.copyfile(CONTENT / "signals.json", OUTPUT / "signals.json")
     graph = derive_graph(catalog, learning)
@@ -101,7 +104,7 @@ def build(standalone=False, report_base_url=None):
     print(f"Built Inference Atlas at {OUTPUT}")
 
 
-def build_dossiers(catalog, dossiers, learning):
+def build_dossiers(catalog, dossiers, learning, architecture):
     template = Template((ROOT / "templates/project.html").read_text(encoding="utf-8"))
     directory = OUTPUT / "projects"
     directory.mkdir()
@@ -138,6 +141,7 @@ def build_dossiers(catalog, dossiers, learning):
 
         values.update(
             project_id=project_id,
+            diagram=diagram_html(architecture.get(project_id), project['category']),
             name=escape(project["name"]),
             category=escape(catalog["categories"][project["category"]]["subtitle"]),
             platforms="".join(f"<li>{escape(platform)}</li>" for platform in project["platforms"]),
