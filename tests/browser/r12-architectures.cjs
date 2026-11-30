@@ -51,7 +51,9 @@ async function exercise(browser, width, lang) {
     const groups = ['dInfer / Diffulex / Sangam / Fast-dLLM','RetroInfer / MInference / SparDA (NOSI backend)','llama.cpp / rwkv.cpp / web-rwkv','vLLM / vAttention'];
     for (const label of groups) {
       await page.locator('#presets a').filter({hasText: label}).click();
-      assert.equal(await page.locator('#mode').inputValue(), 'architecture');
+      await page.waitForFunction(expected =>
+        document.querySelector('#mode').value === 'architecture' &&
+        [...document.querySelectorAll('#matrix thead a')].map(a => a.textContent).join(' / ') === expected, label);
       assert.ok(await page.locator('#matrix a[href*="#decision-"]').count() >= 2);
     }
     await controls();
@@ -66,7 +68,10 @@ async function exercise(browser, width, lang) {
       assert.equal(await page.locator('#visual li').count(), 3);
       const href = await page.locator('#refs a[href^="projects/"]').getAttribute('href');
       assert.equal((await context.request.get(new URL(href, base).href)).status(), 200);
-      if (i < 6) await page.locator('#next').click();
+      if (i < 6) {
+        await page.locator('#next').click();
+        await page.waitForFunction(index => document.querySelector('#scene-index').selectedIndex === index, i + 1);
+      }
     }
     await open('learn.html#mechanism-latent-kv');
     await page.locator('#mechanism-latent-kv a[href*="projects/llama-cpp.html#decision-mla"]').first().click();

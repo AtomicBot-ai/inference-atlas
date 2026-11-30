@@ -104,7 +104,8 @@
         ],
         "directions": [
           "latent-state",
-          "alternative-state"
+          "alternative-state",
+          "conditional"
         ],
         "maturity": "usable"
       },
@@ -143,7 +144,7 @@
           "transformer"
         ],
         "directions": [
-          "unknown"
+          "conditional"
         ],
         "maturity": "unknown"
       }
@@ -300,13 +301,13 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "conditional"
         ],
         "maturity": "unknown"
       }
@@ -332,10 +333,10 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
-          "unknown"
+          "transformer"
         ],
         "directions": [
           "activation-sparsity",
@@ -367,10 +368,10 @@
       "facets": {
         "type": "application",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
-          "unknown"
+          "transformer"
         ],
         "directions": [
           "unknown"
@@ -400,7 +401,7 @@
       "facets": {
         "type": "application",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
@@ -434,10 +435,10 @@
       "facets": {
         "type": "application",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
-          "unknown"
+          "transformer"
         ],
         "directions": [
           "unknown"
@@ -499,10 +500,10 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
-          "unknown"
+          "transformer"
         ],
         "directions": [
           "unknown"
@@ -564,13 +565,13 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
-          "unknown"
+          "transformer"
         ],
         "directions": [
-          "unknown"
+          "scheduling"
         ],
         "maturity": "unknown"
       }
@@ -596,7 +597,7 @@
       "facets": {
         "type": "serving",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
@@ -627,7 +628,7 @@
       "facets": {
         "type": "library",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
@@ -661,10 +662,10 @@
           "autoregressive"
         ],
         "architecture": [
-          "unknown"
+          "transformer"
         ],
         "directions": [
-          "unknown"
+          "scheduling"
         ],
         "maturity": "unknown"
       }
@@ -767,13 +768,13 @@
       "facets": {
         "type": "serving",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
-          "unknown"
+          "transformer"
         ],
         "directions": [
-          "unknown"
+          "scheduling"
         ],
         "maturity": "unknown"
       }
@@ -805,7 +806,7 @@
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "scheduling"
         ],
         "maturity": "unknown"
       }
@@ -832,10 +833,10 @@
       "facets": {
         "type": "serving",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
-          "unknown"
+          "transformer"
         ],
         "directions": [
           "unknown"
@@ -870,7 +871,7 @@
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "scheduling"
         ],
         "maturity": "unknown"
       }
@@ -895,13 +896,13 @@
       "facets": {
         "type": "serving",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
-          "unknown"
+          "transformer"
         ],
         "directions": [
-          "unknown"
+          "scheduling"
         ],
         "maturity": "unknown"
       }
@@ -991,10 +992,10 @@
       "facets": {
         "type": "serving",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
-          "unknown"
+          "transformer"
         ],
         "directions": [
           "unknown"
@@ -1023,7 +1024,7 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
@@ -1060,7 +1061,7 @@
           "transformer"
         ],
         "directions": [
-          "unknown"
+          "scheduling"
         ],
         "maturity": "unknown"
       }
@@ -1086,7 +1087,7 @@
       "facets": {
         "type": "serving",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
@@ -1117,13 +1118,13 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "scheduling"
         ],
         "maturity": "unknown"
       }
@@ -1149,13 +1150,13 @@
       "facets": {
         "type": "serving",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
-          "unknown"
+          "transformer"
         ],
         "directions": [
-          "unknown"
+          "scheduling"
         ],
         "maturity": "unknown"
       }
@@ -1181,13 +1182,13 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "scheduling"
         ],
         "maturity": "unknown"
       }
@@ -1214,13 +1215,13 @@
       "facets": {
         "type": "serving",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "conditional"
         ],
         "maturity": "unknown"
       }
@@ -1247,13 +1248,13 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "scheduling"
         ],
         "maturity": "unknown"
       }
@@ -1321,7 +1322,7 @@
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "conditional"
         ],
         "maturity": "unknown"
       }
@@ -1353,7 +1354,7 @@
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "conditional"
         ],
         "maturity": "unknown"
       }
@@ -1419,7 +1420,7 @@
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "conditional"
         ],
         "maturity": "unknown"
       }
@@ -1452,7 +1453,7 @@
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "conditional"
         ],
         "maturity": "unknown"
       }
@@ -1480,7 +1481,7 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
@@ -1652,7 +1653,7 @@
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "conditional"
         ],
         "maturity": "unknown"
       }
@@ -1685,7 +1686,7 @@
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "conditional"
         ],
         "maturity": "unknown"
       }
@@ -1718,7 +1719,7 @@
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "conditional"
         ],
         "maturity": "unknown"
       }
@@ -1752,7 +1753,7 @@
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "conditional"
         ],
         "maturity": "unknown"
       }
@@ -1785,7 +1786,7 @@
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "conditional"
         ],
         "maturity": "unknown"
       }
@@ -1849,7 +1850,7 @@
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "conditional"
         ],
         "maturity": "unknown"
       }
@@ -1875,7 +1876,7 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
@@ -1974,13 +1975,13 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
-          "unknown"
+          "transformer"
         ],
         "directions": [
-          "unknown"
+          "scheduling"
         ],
         "maturity": "unknown"
       }
@@ -2469,10 +2470,10 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
-          "unknown"
+          "transformer"
         ],
         "directions": [
           "unknown"
@@ -3468,10 +3469,10 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
-          "unknown"
+          "transformer"
         ],
         "directions": [
           "unknown"
@@ -3532,10 +3533,10 @@
       "facets": {
         "type": "library",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
-          "unknown"
+          "transformer"
         ],
         "directions": [
           "unknown"
@@ -3890,10 +3891,10 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
-          "unknown"
+          "transformer"
         ],
         "directions": [
           "unknown"
@@ -3922,10 +3923,10 @@
       "facets": {
         "type": "library",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
-          "unknown"
+          "transformer"
         ],
         "directions": [
           "unknown"
@@ -3987,7 +3988,7 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "transformer"
@@ -4022,7 +4023,7 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
@@ -4056,13 +4057,13 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "conditional"
         ],
         "maturity": "unknown"
       }
@@ -4089,7 +4090,7 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
@@ -4124,13 +4125,13 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "conditional"
         ],
         "maturity": "unknown"
       }
@@ -4158,13 +4159,13 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "conditional"
         ],
         "maturity": "unknown"
       }
@@ -4192,7 +4193,7 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
@@ -4226,7 +4227,7 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
@@ -4260,7 +4261,7 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
@@ -4294,7 +4295,7 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
@@ -4328,7 +4329,7 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
@@ -4362,7 +4363,7 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
@@ -4396,13 +4397,13 @@
       "facets": {
         "type": "serving",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "conditional"
         ],
         "maturity": "unknown"
       }
@@ -4429,7 +4430,7 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
@@ -4463,7 +4464,7 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
@@ -4497,7 +4498,7 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
@@ -4531,7 +4532,7 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
@@ -4565,13 +4566,13 @@
       "facets": {
         "type": "runtime",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
         ],
         "directions": [
-          "unknown"
+          "conditional"
         ],
         "maturity": "unknown"
       }
@@ -4599,7 +4600,7 @@
       "facets": {
         "type": "serving",
         "generation": [
-          "unknown"
+          "autoregressive"
         ],
         "architecture": [
           "unknown"
@@ -4617,7 +4618,7 @@
       "layer": 3,
       "deployment": 3,
       "specialization": 2,
-      "signal": "emerging",
+      "signal": "unknown",
       "platforms": [
         "CUDA"
       ],
@@ -4656,7 +4657,7 @@
       "layer": 4,
       "deployment": 3,
       "specialization": 2,
-      "signal": "emerging",
+      "signal": "unknown",
       "platforms": [
         "CUDA"
       ],
@@ -4697,7 +4698,7 @@
       "layer": 4,
       "deployment": 3,
       "specialization": 2,
-      "signal": "emerging",
+      "signal": "unknown",
       "platforms": [
         "CUDA"
       ],
@@ -4736,14 +4737,15 @@
       "layer": 3,
       "deployment": 3,
       "specialization": 2,
-      "signal": "emerging",
+      "signal": "unknown",
       "platforms": [
         "CUDA",
         "CPU"
       ],
       "tags": [
         "autoregressive",
-        "sparse-context"
+        "sparse-context",
+        "microsoft/RetrievalAttention"
       ],
       "url": "https://github.com/microsoft/RetrievalAttention",
       "description": "Длинная история помещается в RAM, но чтение всех ключей для каждого нового слова обходится дорого. RetroInfer группирует историю и по текущему запросу выбирает участки, для которых стоит переслать точные KV.",
@@ -4774,7 +4776,7 @@
       "layer": 1,
       "deployment": 3,
       "specialization": 2,
-      "signal": "emerging",
+      "signal": "unknown",
       "platforms": [
         "CUDA"
       ],
@@ -4811,7 +4813,7 @@
       "layer": 3,
       "deployment": 3,
       "specialization": 2,
-      "signal": "emerging",
+      "signal": "unknown",
       "platforms": [
         "CUDA",
         "CPU"
@@ -4849,7 +4851,7 @@
       "layer": 4,
       "deployment": 3,
       "specialization": 2,
-      "signal": "emerging",
+      "signal": "unknown",
       "platforms": [
         "CUDA",
         "CPU"
@@ -4887,7 +4889,7 @@
       "layer": 3,
       "deployment": 1,
       "specialization": 2,
-      "signal": "emerging",
+      "signal": "unknown",
       "platforms": [
         "CUDA"
       ],
@@ -4926,7 +4928,7 @@
       "layer": 3,
       "deployment": 1,
       "specialization": 2,
-      "signal": "emerging",
+      "signal": "unknown",
       "platforms": [
         "CPU",
         "cuBLAS"
@@ -4964,7 +4966,7 @@
       "layer": 3,
       "deployment": 1,
       "specialization": 2,
-      "signal": "emerging",
+      "signal": "unknown",
       "platforms": [
         "WebGPU",
         "WASM"
@@ -5002,7 +5004,7 @@
       "layer": 1,
       "deployment": 3,
       "specialization": 2,
-      "signal": "emerging",
+      "signal": "unknown",
       "platforms": [
         "CUDA",
         "Linux"
@@ -5040,7 +5042,7 @@
       "layer": 4,
       "deployment": 3,
       "specialization": 2,
-      "signal": "emerging",
+      "signal": "unknown",
       "platforms": [
         "CUDA"
       ],
@@ -5077,7 +5079,7 @@
       "layer": 3,
       "deployment": 1,
       "specialization": 2,
-      "signal": "emerging",
+      "signal": "unknown",
       "platforms": [
         "CUDA",
         "PyTorch"

@@ -50,7 +50,7 @@
   function slots(){
     const search=$('find').value.trim().toLowerCase(), family=$('family').value, platform=$('platform').value;
     const mid=$('mechanism').value, applicable=scenarioMap.get($('match-scenario').value);
-    const candidates=sorted.filter(p=>AtlasFacets.matches(p) && [p.name,p.id].some(v=>v.toLowerCase().includes(search)) &&
+    const candidates=sorted.filter(p=>AtlasFacets.matches(p) && [p.name,p.id,...p.tags].some(v=>v.toLowerCase().includes(search)) &&
       (!family||p.category===family) && (!platform||p.platforms.includes(platform)) && (!mid||has(p.id,mid)) &&
       (!applicable||applicable.mechanisms.some(id=>has(p.id,id))));
     const available=candidates.filter(p=>!selected.includes(p.id));

@@ -25,7 +25,7 @@ const $=q=>document.querySelector(q);const $$=q=>Array.from(document.querySelect
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[c]));
 const slabel={established:'ESTABLISHED',rising:'RISING',emerging:'EMERGING',niche:'NICHE'};
 const attentionOrder=['all','rising','established','emerging','niche'];
-const signalLabel=key=>T('labels')[Object.keys(slabel).indexOf(key)]||slabel[key];
+const signalLabel=key=>key==='unknown'?(I()?.lang==='ru'?'Без оценки':'Unassessed'):T('labels')[Object.keys(slabel).indexOf(key)]||slabel[key];
 const sbars={established:72,rising:90,emerging:42,niche:23}; // editorial ordering, not quantitative hype
 const categoryColors={local:'#ecece3',serving:'#a5bec2',moe:'#e55b4d',npu:'#d7bd87',compiler:'#adb2bd',kernel:'#c9beb9',kv:'#acc7aa',edge:'#c4c4bd',multimodal:'#cdb7b8'};
 const layerLabels=['Hardware primitives','Kernels','Compilers','Runtimes','Serving','Products'];
@@ -49,7 +49,7 @@ function positionOf(p){
  if(lens==='taxonomy')return p3(p);
  const stars=getSig(p)?.stars;
  const x=typeof stars==='number'?(-1.5+Math.min(1,Math.log10(Math.max(1,stars))/5.32)*3.0):(-1.85);
- return{x:x+jitter(p.id,'hypex'),y:(signalRank[p.signal]-1.5)*.81+jitter(p.id,'hypey'),z:(catOrder.indexOf(p.category)-4)*.40+jitter(p.id,'hypez')};
+ return{x:x+jitter(p.id,'hypex'),y:((signalRank[p.signal]??1.5)-1.5)*.81+jitter(p.id,'hypey'),z:(catOrder.indexOf(p.category)-4)*.40+jitter(p.id,'hypez')};
 }
 const coords=new Map();
 function buildPositions(){coords.clear();for(const p of PROJECTS)coords.set(p.id,positionOf(p));}
@@ -102,7 +102,7 @@ function tick(){const dy=targetYaw-yaw,dp=targetPitch-pitch,dz=targetZoom-zoom;i
  if(needsRender)render();window.requestAnimationFrame(tick)}
 function localXY(e){const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
 function nearest(x,y){let hit=null,best=15*15;for(const item of screenPositions){const dx=item.pos.x-x,dy=item.pos.y-y;const dist=dx*dx+dy*dy;if(dist<best){best=dist;hit=item.p}}return hit}
-function moveTip(p,x,y){if(!p){tip.style.display='none';return}tip.style.display='block';tip.style.left=Math.max(3,Math.min(W-170,x+16))+'px';tip.style.top=Math.max(4,Math.min(H-66,y+16))+'px';tip.innerHTML='<b>'+esc(p.name)+'</b>'+esc(category(p))+' · '+esc(lens==='hype'&&getSig(p)?.stars!=null?'★ '+fNum(getSig(p).stars):slabel[p.signal]);}
+function moveTip(p,x,y){if(!p){tip.style.display='none';return}tip.style.display='block';tip.style.left=Math.max(3,Math.min(W-170,x+16))+'px';tip.style.top=Math.max(4,Math.min(H-66,y+16))+'px';tip.innerHTML='<b>'+esc(p.name)+'</b>'+esc(category(p))+' · '+esc(lens==='hype'&&getSig(p)?.stars!=null?'★ '+fNum(getSig(p).stars):signalLabel(p.signal));}
 canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,localXY(e));const pos=localXY(e);mouse.isDown=true;mouse.moved=false;mouse.startX=pos.x;mouse.startY=pos.y;mouse.x=pos.x;mouse.y=pos.y;canvas.classList.add('dragging');tip.style.display='none';});
 canvas.addEventListener('pointermove',e=>{const pos=localXY(e);if(pointers.has(e.pointerId))pointers.set(e.pointerId,pos);
  if(pointers.size>=2){const a=Array.from(pointers.values()),d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);if(pinchDistance!=null){targetZoom=Math.max(.48,Math.min(2.8,targetZoom*d/pinchDistance));needsRender=true;}pinchDistance=d;mouse.moved=true;return;}

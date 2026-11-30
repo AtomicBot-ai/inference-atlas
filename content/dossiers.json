@@ -10741,7 +10741,16 @@
         "Primary paper",
         "https://arxiv.org/abs/2510.08666"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/inclusionAI/dInfer",
+      "revision": "1ffeb961cd258bede74fcf5ca8a416ae6d57b18f",
+      "summary_sources": [
+        "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/README.md"
+      ],
+      "implementation_history": []
+    }
   },
   "diffulex": {
     "summary": "Diffulex serves several diffusion strategies through one Python and HTTP interface. A request can carry mutable blocks, so its pending work depends on both occupied cache pages and the current strategy.",
@@ -10792,8 +10801,21 @@
       [
         "diffulex/strategy/multi_bd/engine/request.py",
         "https://github.com/SJTU-DENG-Lab/Diffulex/blob/37b1f7f818df3df24e72a278f2f21b687174d3e6/diffulex/strategy/multi_bd/engine/request.py"
+      ],
+      [
+        "diffulex/vllm_compat.py",
+        "https://github.com/SJTU-DENG-Lab/Diffulex/blob/37b1f7f818df3df24e72a278f2f21b687174d3e6/diffulex/vllm_compat.py"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/SJTU-DENG-Lab/Diffulex",
+      "revision": "37b1f7f818df3df24e72a278f2f21b687174d3e6",
+      "summary_sources": [
+        "https://github.com/SJTU-DENG-Lab/Diffulex/blob/37b1f7f818df3df24e72a278f2f21b687174d3e6/README.md"
+      ],
+      "implementation_history": []
+    }
   },
   "sangam": {
     "summary": "Bidirectional attention couples the two ends of a prompt. Sangam schedules complete prefills alongside repeated block denoising so a long prompt need not monopolize a stream of short requests.",
@@ -10849,7 +10871,16 @@
         "Primary paper",
         "https://arxiv.org/abs/2607.04206"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/UT-InfraAI/sangam",
+      "revision": "bf5f000511ba69557b83ed4fc44e8df670eda025",
+      "summary_sources": [
+        "https://github.com/UT-InfraAI/sangam/blob/bf5f000511ba69557b83ed4fc44e8df670eda025/README.md"
+      ],
+      "implementation_history": []
+    }
   },
   "retroinfer": {
     "summary": "A long history can fit in host RAM while reading every key for every generated word remains expensive. RetroInfer organizes the history into clusters and uses each new query to choose where exact attention is worth the transfer.",
@@ -10901,7 +10932,16 @@
         "Primary paper",
         "https://arxiv.org/abs/2505.02922"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/microsoft/RetrievalAttention",
+      "revision": "03f912c6e917c380d9d90c5ec85bb0f161ba53ef",
+      "summary_sources": [
+        "https://github.com/microsoft/RetrievalAttention/blob/03f912c6e917c380d9d90c5ec85bb0f161ba53ef/README.md"
+      ],
+      "implementation_history": []
+    }
   },
   "minference": {
     "summary": "Long prompts make dense causal prefill compute many weak interactions. MInference patches a host model so selected heads follow sparse patterns during the prompt pass, retaining the host generation interface.",
@@ -10953,7 +10993,16 @@
         "Primary paper",
         "https://arxiv.org/abs/2407.02490"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/microsoft/MInference",
+      "revision": "eaa226e211caf3ae2d523e5abc3805b354b2770f",
+      "summary_sources": [
+        "https://github.com/microsoft/MInference/blob/eaa226e211caf3ae2d523e5abc3805b354b2770f/README.md"
+      ],
+      "implementation_history": []
+    }
   },
   "sparda": {
     "summary": "SparDA studies how to predict which history blocks a decoder will need before attention consumes them. The repository includes indexer training and a NOSA/NOSI inference path for testing predictions against actual transfers.",
@@ -11005,7 +11054,16 @@
         "Primary paper",
         "https://arxiv.org/abs/2606.04511"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/NVlabs/SparDA",
+      "revision": "c8e235bacc3ead8dd19b4ff7a37dce8f09f05e9d",
+      "summary_sources": [
+        "https://github.com/NVlabs/SparDA/blob/c8e235bacc3ead8dd19b4ff7a37dce8f09f05e9d/README.md"
+      ],
+      "implementation_history": []
+    }
   },
   "fastserve": {
     "summary": "A request with a long answer can occupy a worker while short requests wait. FastServe makes scheduling decisions between iterations and can move paused KV blocks out of scarce GPU memory.",
@@ -11057,7 +11115,16 @@
         "Primary paper",
         "https://arxiv.org/abs/2305.05920"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/LLMServe/FastServe",
+      "revision": "187a2742bd3eb8514d8609d80ad98e105621feed",
+      "summary_sources": [
+        "https://github.com/LLMServe/FastServe/blob/187a2742bd3eb8514d8609d80ad98e105621feed/README.md"
+      ],
+      "implementation_history": []
+    }
   },
   "fast-dllm": {
     "summary": "Denoising multiple positions together can commit words that disagree with one another. Fast-dLLM's v1 LLaDA implementation selects which predictions to accept together and reuses parts of the attention state between passes.",
@@ -11109,7 +11176,16 @@
         "Block-diffusion v2 paper",
         "https://arxiv.org/abs/2509.26328"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/NVlabs/Fast-dLLM",
+      "revision": "a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b",
+      "summary_sources": [
+        "https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/README.md"
+      ],
+      "implementation_history": []
+    }
   },
   "rwkv-cpp": {
     "summary": "rwkv.cpp ports BlinkDL's RWKV model to ggml so native applications can stream a recurrent language model on a CPU. Each sampled token feeds the next step along with a compact state buffer.",
@@ -11165,7 +11241,16 @@
         "Original model implementation",
         "https://github.com/BlinkDL/RWKV-LM"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/RWKV/rwkv.cpp",
+      "revision": "14663c83b6aba4885a47c1fba91204efc74a49d3",
+      "summary_sources": [
+        "https://github.com/RWKV/rwkv.cpp/blob/14663c83b6aba4885a47c1fba91204efc74a49d3/README.md"
+      ],
+      "implementation_history": []
+    }
   },
   "web-rwkv": {
     "summary": "web-rwkv runs RWKV through Rust and WebGPU, including a WebAssembly path. A client can keep a stream's recurrent tensors on the GPU while sampling logits and supplying the next token.",
@@ -11221,7 +11306,16 @@
         "RWKV model family",
         "https://github.com/BlinkDL/RWKV-LM"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/cryscan/web-rwkv",
+      "revision": "7d917a9acf80198bdbd67715283b9fd81f824e56",
+      "summary_sources": [
+        "https://github.com/cryscan/web-rwkv/blob/7d917a9acf80198bdbd67715283b9fd81f824e56/README.md"
+      ],
+      "implementation_history": []
+    }
   },
   "vattention": {
     "summary": "Serving systems rarely know a request's final length at admission. vAttention gives each request a contiguous virtual KV range and backs it with physical GPU pages as decoding advances. A conventional contiguous attention kernel can keep using tensor offsets.",
@@ -11269,13 +11363,22 @@
         "Primary paper",
         "https://arxiv.org/abs/2405.04437"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/microsoft/vattention",
+      "revision": "71a0e91aa46ff8fa985bcca3327efe0ab9929a39",
+      "summary_sources": [
+        "https://github.com/microsoft/vattention/blob/71a0e91aa46ff8fa985bcca3327efe0ab9929a39/README.md"
+      ],
+      "implementation_history": []
+    }
   },
   "sarathi-serve": {
     "summary": "Sarathi-Serve studies interference between prompt processing and token streaming. Its scheduler cuts long causal prefills into pieces so that decoding requests can continue to advance within a bounded iteration.",
     "summary_ru": "Sarathi-Serve исследует конкуренцию обработки промпта и потоковой выдачи токенов. Планировщик делит длинный causal prefill на части, чтобы уже генерирующие запросы могли продвигаться в пределах ограниченной итерации.",
-    "fit": "Install the package and use examples/offline_inference.py or the OSDI experiment recipes on CUDA. The authors tested A100 and H100. Compare vLLM for block-managed serving and the downstream vAttention artifact for a different memory interface.",
-    "fit_ru": "После установки доступны examples/offline_inference.py и сценарии экспериментов OSDI для CUDA. Авторы тестировали A100 и H100. С vLLM можно сравнить обслуживание запросов, а с производным артефактом vAttention — интерфейс памяти.",
+    "fit": "Install the package and use examples/offline_inference.py (Mixtral-8x7B-Instruct-v0.1) or the OSDI experiment recipes on CUDA. The authors tested A100 and H100. Compare vLLM for block-managed serving and the downstream vAttention artifact for a different memory interface.",
+    "fit_ru": "После установки доступны examples/offline_inference.py (Mixtral-8x7B-Instruct-v0.1) и сценарии экспериментов OSDI для CUDA. Авторы тестировали A100 и H100. С vLLM можно сравнить обслуживание запросов, а с производным артефактом vAttention — интерфейс памяти.",
     "decisions": [
       {
         "id": "d01",
@@ -11316,8 +11419,21 @@
       [
         "OSDI paper",
         "https://www.usenix.org/conference/osdi24/presentation/agrawal"
+      ],
+      [
+        "Offline model example",
+        "https://github.com/microsoft/sarathi-serve/blob/bf7ddaf1d3464aec61d0fb6b9d1312b3b149dc8a/examples/offline_inference.py"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/microsoft/sarathi-serve",
+      "revision": "bf7ddaf1d3464aec61d0fb6b9d1312b3b149dc8a",
+      "summary_sources": [
+        "https://github.com/microsoft/sarathi-serve/blob/bf7ddaf1d3464aec61d0fb6b9d1312b3b149dc8a/README.md"
+      ],
+      "implementation_history": []
+    }
   },
   "layerskip": {
     "summary": "LayerSkip uses a shallow pass through the same language model to draft tokens. Later layers verify a group of proposals, so the runtime can reuse both weights and intermediate activations.",
@@ -11369,6 +11485,15 @@
         "LayerSkip paper",
         "https://arxiv.org/abs/2404.16710"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/facebookresearch/LayerSkip",
+      "revision": "494752e5fbb0a82989f6cb384841684b1c2ef5c3",
+      "summary_sources": [
+        "https://github.com/facebookresearch/LayerSkip/blob/494752e5fbb0a82989f6cb384841684b1c2ef5c3/README.md"
+      ],
+      "implementation_history": []
+    }
   }
 }
