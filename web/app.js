@@ -275,8 +275,7 @@ function mergeLiveSignals(snapshot){
   if(!byId.has(id)||!incoming||typeof incoming!=='object')continue;
   const existing=embeddedSignals[id]||{};
   const entry={...existing};
-  if(Number.isSafeInteger(incoming.stars)&&incoming.stars>=0&&Number.isFinite(Date.parse(incoming.stars_as_of))
-     &&allowedLink(incoming.source,['api.github.com'])){
+  if(hasNewerGitHubStars(incoming,existing.stars_as_of)){
    entry.stars=incoming.stars;
    entry.stars_as_of=incoming.stars_as_of;
    entry.source=incoming.source;

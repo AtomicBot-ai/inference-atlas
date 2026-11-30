@@ -327,7 +327,7 @@
         "Neuron sparsity",
         "Hybrid execution"
       ],
-      "url": "https://github.com/SJTU-IPADS/PowerInfer",
+      "url": "https://github.com/Tiiny-AI/PowerInfer",
       "description": "Размещает часто активные нейроны на GPU, оставшиеся вычисляет на CPU.",
       "facets": {
         "type": "runtime",
@@ -494,7 +494,7 @@
         "Portability",
         "Packaging"
       ],
-      "url": "https://github.com/Mozilla-Ocho/llamafile",
+      "url": "https://github.com/mozilla-ai/llamafile",
       "description": "Дистрибуция inference модели как переносимого исполняемого файла.",
       "facets": {
         "type": "runtime",
@@ -859,7 +859,7 @@
         "Paged KV",
         "Batching"
       ],
-      "url": "https://github.com/PygmalionAI/aphrodite-engine",
+      "url": "https://github.com/dphnAI/sonar",
       "description": "vLLM-derived serving для open models и генерации.",
       "facets": {
         "type": "serving",
@@ -921,7 +921,7 @@
         "Tensor parallelism",
         "Fused kernels"
       ],
-      "url": "https://github.com/microsoft/DeepSpeed",
+      "url": "https://github.com/deepspeedai/DeepSpeed",
       "description": "Optimization stack для inference/training, kernel injection и параллелизм.",
       "facets": {
         "type": "library",
@@ -1049,7 +1049,7 @@
         "Token-level KV",
         "Batching"
       ],
-      "url": "https://github.com/ModelTC/lightllm",
+      "url": "https://github.com/ModelTC/LightLLM",
       "description": "Python inference serving с fine-grained управлением KV slots.",
       "facets": {
         "type": "serving",
@@ -1575,7 +1575,7 @@
         "Prefetch",
         "MoE"
       ],
-      "url": "https://github.com/efficientmoe/moe-infinity",
+      "url": "https://github.com/EfficientMoE/MoE-Infinity",
       "description": "Usage-aware expert caching и prefetch, опирающиеся на маршруты предыдущих запросов.",
       "facets": {
         "type": "library",
@@ -1948,7 +1948,8 @@
           "unknown"
         ],
         "maturity": "unknown"
-      }
+      },
+      "repository_url": "https://github.com/amd/RyzenAI-SW"
     },
     {
       "id": "openvino-genai",
@@ -2049,7 +2050,8 @@
           "unknown"
         ],
         "maturity": "unknown"
-      }
+      },
+      "repository_url": "https://github.com/qualcomm/GenieX"
     },
     {
       "id": "qualcomm-qairt-qnn",
@@ -2067,7 +2069,7 @@
         "Compiler",
         "Quantization"
       ],
-      "url": "https://aihub.qualcomm.com/",
+      "url": "https://www.qualcomm.com/developer/software/qualcomm-ai-engine-direct-sdk",
       "description": "Низкоуровневый Qualcomm AI SDK/runtime для Hexagon NPU.",
       "facets": {
         "type": "sdk",
@@ -2131,7 +2133,7 @@
         "Model compilation",
         "Low-bit"
       ],
-      "url": "https://github.com/Anemll/anemll",
+      "url": "https://github.com/Anemll/Anemll",
       "description": "Исследовательский inference LLM на Apple Neural Engine с подготовленными артефактами.",
       "facets": {
         "type": "unknown",
@@ -2428,7 +2430,7 @@
         "Execution providers",
         "Portability"
       ],
-      "url": "https://github.com/microsoft/onnxruntime",
+      "url": "https://onnxruntime.ai/",
       "description": "Runtime execution provider архитектура, позволяющая разные ускорители.",
       "facets": {
         "type": "runtime",
@@ -2462,7 +2464,7 @@
         "Generation loop",
         "KV cache"
       ],
-      "url": "https://github.com/microsoft/onnxruntime-genai",
+      "url": "https://onnxruntime.ai/docs/genai/",
       "description": "LLM generation API на базе ONNX Runtime и execution providers.",
       "facets": {
         "type": "runtime",
@@ -3037,7 +3039,7 @@
       "tags": [
         "Quantization"
       ],
-      "url": "https://github.com/mobiusml/hqq",
+      "url": "https://github.com/dropbox/hqq",
       "description": "Half-Quadratic Quantization, универсальные алгоритмы квантования.",
       "facets": {
         "type": "library",
@@ -3278,7 +3280,8 @@
           "unknown"
         ],
         "maturity": "unknown"
-      }
+      },
+      "repository_url": "https://github.com/YaoJiayi/CacheBlend"
     },
     {
       "id": "exo",
@@ -3783,7 +3786,7 @@
         "Quantization",
         "Diffusion kernels"
       ],
-      "url": "https://github.com/nunchaku-tech/nunchaku",
+      "url": "https://github.com/nunchux-ai/nunchaku",
       "description": "Низкобитные kernels и runtimes для image diffusion на GPU.",
       "facets": {
         "type": "runtime",

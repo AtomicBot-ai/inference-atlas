@@ -90,9 +90,10 @@ def build(standalone=False, report_base_url=None):
         shutil.copytree(ROOT / "research", OUTPUT / "research")
     architecture = read_json("architecture.json")
     validate_architecture(architecture, dossiers)
-    build_dossiers(catalog, dossiers, learning, architecture)
+    build_dossiers(catalog, dossiers, learning, architecture, signals)
     (OUTPUT / "data.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     shutil.copyfile(CONTENT / "signals.json", OUTPUT / "signals.json")
+    shutil.copyfile(CONTENT / "live-signals.json", OUTPUT / "live-signals.json")
     evolution = evolution_records(read_json("evolution.json"), timeline, learning, dossiers)
     (OUTPUT / "evolution-data.js").write_text("window.ATLAS_EVOLUTION = " + json.dumps(evolution) + ";\n", encoding="utf-8")
     comparison = comparison_data(read_json("comparison.json"), learning, dossiers, architecture)
@@ -132,7 +133,28 @@ def bilingual(text, translation):
             f'{escape(text)}</span>')
 
 
-def build_dossiers(catalog, dossiers, learning, architecture):
+def project_source_link(project, signals):
+    url = project.get("repository_url", project["url"])
+    parsed = urlsplit(url)
+    if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
+        raise ValueError(f"Invalid project URL: {url}")
+    if parsed.hostname != "github.com":
+        return f'<a href="{escape(url)}" data-en="Project source ↗" data-ru="Первоисточник ↗">Project source ↗</a>'
+    repo = parsed.path.strip("/")
+    if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
+        raise ValueError(f"Invalid repository URL: {url}")
+    metric = signals["by_project"].get(project["id"], {})
+    stars = metric.get("stars")
+    measured = metric.get("stars_as_of", signals["as_of"])
+    known = type(stars) is int and stars >= 0
+    count = f"★ {stars:,}".replace(",", "\u202f") if known else ""
+    return (f'<a href="{escape(url)}">GitHub · {escape(repo)} ↗</a> '
+            f'<a id="repository-stars" href="{escape(url)}/stargazers" '
+            f'data-observed="{escape(measured) if known else ""}" title="{escape(measured[:10]) if known else ""}"'
+            f'{"" if known else " hidden"}>{count}</a>')
+
+
+def build_dossiers(catalog, dossiers, learning, architecture, signals):
     template = Template((ROOT / "templates/project.html").read_text(encoding="utf-8"))
     directory = OUTPUT / "projects"
     directory.mkdir()
@@ -179,6 +201,7 @@ def build_dossiers(catalog, dossiers, learning, architecture):
             language_note=("" if dossier.get("summary_ru") else
                            '<p data-en="Dossier text in English" data-ru="Текст досье на английском">Dossier text in English</p>'),
             project_id=project_id,
+            project_source=project_source_link(project, signals),
             diagram=diagram_html(architecture.get(project_id), project['category']),
             name=escape(project["name"]),
             category=escape(catalog["categories"][project["category"]]["subtitle"]),
