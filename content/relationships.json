@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "provenance": "Existing R10 catalog and dossier sources; upstream claims not independently reverified.",
+  "provenance": "Edges listed in source_review have revision-pinned evidence. Other edges retain the R10/R11 catalog provenance.",
   "ecosystems": [
     {
       "id": "strata",
@@ -126,7 +126,10 @@
       "projects": [
         "gufo",
         "gufo-xdna2",
-        "tubo"
+        "tubo",
+        "llama-cpp",
+        "strata",
+        "project-maya"
       ]
     }
   ],
@@ -135,24 +138,24 @@
       "strata",
       "basalt",
       "fork",
-      "Blackwell: NVFP4 / MXFP8, DSpark",
-      "Blackwell: NVFP4 / MXFP8, DSpark",
+      "Strata engine adapted to Blackwell model packs and DSpark",
+      "Движок Strata под паки Blackwell и DSpark",
       "https://github.com/jesdga95/basalt#readme"
     ],
     [
       "basalt",
       "basalt-ampere",
       "fork",
-      "RTX 3090; MMVQ / MMQ",
-      "RTX 3090; MMVQ / MMQ",
+      "RTX 3090 port with sm_86 matrix and recurrence kernels",
+      "Порт для RTX 3090 с ядрами умножения и рекуррентных слоёв под sm_86",
       "https://github.com/penchopenchov/basalt-ampere#readme"
     ],
     [
       "basalt",
       "adamant",
       "fork",
-      "Ada / Ampere; host-memory expert tier",
-      "Ada / Ampere; эксперты в RAM",
+      "Retains Basalt packs; Ada expert path uses integer MMQ",
+      "Те же паки Basalt; целочисленное MMQ для экспертов на Ada",
       "https://github.com/nixcat-dev/adamant#readme"
     ],
     [
@@ -175,8 +178,8 @@
       "strata",
       "strata-rdna3",
       "fork",
-      "HIP / RDNA3; two-card decode",
-      "HIP / RDNA3; decode на двух GPU",
+      "HIP kernels and phase-dependent split across two RX 7900 XTX cards",
+      "Ядра HIP и разные схемы разбиения для prefill и decode на двух RX 7900 XTX",
       "https://github.com/nicejunjie/Strata-rdna3#readme"
     ],
     [
@@ -247,8 +250,8 @@
       "infernix",
       "basalt",
       "borrows",
-      "CUDA kernel credits",
-      "Заимствованные CUDA kernels",
+      "Blackwell kernels adapted from Infernix",
+      "Ядра для Blackwell адаптированы из Infernix",
       "https://github.com/jesdga95/basalt#credits"
     ],
     [
@@ -287,8 +290,8 @@
       "ggml",
       "llama-cpp",
       "uses",
-      "Tensor operators and quantized backends",
-      "Тензорные операции и квантованные backend",
+      "Tensor operations, quantized weights and device backends",
+      "Тензорные операции, квантованные веса и аппаратные бэкенды",
       "https://github.com/ggml-org/ggml"
     ],
     [
@@ -303,8 +306,8 @@
       "llama-cpp",
       "ik-llama-cpp",
       "fork",
-      "IQK kernels and expert placement",
-      "IQK kernels и размещение экспертов",
+      "Fork diverged in 2024; adds IQK kernels and KT formats",
+      "Форк развивается отдельно с 2024 года; ядра IQK и форматы KT",
       "https://github.com/ikawrakow/ik_llama.cpp#features"
     ],
     [
@@ -335,32 +338,32 @@
       "mlx",
       "mlx-lm",
       "uses",
-      "LLM operations on MLX arrays",
-      "LLM-операции поверх MLX",
+      "Model adapters and generation use MLX arrays",
+      "Адаптеры моделей и генерация используют массивы MLX",
       "https://github.com/ml-explore/mlx-lm"
     ],
     [
       "mlx-lm",
       "omlx",
       "uses",
-      "BatchGenerator and model execution",
-      "BatchGenerator и исполнение модели",
+      "oMLX schedules requests around the MLX-LM batch generator",
+      "oMLX распределяет запросы через пакетный генератор MLX-LM",
       "https://github.com/jundot/omlx#continuous-batching"
     ],
     [
       "vllm",
       "vllm-metal",
       "extension",
-      "Hardware plugin, not a standalone fork",
-      "Аппаратный плагин, не отдельный форк",
+      "Platform plugin consumes vLLM scheduler output",
+      "Плагин платформы исполняет решения планировщика vLLM",
       "https://github.com/vllm-project/vllm-metal"
     ],
     [
       "mlx-lm",
       "vllm-metal",
       "uses",
-      "Model layers via MLX-LM",
-      "Слои модели через MLX-LM",
+      "Uses MLX-LM model implementations on Apple GPUs",
+      "Использует реализации моделей MLX-LM на GPU Apple",
       "https://github.com/vllm-project/vllm-metal"
     ],
     [
@@ -391,17 +394,255 @@
       "gufo",
       "gufo-xdna2",
       "fork",
-      "Overlap GPU and NPU projections",
-      "Перекрытие вычислений GPU и NPU",
+      "Schedules selected prefill projections on XDNA2 via XRT",
+      "Часть проекций prefill исполняется на XDNA2 через XRT",
       "https://github.com/gufo-org/gufo/issues/558"
     ],
     [
       "gufo",
       "tubo",
       "fork",
-      "32 GB unified memory; low-bit KV",
-      "32 ГБ общей памяти; низкобитный KV",
+      "Gufo engine tuned for a 32 GB Strix Halo laptop",
+      "Движок Gufo адаптирован для ноутбука Strix Halo с 32 ГБ",
       "https://github.com/Cold-Serve-Labs/tubo#readme"
+    ],
+    [
+      "ninfer",
+      "basalt",
+      "inspired",
+      "Basalt credits NInfer for design ideas",
+      "Basalt указывает NInfer как источник идей",
+      "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/README.md#L89-L96"
+    ],
+    [
+      "llama-cpp",
+      "strata",
+      "borrows",
+      "Adapts parts of llama.cpp/ggml, including CPU quant kernels",
+      "Использует код llama.cpp/ggml, включая CPU-ядра для квантов",
+      "https://github.com/Niko1221/Strata/blob/8db8753d55850a1e36cf61db19faf8f08fa90f30/docs/HOW_IT_WORKS.md"
+    ],
+    [
+      "llama-cpp",
+      "gufo",
+      "borrows",
+      "Gufo credits adapted llama.cpp/ggml code",
+      "В NOTICE Gufo указан адаптированный код llama.cpp/ggml",
+      "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/NOTICE#L9-L18"
+    ],
+    [
+      "gufo-xdna2",
+      "gufo",
+      "borrows",
+      "Flash-Next GDN row reuse and SSM stride optimization returned upstream",
+      "В Gufo вернулись переиспользование строк GDN и оптимизация шага SSM для Flash-Next",
+      "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/NOTICE#L19-L20"
+    ],
+    [
+      "vllm",
+      "omlx",
+      "inspired",
+      "Block KV management and prefix sharing inspired by vLLM",
+      "Пример vLLM повлиял на блочный KV-кэш и переиспользование префиксов",
+      "https://github.com/jundot/omlx/blob/1862bd1749ee6af9b184340a723bac3457b9b83c/README.md#L186-L195"
+    ],
+    [
+      "strata",
+      "tubo",
+      "inspired",
+      "Tubo credits Strata design notes and kernel ideas",
+      "Tubo ссылается на описание архитектуры и идеи ядер Strata",
+      "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/README.md"
+    ],
+    [
+      "project-maya",
+      "tubo",
+      "inspired",
+      "Tubo credits Project Maya design notes and kernel ideas",
+      "Tubo ссылается на описание архитектуры и идеи ядер Project Maya",
+      "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/README.md"
+    ],
+    [
+      "gufo-xdna2",
+      "tubo",
+      "inspired",
+      "GPU/NPU prefill split cited as a design influence",
+      "Разделение prefill между GPU и NPU указано как источник идеи",
+      "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/README.md"
+    ],
+    [
+      "llama-cpp",
+      "basalt",
+      "borrows",
+      "Credits adapted llama.cpp/ggml code alongside Infernix kernels",
+      "Указывает llama.cpp/ggml среди источников кода наряду с ядрами Infernix",
+      "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/README.md#L89-L96"
+    ],
+    [
+      "llama-cpp",
+      "basalt-ampere",
+      "borrows",
+      "Ampere tree identifies the llama.cpp revision behind its CUDA MMVQ code",
+      "В CUDA-ядре MMVQ указана конкретная ревизия llama.cpp",
+      "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/src/kernels/cuda/native_mmvq.cu#L1-L8"
+    ],
+    [
+      "llama-cpp",
+      "tubo",
+      "borrows",
+      "Uses ggml weight block formats and reference kernels",
+      "Использует форматы блоков весов и эталонные ядра ggml",
+      "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/README.md"
     ]
-  ]
+  ],
+  "source_review": {
+    "checked_at": "2026-11-30",
+    "edges": [
+      {
+        "from": "strata",
+        "to": "basalt",
+        "kind": "fork",
+        "source": "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/README.md"
+      },
+      {
+        "from": "basalt",
+        "to": "adamant",
+        "kind": "fork",
+        "source": "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/README.md"
+      },
+      {
+        "from": "basalt",
+        "to": "basalt-ampere",
+        "kind": "fork",
+        "source": "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/docs/ampere.md"
+      },
+      {
+        "from": "strata",
+        "to": "strata-rdna3",
+        "kind": "fork",
+        "source": "https://github.com/nicejunjie/Strata-rdna3/blob/0c3df0ef9e9cee9031920c5ec4aa16e13e6fdbfd/README.md#L24-L31"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "ik-llama-cpp",
+        "kind": "fork",
+        "source": "https://github.com/ikawrakow/ik_llama.cpp/blob/d79124f516dc570791f5be315f3c45ef7919a68d/README.md"
+      },
+      {
+        "from": "ggml",
+        "to": "llama-cpp",
+        "kind": "uses",
+        "source": "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/README.md"
+      },
+      {
+        "from": "mlx",
+        "to": "mlx-lm",
+        "kind": "uses",
+        "source": "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/mlx_lm/generate.py"
+      },
+      {
+        "from": "mlx-lm",
+        "to": "omlx",
+        "kind": "uses",
+        "source": "https://github.com/jundot/omlx/blob/1862bd1749ee6af9b184340a723bac3457b9b83c/omlx/scheduler.py"
+      },
+      {
+        "from": "vllm",
+        "to": "vllm-metal",
+        "kind": "extension",
+        "source": "https://github.com/vllm-project/vllm-metal/blob/f2717e69c87fdb8fb91937883a4d11053100c951/vllm_metal/v1/model_runner.py"
+      },
+      {
+        "from": "mlx-lm",
+        "to": "vllm-metal",
+        "kind": "uses",
+        "source": "https://github.com/vllm-project/vllm-metal/blob/f2717e69c87fdb8fb91937883a4d11053100c951/docs/supported_models.md"
+      },
+      {
+        "from": "gufo",
+        "to": "gufo-xdna2",
+        "kind": "fork",
+        "source": "https://github.com/mikealanni/gufo/blob/f83230e05da28460a203e9bc3f9419eeb270329f/README.md"
+      },
+      {
+        "from": "gufo",
+        "to": "tubo",
+        "kind": "fork",
+        "source": "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/README.md"
+      },
+      {
+        "from": "infernix",
+        "to": "basalt",
+        "kind": "borrows",
+        "source": "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/README.md#L89-L96"
+      },
+      {
+        "from": "ninfer",
+        "to": "basalt",
+        "kind": "inspired",
+        "source": "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/README.md#L89-L96"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "strata",
+        "kind": "borrows",
+        "source": "https://github.com/Niko1221/Strata/blob/8db8753d55850a1e36cf61db19faf8f08fa90f30/docs/HOW_IT_WORKS.md"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "gufo",
+        "kind": "borrows",
+        "source": "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/NOTICE#L9-L18"
+      },
+      {
+        "from": "gufo-xdna2",
+        "to": "gufo",
+        "kind": "borrows",
+        "source": "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/NOTICE#L19-L20"
+      },
+      {
+        "from": "vllm",
+        "to": "omlx",
+        "kind": "inspired",
+        "source": "https://github.com/jundot/omlx/blob/1862bd1749ee6af9b184340a723bac3457b9b83c/README.md#L186-L195"
+      },
+      {
+        "from": "strata",
+        "to": "tubo",
+        "kind": "inspired",
+        "source": "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/README.md"
+      },
+      {
+        "from": "project-maya",
+        "to": "tubo",
+        "kind": "inspired",
+        "source": "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/README.md"
+      },
+      {
+        "from": "gufo-xdna2",
+        "to": "tubo",
+        "kind": "inspired",
+        "source": "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/README.md"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "basalt",
+        "kind": "borrows",
+        "source": "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/README.md#L89-L96"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "basalt-ampere",
+        "kind": "borrows",
+        "source": "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/src/kernels/cuda/native_mmvq.cu#L1-L8",
+        "parent_source": "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/src/kernels/cuda/native_mmvq.cu#L1-L8"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "tubo",
+        "kind": "borrows",
+        "source": "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/README.md"
+      }
+    ]
+  }
 }

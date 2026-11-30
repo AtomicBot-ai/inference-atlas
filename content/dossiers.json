@@ -1,6 +1,6 @@
 {
   "llama-cpp": {
-    "summary": "A portable C/C++ runtime and local server for running language models from downloadable GGUF files.",
+    "summary": "llama.cpp supplies the model loader, inference loop and local server around ggml's tensor operations and device backends. Weights loaded from GGUF can be placed across CPU and accelerators; the model need not fit on one GPU. ik_llama.cpp branched from this code, while the RPC backend remains part of upstream.",
     "decisions": [
       {
         "title": "A model can straddle CPU and GPU",
@@ -19,6 +19,42 @@
         "body": "In the two-model path, a small model proposes a continuation. The target evaluates those candidate positions together. A greedy verifier keeps the matching prefix, emits the target choice at the first mismatch and drops the remaining guesses. A long accepted prefix amortizes a target pass over several output tokens. A weak draft still costs time to run and memory to keep beside the target.",
         "id": "d03",
         "legacy_anchor": "decision-verify-a-draft-against-the-target-in-one-batch"
+      },
+      {
+        "title": "An expert-cache miss can run on the host or trigger a transfer",
+        "body": "For small batches the optional MoE cache keeps frequently selected host experts on the device. The cache groups experts into frequency classes for replacement. Once it fills, the configured CPU share determines which misses run on the host while device hits execute; remaining misses upload. Before it fills, misses upload to populate it. Large batches use a different upload path. The balance changes with host bandwidth, pinned versus mapped weights, and PCIe speed.",
+        "id": "d04",
+        "legacy_anchor": "decision-an-expert-cache-miss-can-run-on-the-host-or-trigger-a-transfer",
+        "source_urls": [
+          "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/src/llama-moe-cache.cpp",
+          "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/docs/moe-cache.md"
+        ],
+        "evidence_kind": "code",
+        "scope": "Optional MoE expert cache for small batches with host-resident expert weights."
+      },
+      {
+        "title": "Server slots and model placement are separate controls",
+        "body": "The server exposes parallel slots and a shared KV pool; layer, row and experimental tensor splits determine where work and state reside. Documented builds include CPU, Metal, CUDA, HIP, Vulkan and SYCL. The repo demonstrates a Qwen3.5 GGUF; the benchmark guide exercises Qwen2 7B Q4_K_M. Backend support for an operator or quant must be checked on the chosen path. The GGUF architecture registry distinguishes Llama, Qwen3 MoE, Gemma 4 and the recurrent Mamba and Mamba2 families.",
+        "id": "d05",
+        "legacy_anchor": "decision-server-slots-and-model-placement-are-separate-controls",
+        "source_urls": [
+          "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/README.md",
+          "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/tools/server/README.md",
+          "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/docs/build.md",
+          "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/tools/llama-bench/README.md",
+          "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/src/llama-arch.cpp#L11-L89"
+        ],
+        "evidence_kind": "documented_scope"
+      },
+      {
+        "title": "Distributing a model that already fits can slow decode",
+        "body": "SiliconBench Table 4 measured a single request, Qwen3.5-35B-A3B 8-bit, 512 output tokens on M4 Pro Mac minis with 64 GB each. At 4,096 context tokens llama.cpp delivered 39.0 decode tokens/s on one node and 31.2 across two via pipeline parallelism over TCP. MLX-LM used tensor parallelism over RDMA in its two-node row. The transports and splits differ; this experiment does not isolate a kernel-speed difference.",
+        "id": "d06",
+        "legacy_anchor": "decision-distributing-a-model-that-already-fits-can-slow-decode",
+        "source_urls": [
+          "https://arxiv.org/html/2609.19169"
+        ],
+        "evidence_kind": "published_study"
       }
     ],
     "fit": "A runnable local baseline with a CLI and HTTP server. First check the model architecture and GGUF tensor types against the chosen backend. For two-model decoding, budget both models and their state. Compare against ordinary decode on the same prompt, sampling policy and offload configuration.",
@@ -34,11 +70,64 @@
       [
         "llama.cpp guide to draft generation and verification",
         "https://github.com/ggml-org/llama.cpp/blob/master/docs/speculative.md"
+      ],
+      [
+        "README.md",
+        "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/README.md"
+      ],
+      [
+        "tools/server/README.md",
+        "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/tools/server/README.md"
+      ],
+      [
+        "src/llama-moe-cache.cpp",
+        "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/src/llama-moe-cache.cpp"
+      ],
+      [
+        "docs/moe-cache.md",
+        "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/docs/moe-cache.md"
+      ],
+      [
+        "docs/build.md",
+        "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/docs/build.md"
+      ],
+      [
+        "tools/llama-bench/README.md",
+        "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/tools/llama-bench/README.md"
+      ],
+      [
+        "SiliconBench, Table 4",
+        "https://arxiv.org/html/2609.19169"
+      ],
+      [
+        "Commit · ggml: support quant scales for fp8 and nvfp4 (#28898)",
+        "https://github.com/ggml-org/llama.cpp/commit/a386950136a817a6e0368446922a48431920103c"
+      ],
+      [
+        "Commit · moe-cache : support experts selected on another backend (#33133)",
+        "https://github.com/ggml-org/llama.cpp/commit/e7ec6361dc3c57ca6ffb773c750daaa90196b1c5"
+      ],
+      [
+        "GGUF architecture registry",
+        "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/src/llama-arch.cpp#L11-L89"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/ggml-org/llama.cpp",
+      "revision": "81a22ceb7bf3026860664cc08d8918849c7ad65d",
+      "summary_sources": [
+        "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/README.md",
+        "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/tools/server/README.md"
+      ],
+      "implementation_history": [
+        "https://github.com/ggml-org/llama.cpp/commit/a386950136a817a6e0368446922a48431920103c",
+        "https://github.com/ggml-org/llama.cpp/commit/e7ec6361dc3c57ca6ffb773c750daaa90196b1c5"
+      ]
+    }
   },
   "ik-llama-cpp": {
-    "summary": "A llama.cpp fork for experimenting with quantized and hybrid inference, especially on CPU and NVIDIA systems.",
+    "summary": "ik_llama.cpp began as a llama.cpp fork in June 2024; its maintainer dates the last upstream sync to August 2024. It retains GGUF and ggml interfaces, with its own IQK kernel selection, quant formats and weight repacking. Its compatibility list has since diverged from its immediate parent.",
     "decisions": [
       {
         "title": "Quantization and kernel layout are tuned together",
@@ -51,6 +140,40 @@
         "body": "The fork can reload expert tensors on demand and keep an expert cache. This targets uneven expert reuse, independently of its quantized matrix kernels.",
         "id": "d02",
         "legacy_anchor": "decision-expert-residency-can-adapt-during-decode"
+      },
+      {
+        "title": "Use different trellis kernels for a prompt and a generated token",
+        "body": "The IQK entry points dispatch quantized matrix products, including an expert-indexed MoE path. For KT quants on AVX-512, the developer describes converting rows into a Q8_K_R16 representation for prompt GEMM, then decoding trellis values in registers or with table lookups for token generation. The useful mix of gathers and arithmetic depends on CPU execution ports. Changing activation rounding also changes error relative to bf16.",
+        "id": "d03",
+        "legacy_anchor": "decision-use-different-trellis-kernels-for-a-prompt-and-a-generated-token",
+        "source_urls": [
+          "https://github.com/ikawrakow/ik_llama.cpp/blob/d79124f516dc570791f5be315f3c45ef7919a68d/ggml/src/iqk/iqk_mul_mat.cpp#L678-L719",
+          "https://github.com/ikawrakow/ik_llama.cpp/blob/d79124f516dc570791f5be315f3c45ef7919a68d/ggml/src/iqk/iqk_mul_mat.cpp#L951-L985",
+          "https://github.com/ikawrakow/ik_llama.cpp/pull/2724"
+        ],
+        "evidence_kind": "code",
+        "scope": "KT quantized matrix multiplication on AVX-512."
+      },
+      {
+        "title": "A GGUF extension is only useful with a matching kernel",
+        "body": "The maintainers identify CPU (AVX2 or NEON and newer) and CUDA (Turing and newer) as the fully functional, performant paths. Some KT code also exists for Metal; its presence does not give Metal equivalent support. The model list and MLA handling include DeepSeek; Qwen3.8-27B was used for the KT CPU measurements. The fork also offers graph-split execution, MTP and dynamic MoE residency. Its README warns about incoherent output reported with graph splitting and partial CPU offload. A backend listed for one KT type does not establish the same coverage for all IQK types.",
+        "id": "d04",
+        "legacy_anchor": "decision-a-gguf-extension-is-only-useful-with-a-matching-kernel",
+        "source_urls": [
+          "https://github.com/ikawrakow/ik_llama.cpp/blob/d79124f516dc570791f5be315f3c45ef7919a68d/README.md",
+          "https://github.com/ikawrakow/ik_llama.cpp/blob/d79124f516dc570791f5be315f3c45ef7919a68d/docs/parameters.md"
+        ],
+        "evidence_kind": "documented_scope"
+      },
+      {
+        "title": "AVX-512 gains depend on the kernel build",
+        "body": "PR 2724 reports tg32 on Qwen3.8-27B, Xeon Gold 6248R, eight threads and clang 22. In the default build the author measured 88% higher generation speed for IQ4_KT and 108% for IQ2_KT relative to the prior path. IQ4_KT mean KL divergence against bf16 moved from 0.0261 to 0.0279. These are before/after results within the fork, not an A/B against current llama.cpp.",
+        "id": "d05",
+        "legacy_anchor": "decision-avx-512-gains-depend-on-the-kernel-build",
+        "source_urls": [
+          "https://github.com/ikawrakow/ik_llama.cpp/pull/2724"
+        ],
+        "evidence_kind": "author_benchmark"
       }
     ],
     "fit": "Worth reading when a model partly fits in VRAM and CPU execution matters. Fork-specific formats and offload options require checking compatibility before reusing a model file or a flag.",
@@ -62,8 +185,52 @@
       [
         "Project source",
         "https://github.com/ikawrakow/ik_llama.cpp"
+      ],
+      [
+        "README.md · L1-L35",
+        "https://github.com/ikawrakow/ik_llama.cpp/blob/d79124f516dc570791f5be315f3c45ef7919a68d/README.md#L1-L35"
+      ],
+      [
+        "ggml/src/iqk/iqk_mul_mat.cpp · L678-L719",
+        "https://github.com/ikawrakow/ik_llama.cpp/blob/d79124f516dc570791f5be315f3c45ef7919a68d/ggml/src/iqk/iqk_mul_mat.cpp#L678-L719"
+      ],
+      [
+        "ggml/src/iqk/iqk_mul_mat.cpp · L951-L985",
+        "https://github.com/ikawrakow/ik_llama.cpp/blob/d79124f516dc570791f5be315f3c45ef7919a68d/ggml/src/iqk/iqk_mul_mat.cpp#L951-L985"
+      ],
+      [
+        "Upstream change 2724",
+        "https://github.com/ikawrakow/ik_llama.cpp/pull/2724"
+      ],
+      [
+        "README.md",
+        "https://github.com/ikawrakow/ik_llama.cpp/blob/d79124f516dc570791f5be315f3c45ef7919a68d/README.md"
+      ],
+      [
+        "docs/parameters.md",
+        "https://github.com/ikawrakow/ik_llama.cpp/blob/d79124f516dc570791f5be315f3c45ef7919a68d/docs/parameters.md"
+      ],
+      [
+        "Commit · iqk: NEON kernels for MXFP4_R8 and Q2_0_R8 (#3049)",
+        "https://github.com/ikawrakow/ik_llama.cpp/commit/bbdab7fe909dab2b4a508e228a11e649daf058ea"
+      ],
+      [
+        "Commit · inkling2: compute the relative bias inside FA (#3019)",
+        "https://github.com/ikawrakow/ik_llama.cpp/commit/da9549d78b9522768cb0e34c8c47a915f1f9da44"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/ikawrakow/ik_llama.cpp",
+      "revision": "d79124f516dc570791f5be315f3c45ef7919a68d",
+      "summary_sources": [
+        "https://github.com/ikawrakow/ik_llama.cpp/blob/d79124f516dc570791f5be315f3c45ef7919a68d/README.md#L1-L35"
+      ],
+      "implementation_history": [
+        "https://github.com/ikawrakow/ik_llama.cpp/commit/bbdab7fe909dab2b4a508e228a11e649daf058ea",
+        "https://github.com/ikawrakow/ik_llama.cpp/commit/da9549d78b9522768cb0e34c8c47a915f1f9da44"
+      ]
+    }
   },
   "ggml": {
     "summary": "A lightweight tensor library used by local inference engines such as llama.cpp and whisper.cpp.",
@@ -90,7 +257,7 @@
     ]
   },
   "mlx": {
-    "summary": "Apple’s array and machine-learning framework for experimenting with models on Apple Silicon.",
+    "summary": "MLX is an array and automatic-differentiation framework. A model author describes computation as array operations; the runtime schedules them when results are demanded. NumPy, PyTorch, JAX and ArrayFire are design influences. MLX-LM builds generation and model adapters on top of this framework.",
     "decisions": [
       {
         "title": "Unified memory and lazy execution",
@@ -109,6 +276,40 @@
         "body": "Array expressions record dependencies until a result is needed. For example, timing only the construction of two matrix expressions omits their deferred execution. Evaluate the final array inside the timed region. Reading a scalar into Python can also force evaluation. Too many such reads split useful work into small submissions, while a long deferred loop grows the pending graph.",
         "id": "d03",
         "legacy_anchor": "decision-evaluate-a-dependency-graph-at-a-deliberate-boundary"
+      },
+      {
+        "title": "Waiting for an array is part of measuring it",
+        "body": "async_eval can enqueue a new graph and return. eval waits even for already-scheduled outputs; for unscheduled outputs it submits the graph and waits on its synchronizer. On Apple Silicon the CPU and GPU can share array storage, but a consumer still needs the result to be ready. Timing Python graph construction alone omits this work. Request admission and KV policy belong to the calling application.",
+        "id": "d04",
+        "legacy_anchor": "decision-waiting-for-an-array-is-part-of-measuring-it",
+        "source_urls": [
+          "https://github.com/ml-explore/mlx/blob/9b49b465fd2e3d7e3209cf0acd0eb7d2688e5c44/mlx/transforms.cpp#L423-L452",
+          "https://github.com/ml-explore/mlx/blob/9b49b465fd2e3d7e3209cf0acd0eb7d2688e5c44/mlx/backend/metal/allocator.cpp",
+          "https://github.com/ml-explore/mlx/blob/9b49b465fd2e3d7e3209cf0acd0eb7d2688e5c44/README.md"
+        ],
+        "evidence_kind": "code",
+        "scope": "Synchronous and asynchronous evaluation of lazy MLX array graphs."
+      },
+      {
+        "title": "Hardware backends and model packages live at different layers",
+        "body": "MLX documents Apple Silicon plus Linux CUDA and CPU packages. The framework supplies primitives; MLX-LM and other libraries decide which checkpoints, quantized model layouts and tokenizers they expose. A result from a CUDA primitive cannot be used to predict Metal generation throughput. Even within one backend the distribution of indices can change contention.",
+        "id": "d05",
+        "legacy_anchor": "decision-hardware-backends-and-model-packages-live-at-different-layers",
+        "source_urls": [
+          "https://github.com/ml-explore/mlx/blob/9b49b465fd2e3d7e3209cf0acd0eb7d2688e5c44/README.md",
+          "https://github.com/ml-explore/mlx/pull/4967"
+        ],
+        "evidence_kind": "documented_scope"
+      },
+      {
+        "title": "A scatter-add microbenchmark measures a primitive",
+        "body": "In MLX PR 4967 the contributor tested contiguous aligned bf16 row updates. On H100, 8,192 updates of width 1,024 into 50,304 rows took a median 0.246 ms before and 0.154 ms after the CUDA kernel change for uniform indices. At the same shape Zipf indices gave 3.071 and 0.152 ms. The harness materialized inputs, warmed up, and timed evaluated outputs. No model or tokens/s metric was involved.",
+        "id": "d06",
+        "legacy_anchor": "decision-a-scatter-add-microbenchmark-measures-a-primitive",
+        "source_urls": [
+          "https://github.com/ml-explore/mlx/pull/4967"
+        ],
+        "evidence_kind": "author_benchmark"
       }
     ],
     "fit": "MLX supplies array operations and device execution for applications such as MLX LM. On Apple Silicon shared physical memory can avoid a copy, while producer and consumer still need an execution order. Measure an evaluated result before using an array-level timing to reason about token latency.",
@@ -120,11 +321,47 @@
       [
         "MLX lazy evaluation and implicit synchronization points",
         "https://ml-explore.github.io/mlx/build/html/usage/lazy_evaluation.html"
+      ],
+      [
+        "README.md",
+        "https://github.com/ml-explore/mlx/blob/9b49b465fd2e3d7e3209cf0acd0eb7d2688e5c44/README.md"
+      ],
+      [
+        "mlx/transforms.cpp · L423-L452",
+        "https://github.com/ml-explore/mlx/blob/9b49b465fd2e3d7e3209cf0acd0eb7d2688e5c44/mlx/transforms.cpp#L423-L452"
+      ],
+      [
+        "mlx/backend/metal/allocator.cpp",
+        "https://github.com/ml-explore/mlx/blob/9b49b465fd2e3d7e3209cf0acd0eb7d2688e5c44/mlx/backend/metal/allocator.cpp"
+      ],
+      [
+        "Upstream change 4967",
+        "https://github.com/ml-explore/mlx/pull/4967"
+      ],
+      [
+        "Commit · Fixed linking thread_local counters with MinGW (#5004)",
+        "https://github.com/ml-explore/mlx/commit/19bef68caba46c82fe34ae45b6e8dfaf00618295"
+      ],
+      [
+        "Commit · Fix checkpoint backward scheduling for chunked recurrences (#4907)",
+        "https://github.com/ml-explore/mlx/commit/6793c9ac4d641fea33247d49828ec68e4168b184"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/ml-explore/mlx",
+      "revision": "9b49b465fd2e3d7e3209cf0acd0eb7d2688e5c44",
+      "summary_sources": [
+        "https://github.com/ml-explore/mlx/blob/9b49b465fd2e3d7e3209cf0acd0eb7d2688e5c44/README.md"
+      ],
+      "implementation_history": [
+        "https://github.com/ml-explore/mlx/commit/19bef68caba46c82fe34ae45b6e8dfaf00618295",
+        "https://github.com/ml-explore/mlx/commit/6793c9ac4d641fea33247d49828ec68e4168b184"
+      ]
+    }
   },
   "mlx-lm": {
-    "summary": "A Python library and CLI for generating text, converting models and fine-tuning LLMs with MLX on Macs.",
+    "summary": "MLX-LM turns MLX arrays into a language-model toolchain. It loads model-specific Python modules and a tokenizer, converts or quantizes weights, and implements sampling and batched generation. oMLX reuses its batch generator; vLLM Metal uses model implementations with a different serving path.",
     "decisions": [
       {
         "title": "A model toolchain around one runtime",
@@ -137,6 +374,41 @@
         "body": "The prompt cache reuses earlier model computation during generation. The conversion tool prepares smaller model weights ahead of time, which reduces the model footprint whether prompts repeat or not.",
         "id": "d02",
         "legacy_anchor": "decision-prompt-caching-and-weight-conversion-solve-different-problems"
+      },
+      {
+        "title": "Choose between storing more history and bounding its cost",
+        "body": "KVCache extends key/value storage as offsets grow. QuantizedKVCache stores quantized arrays plus their scales and biases. RotatingKVCache keeps a bounded rotating region, with an optional preserved start. A smaller element representation and a bounded history change different properties of attention. BatchGenerator coordinates generation across requests; a serialized prompt cache can amortize prefill even for unchanged weight precision.",
+        "id": "d03",
+        "legacy_anchor": "decision-choose-between-storing-more-history-and-bounding-its-cost",
+        "source_urls": [
+          "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/mlx_lm/models/cache.py#L251-L461",
+          "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/mlx_lm/generate.py",
+          "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/README.md"
+        ],
+        "evidence_kind": "code",
+        "scope": "Groupwise quantized KV and rotating attention caches in MLX-LM."
+      },
+      {
+        "title": "Weight precision changes prompt and decode differently",
+        "body": "The library documents Mistral-7B-Instruct in 4-bit and benchmarks Qwen3-4B-Instruct-2507 at bf16 and several groupwise precisions. Model conversion, cache format and rotating-cache size are separate decisions. Reduced precision can reduce memory traffic in decode while losing accuracy or prompt throughput. Apple Silicon is the documented local target here.",
+        "id": "d04",
+        "legacy_anchor": "decision-weight-precision-changes-prompt-and-decode-differently",
+        "source_urls": [
+          "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/README.md",
+          "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/mlx_lm/BENCHMARKS.md"
+        ],
+        "evidence_kind": "documented_scope"
+      },
+      {
+        "title": "A fixed M4 Max run separates prompt speed, decode and accuracy",
+        "body": "With a 2,048-token prompt and 128 generated tokens on an M4 Max 64 GB, MLX-LM 0.28.2 reported Qwen3-4B-Instruct-2507 at 1,780.63 prompt and 52.47 decode tokens/s in bf16. The q4 row reported 1,622.27 and 134.52. Reported memory fell from 9.02 to 3.35 GB and MMLU Pro from 64.05 to 60.72. These figures describe that package revision and checkpoint conversion. The reported q4 change concerns weight precision.",
+        "id": "d05",
+        "legacy_anchor": "decision-a-fixed-m4-max-run-separates-prompt-speed-decode-and-accuracy",
+        "source_urls": [
+          "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/mlx_lm/BENCHMARKS.md#L23-L44",
+          "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/mlx_lm/BENCHMARKS.md#L5-L15"
+        ],
+        "evidence_kind": "author_benchmark"
       }
     ],
     "fit": "Use it to inspect or prototype local model execution. A multi-user service can build on these primitives, as oMLX does with its scheduler and cache.",
@@ -144,8 +416,53 @@
       [
         "Technical documentation",
         "https://github.com/ml-explore/mlx-lm"
+      ],
+      [
+        "README.md",
+        "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/README.md"
+      ],
+      [
+        "mlx_lm/generate.py",
+        "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/mlx_lm/generate.py"
+      ],
+      [
+        "mlx_lm/models/cache.py · L251-L461",
+        "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/mlx_lm/models/cache.py#L251-L461"
+      ],
+      [
+        "mlx_lm/BENCHMARKS.md",
+        "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/mlx_lm/BENCHMARKS.md"
+      ],
+      [
+        "mlx_lm/BENCHMARKS.md · L23-L44",
+        "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/mlx_lm/BENCHMARKS.md#L23-L44"
+      ],
+      [
+        "Commit · Server V2 (#2040)",
+        "https://github.com/ml-explore/mlx-lm/commit/6fe0ce48c90cec11f2c305830ceba461051c33b2"
+      ],
+      [
+        "Commit · New models layout (#2082)",
+        "https://github.com/ml-explore/mlx-lm/commit/2d4df8d94a80c0f9f8794e54fafee08728b04fc6"
+      ],
+      [
+        "Benchmark commands and token counts",
+        "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/mlx_lm/BENCHMARKS.md#L5-L15"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/ml-explore/mlx-lm",
+      "revision": "6fe0ce48c90cec11f2c305830ceba461051c33b2",
+      "summary_sources": [
+        "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/README.md",
+        "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/mlx_lm/generate.py"
+      ],
+      "implementation_history": [
+        "https://github.com/ml-explore/mlx-lm/commit/6fe0ce48c90cec11f2c305830ceba461051c33b2",
+        "https://github.com/ml-explore/mlx-lm/commit/2d4df8d94a80c0f9f8794e54fafee08728b04fc6"
+      ]
+    }
   },
   "exllamav3": {
     "summary": "A GPU-focused LLM engine paired with the EXL3 quantization format for running large models on NVIDIA cards.",
@@ -396,7 +713,7 @@
     ]
   },
   "omlx": {
-    "summary": "An Apple Silicon model server for running several local chat or coding requests concurrently.",
+    "summary": "oMLX is a Mac model server built on MLX-LM. It adds admission, model residency and cache persistence around BatchGenerator. The authors credit vLLM as inspiration for block-based KV management; this is a design relationship, distinct from its dependency on MLX-LM.",
     "decisions": [
       {
         "title": "Start new requests while a batch is already running",
@@ -422,6 +739,41 @@
         "body": "A request for model B can arrive while model A occupies the Mac’s shared memory. The engine pool can unload a least-recently-used model under memory pressure. Pinning protects a frequently used model but reduces the pool available to others. Returning to an evicted model incurs a weight reload even when its prompt KV blocks survived on SSD.",
         "id": "d04",
         "legacy_anchor": "decision-evict-a-model-when-the-engine-pool-needs-room"
+      },
+      {
+        "title": "Restore a cold prefix before admitting new prompt work",
+        "body": "The scheduler owns the waiting queue and associates request IDs with MLX-LM batch-generator UIDs. Cached prefix blocks can be shared in RAM or restored from SSD safetensors. History records a fix moving the cold read before request admission. Startup of a second model can still evict weights under the engine-pool memory budget even if its prefix survives on disk. Warm prefix, cold prefix and cold weights are three different latency experiments.",
+        "id": "d05",
+        "legacy_anchor": "decision-restore-a-cold-prefix-before-admitting-new-prompt-work",
+        "source_urls": [
+          "https://github.com/jundot/omlx/blob/1862bd1749ee6af9b184340a723bac3457b9b83c/omlx/scheduler.py#L2291-L2325",
+          "https://github.com/jundot/omlx/blob/1862bd1749ee6af9b184340a723bac3457b9b83c/README.md#L186-L217",
+          "https://github.com/jundot/omlx/commit/4569d23fd5ffab16acd3c1bee781bef267b13d34"
+        ],
+        "evidence_kind": "code",
+        "scope": "Prefix-cache admission and SSD restore in the MLX-LM serving path."
+      },
+      {
+        "title": "Model compatibility can depend on how oMLX was installed",
+        "body": "The project specifies macOS 15+, Apple Silicon and Python 3.11–3.13; it also serves supported vision-language models. Its optional Affine4 and Affine8 paths compress KV independently of the checkpoint. The README flags performance and memory regressions for specific families when native Metal kernels are absent. For GLM-5.2 an installation that starts successfully can still take the generic DSA prefill path.",
+        "id": "d06",
+        "legacy_anchor": "decision-model-compatibility-can-depend-on-how-omlx-was-installed",
+        "source_urls": [
+          "https://github.com/jundot/omlx/blob/1862bd1749ee6af9b184340a723bac3457b9b83c/README.md#L82-L96",
+          "https://github.com/jundot/omlx/blob/1862bd1749ee6af9b184340a723bac3457b9b83c/README.md#L182-L203"
+        ],
+        "evidence_kind": "documented_scope"
+      },
+      {
+        "title": "Installing the native kernel changes the GLM prefill path",
+        "body": "The oMLX maintainers report 845 versus approximately 29 prompt tokens/s for GLM-5.2 fused versus generic DSA prefill on an M3 Ultra. That README comparison omits prompt length, batch size and weight precision. It diagnoses a missing kernel and cannot serve as a general server throughput number. For a separate matched workload, vLLM Metal's release report distinguishes RAM-only and initially empty SSD prefix-cache configurations.",
+        "id": "d07",
+        "legacy_anchor": "decision-installing-the-native-kernel-changes-the-glm-prefill-path",
+        "source_urls": [
+          "https://github.com/jundot/omlx/blob/1862bd1749ee6af9b184340a723bac3457b9b83c/README.md#L85-L95",
+          "https://vllm.ai/blog/2026-09-22-vllm-metal-v0-28-0"
+        ],
+        "evidence_kind": "author_benchmark"
       }
     ],
     "fit": "A packaged local server for multiple model endpoints on Apple Silicon. Separate three cases when timing a request: resident weights with a hot prefix, resident weights with a prefix restored from SSD, and weights that must be reloaded. A single warm run measures only the first case when its prefix is already cached.",
@@ -441,11 +793,56 @@
       [
         "oMLX model management and engine-pool architecture",
         "https://github.com/jundot/omlx#multi-model-serving"
+      ],
+      [
+        "README.md · L186-L217",
+        "https://github.com/jundot/omlx/blob/1862bd1749ee6af9b184340a723bac3457b9b83c/README.md#L186-L217"
+      ],
+      [
+        "omlx/scheduler.py · L2291-L2325",
+        "https://github.com/jundot/omlx/blob/1862bd1749ee6af9b184340a723bac3457b9b83c/omlx/scheduler.py#L2291-L2325"
+      ],
+      [
+        "fix(scheduler): read a cold SSD prefix before admitting its request (#5748)",
+        "https://github.com/jundot/omlx/commit/4569d23fd5ffab16acd3c1bee781bef267b13d34"
+      ],
+      [
+        "README.md · L82-L96",
+        "https://github.com/jundot/omlx/blob/1862bd1749ee6af9b184340a723bac3457b9b83c/README.md#L82-L96"
+      ],
+      [
+        "README.md · L182-L203",
+        "https://github.com/jundot/omlx/blob/1862bd1749ee6af9b184340a723bac3457b9b83c/README.md#L182-L203"
+      ],
+      [
+        "README.md · L85-L95",
+        "https://github.com/jundot/omlx/blob/1862bd1749ee6af9b184340a723bac3457b9b83c/README.md#L85-L95"
+      ],
+      [
+        "vllm-metal v0.28.0 measurements",
+        "https://vllm.ai/blog/2026-09-22-vllm-metal-v0-28-0"
+      ],
+      [
+        "Commit · fix(prefill): split a throttled span evenly instead of leaving a stub (#5232)",
+        "https://github.com/jundot/omlx/commit/9fed1dde8ab2eff888761ceb3216d1e5859d5cab"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/jundot/omlx",
+      "revision": "1862bd1749ee6af9b184340a723bac3457b9b83c",
+      "summary_sources": [
+        "https://github.com/jundot/omlx/blob/1862bd1749ee6af9b184340a723bac3457b9b83c/README.md#L186-L217",
+        "https://github.com/jundot/omlx/blob/1862bd1749ee6af9b184340a723bac3457b9b83c/omlx/scheduler.py#L2291-L2325"
+      ],
+      "implementation_history": [
+        "https://github.com/jundot/omlx/commit/9fed1dde8ab2eff888761ceb3216d1e5859d5cab",
+        "https://github.com/jundot/omlx/commit/4569d23fd5ffab16acd3c1bee781bef267b13d34"
+      ]
+    }
   },
   "vllm-metal": {
-    "summary": "A vLLM hardware plugin that brings its serving interface to Apple Silicon GPUs.",
+    "summary": "An out-of-tree vLLM platform plugin brings its serving API, scheduler and block allocation to Apple Silicon. MLX and MLX-LM supply model operations; the plugin packs scheduled work and provides Metal kernels. Its Metal attention design adapts vLLM’s Triton kernel to Apple GPUs.",
     "decisions": [
       {
         "title": "Reuse vLLM scheduling, replace the attention path",
@@ -458,6 +855,40 @@
         "body": "The project describes sleep mode for returning resources to other desktop applications without shutting down the whole server. This addresses competition for unified memory outside active inference.",
         "id": "d02",
         "legacy_anchor": "decision-allow-idle-servers-to-give-memory-back"
+      },
+      {
+        "title": "Pack unequal request lengths into one model step",
+        "body": "Decode segments, speculative windows and prefill chunks contribute different numbers of query tokens. The runner concatenates the segments and builds cumulative offsets so each request can find its own logits. Attention reads each request’s KV through its page table. One long prompt therefore need not set the padded query length for every other request.",
+        "id": "d03",
+        "legacy_anchor": "decision-pack-unequal-request-lengths-into-one-model-step",
+        "source_urls": [
+          "https://github.com/vllm-project/vllm-metal/blob/f2717e69c87fdb8fb91937883a4d11053100c951/vllm_metal/v1/model_runner.py#L1551-L1565",
+          "https://vllm.ai/blog/2026-09-22-vllm-metal-v0-28-0"
+        ],
+        "evidence_kind": "code",
+        "scope": "Packed decode/prefill segments in the paged Apple GPU runner."
+      },
+      {
+        "title": "Check the model, task and backend together",
+        "body": "The support matrix distinguishes generation, embeddings and multimodal inputs. Examples include Gemma 4 paged generation and Qwen3-Embedding-0.6B-8bit pooling. GGUF coverage lists particular architectures and quants such as Gemma 3 4B Q4_K_M. Empty cells in the optional PyTorch MPS column mean the combination is unverified. The reviewed plugin identifies itself as 0.34.0; the release benchmark below used 0.28.0.",
+        "id": "d04",
+        "legacy_anchor": "decision-check-the-model-task-and-backend-together",
+        "source_urls": [
+          "https://github.com/vllm-project/vllm-metal/blob/f2717e69c87fdb8fb91937883a4d11053100c951/docs/supported_models.md",
+          "https://github.com/vllm-project/vllm-metal/blob/f2717e69c87fdb8fb91937883a4d11053100c951/docs/benchmarking-macos.md",
+          "https://github.com/vllm-project/vllm-metal/blob/f2717e69c87fdb8fb91937883a4d11053100c951/pyproject.toml"
+        ],
+        "evidence_kind": "documented_scope"
+      },
+      {
+        "title": "A draft token bought throughput at some concurrency levels",
+        "body": "The v0.28.0 authors compared Gemma 4 E4B 4-bit with and without one draft token on an M5 Pro with 64 GB. They used 100 multi-turn agent prompts of about 4.6K input tokens, restarting the server for each concurrency level. With greedy sampling and synchronous scheduling, output throughput rose 20% at one request, was flat at eight and rose 9% at sixteen. At sixteen, time to first token also increased 20%.",
+        "id": "d05",
+        "legacy_anchor": "decision-a-draft-token-bought-throughput-at-some-concurrency-levels",
+        "source_urls": [
+          "https://vllm.ai/blog/2026-09-22-vllm-metal-v0-28-0"
+        ],
+        "evidence_kind": "author_benchmark"
       }
     ],
     "fit": "Useful when you want vLLM’s serving model on a Mac. Compatibility and kernel performance follow the Metal plugin’s support rather than the CUDA backend’s.",
@@ -465,8 +896,54 @@
       [
         "Technical documentation",
         "https://github.com/vllm-project/vllm-metal"
+      ],
+      [
+        "README.md",
+        "https://github.com/vllm-project/vllm-metal/blob/f2717e69c87fdb8fb91937883a4d11053100c951/README.md"
+      ],
+      [
+        "pyproject.toml",
+        "https://github.com/vllm-project/vllm-metal/blob/f2717e69c87fdb8fb91937883a4d11053100c951/pyproject.toml"
+      ],
+      [
+        "vllm-metal v0.28.0 measurements",
+        "https://vllm.ai/blog/2026-09-22-vllm-metal-v0-28-0"
+      ],
+      [
+        "vllm_metal/v1/model_runner.py · L1551-L1565",
+        "https://github.com/vllm-project/vllm-metal/blob/f2717e69c87fdb8fb91937883a4d11053100c951/vllm_metal/v1/model_runner.py#L1551-L1565"
+      ],
+      [
+        "docs/supported_models.md",
+        "https://github.com/vllm-project/vllm-metal/blob/f2717e69c87fdb8fb91937883a4d11053100c951/docs/supported_models.md"
+      ],
+      [
+        "docs/benchmarking-macos.md",
+        "https://github.com/vllm-project/vllm-metal/blob/f2717e69c87fdb8fb91937883a4d11053100c951/docs/benchmarking-macos.md"
+      ],
+      [
+        "Commit · [Model] Add Nanbeige 4.2 weight-tied looped decoder support (MLX) (#1349)",
+        "https://github.com/vllm-project/vllm-metal/commit/d4d508149c6f21b9fa23e036c904f358a9f753c9"
+      ],
+      [
+        "Commit · Keep native sampling for undrafted requests (#1387)",
+        "https://github.com/vllm-project/vllm-metal/commit/c51f6421d94c650b6aecbeb0ffb38bf9d6365ddf"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/vllm-project/vllm-metal",
+      "revision": "f2717e69c87fdb8fb91937883a4d11053100c951",
+      "summary_sources": [
+        "https://github.com/vllm-project/vllm-metal/blob/f2717e69c87fdb8fb91937883a4d11053100c951/README.md",
+        "https://github.com/vllm-project/vllm-metal/blob/f2717e69c87fdb8fb91937883a4d11053100c951/pyproject.toml",
+        "https://vllm.ai/blog/2026-09-22-vllm-metal-v0-28-0"
+      ],
+      "implementation_history": [
+        "https://github.com/vllm-project/vllm-metal/commit/d4d508149c6f21b9fa23e036c904f358a9f753c9",
+        "https://github.com/vllm-project/vllm-metal/commit/c51f6421d94c650b6aecbeb0ffb38bf9d6365ddf"
+      ]
+    }
   },
   "nano-vllm": {
     "summary": "A compact Python LLM engine used to study the core mechanics of high-throughput generation.",
@@ -493,7 +970,7 @@
     ]
   },
   "vllm": {
-    "summary": "A model server for serving concurrent LLM workloads on accelerators behind compatible APIs.",
+    "summary": "vLLM grew out of work on serving many autoregressive requests from a fixed pool of accelerator memory. It combines PyTorch model execution with its own request scheduler and block-based KV management. The original PagedAttention work shows why reserving each request’s maximum length wastes capacity before the answer exists.",
     "decisions": [
       {
         "title": "Paged attention makes KV memory shareable",
@@ -520,6 +997,40 @@
         "id": "d04",
         "legacy_anchor": "decision-store-cached-keys-and-values-at-lower-precision",
         "scope": "FP8 KV · supported attention backends"
+      },
+      {
+        "title": "Give each active request a share of the iteration’s tokens",
+        "body": "The V1 scheduler tracks how many tokens a request has computed against its prompt, generated tokens and speculative candidates. Each scheduling step divides a finite token budget among requests. A long prefill can advance in chunks alongside decode; admitting work also requires KV blocks. The hybrid cache manager groups layers with compatible cache requirements, so a sliding-window layer and full attention need not retain the same history.",
+        "id": "d05",
+        "legacy_anchor": "decision-give-each-active-request-a-share-of-the-iteration-s-tokens",
+        "source_urls": [
+          "https://github.com/vllm-project/vllm/blob/631b64c5e3a0a8fea7faeafe4031960b913d33f5/vllm/v1/core/sched/scheduler.py#L732-L776",
+          "https://github.com/vllm-project/vllm/blob/631b64c5e3a0a8fea7faeafe4031960b913d33f5/docs/design/hybrid_kv_cache_manager.md"
+        ],
+        "evidence_kind": "code",
+        "scope": "V1 token budgeting with chunked prefill and block-managed KV."
+      },
+      {
+        "title": "Model support depends on the execution backend",
+        "body": "The catalog spans decoder-only, multimodal and pooling models. CUDA, ROCm and CPU have different kernel inventories. Formats including FP8, AWQ and GPTQ describe weights or their representation; a model architecture, quantizer and device still need a compatible execution path. vllm-metal provides a separate Apple Silicon plugin. The registry dispatches DeepSeek V3, Gemma 4 and Qwen3 MoE to named model implementations.",
+        "id": "d06",
+        "legacy_anchor": "decision-model-support-depends-on-the-execution-backend",
+        "source_urls": [
+          "https://github.com/vllm-project/vllm/blob/631b64c5e3a0a8fea7faeafe4031960b913d33f5/README.md",
+          "https://github.com/vllm-project/vllm/blob/631b64c5e3a0a8fea7faeafe4031960b913d33f5/docs/design/arch_overview.md",
+          "https://github.com/vllm-project/vllm/blob/631b64c5e3a0a8fea7faeafe4031960b913d33f5/vllm/model_executor/models/registry.py#L94-L205"
+        ],
+        "evidence_kind": "documented_scope"
+      },
+      {
+        "title": "Sharing a longer translation prefix changed serving throughput",
+        "body": "In the original paper’s WMT16 English-to-German experiment, requests to LLaMA-13B shared either 80 or 341 prompt tokens. Throughput relative to the authors’ Orca Oracle baseline was 1.67× and 3.58× respectively. Oracle was given each output length in advance. These are historical multi-request results for the research system, with prefix reuse; they do not measure current V1 single-stream decode.",
+        "id": "d07",
+        "legacy_anchor": "decision-sharing-a-longer-translation-prefix-changed-serving-throughput",
+        "source_urls": [
+          "https://arxiv.org/html/2309.06180"
+        ],
+        "evidence_kind": "published_study"
       }
     ],
     "fit": "The original serving paper explains block allocation and sharing. The V1 tuning guide describes the later scheduling policy. For a workload mixing short replies with long documents, record time to first token and gaps between output tokens under the same arrival pattern. A single throughput number hides who waited.",
@@ -543,8 +1054,54 @@
       [
         "Quantized KV cache and scale calibration",
         "https://docs.vllm.ai/en/stable/features/quantization/quantized_kvcache/"
+      ],
+      [
+        "PagedAttention paper, §6.4",
+        "https://arxiv.org/html/2309.06180"
+      ],
+      [
+        "docs/design/arch_overview.md",
+        "https://github.com/vllm-project/vllm/blob/631b64c5e3a0a8fea7faeafe4031960b913d33f5/docs/design/arch_overview.md"
+      ],
+      [
+        "README.md",
+        "https://github.com/vllm-project/vllm/blob/631b64c5e3a0a8fea7faeafe4031960b913d33f5/README.md"
+      ],
+      [
+        "vllm/v1/core/sched/scheduler.py · L732-L776",
+        "https://github.com/vllm-project/vllm/blob/631b64c5e3a0a8fea7faeafe4031960b913d33f5/vllm/v1/core/sched/scheduler.py#L732-L776"
+      ],
+      [
+        "docs/design/hybrid_kv_cache_manager.md",
+        "https://github.com/vllm-project/vllm/blob/631b64c5e3a0a8fea7faeafe4031960b913d33f5/docs/design/hybrid_kv_cache_manager.md"
+      ],
+      [
+        "Commit · [Refactor][Mamba] Unify MambaBase prefill checkpoint alignment interface (#70289)",
+        "https://github.com/vllm-project/vllm/commit/0f15cf0115aca5eb9d59140089cd07c195d95dd4"
+      ],
+      [
+        "Commit · [Feature] Add encoder cache events (#67030)",
+        "https://github.com/vllm-project/vllm/commit/c2cc003c5b644095cabcd5212d2967546ce344f8"
+      ],
+      [
+        "Model registry · DeepSeek, Gemma and Qwen MoE",
+        "https://github.com/vllm-project/vllm/blob/631b64c5e3a0a8fea7faeafe4031960b913d33f5/vllm/model_executor/models/registry.py#L94-L205"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/vllm-project/vllm",
+      "revision": "631b64c5e3a0a8fea7faeafe4031960b913d33f5",
+      "summary_sources": [
+        "https://arxiv.org/html/2309.06180",
+        "https://github.com/vllm-project/vllm/blob/631b64c5e3a0a8fea7faeafe4031960b913d33f5/docs/design/arch_overview.md",
+        "https://github.com/vllm-project/vllm/blob/631b64c5e3a0a8fea7faeafe4031960b913d33f5/README.md"
+      ],
+      "implementation_history": [
+        "https://github.com/vllm-project/vllm/commit/0f15cf0115aca5eb9d59140089cd07c195d95dd4",
+        "https://github.com/vllm-project/vllm/commit/c2cc003c5b644095cabcd5212d2967546ce344f8"
+      ]
+    }
   },
   "sglang": {
     "summary": "A serving runtime that optimizes language and multimodal generation workloads with shared prompts and structured outputs.",
@@ -998,7 +1555,7 @@
     ]
   },
   "strata": {
-    "summary": "An inference engine for running large sparse models on machines with smaller GPUs and a larger host-memory or SSD budget.",
+    "summary": "Strata runs sparse models on a workstation where all the experts together exceed graphics memory. Its engine uses parts of llama.cpp/ggml, including CPU i-quant kernels. It decides where to execute routed experts while keeping the attention, router and shared work close to the GPU.",
     "decisions": [
       {
         "title": "Expert delivery is a first-class pipeline",
@@ -1017,6 +1574,40 @@
         "body": "After the router selects an expert, a resident copy can supply its weights immediately. A miss uses the selected host or storage path to bring weights into reach of the compute kernel. Increasing the number of resident experts can reduce transfers, but it also competes with KV state and temporary allocations. Repeat comparisons at fixed context length, cache budget and routing policy.",
         "id": "d03",
         "legacy_anchor": "decision-reserve-gpu-slots-for-frequently-routed-experts"
+      },
+      {
+        "title": "A cache miss can send computation to the weights",
+        "body": "In the documented Flash-Next path, a layer/expert lookup identifies a resident slot. The GPU handles resident experts while CPU workers can read a miss directly from pinned host weights. During prefill the engine can instead stream upcoming expert weights while the GPU works. On two cards the optional disjoint promotion policy asks the helper whether it owns an expert before promoting it on the primary. That prevents the same expert consuming two scarce slots; it does not change the router's choice.",
+        "id": "d04",
+        "legacy_anchor": "decision-a-cache-miss-can-send-computation-to-the-weights",
+        "source_urls": [
+          "https://github.com/Niko1221/Strata/blob/8db8753d55850a1e36cf61db19faf8f08fa90f30/engine/src/core/expert_cache.cpp#L780-L796",
+          "https://github.com/Niko1221/Strata/blob/8db8753d55850a1e36cf61db19faf8f08fa90f30/docs/HOW_IT_WORKS.md",
+          "https://github.com/Niko1221/Strata/blob/8db8753d55850a1e36cf61db19faf8f08fa90f30/docs/DISJOINT_EXPERT_CACHE.md"
+        ],
+        "evidence_kind": "official_docs",
+        "scope": "Flash-Next expert placement during decode and prefill; optional second GPU."
+      },
+      {
+        "title": "Package and memory budget determine which path runs",
+        "body": "Flash-Next has Q2_0, IQ3_S and UD-Q4_K_XL packages among others. Hy4-Flash packages have their own host-memory targets. The hardware guide separates NVIDIA, Radeon HIP, Intel Arc on Linux and Apple Silicon. The CUDA segmented-cache implementation explicitly excludes the HIP path. Basalt specializes this lineage for Blackwell; Strata-rdna3 schedules work across RX 7900 XTX cards.",
+        "id": "d05",
+        "legacy_anchor": "decision-package-and-memory-budget-determine-which-path-runs",
+        "source_urls": [
+          "https://github.com/Niko1221/Strata/blob/8db8753d55850a1e36cf61db19faf8f08fa90f30/README.md",
+          "https://github.com/Niko1221/Strata/blob/8db8753d55850a1e36cf61db19faf8f08fa90f30/engine/src/core/expert_cache.cpp#L1-L26"
+        ],
+        "evidence_kind": "documented_scope"
+      },
+      {
+        "title": "A smaller KV cache can leave room for more experts",
+        "body": "In the project's September Q2_0 experiment at 128K context with 32,768 KV cells resident, changing int8 KV to q4_0 raised the available expert slots from 4,044 to 4,190 and decode from 62.4 to 67.4 tokens/s. The same report's separate teacher-forced 8K document test found 88.0% top-1 agreement with fp16 for q4_0, against 92.3% for int8. The speed table does not identify the GPU; it cannot establish a throughput target for another workstation.",
+        "id": "d06",
+        "legacy_anchor": "decision-a-smaller-kv-cache-can-leave-room-for-more-experts",
+        "source_urls": [
+          "https://github.com/Niko1221/Strata/blob/8db8753d55850a1e36cf61db19faf8f08fa90f30/docs/bench-results/2026-09-27-kv-q4/README.md"
+        ],
+        "evidence_kind": "author_benchmark"
       }
     ],
     "fit": "Use this engine to study a sparse model whose complete expert set exceeds device memory. Separate cold loads from steady-state reuse and report the source of misses. The design notes describe multiple selectable paths. Changing expert selection during a cache experiment also changes the computation whose quality is being measured.",
@@ -1032,8 +1623,52 @@
       [
         "Strata design note on sizing the expert cache",
         "https://github.com/Niko1221/Strata/blob/main/docs/DETAILS.md#the-expert-cache-size-is-a-budget"
+      ],
+      [
+        "docs/HOW_IT_WORKS.md",
+        "https://github.com/Niko1221/Strata/blob/8db8753d55850a1e36cf61db19faf8f08fa90f30/docs/HOW_IT_WORKS.md"
+      ],
+      [
+        "engine/src/core/expert_cache.cpp · L780-L796",
+        "https://github.com/Niko1221/Strata/blob/8db8753d55850a1e36cf61db19faf8f08fa90f30/engine/src/core/expert_cache.cpp#L780-L796"
+      ],
+      [
+        "docs/DISJOINT_EXPERT_CACHE.md",
+        "https://github.com/Niko1221/Strata/blob/8db8753d55850a1e36cf61db19faf8f08fa90f30/docs/DISJOINT_EXPERT_CACHE.md"
+      ],
+      [
+        "README.md",
+        "https://github.com/Niko1221/Strata/blob/8db8753d55850a1e36cf61db19faf8f08fa90f30/README.md"
+      ],
+      [
+        "engine/src/core/expert_cache.cpp · L1-L26",
+        "https://github.com/Niko1221/Strata/blob/8db8753d55850a1e36cf61db19faf8f08fa90f30/engine/src/core/expert_cache.cpp#L1-L26"
+      ],
+      [
+        "docs/bench-results/2026-09-27-kv-q4/README.md",
+        "https://github.com/Niko1221/Strata/blob/8db8753d55850a1e36cf61db19faf8f08fa90f30/docs/bench-results/2026-09-27-kv-q4/README.md"
+      ],
+      [
+        "Commit · feat(ssd-stream): add 3-tier NVMe streaming and first-class GPU+SSD & CPU+SSD modes",
+        "https://github.com/Niko1221/Strata/commit/1f6bd2d34be137e5b7db9ef0fdd67afb7d395fd0"
+      ],
+      [
+        "Commit · feat(nextgen): apply NextGen integration across engine, qwen35, hy4flash, and inkling2",
+        "https://github.com/Niko1221/Strata/commit/7aaa789a947395c4598061cc1f4c419ac23bebc9"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/Niko1221/Strata",
+      "revision": "8db8753d55850a1e36cf61db19faf8f08fa90f30",
+      "summary_sources": [
+        "https://github.com/Niko1221/Strata/blob/8db8753d55850a1e36cf61db19faf8f08fa90f30/docs/HOW_IT_WORKS.md"
+      ],
+      "implementation_history": [
+        "https://github.com/Niko1221/Strata/commit/1f6bd2d34be137e5b7db9ef0fdd67afb7d395fd0",
+        "https://github.com/Niko1221/Strata/commit/7aaa789a947395c4598061cc1f4c419ac23bebc9"
+      ]
+    }
   },
   "edge0": {
     "summary": "A streaming MoE inference framework for running large sparse models on consumer hardware.",
@@ -2951,13 +3586,48 @@
     ]
   },
   "basalt": {
-    "summary": "Basalt adapts Strata to NVIDIA Blackwell. It also incorporates CUDA kernels adapted from Infernix.",
+    "summary": "Basalt forks Strata to serve model-specific packs on NVIDIA Blackwell. Its credits distinguish adapted Infernix kernels, llama.cpp/ggml code and ideas from NInfer. Adamant and Basalt Ampere subsequently ported this engine to earlier GPU generations.",
     "decisions": [
       {
         "title": "Keep the model’s original expert formats",
         "body": "In the default Inkling 2 Mini pack, routed experts in layers 0–19 retain their NVFP4 representation. Layers 20–23 retain MXFP8. The pack also includes the DSpark draft model for speculative decoding.",
         "id": "d01",
         "legacy_anchor": "decision-keep-the-model-s-original-expert-formats"
+      },
+      {
+        "title": "A verification window can contain rows from several conversations",
+        "body": "The serving round assembles an anchor and draft rows for each active slot. A model adapter can execute windows from several slots in one batch, so their matrix products share a weight pass. Each slot still owns its KV, recurrent state, draft history and acceptance decision. A rejected draft rolls back that conversation. The adapter advertises a row budget; the batch cannot simply grow with the number of clients.",
+        "id": "d02",
+        "legacy_anchor": "decision-a-verification-window-can-contain-rows-from-several-conversations",
+        "source_urls": [
+          "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/src/program/serve/batch_round.cpp",
+          "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/docs/architecture/batching.md"
+        ],
+        "evidence_kind": "code",
+        "scope": "Serving adapter with multi-slot speculative verification and a bounded row budget."
+      },
+      {
+        "title": "The pack selects the model adapter and draft path",
+        "body": "The project lists sm_120 desktop Blackwell and sm_121 GB10, CUDA 13. Its Flash-Next default is NVFP4-DQ6_K with MTP; Inkling 2 Mini uses an NVFP4/MX8 pack and DSpark. Gemma 4, Hy4-flash and DeepSeek-V4.1-Flash each have a separate adapter recipe. A pack that fits across RAM and VRAM still pays to access nonresident experts. Older Ada and Ampere cards have different instruction paths in the child projects.",
+        "id": "d03",
+        "legacy_anchor": "decision-the-pack-selects-the-model-adapter-and-draft-path",
+        "source_urls": [
+          "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/README.md",
+          "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/docs/models/qwen38-flash-next.md",
+          "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/src/core/expert_cache.cpp#L143-L155"
+        ],
+        "evidence_kind": "documented_scope"
+      },
+      {
+        "title": "One community run separates structured output from prose",
+        "body": "Submitter murez recorded Basalt cbb8ab435b on one RTX 5060 Ti 16 GiB at 180 W, EPYC 7K62, Linux LXC limited to 384 GiB RAM. Flash-Next NVFP4-DQ6_K, int8 KV, no expert SSD spill: 2,598.4 prompt tokens/s at 16K. Decode measured 128.5 tokens/s on structured output versus 72.3 on prose, with draft acceptance of 98.6% and 69.5%. This is a submitted run of the community preset; the submitter identity is self-reported.",
+        "id": "d04",
+        "legacy_anchor": "decision-one-community-run-separates-structured-output-from-prose",
+        "source_urls": [
+          "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/docs/community/runs/qwen3.8-flash-next/0133995298fd.json",
+          "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/docs/community.md"
+        ],
+        "evidence_kind": "community_measurement"
       }
     ],
     "fit": "Desktop Blackwell uses the sm_120 build. DGX Spark uses the Linux Arm64 release for the integrated GB10 GPU (sm_121).",
@@ -2973,17 +3643,101 @@
       [
         "DGX Spark build and hardware notes",
         "https://github.com/jesdga95/basalt/blob/main/docs/arm64.md"
+      ],
+      [
+        "README.md",
+        "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/README.md"
+      ],
+      [
+        "src/program/serve/batch_round.cpp",
+        "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/src/program/serve/batch_round.cpp"
+      ],
+      [
+        "docs/architecture/batching.md",
+        "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/docs/architecture/batching.md"
+      ],
+      [
+        "docs/models/qwen38-flash-next.md",
+        "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/docs/models/qwen38-flash-next.md"
+      ],
+      [
+        "src/core/expert_cache.cpp · L143-L155",
+        "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/src/core/expert_cache.cpp#L143-L155"
+      ],
+      [
+        "docs/community/runs/qwen3.8-flash-next/0133995298fd.json",
+        "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/docs/community/runs/qwen3.8-flash-next/0133995298fd.json"
+      ],
+      [
+        "docs/community.md",
+        "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/docs/community.md"
+      ],
+      [
+        "Commit · gemma4: code review fixes",
+        "https://github.com/jesdga95/basalt/commit/b82e3d6bb0567cd48737b1104d2fc5cdca15685f"
+      ],
+      [
+        "Commit · core: an expert cache arena starts cleared and ends in kReadPast spare bytes (a kernel's last loads read past a blob)",
+        "https://github.com/jesdga95/basalt/commit/e18dda23c9251a9e29a70112550721c599c9c05c"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/jesdga95/basalt",
+      "revision": "d355cf554a8e7c1b5db62159719cfb054c7fc55e",
+      "summary_sources": [
+        "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/README.md"
+      ],
+      "implementation_history": [
+        "https://github.com/jesdga95/basalt/commit/b82e3d6bb0567cd48737b1104d2fc5cdca15685f",
+        "https://github.com/jesdga95/basalt/commit/e18dda23c9251a9e29a70112550721c599c9c05c"
+      ]
+    }
   },
   "adamant": {
-    "summary": "Adamant ports Basalt’s Qwen3.8-Flash-Next engine to the RTX 40 and RTX 30 series.",
+    "summary": "Adamant keeps the Basalt pack format, server and expert tiers while targeting Ada Lovelace and Ampere. Strata is its grandparent. The Ada port's engineering question is how to consume the same packed model on a GPU without Blackwell's native block-scaled FP4 instructions.",
     "decisions": [
       {
         "title": "Keep a second expert tier",
         "body": "Experts can reside in system RAM when the primary GPU fills up. A second GPU can also hold experts, allowing the workstation to use its combined memory.",
         "id": "d01",
         "legacy_anchor": "decision-keep-a-second-expert-tier"
+      },
+      {
+        "title": "Decode the same pack through an Ada-compatible expert path",
+        "body": "For NVFP4 prompt experts the Ada implementation uses integer MMQ and q8_1 activation rounding. Blackwell can use a native FP4 path on long prompts, so the port can change numerical results even with an identical pack. Adamant retains the segmented expert arena: releasing its tail gives back physical backing while retaining the arena's addressing scheme. A second device can hold a peer tier; that ability was already in Basalt.",
+        "id": "d02",
+        "legacy_anchor": "decision-decode-the-same-pack-through-an-ada-compatible-expert-path",
+        "source_urls": [
+          "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/src/core/expert_cache.cpp#L143-L157",
+          "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/docs/precision/ada.md",
+          "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/README.md",
+          "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/src/prefill/moe_mmq.cu#L225-L242"
+        ],
+        "evidence_kind": "code",
+        "scope": "Ada NVFP4 prompt experts and segmented GPU expert storage."
+      },
+      {
+        "title": "A compiling sm_86 build is a different milestone from Ada validation",
+        "body": "The documented model is Qwen3.8-Flash-Next with .basalt packs, including GSQ-RCO IQ3_S. CUDA 13 builds target sm_89 or sm_86. The project reports testing the Ada path on Linux/RTX 4090 and explicitly leaves Ampere parity, quality and speed open. Windows is a port target. One cannot import the parent project's entire model matrix into this fork.",
+        "id": "d03",
+        "legacy_anchor": "decision-a-compiling-sm-86-build-is-a-different-milestone-from-ada-validation",
+        "source_urls": [
+          "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/README.md",
+          "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/docs/precision/ada.md"
+        ],
+        "evidence_kind": "documented_scope"
+      },
+      {
+        "title": "Draft acceptance varies with the output fixture",
+        "body": "The README's RTX 4090 development run used a 450 W limit, Flash-Next GSQ-RCO IQ3_S, int8 KV, 17.4 GiB of GPU expert weights and 29.4 GiB of pinned host weights. With MTP off/on, conversation went from 115 to 190 tokens/s and prose from 116 to 169. No experts were read from SSD. Those runs measure drafting within Adamant, not the benefit of its Ada port over Basalt.",
+        "id": "d04",
+        "legacy_anchor": "decision-draft-acceptance-varies-with-the-output-fixture",
+        "source_urls": [
+          "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/README.md#L72-L86",
+          "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/docs/benchmarks/strata-comparison.md"
+        ],
+        "evidence_kind": "author_benchmark"
       }
     ],
     "fit": "The Ada port passes the authors’ Linux tests on an RTX 4090. Numerical quality and performance validation are ongoing. The sm_86 Ampere target builds and awaits hardware validation.",
@@ -2991,17 +3745,96 @@
       [
         "Project README",
         "https://github.com/nixcat-dev/adamant#readme"
+      ],
+      [
+        "README.md",
+        "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/README.md"
+      ],
+      [
+        "docs/precision/ada.md",
+        "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/docs/precision/ada.md"
+      ],
+      [
+        "src/core/expert_cache.cpp · L143-L157",
+        "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/src/core/expert_cache.cpp#L143-L157"
+      ],
+      [
+        "README.md · L72-L86",
+        "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/README.md#L72-L86"
+      ],
+      [
+        "docs/benchmarks/strata-comparison.md",
+        "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/docs/benchmarks/strata-comparison.md"
+      ],
+      [
+        "Commit · expert cache: slots_after_shrink says how many slots a shrink leaves",
+        "https://github.com/nixcat-dev/adamant/commit/8b195c7d6ab743ab4eb30a8765684e0da95f7726"
+      ],
+      [
+        "Commit · core: the expert cache's segments go through a shared VMM helper and can end in a granule-sized elastic tail",
+        "https://github.com/nixcat-dev/adamant/commit/bd75554e46341ccef234490547ed67ca1d3d7d2d"
+      ],
+      [
+        "Ada activation quantization in the MMQ path",
+        "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/src/prefill/moe_mmq.cu#L225-L242"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/nixcat-dev/adamant",
+      "revision": "518b3173ff2a01a30571b28a598d2e0c1106872a",
+      "summary_sources": [
+        "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/README.md",
+        "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/docs/precision/ada.md"
+      ],
+      "implementation_history": [
+        "https://github.com/nixcat-dev/adamant/commit/8b195c7d6ab743ab4eb30a8765684e0da95f7726",
+        "https://github.com/nixcat-dev/adamant/commit/bd75554e46341ccef234490547ed67ca1d3d7d2d"
+      ]
+    }
   },
   "basalt-ampere": {
-    "summary": "A separate Basalt fork targets Qwen3.8-Flash-Next on the RTX 3090 under Windows and Linux.",
+    "summary": "A direct fork of Basalt for the RTX 3090. It keeps the server, expert tiers and Flash-Next packs, but selects matrix and recurrence kernels that sm_86 can execute. The CUDA MMVQ implementation credits specific files and a commit from llama.cpp.",
     "decisions": [
       {
         "title": "Select kernels available on Ampere",
         "body": "The sm_86 build uses quantized matrix-vector and matrix-matrix kernels (MMVQ and MMQ) and a staged recurrence path. Blackwell block-scaled FP4 kernels require instructions the 3090 lacks.",
         "id": "d01",
         "legacy_anchor": "decision-select-kernels-available-on-ampere"
+      },
+      {
+        "title": "Keep unsupported Blackwell instructions out of the Ampere path",
+        "body": "On sm_86 the port dispatches existing quantized MMVQ/MMQ kernels and staged recurrence. The pack can stay quantized while the execution path changes. TMA, thread-block clusters and native block-scaled FP4 require newer hardware. The port's validation separates device microbenchmarks from model-level output; staging optimizations that change generated tokens need their own quality evaluation. Both the Basalt and Ampere source headers trace the CUDA MMVQ implementation to llama.cpp 3cf03257. The code attribution already existed in the parent.",
+        "id": "d02",
+        "legacy_anchor": "decision-keep-unsupported-blackwell-instructions-out-of-the-ampere-path",
+        "source_urls": [
+          "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/src/kernels/cuda/native_mmvq.cu",
+          "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/docs/ampere.md",
+          "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/src/kernels/cuda/native_mmvq.cu#L1-L8"
+        ],
+        "evidence_kind": "code",
+        "scope": "Flash-Next execution on RTX 3090 / sm_86."
+      },
+      {
+        "title": "Context capacity competes with the resident expert set",
+        "body": "The documented Linux/Windows CUDA 13 target is Qwen3.8-Flash-Next on sm_86. IQ3_S and the smaller IQ3_XXS pack have separate recipes. At 128K the elastic KV allocation can grow at the expense of expert slots. The advertised context limit counts prompt and generated tokens together. Adamant's Ada measurements say little about this 3090 path.",
+        "id": "d03",
+        "legacy_anchor": "decision-context-capacity-competes-with-the-resident-expert-set",
+        "source_urls": [
+          "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/README.md",
+          "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/docs/ampere.md"
+        ],
+        "evidence_kind": "documented_scope"
+      },
+      {
+        "title": "A long prompt tests prefill and decode separately",
+        "body": "The RTX 3090 comparison used Flash-Next IQ3_XXS, a 350 W limit, a 130,011-token synthetic prompt and 512 generated tokens. With staging off, prefill took 45.83 s and decode reached 56.2 tokens/s. With staging on, the figures were 45.50 s and 82.7 tokens/s. End-to-end time fell from 54.99 to 51.73 s because most time was spent reading the prompt. The two continuations diverged after 1,266 common characters, so their expert routes could also differ.",
+        "id": "d04",
+        "legacy_anchor": "decision-a-long-prompt-tests-prefill-and-decode-separately",
+        "source_urls": [
+          "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/docs/ampere.md#L226-L270"
+        ],
+        "evidence_kind": "author_benchmark"
       }
     ],
     "fit": "The setup guide records RTX 3090 validation and the memory requirements of the tested packs. Expert placement depends on both free VRAM and system RAM.",
@@ -3013,8 +3846,57 @@
       [
         "Ampere setup and validation",
         "https://github.com/penchopenchov/basalt-ampere/blob/main/docs/ampere.md"
+      ],
+      [
+        "README.md",
+        "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/README.md"
+      ],
+      [
+        "src/kernels/cuda/native_mmvq.cu · L1-L8",
+        "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/src/kernels/cuda/native_mmvq.cu#L1-L8"
+      ],
+      [
+        "src/kernels/cuda/native_mmvq.cu",
+        "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/src/kernels/cuda/native_mmvq.cu"
+      ],
+      [
+        "docs/ampere.md",
+        "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/docs/ampere.md"
+      ],
+      [
+        "docs/ampere.md · L217-L249",
+        "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/docs/ampere.md#L217-L249"
+      ],
+      [
+        "Commit · cuda: port execution to sm_86 and select measured quantized paths",
+        "https://github.com/penchopenchov/basalt-ampere/commit/83954ed388f75d84238ff87f915d05325fa7c54d"
+      ],
+      [
+        "Commit · mtp: a Q6_K draft head reads the main head's rows through its row map",
+        "https://github.com/penchopenchov/basalt-ampere/commit/4065e804e91f6a54064b4a4e3758f3f7ecde8e2d"
+      ],
+      [
+        "128K staging comparison and output divergence",
+        "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/docs/ampere.md#L226-L270"
+      ],
+      [
+        "Parent Basalt · origin of MMVQ",
+        "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/src/kernels/cuda/native_mmvq.cu#L1-L8"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/penchopenchov/basalt-ampere",
+      "revision": "0636c6c5feff51c0108e7193002487090ede2d4b",
+      "summary_sources": [
+        "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/README.md",
+        "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/src/kernels/cuda/native_mmvq.cu#L1-L8"
+      ],
+      "implementation_history": [
+        "https://github.com/penchopenchov/basalt-ampere/commit/83954ed388f75d84238ff87f915d05325fa7c54d",
+        "https://github.com/penchopenchov/basalt-ampere/commit/4065e804e91f6a54064b4a4e3758f3f7ecde8e2d"
+      ]
+    }
   },
   "project-maya": {
     "summary": "Project Maya builds on Strata and ggml/llama.cpp, with dedicated engines for several MoE families including GLM, DeepSeek and Inkling.",
@@ -3105,7 +3987,7 @@
     ]
   },
   "strata-rdna3": {
-    "summary": "This Strata fork specializes the HIP path for Radeon RX 7900 XTX and documents decoding on a pair of gfx1100 GPUs.",
+    "summary": "This fork of Strata targets one or two Radeon RX 7900 XTX cards. Its distinctive work is the HIP kernel path and a prompt-length planner for two cards. The upstream Strata app and its general model listings also appear in this README; the fork's measured configurations are narrower.",
     "decisions": [
       {
         "title": "Split a layer across both cards",
@@ -3113,6 +3995,39 @@
         "id": "d01",
         "legacy_anchor": "decision-split-a-layer-across-both-cards",
         "scope": "Two GPUs · tensor-parallel decode"
+      },
+      {
+        "title": "Choose the two-card split according to the phase",
+        "body": "During tensor-parallel decode both cards run each layer: attention heads are sharded, experts are divided by ID, and partial results cross PCIe. Prompt processing can instead run a layer split, a one-chunk tensor-parallel pass or data parallelism as length changes. The table generator separates measured cutovers from copied values and policy choices, and derives chunk sizes from accepted boundaries. The thresholds depend on the quant and machine.",
+        "id": "d02",
+        "legacy_anchor": "decision-choose-the-two-card-split-according-to-the-phase",
+        "source_urls": [
+          "https://github.com/nicejunjie/Strata-rdna3/blob/0c3df0ef9e9cee9031920c5ec4aa16e13e6fdbfd/tools/make_planner_rows2.py",
+          "https://github.com/nicejunjie/Strata-rdna3/blob/0c3df0ef9e9cee9031920c5ec4aa16e13e6fdbfd/README.md#L75-L109",
+          "https://github.com/nicejunjie/Strata-rdna3/blob/0c3df0ef9e9cee9031920c5ec4aa16e13e6fdbfd/src/kernels/cuda/rdna_mmvq.cu"
+        ],
+        "evidence_kind": "code",
+        "scope": "Flash-Next on two RX 7900 XTX cards; decode and prompt-planning modes."
+      },
+      {
+        "title": "A single GPU misses into a different bottleneck",
+        "body": "The fork's Flash-Next sweeps cover IQ3_S, UD-IQ4_XS and UD-Q4_K_XL. On one card the CPU computes nonresident experts; on two cards interconnect traffic and the memory left after sharding matter. The maintainer describes PCIe 4.0 x8 exchanges. Content affects MTP acceptance, so English prose and Python output have separate columns.",
+        "id": "d03",
+        "legacy_anchor": "decision-a-single-gpu-misses-into-a-different-bottleneck",
+        "source_urls": [
+          "https://github.com/nicejunjie/Strata-rdna3/blob/0c3df0ef9e9cee9031920c5ec4aa16e13e6fdbfd/README.md#L28-L109"
+        ],
+        "evidence_kind": "documented_scope"
+      },
+      {
+        "title": "Keep quant, prompt and output genre fixed across card counts",
+        "body": "At 32K on Flash-Next UD-Q4_K_XL, the reported English decode rates are 78.3 tokens/s on one RX 7900 XTX and 116.6 on two. Prefill is 3,613 and 5,770 tokens/s respectively. The synthetic records contain three hidden codes; each checked request generates 256 tokens with no prompt cache. Two-card Q4 results at this length are medians of nine trials. These rates include the host and its memory. The host was a Ryzen 9 9950X3D2 with 128 GB; the maintainer identifies the measured builds separately from the default branch.",
+        "id": "d04",
+        "legacy_anchor": "decision-keep-quant-prompt-and-output-genre-fixed-across-card-counts",
+        "source_urls": [
+          "https://github.com/nicejunjie/Strata-rdna3/blob/0c3df0ef9e9cee9031920c5ec4aa16e13e6fdbfd/README.md#L28-L75"
+        ],
+        "evidence_kind": "author_benchmark"
       }
     ],
     "fit": "The fork reports its own two-card measurements and distinguishes tensor-parallel decode from its earlier pipelined layer split.",
@@ -3120,8 +4035,48 @@
       [
         "Project README",
         "https://github.com/nicejunjie/Strata-rdna3#readme"
+      ],
+      [
+        "README.md · L28-L109",
+        "https://github.com/nicejunjie/Strata-rdna3/blob/0c3df0ef9e9cee9031920c5ec4aa16e13e6fdbfd/README.md#L28-L109"
+      ],
+      [
+        "tools/make_planner_rows2.py",
+        "https://github.com/nicejunjie/Strata-rdna3/blob/0c3df0ef9e9cee9031920c5ec4aa16e13e6fdbfd/tools/make_planner_rows2.py"
+      ],
+      [
+        "README.md · L75-L109",
+        "https://github.com/nicejunjie/Strata-rdna3/blob/0c3df0ef9e9cee9031920c5ec4aa16e13e6fdbfd/README.md#L75-L109"
+      ],
+      [
+        "src/kernels/cuda/rdna_mmvq.cu",
+        "https://github.com/nicejunjie/Strata-rdna3/blob/0c3df0ef9e9cee9031920c5ec4aa16e13e6fdbfd/src/kernels/cuda/rdna_mmvq.cu"
+      ],
+      [
+        "README.md · L28-L75",
+        "https://github.com/nicejunjie/Strata-rdna3/blob/0c3df0ef9e9cee9031920c5ec4aa16e13e6fdbfd/README.md#L28-L75"
+      ],
+      [
+        "Commit · B2 generator: tier 0 inputs (11-25): TP_PREFILL_MIN measured (session 1 KEEP), TP_PREFILL_MAX copied with a pending note; --engine-derives",
+        "https://github.com/nicejunjie/Strata-rdna3/commit/c019d35e482aa5f469e5983a99c3d1609d75e46e"
+      ],
+      [
+        "Commit · B2 generator: DP_PIPE_CHUNK = ceil1024(max(8448, DP_MIN) + 2), the engine's derive formula",
+        "https://github.com/nicejunjie/Strata-rdna3/commit/b743a250967cc7fe9e840bd0448e3bd2ae100c25"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/nicejunjie/Strata-rdna3",
+      "revision": "0c3df0ef9e9cee9031920c5ec4aa16e13e6fdbfd",
+      "summary_sources": [
+        "https://github.com/nicejunjie/Strata-rdna3/blob/0c3df0ef9e9cee9031920c5ec4aa16e13e6fdbfd/README.md#L28-L109"
+      ],
+      "implementation_history": [
+        "https://github.com/nicejunjie/Strata-rdna3/commit/c019d35e482aa5f469e5983a99c3d1609d75e46e",
+        "https://github.com/nicejunjie/Strata-rdna3/commit/b743a250967cc7fe9e840bd0448e3bd2ae100c25"
+      ]
+    }
   },
   "strata-mac": {
     "summary": "An independently maintained fork of Niko1221/Strata brings a llama.cpp/ggml-based engine to Apple Silicon.",
@@ -3222,13 +4177,46 @@
     ]
   },
   "gufo": {
-    "summary": "Gufo serves several modalities on the integrated Radeon 8060S in AMD Strix Halo. Its release hardware is a Ryzen AI Max+ 395 with unified memory.",
+    "summary": "Gufo builds model-specific local inference paths around the Radeon 8060S in AMD’s Ryzen AI MAX+ 395. The shared memory budget lets one machine hold large weights and conversation state. Gufo credits adapted llama.cpp/ggml and ROCm code, as well as two Flash-Next optimizations taken back from its XDNA2 fork.",
     "decisions": [
       {
         "title": "Tune kernels per model and retain conversation state",
         "body": "Gufo implements specialized GPU kernels for individual model architectures. Its agent cache lets a client resend a growing conversation while the server reuses earlier work.",
         "id": "d01",
         "legacy_anchor": "decision-tune-kernels-per-model-and-retain-conversation-state"
+      },
+      {
+        "title": "Resume a conversation only at a valid state boundary",
+        "body": "The cache retains token prefixes and the components needed to continue from them. A hybrid model needs recurrent state at the checkpoint as well as attention KV. The retention logic distinguishes continuation and branch checkpoints and compares the actual token prefix. A follow-up can resume at a retained boundary and run its remaining suffix; an arbitrary common prefix may have no restorable recurrent state.",
+        "id": "d02",
+        "legacy_anchor": "decision-resume-a-conversation-only-at-a-valid-state-boundary",
+        "source_urls": [
+          "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/src/cache/retention.cpp#L9-L103",
+          "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/docs/cache.md"
+        ],
+        "evidence_kind": "code",
+        "scope": "Conversation reuse with exact token prefixes and hybrid recurrent checkpoints."
+      },
+      {
+        "title": "A narrow hardware target permits separate model paths",
+        "body": "The project targets gfx1151 with up to 128 GiB shared memory and documents Linux and Windows installation. Its model list distinguishes Flash-Next and Inkling 2 Mini with text and image inputs and separate speech and image tasks. A GGUF quant measured for Qwen identifies a tested weight pack; it says little about a different architecture or a smaller machine.",
+        "id": "d03",
+        "legacy_anchor": "decision-a-narrow-hardware-target-permits-separate-model-paths",
+        "source_urls": [
+          "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/README.md",
+          "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/docs/internal/models/qwen3.8-flash-next/BENCHMARKS.md"
+        ],
+        "evidence_kind": "documented_scope"
+      },
+      {
+        "title": "Compare the autoregressive rows at equal prefix depth",
+        "body": "On a 128 GB gfx1151 system, the authors compared Gufo fec4759d with llama.cpp b11069 on Flash-Next UD-Q4_K_XL over HTTP, greedy, thinking off, one user. At zero cached depth (roughly 2,048 prompt and 128 output tokens), prefill was 1,801.01 versus 489.59 tokens/s and decode 28.29 versus 22.20. The builds came from different dates and used different context capacities. The separate MTP table includes speculative acceptance effects.",
+        "id": "d04",
+        "legacy_anchor": "decision-compare-the-autoregressive-rows-at-equal-prefix-depth",
+        "source_urls": [
+          "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/docs/internal/models/qwen3.8-flash-next/BENCHMARKS.md#L1-L23"
+        ],
+        "evidence_kind": "author_benchmark"
       }
     ],
     "fit": "The same binary exposes text, embedding, speech, image and video models. Linux is the documented release test platform, and the project also supports native Windows.",
@@ -3236,11 +4224,56 @@
       [
         "Project README",
         "https://github.com/gufo-org/gufo#readme"
+      ],
+      [
+        "README.md",
+        "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/README.md"
+      ],
+      [
+        "NOTICE · L9-L25",
+        "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/NOTICE#L9-L25"
+      ],
+      [
+        "src/cache/retention.cpp · L9-L103",
+        "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/src/cache/retention.cpp#L9-L103"
+      ],
+      [
+        "docs/cache.md",
+        "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/docs/cache.md"
+      ],
+      [
+        "docs/internal/models/qwen3.8-flash-next/BENCHMARKS.md",
+        "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/docs/internal/models/qwen3.8-flash-next/BENCHMARKS.md"
+      ],
+      [
+        "docs/internal/models/qwen3.8-flash-next/BENCHMARKS.md · L1-L23",
+        "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/docs/internal/models/qwen3.8-flash-next/BENCHMARKS.md#L1-L23"
+      ],
+      [
+        "Commit · fix(cache): evict to admit disk captures of an over-budget conversation (#1479)",
+        "https://github.com/gufo-org/gufo/commit/ecf20f98790baae9f74c8eff547c14ec23f8be56"
+      ],
+      [
+        "Commit · fix(cache): keep a new short conversation's checkpoint until it ages out of its grace window (#1288)",
+        "https://github.com/gufo-org/gufo/commit/0a473ebfca668dbf9e41265b8082239a1935d719"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/gufo-org/gufo",
+      "revision": "3aa921fd347369a22c2191af0d528bbf2a8c207d",
+      "summary_sources": [
+        "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/README.md",
+        "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/NOTICE#L9-L25"
+      ],
+      "implementation_history": [
+        "https://github.com/gufo-org/gufo/commit/ecf20f98790baae9f74c8eff547c14ec23f8be56",
+        "https://github.com/gufo-org/gufo/commit/0a473ebfca668dbf9e41265b8082239a1935d719"
+      ]
+    }
   },
   "gufo-xdna2": {
-    "summary": "This fork of gufo-org/gufo overlaps prompt processing on the integrated GPU and XDNA2 NPU of a Ryzen AI MAX+ 395.",
+    "summary": "A direct Gufo fork explores how much prompt processing can leave the Radeon GPU for the XDNA2 NPU on Strix Halo. It retains Gufo’s model and continuation-cache infrastructure and adds XRT submission, model-specific projection splits and optional two-bank execution.",
     "decisions": [
       {
         "title": "Schedule projections before the GPU needs them",
@@ -3248,9 +4281,56 @@
         "id": "d01",
         "legacy_anchor": "decision-schedule-projections-before-the-gpu-needs-them",
         "scope": "Shared expert gate/up projections on NPU · routed experts on GPU"
+      },
+      {
+        "title": "Overlap accelerator work and wait where the result is consumed",
+        "body": "In the Flash-Next ROCm path a HIP host callback submits GEMM work to XRT. A ticket carries completion state, allowing independent GPU work before a consumer waits. The fork applies splits to selected projections. Its two-bank modes partition that work differently; a poor split can fail correctness even when it appears to finish quickly.",
+        "id": "d02",
+        "legacy_anchor": "decision-overlap-accelerator-work-and-wait-where-the-result-is-consumed",
+        "source_urls": [
+          "https://github.com/mikealanni/gufo/blob/f83230e05da28460a203e9bc3f9419eeb270329f/src/models/qwen38_flash_next/kernels/rocm/npu_gemm.cpp#L723-L810",
+          "https://github.com/mikealanni/gufo/blob/f83230e05da28460a203e9bc3f9419eeb270329f/README.md",
+          "https://github.com/gufo-org/gufo/issues/558#issuecomment-6669209401"
+        ],
+        "evidence_kind": "code",
+        "scope": "Flash-Next GPU/XDNA2 prefill submission and synchronization."
+      },
+      {
+        "title": "Identify the model path before enabling the NPU",
+        "body": "Flash-Next combines GPU and NPU work for prompt processing. The README also describes distinct Inkling, Raon and dense Qwen3.8-27B paths, and a separate standalone NPU executable for some models. A working GPU-only GGUF load establishes neither NPU compatibility nor correct logits for another pack or context depth.",
+        "id": "d03",
+        "legacy_anchor": "decision-identify-the-model-path-before-enabling-the-npu",
+        "source_urls": [
+          "https://github.com/mikealanni/gufo/blob/f83230e05da28460a203e9bc3f9419eeb270329f/README.md",
+          "https://github.com/gufo-org/gufo/issues/558#issuecomment-6669209401"
+        ],
+        "evidence_kind": "documented_scope"
+      },
+      {
+        "title": "A second operator validated a different pack and found a failing mode",
+        "body": "The fork reports 1,814 to 2,128 prefill tokens/s at 8K on Flash-Next UD-IQ4_XS. A second operator ran 6a107cf6 plus a shard-reader fix on a 128 GB MAX+ 395, Fedora 44 LXC, 2 GHz fabric, XRT performance mode. With UD-Q4_K_XL at 8,192 tokens, GPU-only reached 1,725.51 and two-bank mode 2 reached 2,047.13 (+18.6%) with a validated output. FP32 residuals were necessary. The even split produced NaNs at 16K and plain NPU failed correctness on IQ4_XS. The positive reproduction applies to Q4_K_XL mode 2.",
+        "id": "d04",
+        "legacy_anchor": "decision-a-second-operator-validated-a-different-pack-and-found-a-failing-mode",
+        "source_urls": [
+          "https://github.com/mikealanni/gufo/blob/f83230e05da28460a203e9bc3f9419eeb270329f/README.md#L103-L121",
+          "https://github.com/gufo-org/gufo/issues/558#issuecomment-6669209401"
+        ],
+        "evidence_kind": "partial_external_reproduction",
+        "evidence_by_source": [
+          {
+            "source": "https://github.com/mikealanni/gufo/blob/f83230e05da28460a203e9bc3f9419eeb270329f/README.md#L103-L121",
+            "kind": "author_benchmark",
+            "scope": "Flash-Next UD-IQ4_XS"
+          },
+          {
+            "source": "https://github.com/gufo-org/gufo/issues/558#issuecomment-6669209401",
+            "kind": "independent_reproduction",
+            "scope": "Different pack: UD-Q4_K_XL mode 2 validated at 8K; plain NPU IQ4_XS failed correctness."
+          }
+        ]
       }
     ],
-    "fit": "The fork reports GPU-only and GPU-plus-NPU prefill for Qwen3.8-Flash-Next UD-IQ4_XS. Upstream’s issue describes a code review and identifies the measurements as the fork author’s.",
+    "fit": "For Flash-Next, pair every speed figure with the weight pack, bank split and a correctness check. A second operator validated an 8K Q4_K_XL run and documented corruption on other paths.",
     "sources": [
       [
         "Project README",
@@ -3259,11 +4339,52 @@
       [
         "Upstream review of projection overlap",
         "https://github.com/gufo-org/gufo/issues/558"
+      ],
+      [
+        "README.md",
+        "https://github.com/mikealanni/gufo/blob/f83230e05da28460a203e9bc3f9419eeb270329f/README.md"
+      ],
+      [
+        "src/models/qwen38_flash_next/kernels/rocm/npu_gemm.cpp",
+        "https://github.com/mikealanni/gufo/blob/f83230e05da28460a203e9bc3f9419eeb270329f/src/models/qwen38_flash_next/kernels/rocm/npu_gemm.cpp"
+      ],
+      [
+        "src/models/qwen38_flash_next/kernels/rocm/npu_gemm.cpp · L723-L810",
+        "https://github.com/mikealanni/gufo/blob/f83230e05da28460a203e9bc3f9419eeb270329f/src/models/qwen38_flash_next/kernels/rocm/npu_gemm.cpp#L723-L810"
+      ],
+      [
+        "Second operator’s Q4_K_XL run and IQ4_XS failure",
+        "https://github.com/gufo-org/gufo/issues/558#issuecomment-6669209401"
+      ],
+      [
+        "Commit · feat(raon1): Raon-1 mini engine and serve runner with DFlash2, NPU prefill, prefix cache and fast MLA attention",
+        "https://github.com/mikealanni/gufo/commit/a701f11082c98173db2c0cea51c8af0e466a3a11"
+      ],
+      [
+        "Commit · feat(ling32): add Ling 3.2 Air with block-sparse MLA, two-bank NPU prefill and MTP",
+        "https://github.com/mikealanni/gufo/commit/4a7730c17e3be38ac2e4b66a38d0fc2b81d04a2c"
+      ],
+      [
+        "Author’s Flash-Next GPU and GPU + NPU comparison",
+        "https://github.com/mikealanni/gufo/blob/f83230e05da28460a203e9bc3f9419eeb270329f/README.md#L103-L121"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/mikealanni/gufo",
+      "revision": "f83230e05da28460a203e9bc3f9419eeb270329f",
+      "summary_sources": [
+        "https://github.com/mikealanni/gufo/blob/f83230e05da28460a203e9bc3f9419eeb270329f/README.md",
+        "https://github.com/mikealanni/gufo/blob/f83230e05da28460a203e9bc3f9419eeb270329f/src/models/qwen38_flash_next/kernels/rocm/npu_gemm.cpp"
+      ],
+      "implementation_history": [
+        "https://github.com/mikealanni/gufo/commit/a701f11082c98173db2c0cea51c8af0e466a3a11",
+        "https://github.com/mikealanni/gufo/commit/4a7730c17e3be38ac2e4b66a38d0fc2b81d04a2c"
+      ]
+    }
   },
   "tubo": {
-    "summary": "tubo adapts Gufo to a 32 GB Strix Halo laptop, targeting Qwen3.8-27B on the Radeon 8060S in a Ryzen AI MAX+ 392.",
+    "summary": "Tubo starts from Gufo and tunes a narrower deployment: Qwen3.8-27B with DFlash2 on a 32 GB Strix Halo laptop. It retains Gufo’s engine, ports packed KV layouts to HIP and acknowledges the XDNA2 fork’s GPU/NPU split as a design influence. A direct Gufo ancestor and a borrowed codec have different roles in this fork. The commit introducing the engine changes identifies Gufo v0.19.0 as the starting point.",
     "decisions": [
       {
         "title": "Reduce memory use for long contexts",
@@ -3271,6 +4392,40 @@
         "id": "d01",
         "legacy_anchor": "decision-reduce-memory-use-for-long-contexts",
         "scope": "Optional turbo6 KV · apex model in the cited experiment"
+      },
+      {
+        "title": "Compress the growing KV cache inside the HIP path",
+        "body": "The turbo4 codec follows the upstream ggml block layout and rotation constants. It stores a corrected norm alongside the centroid indices so decoding restores the original block norm. The fork credits separate upstream work for turbo5 and turbo6. Compression changes how much history fits alongside target and draft weights; quality and usable context depend on the codec and model.",
+        "id": "d02",
+        "legacy_anchor": "decision-compress-the-growing-kv-cache-inside-the-hip-path",
+        "source_urls": [
+          "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/src/models/qwen/hip/turbo4_codec.hpp#L9-L39",
+          "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/README.md"
+        ],
+        "evidence_kind": "code",
+        "scope": "HIP turbo4 KV encoding for the Qwen serving path."
+      },
+      {
+        "title": "Distinguish the served path from experimental kernels",
+        "body": "Tubo documents Qwen3.8-27B UD-Q4_K_XL, a DFlash2 drafter and experiments with an alternative Coder pack on a MAX+ 392 with 32 GB. Its November tree incorporates later Gufo changes. The benchmark ledger separates production settings, opt-in paths, estimates and isolated kernel measurements. A fast isolated matrix multiply does not establish a faster decode loop.",
+        "id": "d03",
+        "legacy_anchor": "decision-distinguish-the-served-path-from-experimental-kernels",
+        "source_urls": [
+          "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/README.md",
+          "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/BENCHMARKS.md"
+        ],
+        "evidence_kind": "documented_scope"
+      },
+      {
+        "title": "The engine comparison held the KV precision fixed",
+        "body": "On the same 32 GB laptop with its GPU pinned to 2 GHz, the authors compared Gufo and Tubo with identical UD-Q4_K_XL target weights, DFlash2 and FP16 KV. A 597-token prompt with a unique prefix produced 512 output tokens. Decode rose from 29.6 to 37.8 tokens/s and request time fell from 18.4 to 14.6 seconds. These are October builds; the November upstream merge and optional turbo6 cache were outside this comparison.",
+        "id": "d04",
+        "legacy_anchor": "decision-the-engine-comparison-held-the-kv-precision-fixed",
+        "source_urls": [
+          "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/BENCHMARKS.md#L38-L66",
+          "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/README.md"
+        ],
+        "evidence_kind": "author_benchmark"
       }
     ],
     "fit": "The README separates that long-context experiment from its matched Gufo comparison, which used the same model, draft weights and FP16 KV cache in both engines.",
@@ -3278,8 +4433,45 @@
       [
         "Project README",
         "https://github.com/Cold-Serve-Labs/tubo#readme"
+      ],
+      [
+        "README.md",
+        "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/README.md"
+      ],
+      [
+        "src/models/qwen/hip/turbo4_codec.hpp · L9-L35",
+        "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/src/models/qwen/hip/turbo4_codec.hpp#L9-L35"
+      ],
+      [
+        "src/models/qwen/hip/turbo4_codec.hpp · L9-L39",
+        "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/src/models/qwen/hip/turbo4_codec.hpp#L9-L39"
+      ],
+      [
+        "BENCHMARKS.md",
+        "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/BENCHMARKS.md"
+      ],
+      [
+        "BENCHMARKS.md · L38-L66",
+        "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/BENCHMARKS.md#L38-L66"
+      ],
+      [
+        "Commit · tubo: engine changes on gufo v0.19.0, written by Claude (Anthropic) for the account owner",
+        "https://github.com/Cold-Serve-Labs/tubo/commit/2635ba17574da44459b3169631139816e8b36d9e"
       ]
-    ]
+    ],
+    "source_review": {
+      "checked_at": "2026-11-30",
+      "repository": "https://github.com/Cold-Serve-Labs/tubo",
+      "revision": "fbc58da7f38e60f13e2db51134d3648832f184b8",
+      "summary_sources": [
+        "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/README.md",
+        "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/src/models/qwen/hip/turbo4_codec.hpp#L9-L35",
+        "https://github.com/Cold-Serve-Labs/tubo/commit/2635ba17574da44459b3169631139816e8b36d9e"
+      ],
+      "implementation_history": [
+        "https://github.com/Cold-Serve-Labs/tubo/commit/2635ba17574da44459b3169631139816e8b36d9e"
+      ]
+    }
   },
   "avalon": {
     "summary": "Avalon specializes llama.cpp for Qwen3.8-Flash-Next on RDNA3. The authors document their RX 7900 XT with 20 GB of VRAM.",

@@ -302,6 +302,18 @@
         },
         {
           "project_id": "gufo",
+          "decision_id": "d02",
+          "decision_title": "Resume a conversation only at a valid state boundary",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/gufo.html#decision-d02",
+          "source_url": "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/src/cache/retention.cpp#L9-L103",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "gufo",
           "decision_id": "d01",
           "relation": "documents",
           "evidence_kind": "editorial",
@@ -344,6 +356,18 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/lmcache.html#decision-d01"
+        },
+        {
+          "project_id": "omlx",
+          "decision_id": "d05",
+          "decision_title": "Restore a cold prefix before admitting new prompt work",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/omlx.html#decision-d05",
+          "source_url": "https://github.com/jundot/omlx/blob/1862bd1749ee6af9b184340a723bac3457b9b83c/omlx/scheduler.py#L2291-L2325",
+          "checked_at": "2026-11-30"
         },
         {
           "project_id": "omlx",
@@ -461,6 +485,18 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/flashinfer.html#decision-d01"
+        },
+        {
+          "project_id": "vllm-metal",
+          "decision_id": "d03",
+          "decision_title": "Pack unequal request lengths into one model step",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/vllm-metal.html#decision-d03",
+          "source_url": "https://github.com/vllm-project/vllm-metal/blob/f2717e69c87fdb8fb91937883a4d11053100c951/vllm_metal/v1/model_runner.py#L1551-L1565",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "kernel",
@@ -615,6 +651,18 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/llama-cpp.html#decision-d01"
+        },
+        {
+          "project_id": "strata",
+          "decision_id": "d04",
+          "decision_title": "A cache miss can send computation to the weights",
+          "relation": "supports",
+          "evidence_kind": "official_docs",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/strata.html#decision-d04",
+          "source_url": "https://github.com/Niko1221/Strata/blob/8db8753d55850a1e36cf61db19faf8f08fa90f30/docs/HOW_IT_WORKS.md",
+          "checked_at": "2026-11-30"
         },
         {
           "project_id": "strata",
@@ -1005,6 +1053,18 @@
         },
         {
           "project_id": "strata-rdna3",
+          "decision_id": "d02",
+          "decision_title": "Choose the two-card split according to the phase",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/strata-rdna3.html#decision-d02",
+          "source_url": "https://github.com/nicejunjie/Strata-rdna3/blob/0c3df0ef9e9cee9031920c5ec4aa16e13e6fdbfd/tools/make_planner_rows2.py",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "strata-rdna3",
           "decision_id": "d01",
           "relation": "documents",
           "evidence_kind": "editorial",
@@ -1361,6 +1421,18 @@
         },
         {
           "project_id": "basalt",
+          "decision_id": "d02",
+          "decision_title": "A verification window can contain rows from several conversations",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/basalt.html#decision-d02",
+          "source_url": "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/src/program/serve/batch_round.cpp",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "basalt",
           "decision_id": "d01",
           "relation": "documents",
           "evidence_kind": "editorial",
@@ -1437,6 +1509,18 @@
         "ru": "Меньшие части сокращают паузы в текущих ответах. Новый запрос может дольше ждать первого токена, а слишком мелкие части хуже загружают ускоритель."
       },
       "implementations": [
+        {
+          "project_id": "vllm",
+          "decision_id": "d05",
+          "decision_title": "Give each active request a share of the iteration’s tokens",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/vllm.html#decision-d05",
+          "source_url": "https://github.com/vllm-project/vllm/blob/631b64c5e3a0a8fea7faeafe4031960b913d33f5/vllm/v1/core/sched/scheduler.py#L732-L776",
+          "checked_at": "2026-11-30"
+        },
         {
           "project_id": "vllm",
           "decision_title": "Spend the remaining token budget on pieces of long prompts",
@@ -1647,6 +1731,18 @@
         },
         {
           "project_id": "adamant",
+          "decision_id": "d02",
+          "decision_title": "Decode the same pack through an Ada-compatible expert path",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/adamant.html#decision-d02",
+          "source_url": "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/src/core/expert_cache.cpp#L143-L157",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "adamant",
           "decision_id": "d01",
           "relation": "documents",
           "evidence_kind": "editorial",
@@ -1671,6 +1767,18 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/avalon.html#decision-d01"
+        },
+        {
+          "project_id": "llama-cpp",
+          "decision_id": "d04",
+          "decision_title": "An expert-cache miss can run on the host or trigger a transfer",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/llama-cpp.html#decision-d04",
+          "source_url": "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/src/llama-moe-cache.cpp",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "runtime policy",
@@ -1906,12 +2014,36 @@
         },
         {
           "project_id": "tubo",
+          "decision_id": "d02",
+          "decision_title": "Compress the growing KV cache inside the HIP path",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/tubo.html#decision-d02",
+          "source_url": "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/src/models/qwen/hip/turbo4_codec.hpp#L9-L39",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "tubo",
           "decision_id": "d01",
           "relation": "documents",
           "evidence_kind": "editorial",
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/tubo.html#decision-d01"
+        },
+        {
+          "project_id": "mlx-lm",
+          "decision_id": "d03",
+          "decision_title": "Choose between storing more history and bounding its cost",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/mlx-lm.html#decision-d03",
+          "source_url": "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/mlx_lm/models/cache.py#L251-L461",
+          "checked_at": "2026-11-30"
         }
       ],
       "kind": "algorithm",
@@ -1938,6 +2070,18 @@
         "ru": "Чтение каждого скаляра вызывает синхронизацию, а слишком долгая отсрочка раздувает граф. При замере шага генерации включайте в интервал вычисление конечного результата."
       },
       "implementations": [
+        {
+          "project_id": "mlx",
+          "decision_id": "d04",
+          "decision_title": "Waiting for an array is part of measuring it",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/mlx.html#decision-d04",
+          "source_url": "https://github.com/ml-explore/mlx/blob/9b49b465fd2e3d7e3209cf0acd0eb7d2688e5c44/mlx/transforms.cpp#L423-L452",
+          "checked_at": "2026-11-30"
+        },
         {
           "project_id": "mlx",
           "decision_title": "Evaluate a dependency graph at a deliberate boundary",
@@ -3061,6 +3205,30 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/marlin.html#decision-d02"
+        },
+        {
+          "project_id": "basalt-ampere",
+          "decision_id": "d02",
+          "decision_title": "Keep unsupported Blackwell instructions out of the Ampere path",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/basalt-ampere.html#decision-d02",
+          "source_url": "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/src/kernels/cuda/native_mmvq.cu",
+          "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "ik-llama-cpp",
+          "decision_id": "d03",
+          "decision_title": "Use different trellis kernels for a prompt and a generated token",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/ik-llama-cpp.html#decision-d03",
+          "source_url": "https://github.com/ikawrakow/ik_llama.cpp/blob/d79124f516dc570791f5be315f3c45ef7919a68d/ggml/src/iqk/iqk_mul_mat.cpp#L678-L719",
+          "checked_at": "2026-11-30"
         }
       ],
       "prerequisite": {
@@ -3102,6 +3270,18 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/amd-iron.html#decision-d02"
+        },
+        {
+          "project_id": "gufo-xdna2",
+          "decision_id": "d02",
+          "decision_title": "Overlap accelerator work and wait where the result is consumed",
+          "relation": "implements",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/gufo-xdna2.html#decision-d02",
+          "source_url": "https://github.com/mikealanni/gufo/blob/f83230e05da28460a203e9bc3f9419eeb270329f/src/models/qwen38_flash_next/kernels/rocm/npu_gemm.cpp#L723-L810",
+          "checked_at": "2026-11-30"
         }
       ],
       "prerequisite": {
@@ -3633,7 +3813,7 @@
     "kiln": "mapped",
     "basalt": "mapped",
     "adamant": "mapped",
-    "basalt-ampere": "insufficient_evidence",
+    "basalt-ampere": "mapped",
     "project-maya": "mapped",
     "xolotl": "insufficient_evidence",
     "polystrata": "mapped",

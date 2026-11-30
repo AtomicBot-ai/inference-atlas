@@ -592,5 +592,392 @@
     ],
     "decision_id": "d02",
     "source": "https://ml-explore.github.io/mlx/build/html/usage/distributed.html"
+  },
+  "basalt": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "request",
+        "label": "Distinct session windows"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Row-budgeted verification batch"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Per-session accepted prefix"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "pack"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "commit"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/src/program/serve/batch_round.cpp",
+    "evidence_urls": [
+      "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/src/program/serve/batch_round.cpp",
+      "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/docs/architecture/batching.md"
+    ],
+    "scope": "Serving adapter with multi-slot speculative verification and a bounded row budget."
+  },
+  "adamant": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Segmented expert arena"
+      },
+      {
+        "id": "n2",
+        "kind": "memory",
+        "label": "Mapped GPU segments"
+      },
+      {
+        "id": "n3",
+        "kind": "memory",
+        "label": "Released tail capacity"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "back"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "shrink"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/src/core/expert_cache.cpp#L143-L157",
+    "evidence_urls": [
+      "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/src/core/expert_cache.cpp#L143-L157",
+      "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/docs/precision/ada.md",
+      "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/README.md",
+      "https://github.com/nixcat-dev/adamant/blob/518b3173ff2a01a30571b28a598d2e0c1106872a/src/prefill/moe_mmq.cu#L225-L242"
+    ],
+    "scope": "Ada NVFP4 prompt experts and segmented GPU expert storage."
+  },
+  "basalt-ampere": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Quantized expert rows"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "sm_86 MMVQ or MMQ"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Expert output"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "dispatch"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "accumulate"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/src/kernels/cuda/native_mmvq.cu",
+    "evidence_urls": [
+      "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/src/kernels/cuda/native_mmvq.cu",
+      "https://github.com/penchopenchov/basalt-ampere/blob/0636c6c5feff51c0108e7193002487090ede2d4b/docs/ampere.md",
+      "https://github.com/jesdga95/basalt/blob/d355cf554a8e7c1b5db62159719cfb054c7fc55e/src/kernels/cuda/native_mmvq.cu#L1-L8"
+    ],
+    "scope": "Flash-Next execution on RTX 3090 / sm_86."
+  },
+  "strata-rdna3": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "work",
+        "label": "Head and expert shards"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Local partial activations"
+      },
+      {
+        "id": "n3",
+        "kind": "transport",
+        "label": "Per-layer PCIe exchange"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "compute"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "combine"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/nicejunjie/Strata-rdna3/blob/0c3df0ef9e9cee9031920c5ec4aa16e13e6fdbfd/tools/make_planner_rows2.py",
+    "evidence_urls": [
+      "https://github.com/nicejunjie/Strata-rdna3/blob/0c3df0ef9e9cee9031920c5ec4aa16e13e6fdbfd/tools/make_planner_rows2.py",
+      "https://github.com/nicejunjie/Strata-rdna3/blob/0c3df0ef9e9cee9031920c5ec4aa16e13e6fdbfd/README.md#L75-L109",
+      "https://github.com/nicejunjie/Strata-rdna3/blob/0c3df0ef9e9cee9031920c5ec4aa16e13e6fdbfd/src/kernels/cuda/rdna_mmvq.cu"
+    ],
+    "scope": "Flash-Next on two RX 7900 XTX cards; decode and prompt-planning modes."
+  },
+  "ik-llama-cpp": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "KT weight rows"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Q8_K_R16 representation for prefill"
+      },
+      {
+        "id": "n3",
+        "kind": "work",
+        "label": "Quantized GEMM"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "convert"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "multiply"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/ikawrakow/ik_llama.cpp/blob/d79124f516dc570791f5be315f3c45ef7919a68d/ggml/src/iqk/iqk_mul_mat.cpp#L678-L719",
+    "evidence_urls": [
+      "https://github.com/ikawrakow/ik_llama.cpp/blob/d79124f516dc570791f5be315f3c45ef7919a68d/ggml/src/iqk/iqk_mul_mat.cpp#L678-L719",
+      "https://github.com/ikawrakow/ik_llama.cpp/blob/d79124f516dc570791f5be315f3c45ef7919a68d/ggml/src/iqk/iqk_mul_mat.cpp#L951-L985",
+      "https://github.com/ikawrakow/ik_llama.cpp/pull/2724"
+    ],
+    "scope": "KT quantized matrix multiplication on AVX-512."
+  },
+  "mlx-lm": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "New attention keys and values"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Groupwise quantization"
+      },
+      {
+        "id": "n3",
+        "kind": "state",
+        "label": "Packed KV with scales and biases"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "quantize"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "append"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/mlx_lm/models/cache.py#L251-L461",
+    "evidence_urls": [
+      "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/mlx_lm/models/cache.py#L251-L461",
+      "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/mlx_lm/generate.py",
+      "https://github.com/ml-explore/mlx-lm/blob/6fe0ce48c90cec11f2c305830ceba461051c33b2/README.md"
+    ],
+    "scope": "Groupwise quantized KV and rotating attention caches in MLX-LM."
+  },
+  "vllm-metal": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "request",
+        "label": "Unequal query segments"
+      },
+      {
+        "id": "n2",
+        "kind": "index",
+        "label": "Cumulative query offsets"
+      },
+      {
+        "id": "n3",
+        "kind": "work",
+        "label": "Paged Metal attention"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "pack"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "locate"
+      }
+    ],
+    "decision_id": "d03",
+    "source": "https://github.com/vllm-project/vllm-metal/blob/f2717e69c87fdb8fb91937883a4d11053100c951/vllm_metal/v1/model_runner.py#L1551-L1565",
+    "evidence_urls": [
+      "https://github.com/vllm-project/vllm-metal/blob/f2717e69c87fdb8fb91937883a4d11053100c951/vllm_metal/v1/model_runner.py#L1551-L1565",
+      "https://vllm.ai/blog/2026-09-22-vllm-metal-v0-28-0"
+    ],
+    "scope": "Packed decode/prefill segments in the paged Apple GPU runner."
+  },
+  "gufo": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "Retained conversation checkpoint"
+      },
+      {
+        "id": "n2",
+        "kind": "index",
+        "label": "Matching token prefix"
+      },
+      {
+        "id": "n3",
+        "kind": "work",
+        "label": "Prefill remaining suffix"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "match"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "resume"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/src/cache/retention.cpp#L9-L103",
+    "evidence_urls": [
+      "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/src/cache/retention.cpp#L9-L103",
+      "https://github.com/gufo-org/gufo/blob/3aa921fd347369a22c2191af0d528bbf2a8c207d/docs/cache.md"
+    ],
+    "scope": "Conversation reuse with exact token prefixes and hybrid recurrent checkpoints."
+  },
+  "gufo-xdna2": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "work",
+        "label": "HIP submission callback"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "XRT completion ticket"
+      },
+      {
+        "id": "n3",
+        "kind": "work",
+        "label": "Dependent GPU consumer"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "submit"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "wait"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/mikealanni/gufo/blob/f83230e05da28460a203e9bc3f9419eeb270329f/src/models/qwen38_flash_next/kernels/rocm/npu_gemm.cpp#L723-L810",
+    "evidence_urls": [
+      "https://github.com/mikealanni/gufo/blob/f83230e05da28460a203e9bc3f9419eeb270329f/src/models/qwen38_flash_next/kernels/rocm/npu_gemm.cpp#L723-L810",
+      "https://github.com/mikealanni/gufo/blob/f83230e05da28460a203e9bc3f9419eeb270329f/README.md",
+      "https://github.com/gufo-org/gufo/issues/558#issuecomment-6669209401"
+    ],
+    "scope": "Flash-Next GPU/XDNA2 prefill submission and synchronization."
+  },
+  "tubo": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "state",
+        "label": "KV vector group"
+      },
+      {
+        "id": "n2",
+        "kind": "work",
+        "label": "Rotate and select centroids"
+      },
+      {
+        "id": "n3",
+        "kind": "memory",
+        "label": "Packed indices and corrected norm"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "encode"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "store"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/src/models/qwen/hip/turbo4_codec.hpp#L9-L39",
+    "evidence_urls": [
+      "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/src/models/qwen/hip/turbo4_codec.hpp#L9-L39",
+      "https://github.com/Cold-Serve-Labs/tubo/blob/fbc58da7f38e60f13e2db51134d3648832f184b8/README.md"
+    ],
+    "scope": "HIP turbo4 KV encoding for the Qwen serving path."
   }
 }
