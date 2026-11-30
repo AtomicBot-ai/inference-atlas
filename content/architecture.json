@@ -5168,5 +5168,401 @@
       "https://github.com/ai-dynamo/dynamo/blob/0ef99274abd4cdb4521c77638b9f3c56e8b6d17f/README.md"
     ],
     "scope": "Send a request to a worker that already owns its prefix"
+  },
+  "dinfer": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "masked block",
+        "kind": "input"
+      },
+      {
+        "id": "n1",
+        "label": "full logits",
+        "kind": "policy"
+      },
+      {
+        "id": "n2",
+        "label": "accepted positions",
+        "kind": "state"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "→"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "→"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/python/dinfer/into_sglang/algorithm.py"
+  },
+  "diffulex": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "pending requests",
+        "kind": "input"
+      },
+      {
+        "id": "n1",
+        "label": "KV page budget",
+        "kind": "policy"
+      },
+      {
+        "id": "n2",
+        "label": "active windows",
+        "kind": "state"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "→"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "→"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/SJTU-DENG-Lab/Diffulex/blob/37b1f7f818df3df24e72a278f2f21b687174d3e6/diffulex/engine/scheduler.py"
+  },
+  "sangam": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "prefill worker",
+        "kind": "input"
+      },
+      {
+        "id": "n1",
+        "label": "KV transfer",
+        "kind": "policy"
+      },
+      {
+        "id": "n2",
+        "label": "decode worker",
+        "kind": "state"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "→"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "→"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/UT-InfraAI/sangam/blob/bf5f000511ba69557b83ed4fc44e8df670eda025/src/sangam/engine/hybrid_scheduler.py"
+  },
+  "retroinfer": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "query",
+        "kind": "input"
+      },
+      {
+        "id": "n1",
+        "label": "cluster IDs",
+        "kind": "policy"
+      },
+      {
+        "id": "n2",
+        "label": "execution buffer",
+        "kind": "state"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "→"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "→"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/microsoft/RetrievalAttention/blob/03f912c6e917c380d9d90c5ec85bb0f161ba53ef/cache_hub/retroinfer_cache.py"
+  },
+  "minference": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "prompt Q/K",
+        "kind": "input"
+      },
+      {
+        "id": "n1",
+        "label": "head pattern",
+        "kind": "policy"
+      },
+      {
+        "id": "n2",
+        "label": "sparse attention",
+        "kind": "state"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "→"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "→"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/microsoft/MInference/blob/eaa226e211caf3ae2d523e5abc3805b354b2770f/minference/modules/minference_forward.py"
+  },
+  "sparda": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "forecast",
+        "kind": "input"
+      },
+      {
+        "id": "n1",
+        "label": "top-k blocks",
+        "kind": "policy"
+      },
+      {
+        "id": "n2",
+        "label": "GPU working set",
+        "kind": "state"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "→"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "→"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/NVlabs/SparDA/blob/c8e235bacc3ead8dd19b4ff7a37dce8f09f05e9d/NOSA/nosi/nosi/infllmv2_llama.py"
+  },
+  "fastserve": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "ready queues",
+        "kind": "input"
+      },
+      {
+        "id": "n1",
+        "label": "chosen batch",
+        "kind": "policy"
+      },
+      {
+        "id": "n2",
+        "label": "KV swap",
+        "kind": "state"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "→"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "→"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/LLMServe/FastServe/blob/187a2742bd3eb8514d8609d80ad98e105621feed/fastserve/scheduler.py"
+  },
+  "fast-dllm": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "mask window",
+        "kind": "input"
+      },
+      {
+        "id": "n1",
+        "label": "confidence mask",
+        "kind": "policy"
+      },
+      {
+        "id": "n2",
+        "label": "updated block",
+        "kind": "state"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "→"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "→"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/v1/llada/generate.py"
+  },
+  "rwkv-cpp": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "token + state",
+        "kind": "input"
+      },
+      {
+        "id": "n1",
+        "label": "RWKV layer",
+        "kind": "policy"
+      },
+      {
+        "id": "n2",
+        "label": "next state",
+        "kind": "state"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "→"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "→"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/RWKV/rwkv.cpp/blob/14663c83b6aba4885a47c1fba91204efc74a49d3/rwkv.h"
+  },
+  "web-rwkv": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "tokens by stream",
+        "kind": "input"
+      },
+      {
+        "id": "n1",
+        "label": "GPU time mix",
+        "kind": "policy"
+      },
+      {
+        "id": "n2",
+        "label": "state + logits",
+        "kind": "state"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "→"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "→"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/cryscan/web-rwkv/blob/7d917a9acf80198bdbd67715283b9fd81f824e56/src/runtime/v7.rs"
+  },
+  "vattention": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "KV tensor offset",
+        "kind": "input"
+      },
+      {
+        "id": "n1",
+        "label": "GPU mapping",
+        "kind": "policy"
+      },
+      {
+        "id": "n2",
+        "label": "physical page",
+        "kind": "state"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "→"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "→"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/microsoft/vattention/blob/71a0e91aa46ff8fa985bcca3327efe0ab9929a39/vattention/vattention.cu"
+  },
+  "sarathi-serve": {
+    "components": [
+      {
+        "id": "n0",
+        "label": "decode requests",
+        "kind": "input"
+      },
+      {
+        "id": "n1",
+        "label": "remaining budget",
+        "kind": "policy"
+      },
+      {
+        "id": "n2",
+        "label": "prompt chunk",
+        "kind": "state"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n0",
+        "end": "n1",
+        "action": "→"
+      },
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "→"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/microsoft/sarathi-serve/blob/bf7ddaf1d3464aec61d0fb6b9d1312b3b149dc8a/sarathi/core/scheduler/sarathi_scheduler.py"
   }
 }

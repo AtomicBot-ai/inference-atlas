@@ -97,10 +97,14 @@
           "autoregressive"
         ],
         "architecture": [
-          "transformer"
+          "transformer",
+          "ssm",
+          "linear-attention",
+          "hybrid"
         ],
         "directions": [
-          "unknown"
+          "latent-state",
+          "alternative-state"
         ],
         "maturity": "unknown"
       }
@@ -4586,6 +4590,466 @@
           "scheduling"
         ],
         "maturity": "unknown"
+      }
+    },
+    {
+      "id": "dinfer",
+      "name": "dInfer",
+      "category": "serving",
+      "layer": 3,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "diffusion",
+        "block-diffusion",
+        "alternative-generation"
+      ],
+      "url": "https://github.com/inclusionAI/dInfer",
+      "description": "Диффузионная модель за один проход оценивает целое окно пропусков. dInfer превращает эти оценки в правило генерации для семейства LLaDA и предоставляет разные пути исполнения для плотных моделей и MoE.",
+      "description_en": "A diffusion checkpoint can score a window of missing words in one forward pass. dInfer turns those scores into an executable policy for the LLaDA family and exposes different execution paths for dense and MoE checkpoints.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "diffusion",
+          "block-diffusion"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "alternative-generation"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Model-specific launch recipes and generation tests",
+        "ru": "Для конкретных моделей опубликованы команды запуска и тесты генерации",
+        "url": "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/tests/test_generate.py"
+      }
+    },
+    {
+      "id": "diffulex",
+      "name": "Diffulex",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "diffusion",
+        "block-diffusion",
+        "alternative-generation",
+        "scheduling"
+      ],
+      "url": "https://github.com/SJTU-DENG-Lab/Diffulex",
+      "description": "Diffulex обслуживает несколько диффузионных стратегий через Python и HTTP. У запроса есть изменяемые блоки, поэтому оставшаяся работа зависит от занятых страниц кэша и выбранной стратегии.",
+      "description_en": "Diffulex serves several diffusion strategies through one Python and HTTP interface. A request can carry mutable blocks, so its pending work depends on both occupied cache pages and the current strategy.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "diffusion",
+          "block-diffusion"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "alternative-generation",
+          "scheduling"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Documented Python and HTTP examples for LLaDA2-mini",
+        "ru": "Есть примеры Python и HTTP для LLaDA2-mini",
+        "url": "https://github.com/SJTU-DENG-Lab/Diffulex/blob/37b1f7f818df3df24e72a278f2f21b687174d3e6/docs/get_started/quickstart.md"
+      }
+    },
+    {
+      "id": "sangam",
+      "name": "Sangam",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "diffusion",
+        "alternative-generation",
+        "scheduling"
+      ],
+      "url": "https://github.com/UT-InfraAI/sangam",
+      "description": "Двунаправленное внимание связывает начало и конец промпта. Sangam планирует полные prefill вместе с повторными проходами по маскам, чтобы длинный промпт не занял весь поток коротких запросов.",
+      "description_en": "Bidirectional attention couples the two ends of a prompt. Sangam schedules complete prefills alongside repeated block denoising so a long prompt need not monopolize a stream of short requests.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "diffusion"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "alternative-generation",
+          "scheduling"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "Serving artifact includes a trace driver and scheduler tests",
+        "ru": "Есть серверный артефакт, драйвер нагрузки и тесты планировщика",
+        "url": "https://github.com/UT-InfraAI/sangam/blob/bf5f000511ba69557b83ed4fc44e8df670eda025/tests/test_hybrid_scheduler.py"
+      }
+    },
+    {
+      "id": "retroinfer",
+      "name": "RetroInfer",
+      "category": "kv",
+      "layer": 3,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA",
+        "CPU"
+      ],
+      "tags": [
+        "autoregressive",
+        "sparse-context"
+      ],
+      "url": "https://github.com/microsoft/RetrievalAttention",
+      "description": "Длинная история помещается в RAM, но чтение всех ключей для каждого нового слова обходится дорого. RetroInfer группирует историю и по текущему запросу выбирает участки, для которых стоит переслать точные KV.",
+      "description_en": "A long history can fit in host RAM while reading every key for every generated word remains expensive. RetroInfer organizes the history into clusters and uses each new query to choose where exact attention is worth the transfer.",
+      "facets": {
+        "type": "prototype",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "sparse-context"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "Research artifact with a runnable long-context example and native kernels",
+        "ru": "Исследовательский артефакт с примером длинного контекста и нативными ядрами",
+        "url": "https://github.com/microsoft/RetrievalAttention/blob/03f912c6e917c380d9d90c5ec85bb0f161ba53ef/simple_test.py"
+      }
+    },
+    {
+      "id": "minference",
+      "name": "MInference",
+      "category": "kernel",
+      "layer": 1,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "autoregressive",
+        "sparse-context"
+      ],
+      "url": "https://github.com/microsoft/MInference",
+      "description": "На длинном промпте плотный prefill вычисляет много слабых взаимодействий. MInference меняет внимание в модели-хосте: выбранные головы следуют разреженному шаблону, а интерфейс генерации остаётся прежним.",
+      "description_en": "Long prompts make dense causal prefill compute many weak interactions. MInference patches a host model so selected heads follow sparse patterns during the prompt pass, retaining the host generation interface.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "sparse-context"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Documented model patch API and per-model configurations",
+        "ru": "Документированы API подмены внимания и конфигурации для моделей",
+        "url": "https://github.com/microsoft/MInference/blob/eaa226e211caf3ae2d523e5abc3805b354b2770f/README.md"
+      }
+    },
+    {
+      "id": "sparda",
+      "name": "SparDA (NOSI backend)",
+      "category": "kv",
+      "layer": 3,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA",
+        "CPU"
+      ],
+      "tags": [
+        "autoregressive",
+        "sparse-context"
+      ],
+      "url": "https://github.com/NVlabs/SparDA",
+      "description": "SparDA исследует, какие блоки истории понадобятся до вычисления внимания. В репозитории есть обучение индексатора и исполняемый путь NOSA/NOSI для проверки предсказаний на реальных передачах.",
+      "description_en": "SparDA studies how to predict which history blocks a decoder will need before attention consumes them. The repository includes indexer training and a NOSA/NOSI inference path for testing predictions against actual transfers.",
+      "facets": {
+        "type": "prototype",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "sparse-context"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "Artifact includes native extensions, training and an evaluation driver",
+        "ru": "Артефакт включает нативные расширения, обучение и драйвер оценки",
+        "url": "https://github.com/NVlabs/SparDA/blob/c8e235bacc3ead8dd19b4ff7a37dce8f09f05e9d/README.md"
+      }
+    },
+    {
+      "id": "fastserve",
+      "name": "FastServe",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA",
+        "CPU"
+      ],
+      "tags": [
+        "autoregressive",
+        "scheduling"
+      ],
+      "url": "https://github.com/LLMServe/FastServe",
+      "description": "Пока один запрос генерирует длинный ответ, короткие ждут исполнителя. FastServe пересматривает очередь между итерациями и может освобождать память GPU за счёт блоков KV приостановленного запроса.",
+      "description_en": "A request with a long answer can occupy a worker while short requests wait. FastServe makes scheduling decisions between iterations and can move paused KV blocks out of scarce GPU memory.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "scheduling"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "Research serving system with offline and API entry points",
+        "ru": "Исследовательская система с офлайн-примером и API-сервером",
+        "url": "https://github.com/LLMServe/FastServe/blob/187a2742bd3eb8514d8609d80ad98e105621feed/README.md"
+      }
+    },
+    {
+      "id": "fast-dllm",
+      "name": "Fast-dLLM",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "diffusion",
+        "block-diffusion",
+        "alternative-generation"
+      ],
+      "url": "https://github.com/NVlabs/Fast-dLLM",
+      "description": "Если раскрыть несколько позиций сразу, предсказанные слова могут противоречить друг другу. В пути LLaDA v1 Fast-dLLM выбирает, какие слова принять вместе, и повторно использует часть состояния внимания между проходами.",
+      "description_en": "Denoising multiple positions together can commit words that disagree with one another. Fast-dLLM's v1 LLaDA implementation selects which predictions to accept together and reuses parts of the attention state between passes.",
+      "facets": {
+        "type": "prototype",
+        "generation": [
+          "diffusion",
+          "block-diffusion"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "alternative-generation"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "Paper artifact with versioned model families and runnable chat recipes",
+        "ru": "Артефакт статьи с версиями семейств моделей и примерами запуска чата",
+        "url": "https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/README.md"
+      }
+    },
+    {
+      "id": "rwkv-cpp",
+      "name": "rwkv.cpp",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "CPU",
+        "cuBLAS"
+      ],
+      "tags": [
+        "autoregressive",
+        "alternative-state"
+      ],
+      "url": "https://github.com/RWKV/rwkv.cpp",
+      "description": "rwkv.cpp переносит модель RWKV от BlinkDL на ggml для потоковой генерации на CPU из нативного приложения. Каждый выбранный токен поступает на следующий шаг вместе с компактным буфером состояния.",
+      "description_en": "rwkv.cpp ports BlinkDL's RWKV model to ggml so native applications can stream a recurrent language model on a CPU. Each sampled token feeds the next step along with a compact state buffer.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "recurrent"
+        ],
+        "directions": [
+          "alternative-state"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Published C API, conversion instructions and generation examples",
+        "ru": "Опубликованы API на C, инструкции конвертации и примеры генерации",
+        "url": "https://github.com/RWKV/rwkv.cpp/blob/14663c83b6aba4885a47c1fba91204efc74a49d3/rwkv.h"
+      }
+    },
+    {
+      "id": "web-rwkv",
+      "name": "web-rwkv",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "WebGPU",
+        "WASM"
+      ],
+      "tags": [
+        "autoregressive",
+        "alternative-state"
+      ],
+      "url": "https://github.com/cryscan/web-rwkv",
+      "description": "web-rwkv исполняет RWKV через Rust и WebGPU, в том числе из WebAssembly. Клиент хранит рекуррентные тензоры потока на GPU, получает логиты, выбирает следующий токен и передаёт его обратно.",
+      "description_en": "web-rwkv runs RWKV through Rust and WebGPU, including a WebAssembly path. A client can keep a stream's recurrent tensors on the GPU while sampling logits and supplying the next token.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "recurrent"
+        ],
+        "directions": [
+          "alternative-state"
+        ],
+        "maturity": "usable"
+      },
+      "maturity_evidence": {
+        "en": "Published Rust crate with chat and batch examples",
+        "ru": "Опубликован Rust crate с примерами чата и пакетного исполнения",
+        "url": "https://github.com/cryscan/web-rwkv/blob/7d917a9acf80198bdbd67715283b9fd81f824e56/README.md"
+      }
+    },
+    {
+      "id": "vattention",
+      "name": "vAttention",
+      "category": "kv",
+      "layer": 1,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA",
+        "Linux"
+      ],
+      "tags": [
+        "autoregressive",
+        "memory-virtualization"
+      ],
+      "url": "https://github.com/microsoft/vattention",
+      "description": "При допуске запроса сервер редко знает длину будущего ответа. vAttention резервирует непрерывный виртуальный диапазон KV и подкрепляет его физическими страницами GPU по мере генерации. Ядро внимания по-прежнему обращается к тензору по смещениям.",
+      "description_en": "Serving systems rarely know a request's final length at admission. vAttention gives each request a contiguous virtual KV range and backs it with physical GPU pages as decoding advances. A conventional contiguous attention kernel can keep using tensor offsets.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "memory-virtualization"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "Authors publish a trace harness and identify the artifact as a research prototype",
+        "ru": "Авторы публикуют сценарии с трассами и указывают исследовательский статус артефакта",
+        "url": "https://github.com/microsoft/vattention/blob/71a0e91aa46ff8fa985bcca3327efe0ab9929a39/README.md"
+      }
+    },
+    {
+      "id": "sarathi-serve",
+      "name": "Sarathi-Serve",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 3,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "CUDA"
+      ],
+      "tags": [
+        "autoregressive",
+        "scheduling"
+      ],
+      "url": "https://github.com/microsoft/sarathi-serve",
+      "description": "Sarathi-Serve исследует конкуренцию обработки промпта и потоковой выдачи токенов. Планировщик делит длинный causal prefill на части, чтобы уже генерирующие запросы могли продвигаться в пределах ограниченной итерации.",
+      "description_en": "Sarathi-Serve studies interference between prompt processing and token streaming. Its scheduler cuts long causal prefills into pieces so that decoding requests can continue to advance within a bounded iteration.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "scheduling"
+        ],
+        "maturity": "research"
+      },
+      "maturity_evidence": {
+        "en": "Research prototype with an OSDI artifact and per-figure drivers",
+        "ru": "Исследовательский прототип с артефактом OSDI и отдельными сценариями воспроизведения",
+        "url": "https://github.com/microsoft/sarathi-serve/blob/bf7ddaf1d3464aec61d0fb6b9d1312b3b149dc8a/README.md"
       }
     }
   ]

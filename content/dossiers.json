@@ -55,6 +55,39 @@
           "https://arxiv.org/html/2609.19169"
         ],
         "evidence_kind": "published_study"
+      },
+      {
+        "id": "mla",
+        "title": "Cache a latent vector per position",
+        "title_ru": "Скрытый вектор на позицию",
+        "body": "The DeepSeek2 MLA branch projects the hidden vector into a low-rank KV latent and a rotary key component. With absorbed projections the cache stores that narrower representation per token. Its length still grows with the sequence.",
+        "body_ru": "В ветке DeepSeek2 MLA слой получает низкоранговое представление KV и позиционную часть ключа. При поглощённых проекциях эти данные образуют более узкую запись для каждого токена. Число записей по-прежнему растёт с длиной.",
+        "source_urls": [
+          "https://github.com/ggml-org/llama.cpp/blob/8d0323c8562a01918574af3e78bc79432ba7b45c/src/models/deepseek2.cpp"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "id": "mamba",
+        "title": "Carry the SSM state across tokens",
+        "title_ru": "Перенос состояния SSM",
+        "body": "The Mamba graph passes sequence state through its state-space layer and a short convolution history. The learned transition updates state at each position. The layer can stream new inputs without storing a key and value per previous token.",
+        "body_ru": "Граф Mamba передаёт состояние слоя пространства состояний и короткую историю свёртки. Обученный переход обновляет состояние на каждой позиции. Слой может обрабатывать поток без хранения ключа и значения для каждого предыдущего токена.",
+        "source_urls": [
+          "https://github.com/ggml-org/llama.cpp/blob/8d0323c8562a01918574af3e78bc79432ba7b45c/src/models/mamba.cpp"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "id": "delta",
+        "title": "Dispatch attention by layer",
+        "title_ru": "Выбор внимания для каждого слоя",
+        "body": "Qwen3-Next combines gated delta-net layers with full-attention layers. A recurrent layer updates a matrix state and convolution history. Full attention keeps position-addressable KV. Resuming this hybrid model requires both kinds of state.",
+        "body_ru": "В Qwen3-Next слои gated delta-net чередуются с полным вниманием. Рекуррентный слой обновляет матричное состояние и историю свёртки. Полное внимание хранит KV с адресацией по позиции. Для продолжения нужны оба вида состояния.",
+        "source_urls": [
+          "https://github.com/ggml-org/llama.cpp/blob/8d0323c8562a01918574af3e78bc79432ba7b45c/src/models/qwen3next.cpp"
+        ],
+        "evidence_kind": "code"
       }
     ],
     "fit": "A runnable local baseline with a CLI and HTTP server. First check the model architecture and GGUF tensor types against the chosen backend. For two-model decoding, budget both models and their state. Compare against ordinary decode on the same prompt, sampling policy and offload configuration.",
@@ -110,6 +143,18 @@
       [
         "GGUF architecture registry",
         "https://github.com/ggml-org/llama.cpp/blob/81a22ceb7bf3026860664cc08d8918849c7ad65d/src/llama-arch.cpp#L11-L89"
+      ],
+      [
+        "deepseek2.cpp",
+        "https://github.com/ggml-org/llama.cpp/blob/8d0323c8562a01918574af3e78bc79432ba7b45c/src/models/deepseek2.cpp"
+      ],
+      [
+        "mamba.cpp",
+        "https://github.com/ggml-org/llama.cpp/blob/8d0323c8562a01918574af3e78bc79432ba7b45c/src/models/mamba.cpp"
+      ],
+      [
+        "qwen3next.cpp",
+        "https://github.com/ggml-org/llama.cpp/blob/8d0323c8562a01918574af3e78bc79432ba7b45c/src/models/qwen3next.cpp"
       ]
     ],
     "source_review": {
@@ -10626,5 +10671,637 @@
         "https://github.com/Generated-Computers/Locals/blob/fb11ab988367820bec76083fe5f8d225231957fa/README.md#L439-L501"
       ]
     }
+  },
+  "dinfer": {
+    "summary": "A diffusion checkpoint can score a window of missing words in one forward pass. dInfer turns those scores into an executable policy for the LLaDA family and exposes different execution paths for dense and MoE checkpoints.",
+    "summary_ru": "Диффузионная модель за один проход оценивает целое окно пропусков. dInfer превращает эти оценки в правило генерации для семейства LLaDA и предоставляет разные пути исполнения для плотных моделей и MoE.",
+    "fit": "Run benchmarks/benchmark.py for LLaDA-8B or benchmarks/benchmark_dataset_sglang.py for LLaDA2. The documented MoE path needs converted weights and backend-specific versions. Compare Fast-dLLM for the decoding loop and Sangam for serving policy.",
+    "fit_ru": "Для LLaDA-8B запускают benchmarks/benchmark.py, для LLaDA2 — benchmarks/benchmark_dataset_sglang.py. Для указанного MoE-пути нужны конвертация весов и совместимые версии backend. Цикл декодирования удобно сравнить с Fast-dLLM, обслуживание запросов — с Sangam.",
+    "decisions": [
+      {
+        "id": "d01",
+        "title": "Fill the active block",
+        "title_ru": "Заполнение активного блока",
+        "body": "The SGLang adapter reshapes a batch into blocks. While masks remain, it calls ModelRunner.forward for full logits, lets ThresholdParallelDecoder commit positions and recomputes the mask. Later rounds can use words exposed by earlier rounds. Low confidence can require repeated passes.",
+        "body_ru": "Адаптер SGLang разбивает batch на блоки. Пока остаются маски, ModelRunner.forward вычисляет логиты всех позиций, ThresholdParallelDecoder заполняет выбранные позиции и маска пересчитывается. На следующем шаге уже видны раскрытые слова. При низкой уверенности нужны дополнительные проходы.",
+        "source_urls": [
+          "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/python/dinfer/into_sglang/algorithm.py"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "id": "d02",
+        "title": "Execute routed experts",
+        "title_ru": "Исполнение выбранных экспертов",
+        "body": "The fused OLMoE implementation imports parallel linear layers and FusedMoE from vLLM. This scopes the dependency to model execution. Request scheduling on the SGLang path belongs to its separate runner.",
+        "body_ru": "Реализация OLMoE импортирует параллельные линейные слои и FusedMoE из vLLM. Эта зависимость относится к исполнению модели. На пути SGLang запрос передаётся отдельному исполнителю.",
+        "source_urls": [
+          "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/python/dinfer/model/modeling_fused_olmoe.py"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "sources": [
+      [
+        "Repository",
+        "https://github.com/inclusionAI/dInfer"
+      ],
+      [
+        "Usage and scope",
+        "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/README.md"
+      ],
+      [
+        "tests/test_generate.py",
+        "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/tests/test_generate.py"
+      ],
+      [
+        "python/dinfer/into_sglang/algorithm.py",
+        "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/python/dinfer/into_sglang/algorithm.py"
+      ],
+      [
+        "python/dinfer/model/modeling_fused_olmoe.py",
+        "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/python/dinfer/model/modeling_fused_olmoe.py"
+      ],
+      [
+        "Primary paper",
+        "https://arxiv.org/abs/2510.08666"
+      ]
+    ]
+  },
+  "diffulex": {
+    "summary": "Diffulex serves several diffusion strategies through one Python and HTTP interface. A request can carry mutable blocks, so its pending work depends on both occupied cache pages and the current strategy.",
+    "summary_ru": "Diffulex обслуживает несколько диффузионных стратегий через Python и HTTP. У запроса есть изменяемые блоки, поэтому оставшаяся работа зависит от занятых страниц кэша и выбранной стратегии.",
+    "fit": "The quickstart runs python -m diffulex.server with a checkpoint and model-specific strategy. LLaDA2-mini and DiffusionGemma have separate configuration examples. Substituting a checkpoint also requires a compatible attention and cache path. Compare dInfer and Sangam.",
+    "fit_ru": "В quickstart сервер запускается командой python -m diffulex.server с чекпойнтом и стратегией. Для LLaDA2-mini и DiffusionGemma приведены разные конфигурации. При смене модели нужны совместимые внимание и кэш. Для сравнения подходят dInfer и Sangam.",
+    "decisions": [
+      {
+        "id": "d01",
+        "title": "Schedule requests within page and token budgets",
+        "title_ru": "Допуск запросов по числу страниц и токенов",
+        "body": "The base scheduler accounts for projected tokens minus reusable prefix tokens, allocates KV pages and moves pending requests to the running queue. Under pressure it can preempt a running request. Batch size alone cannot describe the cost of a diffusion iteration.",
+        "body_ru": "Базовый планировщик вычитает повторно используемый префикс из планируемых токенов, выделяет страницы KV и переводит запросы в очередь исполнения. При нехватке места он может вытеснить запрос. Стоимость итерации зависит также от числа обрабатываемых позиций.",
+        "source_urls": [
+          "https://github.com/SJTU-DENG-Lab/Diffulex/blob/37b1f7f818df3df24e72a278f2f21b687174d3e6/diffulex/engine/scheduler.py"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "id": "d02",
+        "title": "Select a block strategy at construction",
+        "title_ru": "Выбор блочной стратегии при создании запроса",
+        "body": "MultiBDReq registers the multi_bd request type with AutoReq. It shares the DllmReq representation while block initialization configures the active windows. The public engine can select another strategy for dual-cache models.",
+        "body_ru": "MultiBDReq регистрирует тип multi_bd в AutoReq. Запрос использует общее представление DllmReq, а активные окна настраивает инициализация блоков. Для моделей с двойным кэшем публичный движок может выбрать другую стратегию.",
+        "source_urls": [
+          "https://github.com/SJTU-DENG-Lab/Diffulex/blob/37b1f7f818df3df24e72a278f2f21b687174d3e6/diffulex/strategy/multi_bd/engine/request.py"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "sources": [
+      [
+        "Repository",
+        "https://github.com/SJTU-DENG-Lab/Diffulex"
+      ],
+      [
+        "Usage and scope",
+        "https://github.com/SJTU-DENG-Lab/Diffulex/blob/37b1f7f818df3df24e72a278f2f21b687174d3e6/README.md"
+      ],
+      [
+        "docs/get_started/quickstart.md",
+        "https://github.com/SJTU-DENG-Lab/Diffulex/blob/37b1f7f818df3df24e72a278f2f21b687174d3e6/docs/get_started/quickstart.md"
+      ],
+      [
+        "diffulex/engine/scheduler.py",
+        "https://github.com/SJTU-DENG-Lab/Diffulex/blob/37b1f7f818df3df24e72a278f2f21b687174d3e6/diffulex/engine/scheduler.py"
+      ],
+      [
+        "diffulex/strategy/multi_bd/engine/request.py",
+        "https://github.com/SJTU-DENG-Lab/Diffulex/blob/37b1f7f818df3df24e72a278f2f21b687174d3e6/diffulex/strategy/multi_bd/engine/request.py"
+      ]
+    ]
+  },
+  "sangam": {
+    "summary": "Bidirectional attention couples the two ends of a prompt. Sangam schedules complete prefills alongside repeated block denoising so a long prompt need not monopolize a stream of short requests.",
+    "summary_ru": "Двунаправленное внимание связывает начало и конец промпта. Sangam планирует полные prefill вместе с повторными проходами по маскам, чтобы длинный промпт не занял весь поток коротких запросов.",
+    "fit": "Launch python -m sangam.entrypoints.launch with LLaDA-8B-Instruct or Dream-v0-Instruct-7B and use the gRPC client. Colocation avoids KV transfers. Splitting workers adds transfer time and benefits depend on the request mix. Compare Fast-dLLM for single-model execution.",
+    "fit_ru": "Сервер запускают через python -m sangam.entrypoints.launch с LLaDA-8B-Instruct или Dream-v0-Instruct-7B, запросы отправляют клиентом gRPC. Совмещение стадий избавляет от пересылки KV. Отдельные исполнители требуют передачи состояния, и результат зависит от потока запросов. Базовый цикл можно сравнить с Fast-dLLM.",
+    "decisions": [
+      {
+        "id": "d01",
+        "title": "Move work across prefill and decode workers",
+        "title_ru": "Перенос работы между prefill и decode",
+        "body": "The hybrid scheduler tracks block position, reports of KV transfer and the workers available for redistribution. Switching worker roles requires transferring ownership of a request and making its state available before work resumes.",
+        "body_ru": "Гибридный планировщик отслеживает текущий блок, отчёты о передаче KV и доступных исполнителей. При смене роли нужно передать запрос и обеспечить доступность его состояния до продолжения работы.",
+        "source_urls": [
+          "https://github.com/UT-InfraAI/sangam/blob/bf5f000511ba69557b83ed4fc44e8df670eda025/src/sangam/engine/hybrid_scheduler.py"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "id": "d02",
+        "title": "Keep block state addressable",
+        "title_ru": "Страничное состояние блока",
+        "body": "The paged cache exposes attention state to FlashInfer. The authors credit Fast-dLLM for parts of model, sampling and caching code. Sangam adds service-level coordination around this model loop.",
+        "body_ru": "Страничный кэш предоставляет FlashInfer состояние внимания. Авторы указывают Fast-dLLM как источник части кода моделей, семплирования и кэширования. Sangam координирует несколько запросов и исполнителей вокруг этого цикла.",
+        "source_urls": [
+          "https://github.com/UT-InfraAI/sangam/blob/bf5f000511ba69557b83ed4fc44e8df670eda025/src/sangam/kv_cache/paged_kv_cache.py"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "sources": [
+      [
+        "Repository",
+        "https://github.com/UT-InfraAI/sangam"
+      ],
+      [
+        "Usage and scope",
+        "https://github.com/UT-InfraAI/sangam/blob/bf5f000511ba69557b83ed4fc44e8df670eda025/README.md"
+      ],
+      [
+        "tests/test_hybrid_scheduler.py",
+        "https://github.com/UT-InfraAI/sangam/blob/bf5f000511ba69557b83ed4fc44e8df670eda025/tests/test_hybrid_scheduler.py"
+      ],
+      [
+        "src/sangam/engine/hybrid_scheduler.py",
+        "https://github.com/UT-InfraAI/sangam/blob/bf5f000511ba69557b83ed4fc44e8df670eda025/src/sangam/engine/hybrid_scheduler.py"
+      ],
+      [
+        "src/sangam/kv_cache/paged_kv_cache.py",
+        "https://github.com/UT-InfraAI/sangam/blob/bf5f000511ba69557b83ed4fc44e8df670eda025/src/sangam/kv_cache/paged_kv_cache.py"
+      ],
+      [
+        "Primary paper",
+        "https://arxiv.org/abs/2607.04206"
+      ]
+    ]
+  },
+  "retroinfer": {
+    "summary": "A long history can fit in host RAM while reading every key for every generated word remains expensive. RetroInfer organizes the history into clusters and uses each new query to choose where exact attention is worth the transfer.",
+    "summary_ru": "Длинная история помещается в RAM, но чтение всех ключей для каждого нового слова обходится дорого. RetroInfer группирует историю и по текущему запросу выбирает участки, для которых стоит переслать точные KV.",
+    "fit": "python -u simple_test.py runs the Gradient Llama-3-8B example. Build the CUDA extensions and provide host memory as well as VRAM. Compare MInference on the prompt phase and SparDA on how it selects decode blocks.",
+    "fit_ru": "python -u simple_test.py запускает пример с Gradient Llama-3-8B. Требуются собранные расширения CUDA, RAM и VRAM. С MInference удобно сравнить обработку промпта, со SparDA — выбор блоков при decode.",
+    "decisions": [
+      {
+        "id": "d01",
+        "title": "Score the wave index",
+        "title_ru": "Поиск по индексу wave",
+        "body": "sparse_attention scores cluster centroids against the current query, masks empty clusters and copies top probe IDs to pinned memory. A separate estimation zone can contribute weighted summaries for clusters outside the exact retrieval set.",
+        "body_ru": "sparse_attention оценивает центроиды по текущему запросу, исключает пустые кластеры и копирует номера выбранных в закреплённую память. Для части кластеров вне точной выборки зона оценки может добавить взвешенный вклад по сводным данным.",
+        "source_urls": [
+          "https://github.com/microsoft/RetrievalAttention/blob/03f912c6e917c380d9d90c5ec85bb0f161ba53ef/cache_hub/retroinfer_cache.py"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "id": "d02",
+        "title": "Assemble the attention buffer",
+        "title_ru": "Сборка буфера внимания",
+        "body": "The wave buffer combines steady keys with selected cache hits and host misses in a GPU execution buffer. Weighted decoding merges that result with the estimate. Smaller probe budgets save bandwidth but expose the result to retrieval error.",
+        "body_ru": "Буфер wave собирает постоянную часть, попадания в кэш и недостающие данные из RAM в рабочий буфер GPU. Вычисление внимания объединяет результат с оценкой. Малый бюджет поиска сокращает трафик, но повышает влияние ошибки отбора.",
+        "source_urls": [
+          "https://github.com/microsoft/RetrievalAttention/blob/03f912c6e917c380d9d90c5ec85bb0f161ba53ef/cache_hub/retroinfer_cache.py"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "sources": [
+      [
+        "Repository",
+        "https://github.com/microsoft/RetrievalAttention"
+      ],
+      [
+        "Usage and scope",
+        "https://github.com/microsoft/RetrievalAttention/blob/03f912c6e917c380d9d90c5ec85bb0f161ba53ef/README.md"
+      ],
+      [
+        "simple_test.py",
+        "https://github.com/microsoft/RetrievalAttention/blob/03f912c6e917c380d9d90c5ec85bb0f161ba53ef/simple_test.py"
+      ],
+      [
+        "cache_hub/retroinfer_cache.py",
+        "https://github.com/microsoft/RetrievalAttention/blob/03f912c6e917c380d9d90c5ec85bb0f161ba53ef/cache_hub/retroinfer_cache.py"
+      ],
+      [
+        "Primary paper",
+        "https://arxiv.org/abs/2505.02922"
+      ]
+    ]
+  },
+  "minference": {
+    "summary": "Long prompts make dense causal prefill compute many weak interactions. MInference patches a host model so selected heads follow sparse patterns during the prompt pass, retaining the host generation interface.",
+    "summary_ru": "На длинном промпте плотный prefill вычисляет много слабых взаимодействий. MInference меняет внимание в модели-хосте: выбранные головы следуют разреженному шаблону, а интерфейс генерации остаётся прежним.",
+    "fit": "Apply MInference(\"minference\", model_name) to a supported Hugging Face model such as Llama-3.1-8B-Instruct. The pattern configuration and available kernels depend on the model and backend. Compare RetroInfer for query-dependent retrieval during decode.",
+    "fit_ru": "Примените MInference(\"minference\", model_name) к поддерживаемой модели Hugging Face, например Llama-3.1-8B-Instruct. Настройки шаблона и доступные ядра зависят от модели и backend. Для сопоставления поиска при decode подходит RetroInfer.",
+    "decisions": [
+      {
+        "id": "d01",
+        "title": "Choose sparse prompt interactions per head",
+        "title_ru": "Выбор взаимодействий по головам",
+        "body": "The prefill path distinguishes vertical/slash, streaming and block patterns. Selected columns and diagonals retain interactions across distant positions without materializing the dense score matrix. Index selection and irregular kernels cost time on short prompts.",
+        "body_ru": "При prefill используются шаблоны столбцов и диагоналей, потоковые и блочные шаблоны. Выбранные пары связывают удалённые позиции без построения плотной матрицы оценок. На коротком промпте цена индексов и нерегулярного доступа может перевесить экономию.",
+        "source_urls": [
+          "https://github.com/microsoft/MInference/blob/eaa226e211caf3ae2d523e5abc3805b354b2770f/minference/modules/minference_forward.py"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "id": "d02",
+        "title": "Choose the decode KV policy independently",
+        "title_ru": "Отдельный выбор политики KV при decode",
+        "body": "The optional Quest path selects pages during decoding. Enabling a sparse prompt kernel alone does not select this cache policy. The base model still appends autoregressive output tokens.",
+        "body_ru": "Дополнительный путь Quest выбирает страницы при декодировании. Разреженное ядро промпта само по себе не включает эту политику кэша. Базовая модель по-прежнему выдаёт токены авторегрессионно.",
+        "source_urls": [
+          "https://github.com/microsoft/MInference/blob/eaa226e211caf3ae2d523e5abc3805b354b2770f/minference/modules/quest.py"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "sources": [
+      [
+        "Repository",
+        "https://github.com/microsoft/MInference"
+      ],
+      [
+        "Usage and scope",
+        "https://github.com/microsoft/MInference/blob/eaa226e211caf3ae2d523e5abc3805b354b2770f/README.md"
+      ],
+      [
+        "minference/modules/minference_forward.py",
+        "https://github.com/microsoft/MInference/blob/eaa226e211caf3ae2d523e5abc3805b354b2770f/minference/modules/minference_forward.py"
+      ],
+      [
+        "minference/modules/quest.py",
+        "https://github.com/microsoft/MInference/blob/eaa226e211caf3ae2d523e5abc3805b354b2770f/minference/modules/quest.py"
+      ],
+      [
+        "Primary paper",
+        "https://arxiv.org/abs/2407.02490"
+      ]
+    ]
+  },
+  "sparda": {
+    "summary": "SparDA studies how to predict which history blocks a decoder will need before attention consumes them. The repository includes indexer training and a NOSA/NOSI inference path for testing predictions against actual transfers.",
+    "summary_ru": "SparDA исследует, какие блоки истории понадобятся до вычисления внимания. В репозитории есть обучение индексатора и исполняемый путь NOSA/NOSI для проверки предсказаний на реальных передачах.",
+    "fit": "The documented bench.sh in NOSA/benchmarks/Efficiency accepts --backend nosi and openbmb/NOSA-8B. Forecast weights require a compatible checkpoint or training. Compare RetroInfer for the cost of selecting blocks from the current query.",
+    "fit_ru": "Сценарий NOSA/benchmarks/Efficiency/bench.sh принимает --backend nosi и openbmb/NOSA-8B. Для Forecast нужны совместимые веса или обучение. RetroInfer позволяет сравнить стоимость отбора по уже вычисленному запросу.",
+    "decisions": [
+      {
+        "id": "d01",
+        "title": "Prepare upcoming block transfers",
+        "title_ru": "Подготовка передачи блоков",
+        "body": "The decoupled path maintains a CUDA prefetch stream, ready events and buffers for top-k indices and the block map. It can overlap preparing a future selection with other GPU work. A wrong prediction still consumes bandwidth.",
+        "body_ru": "Развязанный путь использует отдельный поток CUDA, события готовности, буферы top-k и карту блоков. Подготовка следующей выборки может перекрываться с работой GPU. Ошибочное предсказание всё равно занимает полосу передачи.",
+        "source_urls": [
+          "https://github.com/NVlabs/SparDA/blob/c8e235bacc3ead8dd19b4ff7a37dce8f09f05e9d/NOSA/nosi/nosi/infllmv2_llama.py"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "id": "d02",
+        "title": "Gather missing KV pages",
+        "title_ru": "Сбор недостающих страниц KV",
+        "body": "CacheEngine accepts selected indices, tracks misses and updates GPU-resident data from offloaded KV. The fully resident and host-backed paths have different transfer costs. NOSI names the backend within the wider SparDA artifact.",
+        "body_ru": "CacheEngine принимает выбранные индексы, учитывает промахи и пополняет данные GPU из выгруженного KV. У резидентного пути и режима с RAM разная стоимость передачи. NOSI обозначает backend внутри артефакта SparDA.",
+        "source_urls": [
+          "https://github.com/NVlabs/SparDA/blob/c8e235bacc3ead8dd19b4ff7a37dce8f09f05e9d/NOSA/nosi/nosi/cache_engine.py"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "sources": [
+      [
+        "Repository",
+        "https://github.com/NVlabs/SparDA"
+      ],
+      [
+        "Usage and scope",
+        "https://github.com/NVlabs/SparDA/blob/c8e235bacc3ead8dd19b4ff7a37dce8f09f05e9d/README.md"
+      ],
+      [
+        "NOSA/nosi/nosi/infllmv2_llama.py",
+        "https://github.com/NVlabs/SparDA/blob/c8e235bacc3ead8dd19b4ff7a37dce8f09f05e9d/NOSA/nosi/nosi/infllmv2_llama.py"
+      ],
+      [
+        "NOSA/nosi/nosi/cache_engine.py",
+        "https://github.com/NVlabs/SparDA/blob/c8e235bacc3ead8dd19b4ff7a37dce8f09f05e9d/NOSA/nosi/nosi/cache_engine.py"
+      ],
+      [
+        "Primary paper",
+        "https://arxiv.org/abs/2606.04511"
+      ]
+    ]
+  },
+  "fastserve": {
+    "summary": "A request with a long answer can occupy a worker while short requests wait. FastServe makes scheduling decisions between iterations and can move paused KV blocks out of scarce GPU memory.",
+    "summary_ru": "Пока один запрос генерирует длинный ответ, короткие ждут исполнителя. FastServe пересматривает очередь между итерациями и может освобождать память GPU за счёт блоков KV приостановленного запроса.",
+    "fit": "Build SwiftTransformer first, then run python -m fastserve.api_server.fastserve_api_server for the documented OPT or LLaMA2 models. Queue time, host bandwidth and the workload length distribution determine whether preemption pays off. Compare vLLM's token budget.",
+    "fit_ru": "Сначала собирают SwiftTransformer, затем запускают python -m fastserve.api_server.fastserve_api_server для документированных OPT или LLaMA2. Эффект вытеснения зависит от очереди, полосы RAM и распределения длин ответов. Для сравнения подходит токенный бюджет vLLM.",
+    "decisions": [
+      {
+        "id": "d01",
+        "title": "Reconsider priority at iteration boundaries",
+        "title_ru": "Пересмотр приоритета между итерациями",
+        "body": "MLFQ keeps requests in priority queues. Skip-join uses model profiling data to choose an entry queue, then service consumed changes the scheduling decision. The Python policy feeds batches to SwiftTransformer for execution.",
+        "body_ru": "MLFQ распределяет запросы по очередям с приоритетами. Skip-join использует профиль модели при выборе стартовой очереди, после чего планирование учитывает уже затраченное время. Политика на Python передаёт batch на исполнение в SwiftTransformer.",
+        "source_urls": [
+          "https://github.com/LLMServe/FastServe/blob/187a2742bd3eb8514d8609d80ad98e105621feed/fastserve/scheduler.py"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "id": "d02",
+        "title": "Restore a suspended request's blocks",
+        "title_ru": "Восстановление блоков приостановленного запроса",
+        "body": "The block manager tracks CPU and GPU locations and schedules swaps. Returning KV before the next decode lets a paused sequence continue without replaying the whole prompt, at the cost of transfer time and a host allocation.",
+        "body_ru": "Менеджер блоков отслеживает размещение на CPU и GPU и организует обмен. Возврат KV перед очередным decode позволяет продолжить запрос без пересчёта всего промпта. Цена — время передачи и место в RAM.",
+        "source_urls": [
+          "https://github.com/LLMServe/FastServe/blob/187a2742bd3eb8514d8609d80ad98e105621feed/fastserve/block_manager.py"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "sources": [
+      [
+        "Repository",
+        "https://github.com/LLMServe/FastServe"
+      ],
+      [
+        "Usage and scope",
+        "https://github.com/LLMServe/FastServe/blob/187a2742bd3eb8514d8609d80ad98e105621feed/README.md"
+      ],
+      [
+        "fastserve/scheduler.py",
+        "https://github.com/LLMServe/FastServe/blob/187a2742bd3eb8514d8609d80ad98e105621feed/fastserve/scheduler.py"
+      ],
+      [
+        "fastserve/block_manager.py",
+        "https://github.com/LLMServe/FastServe/blob/187a2742bd3eb8514d8609d80ad98e105621feed/fastserve/block_manager.py"
+      ],
+      [
+        "Primary paper",
+        "https://arxiv.org/abs/2305.05920"
+      ]
+    ]
+  },
+  "fast-dllm": {
+    "summary": "Denoising multiple positions together can commit words that disagree with one another. Fast-dLLM's v1 LLaDA implementation selects which predictions to accept together and reuses parts of the attention state between passes.",
+    "summary_ru": "Если раскрыть несколько позиций сразу, предсказанные слова могут противоречить друг другу. В пути LLaDA v1 Fast-dLLM выбирает, какие слова принять вместе, и повторно использует часть состояния внимания между проходами.",
+    "fit": "From v1, run python llada/chat.py with --block_size and --steps. Dream uses a separate evaluation path. The repository also publishes v2 block-diffusion checkpoints. The v1 experiment controls denoising passes; Sangam adds queueing and concurrent serving around a related loop.",
+    "fit_ru": "Из v1 запускают python llada/chat.py с --block_size и --steps. Для Dream предусмотрен отдельный путь оценки. Репозиторий также публикует блочные чекпойнты v2. В эксперименте v1 регулируются проходы уточнения, а Sangam добавляет очереди и обслуживание параллельных запросов.",
+    "decisions": [
+      {
+        "id": "d01",
+        "title": "Select confident words within a block",
+        "title_ru": "Выбор уверенных предсказаний в блоке",
+        "body": "generate iterates over blocks and masked positions, then applies get_transfer_index to model logits. A confidence threshold or per-round token quota controls which predictions are written into the unfinished answer.",
+        "body_ru": "generate перебирает блоки и оставшиеся маски, затем применяет get_transfer_index к логитам. Порог уверенности или квота токенов на раунд определяет, какие предсказания записать в незаконченный ответ.",
+        "source_urls": [
+          "https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/v1/llada/generate.py"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "id": "d02",
+        "title": "Refresh the active cache interval",
+        "title_ru": "Обновление активного интервала кэша",
+        "body": "generate_with_prefix_cache slices past_key_values before the active block. The dual-cache variant starts with a full pass and supplies a replacement-position mask during subsequent block-only calls. Reusing context trades repeated computation for possible stale bidirectional features.",
+        "body_ru": "generate_with_prefix_cache обрезает past_key_values перед активным блоком. В варианте с двойным кэшем полный проход сменяется вызовами для одного блока с маской заменяемых позиций. Повторное использование экономит вычисления, но двунаправленные признаки могут устареть.",
+        "source_urls": [
+          "https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/v1/llada/generate.py"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "sources": [
+      [
+        "Repository",
+        "https://github.com/NVlabs/Fast-dLLM"
+      ],
+      [
+        "Usage and scope",
+        "https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/README.md"
+      ],
+      [
+        "v1/llada/generate.py",
+        "https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/v1/llada/generate.py"
+      ],
+      [
+        "Primary paper",
+        "https://arxiv.org/abs/2505.22618"
+      ],
+      [
+        "Block-diffusion v2 paper",
+        "https://arxiv.org/abs/2509.26328"
+      ]
+    ]
+  },
+  "rwkv-cpp": {
+    "summary": "rwkv.cpp ports BlinkDL's RWKV model to ggml so native applications can stream a recurrent language model on a CPU. Each sampled token feeds the next step along with a compact state buffer.",
+    "summary_ru": "rwkv.cpp переносит модель RWKV от BlinkDL на ggml для потоковой генерации на CPU из нативного приложения. Каждый выбранный токен поступает на следующий шаг вместе с компактным буфером состояния.",
+    "fit": "Convert a supported RWKV v4–v7 checkpoint, build the C library, then run python/generate_completions.py with the converted file. cuBLAS can offload layers. Compare web-rwkv on the same model version, and a Transformer path in llama.cpp for history growth.",
+    "fit_ru": "Для RWKV v4–v7 конвертируют чекпойнт, собирают библиотеку C и передают файл в python/generate_completions.py. cuBLAS позволяет перенести слои на GPU. С web-rwkv стоит сравнивать одинаковую версию модели, а с путём Transformer в llama.cpp — рост памяти.",
+    "decisions": [
+      {
+        "id": "d01",
+        "title": "Carry caller-owned state between tokens",
+        "title_ru": "Передача состояния между токенами",
+        "body": "rwkv_eval takes a token and optional FP32 state_in, writes state_out and logits. rwkv_get_state_len determines the buffer size from the model. Two continuations can share weights while keeping separate state. Rewinding needs an earlier snapshot or replay.",
+        "body_ru": "rwkv_eval принимает токен и необязательный FP32-буфер state_in, возвращает state_out и логиты. Размер определяет rwkv_get_state_len по модели. Две ветви могут использовать одни веса и разные состояния. Для отката нужен снимок или пересчёт.",
+        "source_urls": [
+          "https://github.com/RWKV/rwkv.cpp/blob/14663c83b6aba4885a47c1fba91204efc74a49d3/rwkv.h"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "id": "d02",
+        "title": "Process a known prompt in chunks",
+        "title_ru": "Обработка известного промпта порциями",
+        "body": "The sequence evaluation path can process a group of known input tokens before the caller needs logits. Chunking limits intermediate workspaces while passing the boundary state forward. Generated tokens still depend on previous samples.",
+        "body_ru": "Путь обработки последовательности принимает несколько известных токенов до момента, когда потребуются логиты. Разбиение ограничивает промежуточные буферы и передаёт состояние через границу порций. Генерируемые токены по-прежнему зависят от предыдущих.",
+        "source_urls": [
+          "https://github.com/RWKV/rwkv.cpp/blob/14663c83b6aba4885a47c1fba91204efc74a49d3/rwkv.cpp"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "sources": [
+      [
+        "Repository",
+        "https://github.com/RWKV/rwkv.cpp"
+      ],
+      [
+        "Usage and scope",
+        "https://github.com/RWKV/rwkv.cpp/blob/14663c83b6aba4885a47c1fba91204efc74a49d3/README.md"
+      ],
+      [
+        "rwkv.h",
+        "https://github.com/RWKV/rwkv.cpp/blob/14663c83b6aba4885a47c1fba91204efc74a49d3/rwkv.h"
+      ],
+      [
+        "rwkv.cpp",
+        "https://github.com/RWKV/rwkv.cpp/blob/14663c83b6aba4885a47c1fba91204efc74a49d3/rwkv.cpp"
+      ],
+      [
+        "Primary paper",
+        "https://arxiv.org/abs/2305.13048"
+      ],
+      [
+        "Original model implementation",
+        "https://github.com/BlinkDL/RWKV-LM"
+      ]
+    ]
+  },
+  "web-rwkv": {
+    "summary": "web-rwkv runs RWKV through Rust and WebGPU, including a WebAssembly path. A client can keep a stream's recurrent tensors on the GPU while sampling logits and supplying the next token.",
+    "summary_ru": "web-rwkv исполняет RWKV через Rust и WebGPU, в том числе из WebAssembly. Клиент хранит рекуррентные тензоры потока на GPU, получает логиты, выбирает следующий токен и передаёт его обратно.",
+    "fit": "With converted weights, run cargo run --release --example chat. The library documents v4 through v7 and batched inference. A web client needs a suitable GPU adapter and a model that fits its buffers. Compare rwkv.cpp for CPU execution and explicit C buffers.",
+    "fit_ru": "После конвертации весов запустите cargo run --release --example chat. Библиотека документирует v4–v7 и пакетное исполнение. Для браузера нужны подходящий GPU-адаптер и модель, помещающаяся в буферы. У rwkv.cpp можно сравнить CPU-путь и явные буферы C.",
+    "decisions": [
+      {
+        "id": "d01",
+        "title": "Keep time-mixing tensors on the GPU",
+        "title_ru": "Хранение тензоров time-mix на GPU",
+        "body": "The v7 graph invokes token_shift and time_mix_v7 with per-layer attention state, and addresses a separate feed-forward state. The current token updates these tensors in place on the device. The model version determines their layout.",
+        "body_ru": "Граф v7 вызывает token_shift и time_mix_v7 с состоянием внимания слоя и отдельно адресует состояние feed-forward. Текущий токен обновляет тензоры на устройстве. Их формат зависит от версии модели.",
+        "source_urls": [
+          "https://github.com/cryscan/web-rwkv/blob/7d917a9acf80198bdbd67715283b9fd81f824e56/src/runtime/v7.rs"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "id": "d02",
+        "title": "Pack prompt chunks across streams",
+        "title_ru": "Сборка порций промпта для нескольких потоков",
+        "body": "RnnInput groups batches of pending tokens and sets a token chunk size. The runtime tracks the input and output positions for each batch. Independent recurrent streams can share a dispatch while preserving their own state.",
+        "body_ru": "RnnInput объединяет очереди входных токенов и задаёт размер порции. Исполнитель отслеживает позиции входа и выхода в каждом batch. Независимые потоки могут исполняться одним запуском, сохраняя раздельные состояния.",
+        "source_urls": [
+          "https://github.com/cryscan/web-rwkv/blob/7d917a9acf80198bdbd67715283b9fd81f824e56/src/runtime/infer/rnn.rs"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "sources": [
+      [
+        "Repository",
+        "https://github.com/cryscan/web-rwkv"
+      ],
+      [
+        "Usage and scope",
+        "https://github.com/cryscan/web-rwkv/blob/7d917a9acf80198bdbd67715283b9fd81f824e56/README.md"
+      ],
+      [
+        "src/runtime/v7.rs",
+        "https://github.com/cryscan/web-rwkv/blob/7d917a9acf80198bdbd67715283b9fd81f824e56/src/runtime/v7.rs"
+      ],
+      [
+        "src/runtime/infer/rnn.rs",
+        "https://github.com/cryscan/web-rwkv/blob/7d917a9acf80198bdbd67715283b9fd81f824e56/src/runtime/infer/rnn.rs"
+      ],
+      [
+        "Primary paper",
+        "https://arxiv.org/abs/2305.13048"
+      ],
+      [
+        "RWKV model family",
+        "https://github.com/BlinkDL/RWKV-LM"
+      ]
+    ]
+  },
+  "vattention": {
+    "summary": "Serving systems rarely know a request's final length at admission. vAttention gives each request a contiguous virtual KV range and backs it with physical GPU pages as decoding advances. A conventional contiguous attention kernel can keep using tensor offsets.",
+    "summary_ru": "При допуске запроса сервер редко знает длину будущего ответа. vAttention резервирует непрерывный виртуальный диапазон KV и подкрепляет его физическими страницами GPU по мере генерации. Ядро внимания по-прежнему обращается к тензору по смещениям.",
+    "fit": "The repository includes a modified Sarathi-Serve tree. Its scripts/benchmark_e2e_static_trace.py --test exercises the documented Yi/Llama configurations on the research stack. The authors tested Linux and A100. Compare vLLM's explicit block table at the kernel boundary.",
+    "fit_ru": "Репозиторий включает модифицированное дерево Sarathi-Serve. Сценарий scripts/benchmark_e2e_static_trace.py --test использует исследовательский стек с конфигурациями Yi/Llama. Авторы проверяли Linux и A100. Сравните с явной таблицей блоков на входе ядра vLLM.",
+    "decisions": [
+      {
+        "id": "d01",
+        "title": "Map physical pages when the sequence grows",
+        "title_ru": "Отображение физических страниц по мере роста",
+        "body": "The allocator creates virtual tensors up front. map_pages_for_curr_step compares the mapped pages for a request with those required by its sequence length. Only the missing pages need mapping. A reservation consumes address space before it needs corresponding physical storage.",
+        "body_ru": "Аллокатор заранее создаёт виртуальные тензоры. map_pages_for_curr_step сравнивает число отображённых страниц с потребностью текущей длины. Дополнительно отображаются только недостающие страницы. Резервирование сначала занимает адресное пространство, физическая память понадобится позже.",
+        "source_urls": [
+          "https://github.com/microsoft/vattention/blob/71a0e91aa46ff8fa985bcca3327efe0ab9929a39/vattention/vattention.cu"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "id": "d02",
+        "title": "Separate tensor addressing from reclamation",
+        "title_ru": "Адресация тензора и возврат страниц",
+        "body": "The memory manager tracks per-request offsets and unmaps pages during reclamation. Software still manages allocation and synchronization while address translation happens below the attention kernel. Page granularity limits how closely physical use follows token count.",
+        "body_ru": "Менеджер памяти ведёт смещения запросов и снимает отображения при возврате страниц. Программа управляет выделением и синхронизацией, а трансляция адресов происходит ниже ядра внимания. Из-за гранулярности страниц физическая память растёт ступенчато.",
+        "source_urls": [
+          "https://github.com/microsoft/vattention/blob/71a0e91aa46ff8fa985bcca3327efe0ab9929a39/vattention/vattention.cu"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "sources": [
+      [
+        "Repository",
+        "https://github.com/microsoft/vattention"
+      ],
+      [
+        "Usage and scope",
+        "https://github.com/microsoft/vattention/blob/71a0e91aa46ff8fa985bcca3327efe0ab9929a39/README.md"
+      ],
+      [
+        "vattention/vattention.cu",
+        "https://github.com/microsoft/vattention/blob/71a0e91aa46ff8fa985bcca3327efe0ab9929a39/vattention/vattention.cu"
+      ],
+      [
+        "Primary paper",
+        "https://arxiv.org/abs/2405.04437"
+      ]
+    ]
+  },
+  "sarathi-serve": {
+    "summary": "Sarathi-Serve studies interference between prompt processing and token streaming. Its scheduler cuts long causal prefills into pieces so that decoding requests can continue to advance within a bounded iteration.",
+    "summary_ru": "Sarathi-Serve исследует конкуренцию обработки промпта и потоковой выдачи токенов. Планировщик делит длинный causal prefill на части, чтобы уже генерирующие запросы могли продвигаться в пределах ограниченной итерации.",
+    "fit": "Install the package and use examples/offline_inference.py or the OSDI experiment recipes on CUDA. The authors tested A100 and H100. Compare vLLM for block-managed serving and the downstream vAttention artifact for a different memory interface.",
+    "fit_ru": "После установки доступны examples/offline_inference.py и сценарии экспериментов OSDI для CUDA. Авторы тестировали A100 и H100. С vLLM можно сравнить обслуживание запросов, а с производным артефактом vAttention — интерфейс памяти.",
+    "decisions": [
+      {
+        "id": "d01",
+        "title": "Spend the remaining iteration budget on prefill",
+        "title_ru": "Расход остатка бюджета итерации на prefill",
+        "body": "_schedule accounts for active decode tokens before revisiting partial prompts. _get_seq_next_num_prefill_tokens limits the next prompt chunk. Small chunks protect decode latency but split prompt work across more iterations.",
+        "body_ru": "_schedule учитывает активные токены decode до возврата к частично обработанным промптам. _get_seq_next_num_prefill_tokens ограничивает следующую порцию. Малые порции защищают задержку decode, но растягивают обработку промпта на большее число итераций.",
+        "source_urls": [
+          "https://github.com/microsoft/sarathi-serve/blob/bf7ddaf1d3464aec61d0fb6b9d1312b3b149dc8a/sarathi/core/scheduler/sarathi_scheduler.py"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "id": "d02",
+        "title": "Preempt when no decode slot fits",
+        "title_ru": "Вытеснение при нехватке слота decode",
+        "body": "Before appending a decode slot the scheduler consults the block manager. If it cannot extend the sequence, it selects a victim according to priority and records the preemption. A free token budget alone cannot guarantee admission.",
+        "body_ru": "Перед добавлением слота планировщик обращается к менеджеру блоков. Если расширить последовательность нельзя, он выбирает жертву по приоритету и фиксирует вытеснение. Для допуска одного свободного токенного бюджета недостаточно.",
+        "source_urls": [
+          "https://github.com/microsoft/sarathi-serve/blob/bf7ddaf1d3464aec61d0fb6b9d1312b3b149dc8a/sarathi/core/scheduler/sarathi_scheduler.py"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "sources": [
+      [
+        "Repository",
+        "https://github.com/microsoft/sarathi-serve"
+      ],
+      [
+        "Usage and scope",
+        "https://github.com/microsoft/sarathi-serve/blob/bf7ddaf1d3464aec61d0fb6b9d1312b3b149dc8a/README.md"
+      ],
+      [
+        "sarathi/core/scheduler/sarathi_scheduler.py",
+        "https://github.com/microsoft/sarathi-serve/blob/bf7ddaf1d3464aec61d0fb6b9d1312b3b149dc8a/sarathi/core/scheduler/sarathi_scheduler.py"
+      ],
+      [
+        "OSDI paper",
+        "https://www.usenix.org/conference/osdi24/presentation/agrawal"
+      ]
+    ]
   }
 }

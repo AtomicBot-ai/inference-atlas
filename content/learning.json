@@ -96,6 +96,15 @@
           "locator": "projects/locals.html#decision-d02",
           "source_url": "https://github.com/Generated-Computers/Locals/blob/fb11ab988367820bec76083fe5f8d225231957fa/locals/hybrid_batch.py#L34-L45",
           "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "fastserve",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/LLMServe/FastServe/blob/187a2742bd3eb8514d8609d80ad98e105621feed/fastserve/scheduler.py",
+          "locator": "projects/fastserve.html#decision-d01"
         }
       ],
       "kind": "runtime policy",
@@ -207,6 +216,24 @@
           "locator": "projects/flashinfer.html#decision-d04",
           "source_url": "https://github.com/flashinfer-ai/flashinfer/blob/46522d43a321685d409e7c277bce076287b6bf97/flashinfer/decode.py#L296-L307",
           "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "diffulex",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/SJTU-DENG-Lab/Diffulex/blob/37b1f7f818df3df24e72a278f2f21b687174d3e6/diffulex/engine/scheduler.py",
+          "locator": "projects/diffulex.html#decision-d01"
+        },
+        {
+          "project_id": "sangam",
+          "decision_id": "d02",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/UT-InfraAI/sangam/blob/bf5f000511ba69557b83ed4fc44e8df670eda025/src/sangam/kv_cache/paged_kv_cache.py",
+          "locator": "projects/sangam.html#decision-d02"
         }
       ],
       "kind": "runtime policy",
@@ -535,6 +562,33 @@
           "locator": "projects/lmcache.html#decision-d04",
           "source_url": "https://github.com/LMCache/LMCache/blob/fb0accc17cba3d6012270f2d6b27858a0698ff2d/lmcache/v1/multiprocess/session.py#L237-L248",
           "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "retroinfer",
+          "decision_id": "d02",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/microsoft/RetrievalAttention/blob/03f912c6e917c380d9d90c5ec85bb0f161ba53ef/cache_hub/retroinfer_cache.py",
+          "locator": "projects/retroinfer.html#decision-d02"
+        },
+        {
+          "project_id": "fastserve",
+          "decision_id": "d02",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/LLMServe/FastServe/blob/187a2742bd3eb8514d8609d80ad98e105621feed/fastserve/block_manager.py",
+          "locator": "projects/fastserve.html#decision-d02"
+        },
+        {
+          "project_id": "sparda",
+          "decision_id": "d02",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/NVlabs/SparDA/blob/c8e235bacc3ead8dd19b4ff7a37dce8f09f05e9d/NOSA/nosi/nosi/cache_engine.py",
+          "locator": "projects/sparda.html#decision-d02"
         }
       ],
       "kind": "runtime policy",
@@ -1781,6 +1835,15 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/kiln.html#decision-d01"
+        },
+        {
+          "project_id": "web-rwkv",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/cryscan/web-rwkv/blob/7d917a9acf80198bdbd67715283b9fd81f824e56/src/runtime/v7.rs",
+          "locator": "projects/web-rwkv.html#decision-d01"
         }
       ],
       "kind": "hardware API",
@@ -2043,6 +2106,15 @@
           "locator": "projects/atom-amd.html#decision-d03",
           "source_url": "https://github.com/ROCm/ATOM/blob/27529b88965121a4bac5c119a1b7f3920222eae4/atom/model_engine/scheduler.py#L206-L217",
           "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "sarathi-serve",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/microsoft/sarathi-serve/blob/bf7ddaf1d3464aec61d0fb6b9d1312b3b149dc8a/sarathi/core/scheduler/sarathi_scheduler.py",
+          "locator": "projects/sarathi-serve.html#decision-d01"
         }
       ],
       "kind": "runtime policy",
@@ -3657,6 +3729,15 @@
           "locator": "projects/mnn.html#decision-d02",
           "source_url": "https://github.com/alibaba/MNN/blob/36f8d1ab0bc6a2a996cf481a2fc5408a41b82dd7/source/core/Pipeline.cpp#L877-L888",
           "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "vattention",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/microsoft/vattention/blob/71a0e91aa46ff8fa985bcca3327efe0ab9929a39/vattention/vattention.cu",
+          "locator": "projects/vattention.html#decision-d01"
         }
       ],
       "prerequisite": {
@@ -4700,6 +4781,781 @@
         "en": "A voice activity detector on the input audio",
         "ru": "Детектор речи для входного аудио"
       }
+    },
+    {
+      "id": "diffusion-decoding",
+      "title": {
+        "en": "Diffusion decoding",
+        "ru": "Диффузионное декодирование"
+      },
+      "description": {
+        "en": "Start with masked output positions. A denoising model scores several missing tokens from the same partially revealed sequence. Commit a subset, update the input and run the model again.",
+        "ru": "Генерация начинается с масок. Диффузионная модель оценивает несколько пропусков по одной частично раскрытой последовательности. Часть предсказаний фиксируется, затем обновлённый вход снова подаётся модели."
+      },
+      "tradeoff": {
+        "en": "Several tokens may become available in one pass. Unresolved positions require more forward passes and the number of passes depends on the prompt and policy.",
+        "ru": "За проход могут появиться несколько токенов. Для оставшихся позиций нужны дополнительные проходы, их число зависит от промпта и политики."
+      },
+      "prerequisite": {
+        "en": "A checkpoint trained to predict masked language positions.",
+        "ru": "Чекпойнт, обученный предсказывать пропущенные позиции текста."
+      },
+      "kind": "generation",
+      "aliases": [],
+      "implementations": [
+        {
+          "project_id": "dinfer",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/python/dinfer/into_sglang/algorithm.py",
+          "locator": "projects/dinfer.html#decision-d01"
+        },
+        {
+          "project_id": "fast-dllm",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/v1/llada/generate.py",
+          "locator": "projects/fast-dllm.html#decision-d01"
+        },
+        {
+          "project_id": "sangam",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/UT-InfraAI/sangam/blob/bf5f000511ba69557b83ed4fc44e8df670eda025/src/sangam/engine/hybrid_scheduler.py",
+          "locator": "projects/sangam.html#decision-d01"
+        }
+      ]
+    },
+    {
+      "id": "block-diffusion",
+      "title": {
+        "en": "Block diffusion",
+        "ru": "Блочная диффузия"
+      },
+      "description": {
+        "en": "Expose a bounded window of missing tokens and denoise within it before advancing the generation frontier. The next window can condition on completed blocks.",
+        "ru": "Исполнитель раскрывает ограниченное окно пропущенных токенов и уточняет его перед сдвигом границы генерации. Следующее окно учитывает завершённые блоки."
+      },
+      "tradeoff": {
+        "en": "The active region bounds work per round and enables prefix reuse where the attention mask allows it. Small windows reduce parallelism. Larger windows can need more refinement.",
+        "ru": "Окно ограничивает работу за раунд и допускает повторное использование префикса при подходящей маске внимания. Малые окна сокращают параллелизм, большие могут потребовать больше уточнений."
+      },
+      "prerequisite": {
+        "en": "A block-compatible checkpoint or a documented blockwise decoding approximation.",
+        "ru": "Совместимый чекпойнт или описанное приближённое декодирование по блокам."
+      },
+      "kind": "generation",
+      "aliases": [],
+      "implementations": [
+        {
+          "project_id": "dinfer",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/python/dinfer/into_sglang/algorithm.py",
+          "locator": "projects/dinfer.html#decision-d01"
+        },
+        {
+          "project_id": "diffulex",
+          "decision_id": "d02",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/SJTU-DENG-Lab/Diffulex/blob/37b1f7f818df3df24e72a278f2f21b687174d3e6/diffulex/strategy/multi_bd/engine/request.py",
+          "locator": "projects/diffulex.html#decision-d02"
+        },
+        {
+          "project_id": "fast-dllm",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/v1/llada/generate.py",
+          "locator": "projects/fast-dllm.html#decision-d01"
+        }
+      ]
+    },
+    {
+      "id": "confidence-unmasking",
+      "title": {
+        "en": "Confidence-based unmasking",
+        "ru": "Раскрытие масок по уверенности"
+      },
+      "description": {
+        "en": "At masked positions, normalize the model scores and choose which proposed words to expose on this round. The next evaluation sees those words as context for the remaining masks.",
+        "ru": "На закрытых позициях оценки модели нормируются. Правило отбора решает, какие слова раскрыть в этом раунде. При следующем проходе эти слова становятся контекстом для оставшихся масок."
+      },
+      "tradeoff": {
+        "en": "A permissive threshold reduces serial rounds but can commit mutually inconsistent words. A strict policy needs a progress rule when no position clears its threshold.",
+        "ru": "Низкий порог сокращает число раундов, но допускает несовместимые слова. Строгой политике нужен способ продвинуться, если ни одна позиция не достигла порога."
+      },
+      "prerequisite": {
+        "en": "Per-position logits and a mask tracker.",
+        "ru": "Логиты для каждой позиции и учёт оставшихся масок."
+      },
+      "kind": "generation",
+      "aliases": [],
+      "implementations": [
+        {
+          "project_id": "dinfer",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/python/dinfer/into_sglang/algorithm.py",
+          "locator": "projects/dinfer.html#decision-d01"
+        },
+        {
+          "project_id": "fast-dllm",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/v1/llada/generate.py",
+          "locator": "projects/fast-dllm.html#decision-d01"
+        }
+      ]
+    },
+    {
+      "id": "diffusion-batching",
+      "title": {
+        "en": "Batching diffusion requests",
+        "ru": "Группировка диффузионных запросов"
+      },
+      "description": {
+        "en": "Collect active windows from multiple requests for the next model evaluation. Admission must budget prompt work, active positions and cached pages. One request may need more rounds for the same number of emitted words.",
+        "ru": "Активные окна нескольких запросов собираются для следующего прохода модели. При допуске учитываются промпт, активные позиции и страницы кэша. Для одинакового числа слов запросам может понадобиться разное число раундов."
+      },
+      "tradeoff": {
+        "en": "Larger batches amortize launches. Whole bidirectional prefills can delay refinements already in flight, and ragged windows waste compute.",
+        "ru": "Большие batch снижают удельную цену запуска. Целый двунаправленный prefill задерживает уже идущие уточнения, а окна разной длины оставляют незанятые вычислительные позиции."
+      },
+      "prerequisite": {
+        "en": "A scheduler and request state that track unfinished windows.",
+        "ru": "Планировщик и состояние запроса, отслеживающие незаконченные окна."
+      },
+      "kind": "runtime policy",
+      "aliases": [],
+      "implementations": [
+        {
+          "project_id": "diffulex",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/SJTU-DENG-Lab/Diffulex/blob/37b1f7f818df3df24e72a278f2f21b687174d3e6/diffulex/engine/scheduler.py",
+          "locator": "projects/diffulex.html#decision-d01"
+        },
+        {
+          "project_id": "sangam",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/UT-InfraAI/sangam/blob/bf5f000511ba69557b83ed4fc44e8df670eda025/src/sangam/engine/hybrid_scheduler.py",
+          "locator": "projects/sangam.html#decision-d01"
+        },
+        {
+          "project_id": "dinfer",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/inclusionAI/dInfer/blob/1ffeb961cd258bede74fcf5ca8a416ae6d57b18f/python/dinfer/into_sglang/algorithm.py",
+          "locator": "projects/dinfer.html#decision-d01"
+        }
+      ]
+    },
+    {
+      "id": "diffusion-cache",
+      "title": {
+        "en": "Caching across denoising rounds",
+        "ru": "Кэш между раундами уточнения"
+      },
+      "description": {
+        "en": "Retain selected keys and values outside the active region across refinement passes. Refresh the cache when the policy changes the active block or invalidates stored positions.",
+        "ru": "Между проходами сохраняются выбранные ключи и значения вне активной области. Кэш обновляется при смене блока или инвалидировании позиций согласно политике."
+      },
+      "tradeoff": {
+        "en": "This avoids repeated projections. Bidirectional context can change earlier representations, so cache boundaries and refresh frequency affect output quality as well as cost.",
+        "ru": "Это экономит повторные проекции. Двунаправленный контекст может изменить представления ранних позиций, поэтому границы кэша и частота обновления влияют на качество."
+      },
+      "prerequisite": {
+        "en": "Model-specific attention and cache update semantics.",
+        "ru": "Согласованные с моделью правила внимания и обновления кэша."
+      },
+      "kind": "state reuse",
+      "aliases": [],
+      "implementations": [
+        {
+          "project_id": "fast-dllm",
+          "decision_id": "d02",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/NVlabs/Fast-dLLM/blob/a9b81e4caa240c8cad4f7dc1889ff4852a0fca5b/v1/llada/generate.py",
+          "locator": "projects/fast-dllm.html#decision-d02"
+        },
+        {
+          "project_id": "sangam",
+          "decision_id": "d02",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/UT-InfraAI/sangam/blob/bf5f000511ba69557b83ed4fc44e8df670eda025/src/sangam/kv_cache/paged_kv_cache.py",
+          "locator": "projects/sangam.html#decision-d02"
+        }
+      ]
+    },
+    {
+      "id": "sparse-prefill",
+      "title": {
+        "en": "Sparse prefill",
+        "ru": "Разреженный prefill"
+      },
+      "description": {
+        "en": "For a known prompt, use a pattern per head to select query–key pairs. Compute attention on the chosen columns, diagonals or blocks during prompt processing.",
+        "ru": "Для известного промпта шаблон каждой головы выбирает пары запрос–ключ. На этапе prefill внимание вычисляется по выбранным столбцам, диагоналям или блокам."
+      },
+      "tradeoff": {
+        "en": "Avoids many prompt score computations. Finding indices and servicing irregular blocks cost time. Missed interactions can change the resulting KV even if decode later reads it all.",
+        "ru": "Экономит вычисление оценок промпта. Поиск индексов и нерегулярная обработка блоков имеют свою цену. Пропуски меняют построенный KV даже при полном чтении на decode."
+      },
+      "prerequisite": {
+        "en": "Compatible sparse kernels and a supported head-pattern configuration.",
+        "ru": "Разреженные ядра и совместимая конфигурация шаблонов голов."
+      },
+      "kind": "attention kernel",
+      "aliases": [],
+      "implementations": [
+        {
+          "project_id": "minference",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/microsoft/MInference/blob/eaa226e211caf3ae2d523e5abc3805b354b2770f/minference/modules/minference_forward.py",
+          "locator": "projects/minference.html#decision-d01"
+        }
+      ]
+    },
+    {
+      "id": "sparse-decode",
+      "title": {
+        "en": "Sparse decode",
+        "ru": "Разреженный decode"
+      },
+      "description": {
+        "en": "For the current output token, attend to selected history positions or pages. Repeat selection as the query changes. The prompt may have been processed densely.",
+        "ru": "Для текущего выходного токена внимание вычисляется по выбранным позициям или страницам истории. При смене запроса выбор повторяется. Промпт мог обрабатываться плотно."
+      },
+      "tradeoff": {
+        "en": "Fewer KV reads per token compete with selection overhead and the risk of dropping relevant context. Retaining all history for future selection still consumes storage.",
+        "ru": "Меньше чтений KV на токен ценой отбора и риска пропустить важный контекст. Полная история для будущих выборок всё ещё занимает место."
+      },
+      "prerequisite": {
+        "en": "Addressable history plus a compatible attention kernel or mask.",
+        "ru": "Адресуемая история и совместимое ядро внимания или маска."
+      },
+      "kind": "attention kernel",
+      "aliases": [],
+      "implementations": [
+        {
+          "project_id": "retroinfer",
+          "decision_id": "d02",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/microsoft/RetrievalAttention/blob/03f912c6e917c380d9d90c5ec85bb0f161ba53ef/cache_hub/retroinfer_cache.py",
+          "locator": "projects/retroinfer.html#decision-d02"
+        },
+        {
+          "project_id": "minference",
+          "decision_id": "d02",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/microsoft/MInference/blob/eaa226e211caf3ae2d523e5abc3805b354b2770f/minference/modules/quest.py",
+          "locator": "projects/minference.html#decision-d02"
+        },
+        {
+          "project_id": "sparda",
+          "decision_id": "d02",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/NVlabs/SparDA/blob/c8e235bacc3ead8dd19b4ff7a37dce8f09f05e9d/NOSA/nosi/nosi/cache_engine.py",
+          "locator": "projects/sparda.html#decision-d02"
+        }
+      ]
+    },
+    {
+      "id": "kv-index",
+      "title": {
+        "en": "KV indexing",
+        "ru": "Индексирование KV"
+      },
+      "description": {
+        "en": "During or after prefill, build a compact directory over groups of keys. At decode, score directory entries and return candidate IDs for exact retrieval or estimation.",
+        "ru": "Во время или после prefill строится компактный справочник групп ключей. На decode оценка записей даёт номера кандидатов для точного извлечения или приближения."
+      },
+      "tradeoff": {
+        "en": "Cheaper search than scoring every key individually. Index construction, updates and metadata consume time and RAM. An index by itself moves no values.",
+        "ru": "Поиск дешевле просмотра каждого ключа. Построение, обновления и метаданные требуют времени и RAM. Сам индекс не переносит значения."
+      },
+      "prerequisite": {
+        "en": "A grouping rule and a mapping from group IDs back to token storage.",
+        "ru": "Правило группировки и отображение номера группы в хранилище токенов."
+      },
+      "kind": "index",
+      "aliases": [],
+      "implementations": [
+        {
+          "project_id": "retroinfer",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/microsoft/RetrievalAttention/blob/03f912c6e917c380d9d90c5ec85bb0f161ba53ef/cache_hub/retroinfer_cache.py",
+          "locator": "projects/retroinfer.html#decision-d01"
+        }
+      ]
+    },
+    {
+      "id": "retrieval-attention",
+      "title": {
+        "en": "Retrieval attention",
+        "ru": "Внимание с поиском по истории"
+      },
+      "description": {
+        "en": "Use the current query to retrieve history from a KV index. Compute attention over retrieved vectors and any always-resident segment. RetroInfer can include an estimate for other clusters.",
+        "ru": "По текущему запросу индекс KV выбирает историю. Внимание вычисляется по извлечённым векторам и постоянной резидентной части. RetroInfer также может оценить вклад остальных кластеров."
+      },
+      "tradeoff": {
+        "en": "Query-dependent recall can preserve distant tokens with a smaller GPU working set. Ranking, transfers and approximation error enter every decode step.",
+        "ru": "Зависимый от запроса поиск сохраняет доступ к далёким токенам при малом рабочем наборе GPU. На каждом шаге возникают затраты ранжирования, передачи и ошибка приближения."
+      },
+      "prerequisite": {
+        "en": "Searchable keys and a gather path for the corresponding values.",
+        "ru": "Индекс ключей и путь сбора соответствующих значений."
+      },
+      "kind": "attention policy",
+      "aliases": [],
+      "implementations": [
+        {
+          "project_id": "retroinfer",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/microsoft/RetrievalAttention/blob/03f912c6e917c380d9d90c5ec85bb0f161ba53ef/cache_hub/retroinfer_cache.py",
+          "locator": "projects/retroinfer.html#decision-d01"
+        }
+      ]
+    },
+    {
+      "id": "selective-kv",
+      "title": {
+        "en": "Selective KV loading",
+        "ru": "Выборочная загрузка KV"
+      },
+      "description": {
+        "en": "Translate selected token or block IDs into device-cache hits and misses. Gather missing KV from host storage into the GPU attention buffer before consuming it.",
+        "ru": "Идентификаторы выбранных токенов или блоков разбираются на попадания и промахи кэша устройства. Недостающие KV из RAM собираются в буфер внимания GPU."
+      },
+      "tradeoff": {
+        "en": "Saves link bandwidth relative to restoring the full history. Small scattered copies need grouping, and cache misses can stall computation.",
+        "ru": "Сокращает трафик по сравнению с возвратом всей истории. Мелкие разрозненные передачи нужно объединять, а промахи могут остановить вычисление."
+      },
+      "prerequisite": {
+        "en": "Host-resident KV, a residency map and a transfer budget.",
+        "ru": "KV в RAM, карта резидентности и бюджет передач."
+      },
+      "kind": "data movement",
+      "aliases": [],
+      "implementations": [
+        {
+          "project_id": "retroinfer",
+          "decision_id": "d02",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/microsoft/RetrievalAttention/blob/03f912c6e917c380d9d90c5ec85bb0f161ba53ef/cache_hub/retroinfer_cache.py",
+          "locator": "projects/retroinfer.html#decision-d02"
+        },
+        {
+          "project_id": "sparda",
+          "decision_id": "d02",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/NVlabs/SparDA/blob/c8e235bacc3ead8dd19b4ff7a37dce8f09f05e9d/NOSA/nosi/nosi/cache_engine.py",
+          "locator": "projects/sparda.html#decision-d02"
+        }
+      ]
+    },
+    {
+      "id": "context-prefetch",
+      "title": {
+        "en": "Context-aware KV prefetch",
+        "ru": "Упреждающая загрузка по контексту"
+      },
+      "description": {
+        "en": "Predict a future attention working set and issue transfers on a separate stream. The consumer waits for readiness, then fetches any missing blocks.",
+        "ru": "Прогнозируется будущий рабочий набор внимания, и отдельный поток начинает передачу. Потребитель дожидается готовности и запрашивает недостающие блоки."
+      },
+      "tradeoff": {
+        "en": "Accurate early predictions hide copy latency. False positives use bandwidth and GPU buffers. This is distinct from fetching only after the current query is known.",
+        "ru": "Точный ранний прогноз скрывает задержку копирования. Ложные попадания расходуют полосу и буферы GPU. При поиске по готовому запросу этого опережения нет."
+      },
+      "prerequisite": {
+        "en": "A predictor, spare buffer capacity and asynchronous transfer synchronization.",
+        "ru": "Предиктор, запас буферов и синхронизация асинхронных передач."
+      },
+      "kind": "data movement",
+      "aliases": [],
+      "implementations": [
+        {
+          "project_id": "sparda",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/NVlabs/SparDA/blob/c8e235bacc3ead8dd19b4ff7a37dce8f09f05e9d/NOSA/nosi/nosi/infllmv2_llama.py",
+          "locator": "projects/sparda.html#decision-d01"
+        }
+      ]
+    },
+    {
+      "id": "recurrent-state",
+      "title": {
+        "en": "Recurrent state",
+        "ru": "Рекуррентное состояние"
+      },
+      "description": {
+        "en": "Pass the current token and per-layer state into each layer. The layer emits a new activation and overwrites or returns its next state. Save that state to continue a sequence.",
+        "ru": "Каждый слой получает токен и своё состояние. Он возвращает активацию и обновлённое состояние для следующего шага. Снимок состояния позволяет продолжить последовательность."
+      },
+      "tradeoff": {
+        "en": "At a fixed model size the active state of a pure recurrent decoder need not grow with history. Branching at an earlier token requires a saved state or replay.",
+        "ru": "У чистого рекуррентного декодера активное состояние заданной модели не растёт вместе с историей. Для ветвления из ранней позиции нужен снимок или повторный проход."
+      },
+      "prerequisite": {
+        "en": "Weights trained for the recurrent update and one independent state per stream.",
+        "ru": "Веса, обученные рекуррентному обновлению, и отдельное состояние для каждого потока."
+      },
+      "kind": "model state",
+      "aliases": [],
+      "implementations": [
+        {
+          "project_id": "rwkv-cpp",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/RWKV/rwkv.cpp/blob/14663c83b6aba4885a47c1fba91204efc74a49d3/rwkv.h",
+          "locator": "projects/rwkv-cpp.html#decision-d01"
+        },
+        {
+          "project_id": "web-rwkv",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/cryscan/web-rwkv/blob/7d917a9acf80198bdbd67715283b9fd81f824e56/src/runtime/v7.rs",
+          "locator": "projects/web-rwkv.html#decision-d01"
+        },
+        {
+          "project_id": "llama-cpp",
+          "decision_id": "mamba",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/ggml-org/llama.cpp/blob/8d0323c8562a01918574af3e78bc79432ba7b45c/src/models/mamba.cpp",
+          "locator": "projects/llama-cpp.html#decision-mamba"
+        }
+      ]
+    },
+    {
+      "id": "ssm-execution",
+      "title": {
+        "en": "State space model execution",
+        "ru": "Исполнение модели пространства состояний"
+      },
+      "description": {
+        "en": "Transform the input into parameters of a state update and a readout. A Mamba layer carries its SSM state and local convolution history into the next step.",
+        "ru": "Вход преобразуется в параметры перехода состояния и его считывания. Слой Mamba передаёт состояние SSM и короткую историю свёртки на следующий шаг."
+      },
+      "tradeoff": {
+        "en": "Avoids reading an array of past keys on decode. Prefill benefits from scan-oriented kernels; batching must preserve each sequence's state.",
+        "ru": "При decode не требуется читать массив прежних ключей. Для prefill нужны эффективные ядра сканирования, а при batching важно сохранять состояние каждой последовательности."
+      },
+      "prerequisite": {
+        "en": "SSM parameters and matching state shapes for every layer.",
+        "ru": "Параметры SSM и совместимые формы состояния для всех слоёв."
+      },
+      "kind": "model state",
+      "aliases": [],
+      "implementations": [
+        {
+          "project_id": "llama-cpp",
+          "decision_id": "mamba",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/ggml-org/llama.cpp/blob/8d0323c8562a01918574af3e78bc79432ba7b45c/src/models/mamba.cpp",
+          "locator": "projects/llama-cpp.html#decision-mamba"
+        }
+      ]
+    },
+    {
+      "id": "linear-attention",
+      "title": {
+        "en": "Linear attention",
+        "ru": "Линейное внимание"
+      },
+      "description": {
+        "en": "Accumulate contributions into a recurrent summary that can be read by a query. In a gated delta layer the update also gates and corrects the matrix state.",
+        "ru": "Вклады накапливаются в рекуррентном представлении, которое можно прочитать запросом. В слое gated delta обновление также регулирует и корректирует матричное состояние."
+      },
+      "tradeoff": {
+        "en": "Per-step work avoids scanning token history. The summary has finite capacity and the update depends on the trained layer; a softmax-attention checkpoint cannot simply switch kernels.",
+        "ru": "Шаг обходится без просмотра всей истории. Ёмкость представления конечна, а обновление зависит от обученного слоя. Обычную модель с softmax-вниманием нельзя переключить одной заменой ядра."
+      },
+      "prerequisite": {
+        "en": "Compatible linear-attention layers and state-update kernels.",
+        "ru": "Совместимые слои линейного внимания и ядра обновления состояния."
+      },
+      "kind": "model state",
+      "aliases": [],
+      "implementations": [
+        {
+          "project_id": "llama-cpp",
+          "decision_id": "delta",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/ggml-org/llama.cpp/blob/8d0323c8562a01918574af3e78bc79432ba7b45c/src/models/qwen3next.cpp",
+          "locator": "projects/llama-cpp.html#decision-delta"
+        }
+      ]
+    },
+    {
+      "id": "hybrid-state",
+      "title": {
+        "en": "Hybrid recurrent and attention state",
+        "ru": "Гибридное состояние рекуррентных слоёв и внимания"
+      },
+      "description": {
+        "en": "Dispatch each layer to the state representation it was trained with. Recurrent layers update fixed-size memory while full-attention layers append position-addressable KV.",
+        "ru": "Для слоя выбирается представление, на котором он обучался. Рекуррентные слои обновляют память фиксированного размера, слои полного внимания дописывают адресуемые KV."
+      },
+      "tradeoff": {
+        "en": "Only the full-history layers have token-linear KV growth. Checkpointing or sharing prefixes must preserve both state types at the same boundary.",
+        "ru": "Только слои полного внимания накапливают KV пропорционально длине. Для снимка или общего префикса нужно согласованно сохранить оба вида состояния."
+      },
+      "prerequisite": {
+        "en": "Layer-type metadata and two compatible state managers.",
+        "ru": "Описание типов слоёв и поддержка обоих представлений состояния."
+      },
+      "kind": "model state",
+      "aliases": [],
+      "implementations": [
+        {
+          "project_id": "llama-cpp",
+          "decision_id": "delta",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/ggml-org/llama.cpp/blob/8d0323c8562a01918574af3e78bc79432ba7b45c/src/models/qwen3next.cpp",
+          "locator": "projects/llama-cpp.html#decision-delta"
+        }
+      ]
+    },
+    {
+      "id": "latent-kv",
+      "title": {
+        "en": "Latent KV compression",
+        "ru": "Сжатие KV в скрытое представление"
+      },
+      "description": {
+        "en": "A learned projection produces a low-rank latent per position plus positional information. The MLA execution path uses the latent to recover or implicitly apply key and value projections.",
+        "ru": "Обученная проекция выдаёт низкоранговый вектор на позицию и позиционную информацию. Путь MLA восстанавливает из них ключи и значения или применяет проекции в поглощённом виде."
+      },
+      "tradeoff": {
+        "en": "Fewer cached channels per token. Projection work and backend layout matter. Sequence length still increases the number of entries, independently of their numeric precision.",
+        "ru": "Меньше сохраняемых каналов на токен. Имеют значение стоимость проекций и формат backend. Число записей по-прежнему растёт с длиной независимо от точности чисел."
+      },
+      "prerequisite": {
+        "en": "A checkpoint with trained latent projections and a compatible cache layout.",
+        "ru": "Чекпойнт с обученными скрытыми проекциями и совместимый формат кэша."
+      },
+      "kind": "model state",
+      "aliases": [],
+      "implementations": [
+        {
+          "project_id": "llama-cpp",
+          "decision_id": "mla",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/ggml-org/llama.cpp/blob/8d0323c8562a01918574af3e78bc79432ba7b45c/src/models/deepseek2.cpp",
+          "locator": "projects/llama-cpp.html#decision-mla"
+        }
+      ]
+    },
+    {
+      "id": "gpu-vmm",
+      "title": {
+        "en": "GPU virtual memory for KV",
+        "ru": "Виртуальная память GPU для KV"
+      },
+      "description": {
+        "en": "Reserve a virtual address interval for growing KV tensors. Map physical GPU memory at the offsets actually reached by the sequence and set access permissions.",
+        "ru": "Для растущих тензоров KV резервируется виртуальный диапазон адресов. Физическая память GPU отображается в используемые смещения, затем назначаются права доступа."
+      },
+      "tradeoff": {
+        "en": "Kernels can address a contiguous tensor while physical allocation follows demand. Mapping calls, page granularity and driver support constrain the benefit.",
+        "ru": "Ядра видят непрерывный тензор, физическая память выделяется по потребности. Эффект ограничивают стоимость отображения, гранулярность страниц и поддержка драйвера."
+      },
+      "prerequisite": {
+        "en": "GPU driver virtual-memory APIs and an allocator integrated with the request lifecycle.",
+        "ru": "API виртуальной памяти драйвера GPU и аллокатор, связанный с жизненным циклом запроса."
+      },
+      "kind": "memory allocation",
+      "aliases": [],
+      "implementations": [
+        {
+          "project_id": "vattention",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/microsoft/vattention/blob/71a0e91aa46ff8fa985bcca3327efe0ab9929a39/vattention/vattention.cu",
+          "locator": "projects/vattention.html#decision-d01"
+        }
+      ]
+    },
+    {
+      "id": "preemptive-scheduling",
+      "title": {
+        "en": "Preemptive scheduling",
+        "ru": "Вытесняющее планирование"
+      },
+      "description": {
+        "en": "Revisit which requests may execute at an iteration boundary. A policy can give a slot to a newly eligible or higher-priority request before another finishes its answer.",
+        "ru": "На границе итерации пересматривается набор исполняемых запросов. Политика может отдать слот новому или более приоритетному запросу до завершения чужого ответа."
+      },
+      "tradeoff": {
+        "en": "Short requests may wait less. Interrupted requests can experience larger token gaps and require additional memory traffic or recomputation.",
+        "ru": "Короткие запросы могут ждать меньше. Для прерванных растут интервалы между токенами, возможны дополнительные передачи или повторные вычисления."
+      },
+      "prerequisite": {
+        "en": "A safe interruption boundary and a way to retain or reconstruct progress.",
+        "ru": "Безопасная граница прерывания и способ сохранить или восстановить прогресс."
+      },
+      "kind": "runtime policy",
+      "aliases": [],
+      "implementations": [
+        {
+          "project_id": "fastserve",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/LLMServe/FastServe/blob/187a2742bd3eb8514d8609d80ad98e105621feed/fastserve/scheduler.py",
+          "locator": "projects/fastserve.html#decision-d01"
+        },
+        {
+          "project_id": "diffulex",
+          "decision_id": "d01",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/SJTU-DENG-Lab/Diffulex/blob/37b1f7f818df3df24e72a278f2f21b687174d3e6/diffulex/engine/scheduler.py",
+          "locator": "projects/diffulex.html#decision-d01"
+        },
+        {
+          "project_id": "sarathi-serve",
+          "decision_id": "d02",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/microsoft/sarathi-serve/blob/bf7ddaf1d3464aec61d0fb6b9d1312b3b149dc8a/sarathi/core/scheduler/sarathi_scheduler.py",
+          "locator": "projects/sarathi-serve.html#decision-d02"
+        }
+      ]
+    },
+    {
+      "id": "suspend-resume",
+      "title": {
+        "en": "Request suspension and resumption",
+        "ru": "Приостановка и возобновление запроса"
+      },
+      "description": {
+        "en": "Record a paused request's position and block ownership. If its KV moved to RAM, restore the blocks and update the worker mapping before issuing another decode step.",
+        "ru": "Для приостановленного запроса сохраняются позиция и владение блоками. Если KV перемещён в RAM, перед следующим decode блоки возвращают и обновляют отображение исполнителя."
+      },
+      "tradeoff": {
+        "en": "Frees active GPU capacity without losing the prompt computation. Restoration consumes bandwidth and can lengthen the first inter-token gap after resumption.",
+        "ru": "Освобождает память GPU с сохранением вычисленного промпта. Возврат расходует полосу и удлиняет первый интервал между токенами после возобновления."
+      },
+      "prerequisite": {
+        "en": "A live request record, retained state and a scheduler that can readmit it.",
+        "ru": "Живая запись запроса, сохранённое состояние и возможность повторного допуска."
+      },
+      "kind": "runtime policy",
+      "aliases": [],
+      "implementations": [
+        {
+          "project_id": "fastserve",
+          "decision_id": "d02",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/LLMServe/FastServe/blob/187a2742bd3eb8514d8609d80ad98e105621feed/fastserve/block_manager.py",
+          "locator": "projects/fastserve.html#decision-d02"
+        }
+      ]
+    },
+    {
+      "id": "activation-sparsity",
+      "title": {
+        "en": "Activation sparsity",
+        "ru": "Разреженность активаций"
+      },
+      "description": {
+        "en": "Where many neurons produce zero or negligible activations for a token, a predictor can select a subset of feed-forward work. PowerInfer also uses the observed activity distribution to decide which neurons to place on GPU.",
+        "ru": "Когда для токена многие нейроны имеют нулевую или малую активацию, предиктор может выбрать подмножество вычислений FFN. PowerInfer также использует профиль активности, чтобы определить, какие нейроны разместить на GPU."
+      },
+      "tradeoff": {
+        "en": "Fewer active neuron products can reduce work. Predicting activation, gathering weights and coordinating CPU/GPU work have overhead. Sparse attention skips token interactions instead.",
+        "ru": "Сокращается число умножений для нейронов. Предсказание активности, сбор весов и координация CPU/GPU требуют времени. Разреженное внимание пропускает взаимодействия между токенами."
+      },
+      "prerequisite": {
+        "en": "Compatible sparse activations, a reliable predictor and sparse execution kernels.",
+        "ru": "Совместимые разреженные активации, надёжный предиктор и ядра разреженных вычислений."
+      },
+      "kind": "conditional execution",
+      "aliases": [],
+      "implementations": [
+        {
+          "project_id": "powerinfer",
+          "decision_id": "d03",
+          "relation": "implements",
+          "status": "documented",
+          "evidence_kind": "code",
+          "source_url": "https://github.com/Tiiny-AI/PowerInfer/blob/8bd56d69906c9d2dba4d3bf6899763401e01a9a4/powerinfer-py/powerinfer/solver.py#L10-L21",
+          "locator": "projects/powerinfer.html#decision-d03"
+        }
+      ]
     }
   ],
   "stages": [
@@ -4721,7 +5577,10 @@
         "model-eviction",
         "model-packaging",
         "cache-aware-routing",
-        "admission-control"
+        "admission-control",
+        "preemptive-scheduling",
+        "suspend-resume",
+        "diffusion-batching"
       ]
     },
     {
@@ -4740,7 +5599,9 @@
         "prefix-reuse",
         "chunked-prefill",
         "chunk-reuse",
-        "speech-gating"
+        "speech-gating",
+        "sparse-prefill",
+        "kv-index"
       ]
     },
     {
@@ -4767,7 +5628,12 @@
         "kv-quantization",
         "grouped-query-attention",
         "constrained-decoding",
-        "expert-prefetch"
+        "expert-prefetch",
+        "diffusion-decoding",
+        "block-diffusion",
+        "confidence-unmasking",
+        "sparse-decode",
+        "retrieval-attention"
       ]
     },
     {
@@ -4793,7 +5659,15 @@
         "grouped-query-attention",
         "buffer-budget",
         "kv-transfer",
-        "registered-transfer"
+        "registered-transfer",
+        "diffusion-cache",
+        "selective-kv",
+        "context-prefetch",
+        "recurrent-state",
+        "ssm-execution",
+        "hybrid-state",
+        "latent-kv",
+        "gpu-vmm"
       ]
     },
     {
@@ -4828,7 +5702,9 @@
         "layer-streaming",
         "outlier-path",
         "packed-matmul",
-        "async-dataflow"
+        "async-dataflow",
+        "linear-attention",
+        "activation-sparsity"
       ]
     }
   ],
@@ -4855,7 +5731,12 @@
         "grouped-query-attention",
         "buffer-budget",
         "activation-placement",
-        "layer-streaming"
+        "layer-streaming",
+        "recurrent-state",
+        "ssm-execution",
+        "hybrid-state",
+        "linear-attention",
+        "gpu-vmm"
       ]
     },
     {
@@ -4881,7 +5762,10 @@
         "expert-prefetch",
         "kernel-tiling",
         "packed-matmul",
-        "async-dataflow"
+        "async-dataflow",
+        "selective-kv",
+        "context-prefetch",
+        "latent-kv"
       ]
     },
     {
@@ -4907,7 +5791,12 @@
         "constrained-decoding",
         "grouped-gemm",
         "outlier-path",
-        "speech-gating"
+        "speech-gating",
+        "diffusion-decoding",
+        "block-diffusion",
+        "confidence-unmasking",
+        "diffusion-cache",
+        "activation-sparsity"
       ]
     },
     {
@@ -4927,7 +5816,11 @@
         "flash-attention",
         "kv-quantization",
         "grouped-query-attention",
-        "chunk-reuse"
+        "chunk-reuse",
+        "sparse-prefill",
+        "sparse-decode",
+        "retrieval-attention",
+        "kv-index"
       ]
     },
     {
@@ -4949,7 +5842,10 @@
         "expert-runahead",
         "model-eviction",
         "cache-aware-routing",
-        "admission-control"
+        "admission-control",
+        "diffusion-batching",
+        "preemptive-scheduling",
+        "suspend-resume"
       ]
     },
     {
@@ -5208,6 +6104,18 @@
     "gufo-xdna2": "mapped",
     "tubo": "mapped",
     "avalon": "mapped",
-    "locals": "mapped"
+    "locals": "mapped",
+    "dinfer": "mapped",
+    "diffulex": "mapped",
+    "sangam": "mapped",
+    "retroinfer": "mapped",
+    "minference": "mapped",
+    "sparda": "mapped",
+    "fastserve": "mapped",
+    "fast-dllm": "mapped",
+    "rwkv-cpp": "mapped",
+    "web-rwkv": "mapped",
+    "vattention": "mapped",
+    "sarathi-serve": "mapped"
   }
 }

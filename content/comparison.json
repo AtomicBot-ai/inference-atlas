@@ -18,6 +18,26 @@
     [
       "lmcache",
       "mooncake"
+    ],
+    [
+      "dinfer",
+      "diffulex",
+      "sangam",
+      "fast-dllm"
+    ],
+    [
+      "retroinfer",
+      "minference",
+      "sparda"
+    ],
+    [
+      "llama-cpp",
+      "rwkv-cpp",
+      "web-rwkv"
+    ],
+    [
+      "vllm",
+      "vattention"
     ]
   ],
   "scenarios": [
@@ -122,5 +142,27 @@
         "backend-dispatch"
       ]
     }
+  ],
+  "architecture_sets": [
+    [
+      "dinfer",
+      "diffulex",
+      "sangam",
+      "fast-dllm"
+    ],
+    [
+      "retroinfer",
+      "minference",
+      "sparda"
+    ],
+    [
+      "llama-cpp",
+      "rwkv-cpp",
+      "web-rwkv"
+    ],
+    [
+      "vllm",
+      "vattention"
+    ]
   ]
 }
