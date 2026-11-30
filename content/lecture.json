@@ -1,0 +1,418 @@
+[
+  {
+    "id": "latency",
+    "title": {
+      "en": "Who is waiting?",
+      "ru": "Кто ждёт?"
+    },
+    "objective": {
+      "en": "Anna submitted a long prompt. Boris is already reading. Which clock captures each complaint?",
+      "ru": "Анна отправила длинный промпт. Борис уже читает ответ. Какими часами измерить их ожидание?"
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "Arrival → first token / first → next",
+      "ru": "Поступление → первый токен / первый → следующий"
+    },
+    "speaker_notes": {
+      "en": "Ask for client-side TTFT and the distribution of inter-token gaps. Aggregate throughput can rise while either reader waits longer.",
+      "ru": "Спросите про клиентский TTFT и распределение интервалов ITL. Общая пропускная способность может расти одновременно с задержкой."
+    },
+    "minutes": {
+      "full": 4,
+      "short": 2
+    },
+    "mechanisms": [
+      "continuous-batching"
+    ],
+    "bottleneck": "concurrency",
+    "project": "vllm"
+  },
+  {
+    "id": "lifecycle",
+    "title": {
+      "en": "Where does the first token come from?",
+      "ru": "Откуда берётся первый токен?"
+    },
+    "objective": {
+      "en": "Follow one request from admission to the first sampled token.",
+      "ru": "Проследите запрос от допуска до выбора первого токена."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "Queue → tokenize → prefill logits → sample → decode",
+      "ru": "Очередь → токенизация → логиты prefill → выбор → decode"
+    },
+    "speaker_notes": {
+      "en": "The last prompt position supplies the logits. The next forward step consumes the sampled token. Queue and network time count toward client TTFT.",
+      "ru": "Логиты даёт последняя позиция промпта. На следующем проходе модель получает выбранный токен. В клиентский TTFT входят очередь и сеть."
+    },
+    "minutes": {
+      "full": 4,
+      "short": 2
+    },
+    "mechanisms": [
+      "chunked-prefill"
+    ],
+    "bottleneck": "concurrency",
+    "project": "vllm"
+  },
+  {
+    "id": "prefill",
+    "title": {
+      "en": "One prompt, many positions",
+      "ru": "Один промпт, много позиций"
+    },
+    "objective": {
+      "en": "Separate parallel work within a layer from dependence between output tokens.",
+      "ru": "Разберите параллелизм позиций внутри слоя и зависимость между выходными токенами."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "Prompt positions → layer → logits / token A → token B",
+      "ru": "Позиции промпта → слой → логиты / токен A → токен B"
+    },
+    "speaker_notes": {
+      "en": "A causal mask limits which positions may attend to each other. Batch shape, context and hardware change the limiting resource in both phases.",
+      "ru": "Причинная маска ограничивает видимость позиций. Форма батча, контекст и устройство меняют ограничивающий ресурс в обеих фазах."
+    },
+    "minutes": {
+      "full": 4,
+      "short": 0
+    },
+    "mechanisms": [
+      "flash-attention"
+    ],
+    "bottleneck": "compute",
+    "project": "flashattention"
+  },
+  {
+    "id": "kv-size",
+    "title": {
+      "en": "Budget the KV cache",
+      "ru": "Рассчитайте объём KV"
+    },
+    "objective": {
+      "en": "Estimate one sequence with full history at every layer.",
+      "ru": "Оцените одну последовательность с полной историей в каждом слое."
+    },
+    "visual_type": "formula",
+    "visual": {
+      "en": "2 × 32 × 8192 × 8 × 128 × 2 B = 1 GiB",
+      "ru": "2 × 32 × 8192 × 8 × 128 × 2 Б = 1 ГиБ"
+    },
+    "speaker_notes": {
+      "en": "Keys and values × layers × positions × KV heads × head width × element bytes. Ask which factor GQA changes. Allocator overhead and scratch buffers are extra.",
+      "ru": "Ключи и значения × слои × позиции × головы KV × размер головы × байты элемента. Какой множитель меняет GQA? Метаданные и рабочие буферы считаются отдельно."
+    },
+    "minutes": {
+      "full": 5,
+      "short": 2
+    },
+    "mechanisms": [
+      "grouped-query-attention"
+    ],
+    "bottleneck": "capacity",
+    "project": "tensorrt-llm"
+  },
+  {
+    "id": "memory",
+    "title": {
+      "en": "Which memory holds the state?",
+      "ru": "Где хранится состояние?"
+    },
+    "objective": {
+      "en": "Track weights, live KV and temporary buffers separately.",
+      "ru": "Проследите отдельно веса, активный KV и временные буферы."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "Storage → RAM ↔ device → on-chip",
+      "ru": "Хранилище → RAM ↔ ускоритель → память на кристалле"
+    },
+    "speaker_notes": {
+      "en": "Compare a discrete GPU with shared physical memory on Apple Silicon. Ask where a transfer or synchronization is required for this execution path.",
+      "ru": "Сравните дискретную GPU с общей физической памятью Apple Silicon. Где этому пути нужны перенос данных или синхронизация?"
+    },
+    "minutes": {
+      "full": 4,
+      "short": 0
+    },
+    "mechanisms": [
+      "unified-memory"
+    ],
+    "bottleneck": "bandwidth",
+    "project": "mlx"
+  },
+  {
+    "id": "pages",
+    "title": {
+      "en": "Two pages for five tokens",
+      "ru": "Две страницы для пяти токенов"
+    },
+    "objective": {
+      "en": "Separate block allocation from prefix reuse and element precision.",
+      "ru": "Разберите выделение блоков, повторное использование префикса и точность элемента."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "[A B C D] → [E · · ·]",
+      "ru": "[A B C D] → [E · · ·]"
+    },
+    "speaker_notes": {
+      "en": "With four positions per page, three slots remain. Add another sequence sharing ABCD. Its private tail can diverge while the complete prefix page stays immutable.",
+      "ru": "При четырёх позициях на страницу остаются три места. Добавьте запрос с тем же ABCD. Хвосты расходятся, полная общая страница остаётся неизменной."
+    },
+    "minutes": {
+      "full": 5,
+      "short": 3
+    },
+    "mechanisms": [
+      "paged-kv",
+      "prefix-reuse",
+      "kv-quantization"
+    ],
+    "bottleneck": "capacity",
+    "project": "vllm"
+  },
+  {
+    "id": "batch",
+    "title": {
+      "en": "Spend ten token slots",
+      "ru": "Распределите десять токенов"
+    },
+    "objective": {
+      "en": "Decide who waits when two readers share a server with a new prompt.",
+      "ru": "Определите, кто ждёт, когда два читателя делят сервер с новым запросом."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "10 − 2 decode = 8 prefill",
+      "ru": "10 − 2 decode = 8 prefill"
+    },
+    "speaker_notes": {
+      "en": "In this teaching policy each active reader gets one slot. A long prompt uses the remainder across iterations. Measure both TTFT and ITL when you change the budget.",
+      "ru": "В учебной политике каждому активному читателю даётся слот. Длинный промпт расходует остаток за несколько итераций. При смене бюджета измеряйте TTFT и ITL."
+    },
+    "minutes": {
+      "full": 4,
+      "short": 0
+    },
+    "mechanisms": [
+      "continuous-batching",
+      "chunked-prefill"
+    ],
+    "bottleneck": "concurrency",
+    "project": "vllm"
+  },
+  {
+    "id": "kernels",
+    "title": {
+      "en": "What crosses the memory bus?",
+      "ru": "Что проходит по шине памяти?"
+    },
+    "objective": {
+      "en": "Trace a compressed weight tile to its matrix instruction.",
+      "ru": "Проследите путь сжатой плитки весов до матричной инструкции."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "INT4 → unpack + scale → multiply",
+      "ru": "INT4 → распаковка и масштаб → умножение"
+    },
+    "speaker_notes": {
+      "en": "Marlin packs weights offline. Fused dequantization changes traffic and instruction work. Ask which shape and device the kernel supports before extrapolating.",
+      "ru": "Marlin заранее упаковывает веса. Совмещение распаковки и умножения меняет трафик и число инструкций. Для какой формы матриц и GPU предназначено ядро?"
+    },
+    "minutes": {
+      "full": 5,
+      "short": 3
+    },
+    "mechanisms": [
+      "fused-dequant",
+      "kernel-fusion"
+    ],
+    "bottleneck": "bandwidth",
+    "project": "marlin"
+  },
+  {
+    "id": "experts",
+    "title": {
+      "en": "A routed expert misses the cache",
+      "ru": "Выбранного эксперта нет в кэше"
+    },
+    "objective": {
+      "en": "Distinguish exact placement from changing the router decision.",
+      "ru": "Отделите размещение весов от изменения решения роутера."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "Router → top-k → cache → load → expert",
+      "ru": "Роутер → top-k → кэш → загрузка → эксперт"
+    },
+    "speaker_notes": {
+      "en": "Compare cold and warm routes at the same model and context. A previous hit says little about the next token. Approximate routing changes the computation.",
+      "ru": "Сравните холодный и тёплый маршруты при тех же модели и контексте. Попадание на прошлом токене не гарантирует следующее. Приближённая маршрутизация меняет вычисление."
+    },
+    "minutes": {
+      "full": 5,
+      "short": 3
+    },
+    "mechanisms": [
+      "expert-streaming",
+      "expert-cache"
+    ],
+    "bottleneck": "capacity",
+    "project": "strata"
+  },
+  {
+    "id": "speculation",
+    "title": {
+      "en": "How much draft work survives?",
+      "ru": "Сколько черновых токенов остаётся?"
+    },
+    "objective": {
+      "en": "Find the accepted prefix in a greedy verification example.",
+      "ru": "Найдите принятый префикс в примере жадной проверки."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "Draft A B C / target A B D → A B D",
+      "ru": "Draft A B C / target A B D → A B D"
+    },
+    "speaker_notes": {
+      "en": "Discard C after the mismatch. Include draft time and target verification when measuring the step. Sampling requires a compatible acceptance algorithm.",
+      "ru": "После расхождения отбросьте C. Учитывайте время черновика и проверки. При сэмплировании нужен соответствующий алгоритм принятия."
+    },
+    "minutes": {
+      "full": 4,
+      "short": 0
+    },
+    "mechanisms": [
+      "speculative-decoding",
+      "multi-token-prediction"
+    ],
+    "bottleneck": "compute",
+    "project": "llama-cpp"
+  },
+  {
+    "id": "hardware",
+    "title": {
+      "en": "Find the execution boundary",
+      "ru": "Найдите границу исполнения"
+    },
+    "objective": {
+      "en": "Identify the unit that moves when execution spans devices.",
+      "ru": "Что передаётся, когда вычисление разделено между устройствами?"
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "Tensor shard ↔ collective / prefill → KV → decode",
+      "ru": "Tensor shard ↔ collective / prefill → KV → decode"
+    },
+    "speaker_notes": {
+      "en": "Contrast tensor collectives, expert dispatch and KV transfer between prefill and decode workers. Ask where the consumer must wait.",
+      "ru": "Сопоставьте коллективные операции над частями тензора, отправку токенов экспертам и перенос KV между prefill и decode. Где потребителю придётся ждать?"
+    },
+    "minutes": {
+      "full": 4,
+      "short": 0
+    },
+    "mechanisms": [
+      "tensor-parallel",
+      "expert-communication",
+      "disaggregation"
+    ],
+    "bottleneck": "network",
+    "project": "exo"
+  },
+  {
+    "id": "architectures",
+    "title": {
+      "en": "Open an engineering decision",
+      "ru": "Откройте инженерное решение"
+    },
+    "objective": {
+      "en": "Trace a capability to its dossier and primary source.",
+      "ru": "Проследите возможность до решения в досье и первоисточника."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "Serving → runtime → kernel",
+      "ru": "Сервер → исполнитель → ядро"
+    },
+    "speaker_notes": {
+      "en": "Compare llama.cpp, vLLM and Strata for the same workload. Identify who owns placement and who owns scheduling. Read the scope of one decision aloud.",
+      "ru": "Сравните llama.cpp, vLLM и Strata на одной нагрузке. Кто отвечает за размещение, кто планирует запросы? Прочтите условия одного решения."
+    },
+    "minutes": {
+      "full": 4,
+      "short": 3
+    },
+    "mechanisms": [
+      "hybrid-placement",
+      "continuous-batching"
+    ],
+    "bottleneck": "portability",
+    "project": "llama-cpp"
+  },
+  {
+    "id": "experiment",
+    "title": {
+      "en": "Design a falsifiable measurement",
+      "ru": "Предложите проверяемый замер"
+    },
+    "objective": {
+      "en": "A warm prefix improves TTFT, but ITL grows with concurrency. Isolate each cause.",
+      "ru": "Тёплый префикс улучшает TTFT, но ITL растёт с нагрузкой. Отделите причины."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "Fixed length → vary prefix / fixed prefix → vary load",
+      "ru": "Фиксируем длину → меняем префикс / фиксируем префикс → меняем нагрузку"
+    },
+    "speaker_notes": {
+      "en": "Keep model, precision, input/output lengths and device fixed. Record cache state, version and arrival pattern. Ask what observation would overturn the explanation.",
+      "ru": "Зафиксируйте модель, точность, длины и устройство. Запишите состояние кэша, версию и профиль поступления запросов. Что опровергло бы объяснение?"
+    },
+    "minutes": {
+      "full": 3,
+      "short": 2
+    },
+    "mechanisms": [
+      "prefix-reuse"
+    ],
+    "bottleneck": "context",
+    "project": "sglang"
+  },
+  {
+    "id": "questions",
+    "title": {
+      "en": "Questions from the room",
+      "ru": "Вопросы аудитории"
+    },
+    "objective": {
+      "en": "Choose a complaint, name the phase and propose one controlled change.",
+      "ru": "Выберите жалобу, назовите фазу и предложите одно контролируемое изменение."
+    },
+    "visual_type": "flow",
+    "visual": {
+      "en": "Symptom → resource → decision → measurement",
+      "ru": "Симптом → ресурс → решение → измерение"
+    },
+    "speaker_notes": {
+      "en": "Use MLX evaluation boundaries or the IREE compiler as counterexamples when a question assumes every project is a model server.",
+      "ru": "Если вопрос предполагает, что каждый проект — сервер, разберите границы вычисления MLX или компилятор IREE."
+    },
+    "minutes": {
+      "full": 5,
+      "short": 0
+    },
+    "mechanisms": [
+      "lazy-evaluation",
+      "graph-lowering"
+    ],
+    "bottleneck": "portability",
+    "project": "mlx"
+  }
+]

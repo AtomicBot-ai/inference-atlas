@@ -1,0 +1,18 @@
+.guide {background:var(--bg,#080808);color:var(--ink,#eee)}
+.guide-bar,.controls,.guide-links,.flow {display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
+.guide-bar {padding:1rem 4vw;border-bottom:1px solid var(--line2);justify-content:space-between}
+.guide-main {width:min(1180px,92%);margin:2rem auto 5rem}
+.guide-main {overflow-wrap:anywhere}.guide-bar select {width:auto}
+.guide h1 {font-size:clamp(2rem,5vw,4.4rem);line-height:1.06;letter-spacing:-.025em;margin:.4em 0}
+.guide p {max-width:78ch;line-height:1.55;margin:.8em 0}
+.guide select,.guide input,.guide button,.demo button,.demo select {max-width:100%;background:#191919;color:#eee;border:1px solid #666;padding:.55rem .8rem;font:inherit}
+.guide button,.demo button {cursor:pointer}.guide button:disabled,.demo button:disabled {opacity:.45;cursor:default}
+.guide :focus-visible,.demo :focus-visible {outline:2px solid #ff6159;outline-offset:3px}
+.guide-links a,.guide-main article a,.demo a {text-decoration:underline;text-underline-offset:.22em}
+.guide-links {margin:1em 0}.flow {padding:1.2rem 0;align-items:stretch}
+.flow span {background:#181818;border-top:3px solid #e45149;padding:1rem;font-size:clamp(1.1rem,2.4vw,2rem);overflow-wrap:anywhere}
+.guide details {margin:1rem 0}.guide progress {width:min(100%,20rem);accent-color:#db4740}
+.guide [hidden],.demo [hidden]{display:none}.guide label {display:inline-grid;gap:.25rem}
+.presenting .guide-bar{display:none}.presenting .guide-main{width:94%}
+.guide article {border-top:1px solid #555;padding:1rem 0}
+@media(max-width:600px){.guide-main{width:92%;margin-top:1rem}.flow{gap:.4rem}.flow span{padding:.55rem}}
