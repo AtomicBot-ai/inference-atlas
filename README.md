@@ -37,3 +37,7 @@ On a VPS, serve the live JSON from persistent state alongside the static site. A
 Set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The [Pages workflow](.github/workflows/pages.yml) builds and publishes the site on each push to `main`. It can also run manually from Actions. The Pages build serves the Atlas HTML and data. Readers need access to the private GitHub repository to open the full reports.
 
 For other static hosts, run `python3 build.py` and serve `dist/`. Commit the JSON, reports and site source. The build output is generated.
+
+## Learning layer (Lecture Edition)
+
+Build with `python3 build.py` and open `dist/learn.html`. The new learning layer uses `content/learning.json`, a bilingual evidence-linked dataset. Check the learning data with `python3 -m unittest discover -s tests -p test_learning.py`. Unknown in the comparison matrix means no linked evidence, not absent support. See [Codex handoff](docs/lecture-content-handoff.md). The standalone Atlas links to a sibling learning page, so distribute the full dist directory for this feature.

@@ -9,6 +9,7 @@ import re
 import shutil
 from string import Template
 from urllib.parse import quote, urlsplit
+from learning import validate_learning, project_learning_links
 
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "dist"
@@ -27,6 +28,8 @@ def build(standalone=False, report_base_url=None):
     timeline = read_json("timeline.json")
     glossary = read_json("glossary.json")
     dossiers = read_json("dossiers.json")
+    learning = read_json("learning.json")
+    validate_learning(learning, catalog, dossiers)
 
     date.fromisoformat(catalog["snapshot"])
     date.fromisoformat(signals["as_of"])
@@ -64,12 +67,13 @@ def build(standalone=False, report_base_url=None):
     shutil.copytree(ROOT / "web", OUTPUT)
     if not report_base_url:
         shutil.copytree(ROOT / "research", OUTPUT / "research")
-    build_dossiers(catalog, dossiers)
+    build_dossiers(catalog, dossiers, learning)
     (OUTPUT / "data.json").write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     shutil.copyfile(CONTENT / "signals.json", OUTPUT / "signals.json")
     values = {
         "ATLAS_DATA": catalog,
         "ATLAS_SIGNALS": signals,
+        "ATLAS_LEARNING": learning,
         "ATLAS_EDITORIAL": {"findings": findings, "timeline": timeline, "glossary": glossary},
     }
     script = "\n".join(f"window.{name} = {json.dumps(value)};" for name, value in values.items())
@@ -80,7 +84,7 @@ def build(standalone=False, report_base_url=None):
     print(f"Built Inference Atlas at {OUTPUT}")
 
 
-def build_dossiers(catalog, dossiers):
+def build_dossiers(catalog, dossiers, learning):
     template = Template((ROOT / "templates/project.html").read_text(encoding="utf-8"))
     directory = OUTPUT / "projects"
     directory.mkdir()
@@ -96,11 +100,16 @@ def build_dossiers(catalog, dossiers):
             raise ValueError(f"Incomplete dossier: {project_id}")
 
         decisions = []
+        anchors = set()
         for decision in dossier["decisions"]:
             title, body = (escape(decision[field].strip()) for field in ("title", "body"))
             if not title or not body:
                 raise ValueError(f"Incomplete engineering decision: {project_id}")
-            decisions.append(f'<div class="project-decision"><h3>{title}</h3><p>{body}</p></div>')
+            anchor = "decision-" + re.sub(r"[^a-z0-9]+", "-", decision["title"].lower()).strip("-")
+            if anchor in anchors:
+                raise ValueError(f"Duplicate decision anchor in {project_id}: {anchor}")
+            anchors.add(anchor)
+            decisions.append(f'<div class="project-decision" id="{anchor}"><h3>{title}</h3><p>{body}</p></div>')
 
         links = []
         for label, url in dossier["sources"]:
@@ -115,6 +124,7 @@ def build_dossiers(catalog, dossiers):
             platforms="".join(f"<li>{escape(platform)}</li>" for platform in project["platforms"]),
             sources="".join(links),
             decisions="".join(decisions),
+            learning_links=project_learning_links(project_id, learning),
         )
         (directory / f"{project_id}.html").write_text(template.substitute(values), encoding="utf-8")
         project["dossier_url"] = f"projects/{project_id}.html"

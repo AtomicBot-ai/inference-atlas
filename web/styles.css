@@ -171,3 +171,5 @@ html { scroll-padding-top: 70px; }
 @media (max-width: 640px) {
   .project-dossier-details { grid-template-columns: 1fr; }
 }
+
+.project-decision[id] { scroll-margin-top: 6rem; }

@@ -1,0 +1,709 @@
+{
+  "version": 1,
+  "mechanisms": [
+    {
+      "id": "continuous-batching",
+      "title": {
+        "en": "Continuous batching",
+        "ru": "Непрерывный batching"
+      },
+      "description": {
+        "en": "Admit and retire sequences at generation-step boundaries instead of waiting for a fixed batch.",
+        "ru": "Добавлять и завершать последовательности на границах шагов генерации без ожидания конца фиксированного batch."
+      },
+      "tradeoff": {
+        "en": "More concurrency may increase KV pressure and per-request latency.",
+        "ru": "Рост конкурентности может увеличить давление на KV и задержку запроса."
+      },
+      "implementations": [
+        {
+          "project_id": "vllm",
+          "decision_title": "Continuous batching keeps the scheduler moving"
+        },
+        {
+          "project_id": "omlx",
+          "decision_title": "Start new requests while a batch is already running"
+        },
+        {
+          "project_id": "tensorrt-llm",
+          "decision_title": "Run different lengths without padding every request to the longest"
+        }
+      ]
+    },
+    {
+      "id": "paged-kv",
+      "title": {
+        "en": "Paged KV cache",
+        "ru": "Страничный KV-cache"
+      },
+      "description": {
+        "en": "Map logical token positions to physical blocks allocated as sequences grow.",
+        "ru": "Отображать позиции токенов на физические блоки, выделяемые по мере роста последовательности."
+      },
+      "tradeoff": {
+        "en": "Reduces fragmentation but does not eliminate KV bytes.",
+        "ru": "Уменьшает фрагментацию, но не устраняет объём KV."
+      },
+      "implementations": [
+        {
+          "project_id": "vllm",
+          "decision_title": "Paged attention makes KV memory shareable"
+        },
+        {
+          "project_id": "tensorrt-llm",
+          "decision_title": "Reduce overhead at the serving and kernel layers"
+        }
+      ]
+    },
+    {
+      "id": "prefix-reuse",
+      "title": {
+        "en": "Prefix reuse",
+        "ru": "Повторное использование префикса"
+      },
+      "description": {
+        "en": "Reuse KV state for matching token prefixes instead of repeating prefill.",
+        "ru": "Повторно использовать KV совпадающих префиксов вместо повторного prefill."
+      },
+      "tradeoff": {
+        "en": "Cache hits, compatibility and retrieval costs govern benefit.",
+        "ru": "Эффект зависит от попаданий, совместимости и стоимости чтения."
+      },
+      "implementations": [
+        {
+          "project_id": "sglang",
+          "decision_title": "Reuse prompts through a radix tree"
+        },
+        {
+          "project_id": "omlx",
+          "decision_title": "Prompt state can survive a restart"
+        },
+        {
+          "project_id": "lmcache",
+          "decision_title": "Store reusable KV outside the executing engine"
+        },
+        {
+          "project_id": "vllm",
+          "decision_title": "Paged attention makes KV memory shareable"
+        }
+      ]
+    },
+    {
+      "id": "tiered-kv",
+      "title": {
+        "en": "Tiered KV storage",
+        "ru": "Многоуровневое хранение KV"
+      },
+      "description": {
+        "en": "Keep reusable KV beyond the executing accelerator and retrieve matching state.",
+        "ru": "Хранить повторно используемый KV за пределами ускорителя и восстанавливать совпадающее состояние."
+      },
+      "tradeoff": {
+        "en": "Transfer and storage latency can outweigh saved prefill.",
+        "ru": "Передача и задержка хранилища могут перевесить экономию prefill."
+      },
+      "implementations": [
+        {
+          "project_id": "lmcache",
+          "decision_title": "Store reusable KV outside the executing engine"
+        },
+        {
+          "project_id": "omlx",
+          "decision_title": "Prompt state can survive a restart"
+        },
+        {
+          "project_id": "mooncake",
+          "decision_title": "Give prefill and decode access to a shared cache pool"
+        }
+      ]
+    },
+    {
+      "id": "flash-attention",
+      "title": {
+        "en": "Tiled attention",
+        "ru": "Блочный attention"
+      },
+      "description": {
+        "en": "Compute attention in tiles with online normalization without materializing the full score matrix.",
+        "ru": "Вычислять attention блоками с потоковой нормализацией без материализации всей матрицы оценок."
+      },
+      "tradeoff": {
+        "en": "Full attention still has quadratic arithmetic; shapes and hardware matter.",
+        "ru": "Арифметика полного attention остаётся квадратичной; важны формы и железо."
+      },
+      "implementations": [
+        {
+          "project_id": "flashattention",
+          "decision_title": "Compute softmax in tiles without writing the full attention matrix"
+        }
+      ]
+    },
+    {
+      "id": "layout-aware-attention",
+      "title": {
+        "en": "Layout-aware attention",
+        "ru": "Attention под размещение KV"
+      },
+      "description": {
+        "en": "Choose kernels matching paged or ragged KV layouts and execution phase.",
+        "ru": "Выбирать kernels под страничное или неоднородное размещение KV и фазу исполнения."
+      },
+      "tradeoff": {
+        "en": "Requires compatible data layouts and planning.",
+        "ru": "Требует совместимых форматов и планирования."
+      },
+      "implementations": [
+        {
+          "project_id": "flashinfer",
+          "decision_title": "Specialize attention for paged and ragged batches"
+        }
+      ]
+    },
+    {
+      "id": "expert-streaming",
+      "title": {
+        "en": "Expert streaming",
+        "ru": "Потоковая загрузка экспертов"
+      },
+      "description": {
+        "en": "Keep some routed MoE expert weights outside device memory and fetch needed experts.",
+        "ru": "Хранить часть весов MoE-экспертов вне памяти ускорителя и подгружать необходимые."
+      },
+      "tradeoff": {
+        "en": "Cold reads, transfers and routing locality constrain decode. Approximate routing is a separate quality trade-off.",
+        "ru": "Холодные чтения, передачи и локальность ограничивают decode. Приближённый routing отдельно влияет на качество."
+      },
+      "implementations": [
+        {
+          "project_id": "strata",
+          "decision_title": "Expert delivery is a first-class pipeline"
+        },
+        {
+          "project_id": "inferssd",
+          "decision_title": "Read routed expert rows when a token needs them"
+        },
+        {
+          "project_id": "ik-llama-cpp",
+          "decision_title": "Expert residency can adapt during decode"
+        },
+        {
+          "project_id": "bevy",
+          "decision_title": "Reveal future experts by running ready requests ahead"
+        }
+      ]
+    },
+    {
+      "id": "hybrid-placement",
+      "title": {
+        "en": "Hybrid model placement",
+        "ru": "Гибридное размещение модели"
+      },
+      "description": {
+        "en": "Split weights or execution between CPU and accelerator memory to fit the budget.",
+        "ru": "Размещать веса или вычисления между CPU и ускорителем в рамках доступной памяти."
+      },
+      "tradeoff": {
+        "en": "Cross-device transfers and slower CPU work can reduce generation rate.",
+        "ru": "Передачи между устройствами и более медленный CPU могут снижать скорость."
+      },
+      "implementations": [
+        {
+          "project_id": "llama-cpp",
+          "decision_title": "A model can straddle CPU and GPU"
+        },
+        {
+          "project_id": "strata",
+          "decision_title": "Expert delivery is a first-class pipeline"
+        }
+      ]
+    },
+    {
+      "id": "weight-quantization",
+      "title": {
+        "en": "Weight quantization",
+        "ru": "Квантование весов"
+      },
+      "description": {
+        "en": "Represent weights using fewer bits; calibration can protect sensitive channels.",
+        "ru": "Представлять веса меньшим числом бит; калибровка может защищать чувствительные каналы."
+      },
+      "tradeoff": {
+        "en": "Accuracy, format, packing and native kernel speed determine the result.",
+        "ru": "Результат зависит от качества, формата, упаковки и скорости kernels."
+      },
+      "implementations": [
+        {
+          "project_id": "awq",
+          "decision_title": "Use activations to identify which weight channels need protection"
+        },
+        {
+          "project_id": "marlin",
+          "decision_title": "Choose a format that the kernel can consume directly"
+        },
+        {
+          "project_id": "ik-llama-cpp",
+          "decision_title": "Quantization and kernel layout are tuned together"
+        }
+      ]
+    },
+    {
+      "id": "fused-dequant",
+      "title": {
+        "en": "Fused dequantization",
+        "ru": "Совмещённая деквантизация"
+      },
+      "description": {
+        "en": "Unpack compressed weights within the matrix multiplication path.",
+        "ru": "Распаковывать сжатые веса внутри матричного умножения."
+      },
+      "tradeoff": {
+        "en": "Packing and hardware support must match the kernel.",
+        "ru": "Упаковка и аппаратная поддержка должны соответствовать kernel."
+      },
+      "implementations": [
+        {
+          "project_id": "marlin",
+          "decision_title": "Keep compressed weights useful beyond batch size one"
+        }
+      ]
+    },
+    {
+      "id": "disaggregation",
+      "title": {
+        "en": "Prefill/decode disaggregation",
+        "ru": "Разделение prefill и decode"
+      },
+      "description": {
+        "en": "Execute prompt processing and generation in separate worker pools and move KV between them.",
+        "ru": "Исполнять prefill и decode в отдельных пулах, передавая между ними KV."
+      },
+      "tradeoff": {
+        "en": "Transfer traffic, synchronization and capacity balancing can erase gains.",
+        "ru": "Трафик, синхронизация и балансировка могут устранить выигрыш."
+      },
+      "implementations": [
+        {
+          "project_id": "nvidia-dynamo",
+          "decision_title": "Scale prompt processing and token generation separately"
+        },
+        {
+          "project_id": "mooncake",
+          "decision_title": "Give prefill and decode access to a shared cache pool"
+        }
+      ]
+    },
+    {
+      "id": "tensor-parallel",
+      "title": {
+        "en": "Tensor parallelism",
+        "ru": "Тензорный параллелизм"
+      },
+      "description": {
+        "en": "Partition tensor computation across devices and exchange partial results.",
+        "ru": "Разделять вычисления тензоров между устройствами и обмениваться частичными результатами."
+      },
+      "tradeoff": {
+        "en": "Communication latency and topology constrain scaling.",
+        "ru": "Задержка коммуникаций и топология ограничивают масштабирование."
+      },
+      "implementations": [
+        {
+          "project_id": "exo",
+          "decision_title": "Model placement follows the topology"
+        }
+      ]
+    },
+    {
+      "id": "expert-communication",
+      "title": {
+        "en": "Expert dispatch / combine",
+        "ru": "Распределение токенов между экспертами"
+      },
+      "description": {
+        "en": "Dispatch tokens to devices hosting selected experts and combine results.",
+        "ru": "Передавать токены устройствам с выбранными экспертами и объединять результаты."
+      },
+      "tradeoff": {
+        "en": "All-to-all traffic and imbalance matter; prefill and decode differ.",
+        "ru": "Важны all-to-all обмен и дисбаланс; prefill и decode различаются."
+      },
+      "implementations": [
+        {
+          "project_id": "deepep",
+          "decision_title": "Make token dispatch and collect into dedicated operations"
+        }
+      ]
+    },
+    {
+      "id": "graph-lowering",
+      "title": {
+        "en": "Graph compilation",
+        "ru": "Компиляция графа"
+      },
+      "description": {
+        "en": "Lower graph operations through intermediate representations into target-specific code.",
+        "ru": "Понижать операции графа через промежуточные представления до целевого кода."
+      },
+      "tradeoff": {
+        "en": "Compilation, shape specialization and backend maturity affect portability.",
+        "ru": "Компиляция, специализация под формы и зрелость backend влияют на переносимость."
+      },
+      "implementations": [
+        {
+          "project_id": "iree",
+          "decision_title": "Compile model execution into a runtime artifact"
+        }
+      ]
+    },
+    {
+      "id": "npu-kernels",
+      "title": {
+        "en": "Accelerator-specific kernels",
+        "ru": "Специализированные kernels ускорителей"
+      },
+      "description": {
+        "en": "Execute supported operations using device-specific kernels and executable assets.",
+        "ru": "Исполнять поддерживаемые операции через kernels и артефакты конкретного ускорителя."
+      },
+      "tradeoff": {
+        "en": "Accelerator support does not imply universal model support.",
+        "ru": "Поддержка ускорителя не гарантирует поддержку всех моделей."
+      },
+      "implementations": [
+        {
+          "project_id": "fastflowlm",
+          "decision_title": "Use device-specific kernels for the NPU tile array"
+        }
+      ]
+    },
+    {
+      "id": "unified-memory",
+      "title": {
+        "en": "Unified memory execution",
+        "ru": "Исполнение с общей памятью"
+      },
+      "description": {
+        "en": "Use a shared CPU/GPU memory pool; frameworks can defer evaluation.",
+        "ru": "Использовать общую память CPU/GPU; фреймворк может откладывать вычисления."
+      },
+      "tradeoff": {
+        "en": "Capacity and bandwidth remain finite; synchronization matters.",
+        "ru": "Объём и пропускная способность конечны; важна синхронизация."
+      },
+      "implementations": [
+        {
+          "project_id": "mlx",
+          "decision_title": "Unified memory and lazy execution"
+        }
+      ]
+    },
+    {
+      "id": "webgpu",
+      "title": {
+        "en": "Browser-native inference",
+        "ru": "Инференс в браузере"
+      },
+      "description": {
+        "en": "Execute compiled models through WebGPU on the client.",
+        "ru": "Исполнять скомпилированные модели через WebGPU на клиенте."
+      },
+      "tradeoff": {
+        "en": "Browser limits, available memory and kernels vary by device.",
+        "ru": "Лимиты браузера, память и kernels зависят от устройства."
+      },
+      "implementations": [
+        {
+          "project_id": "webllm",
+          "decision_title": "Run model generation directly on WebGPU"
+        }
+      ]
+    }
+  ],
+  "stages": [
+    {
+      "id": "request",
+      "title": {
+        "en": "Request & scheduling",
+        "ru": "Запрос и планирование"
+      },
+      "description": {
+        "en": "Admission, batching and routing decide when and where sequences run.",
+        "ru": "Admission, batching и routing определяют время и место исполнения."
+      },
+      "mechanisms": [
+        "continuous-batching",
+        "prefix-reuse",
+        "disaggregation"
+      ]
+    },
+    {
+      "id": "prefill",
+      "title": {
+        "en": "Prefill",
+        "ru": "Prefill"
+      },
+      "description": {
+        "en": "Process input tokens and initialize KV state.",
+        "ru": "Обработать входные токены и создать KV."
+      },
+      "mechanisms": [
+        "flash-attention",
+        "layout-aware-attention",
+        "prefix-reuse"
+      ]
+    },
+    {
+      "id": "decode",
+      "title": {
+        "en": "Autoregressive decode",
+        "ru": "Авторегрессионный decode"
+      },
+      "description": {
+        "en": "Generate successive tokens by repeatedly invoking the model.",
+        "ru": "Генерировать следующие токены, многократно вызывая модель."
+      },
+      "mechanisms": [
+        "continuous-batching",
+        "layout-aware-attention",
+        "expert-streaming",
+        "weight-quantization",
+        "fused-dequant"
+      ]
+    },
+    {
+      "id": "state",
+      "title": {
+        "en": "State & memory",
+        "ru": "Состояние и память"
+      },
+      "description": {
+        "en": "Cross-cutting layer: KV and model residency support both phases.",
+        "ru": "Сквозной слой: KV и размещение весов обслуживают обе фазы."
+      },
+      "mechanisms": [
+        "paged-kv",
+        "prefix-reuse",
+        "tiered-kv",
+        "hybrid-placement",
+        "expert-streaming",
+        "unified-memory"
+      ]
+    },
+    {
+      "id": "execution",
+      "title": {
+        "en": "Execution & hardware",
+        "ru": "Исполнение и железо"
+      },
+      "description": {
+        "en": "Cross-cutting layer: compilers, kernels and communication implement model operations.",
+        "ru": "Сквозной слой: компиляторы, kernels и коммуникации реализуют операции модели."
+      },
+      "mechanisms": [
+        "graph-lowering",
+        "npu-kernels",
+        "tensor-parallel",
+        "expert-communication",
+        "fused-dequant",
+        "webgpu"
+      ]
+    }
+  ],
+  "bottlenecks": [
+    {
+      "id": "capacity",
+      "title": {
+        "en": "Capacity wall",
+        "ru": "Ограничение объёма памяти"
+      },
+      "description": {
+        "en": "Weights, KV and workspace must fit the memory hierarchy.",
+        "ru": "Веса, KV и рабочие буферы должны помещаться в иерархии памяти."
+      },
+      "mechanisms": [
+        "expert-streaming",
+        "hybrid-placement",
+        "weight-quantization",
+        "tiered-kv",
+        "paged-kv"
+      ]
+    },
+    {
+      "id": "bandwidth",
+      "title": {
+        "en": "Memory bandwidth wall",
+        "ru": "Ограничение пропускной способности памяти"
+      },
+      "description": {
+        "en": "Decode can be limited by bytes read per token instead of arithmetic.",
+        "ru": "Decode может ограничиваться прочитанными байтами на токен, а не арифметикой."
+      },
+      "mechanisms": [
+        "weight-quantization",
+        "fused-dequant",
+        "flash-attention",
+        "layout-aware-attention"
+      ]
+    },
+    {
+      "id": "compute",
+      "title": {
+        "en": "Compute wall",
+        "ru": "Ограничение вычислений"
+      },
+      "description": {
+        "en": "Long prompts and large batches can make operator efficiency decisive.",
+        "ru": "Длинные промпты и крупные batch могут упираться в эффективность операторов."
+      },
+      "mechanisms": [
+        "flash-attention",
+        "graph-lowering",
+        "npu-kernels",
+        "tensor-parallel"
+      ]
+    },
+    {
+      "id": "context",
+      "title": {
+        "en": "Context wall",
+        "ru": "Ограничение контекста"
+      },
+      "description": {
+        "en": "Long contexts increase KV capacity and attention work.",
+        "ru": "Длинный контекст увеличивает объём KV и вычисления attention."
+      },
+      "mechanisms": [
+        "paged-kv",
+        "prefix-reuse",
+        "tiered-kv",
+        "flash-attention"
+      ]
+    },
+    {
+      "id": "concurrency",
+      "title": {
+        "en": "Concurrency wall",
+        "ru": "Ограничение конкурентности"
+      },
+      "description": {
+        "en": "Variable sequence lengths and finite KV compete with latency targets.",
+        "ru": "Разная длина последовательностей и конечный KV конфликтуют с целевыми задержками."
+      },
+      "mechanisms": [
+        "continuous-batching",
+        "paged-kv",
+        "disaggregation",
+        "layout-aware-attention"
+      ]
+    },
+    {
+      "id": "network",
+      "title": {
+        "en": "Network wall",
+        "ru": "Сетевое ограничение"
+      },
+      "description": {
+        "en": "Distributed inference adds transfer and synchronization.",
+        "ru": "Распределённый инференс добавляет передачу и синхронизацию."
+      },
+      "mechanisms": [
+        "tensor-parallel",
+        "expert-communication",
+        "disaggregation"
+      ]
+    },
+    {
+      "id": "portability",
+      "title": {
+        "en": "Portability wall",
+        "ru": "Ограничение переносимости"
+      },
+      "description": {
+        "en": "Hardware formats, operators and memory models constrain portability.",
+        "ru": "Аппаратные форматы, операторы и модели памяти ограничивают переносимость."
+      },
+      "mechanisms": [
+        "graph-lowering",
+        "npu-kernels",
+        "unified-memory",
+        "webgpu"
+      ]
+    }
+  ],
+  "stack": [
+    {
+      "id": "product",
+      "title": {
+        "en": "Products & deployment",
+        "ru": "Продукты и развёртывание"
+      },
+      "categories": [
+        "edge",
+        "multimodal"
+      ],
+      "description": {
+        "en": "Client and workload-specific products and runtimes.",
+        "ru": "Клиентские и специализированные продукты и runtimes."
+      }
+    },
+    {
+      "id": "serving",
+      "title": {
+        "en": "Serving & scheduling",
+        "ru": "Serving и планирование"
+      },
+      "categories": [
+        "serving"
+      ],
+      "description": {
+        "en": "Request lifecycle and scheduling.",
+        "ru": "Жизненный цикл запросов и планирование."
+      }
+    },
+    {
+      "id": "runtime",
+      "title": {
+        "en": "Runtime & residency",
+        "ru": "Runtime и размещение"
+      },
+      "categories": [
+        "local",
+        "moe",
+        "kv"
+      ],
+      "description": {
+        "en": "Execution, memory placement and distributed state.",
+        "ru": "Исполнение, размещение памяти и распределённое состояние."
+      }
+    },
+    {
+      "id": "compiler",
+      "title": {
+        "en": "Graph & compilation",
+        "ru": "Граф и компиляция"
+      },
+      "categories": [
+        "compiler"
+      ],
+      "description": {
+        "en": "Graph transformations and target lowering.",
+        "ru": "Преобразования графов и lowering."
+      }
+    },
+    {
+      "id": "accelerator",
+      "title": {
+        "en": "Operators & accelerators",
+        "ru": "Операторы и ускорители"
+      },
+      "categories": [
+        "kernel",
+        "npu"
+      ],
+      "description": {
+        "en": "Low-level operators and accelerator execution.",
+        "ru": "Низкоуровневые операторы и исполнение на ускорителях."
+      }
+    }
+  ]
+}
