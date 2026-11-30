@@ -2,7 +2,7 @@
   "as_of": "2026-11-16",
   "sample_window": "2026-10-17 to 2026-11-16 (UTC)",
   "notes": {
-    "stars": "Point-in-time GitHub REST counts; checked 2026-11-16",
+    "stars": "GitHub repository star counts are dated per project in stars_as_of. The other editorial activity samples retain their original observation window.",
     "velocity": "Historical 7/30-day observations from GitTrend, available only for projects with verified history. Never inferred from total stars.",
     "commits": "Last ≤50 commits filtered to 30-day period. Values of 50 mean AT LEAST 50, not full counts. Actor counts represent only this capped sample.",
     "external_pr": "Distinct authors with non-OWNER/MEMBER/COLLABORATOR association among newest 40 CLOSED PRs; merged in last 30d. Underestimate possible, not all true outsiders.",
@@ -12,10 +12,10 @@
   "by_project": {
     "llama-cpp": {
       "repo": "ggml-org/llama.cpp",
-      "stars": 135314,
+      "stars": 136732,
       "forks": 25648,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/ggml-org/llama.cpp",
+      "source": "https://api.github.com/repositories/612354784",
       "commits30_sample": 50,
       "commits30_at_least": true,
       "commit_authors_sample": 28,
@@ -33,30 +33,39 @@
           "date": "2026-11-04",
           "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xnztmc/"
         }
-      ]
+      ],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 588,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "ik-llama-cpp": {
       "repo": "ikawrakow/ik_llama.cpp",
-      "stars": 3399,
+      "stars": 3444,
       "forks": 515,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/ikawrakow/ik_llama.cpp",
-      "community": []
+      "source": "https://api.github.com/repositories/820758892",
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 23,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "ggml": {
       "repo": "ggml-org/ggml",
-      "stars": 16082,
+      "stars": 16259,
       "forks": 2070,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/ggml-org/ggml",
-      "community": []
+      "source": "https://api.github.com/repositories/538180525",
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 97,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "mlx": {
       "repo": "ml-explore/mlx",
-      "stars": 29184,
+      "stars": 29344,
       "forks": 2433,
       "pushed": "2026-11-13",
-      "source": "https://api.github.com/repos/ml-explore/mlx",
+      "source": "https://api.github.com/repositories/724854743",
       "commits30_sample": 50,
       "commits30_at_least": true,
       "commit_authors_sample": 31,
@@ -67,22 +76,28 @@
       "activity_source": "https://github.com/ml-explore/mlx/commits",
       "prs_source": "https://github.com/ml-explore/mlx/pulls?q=is%3Apr+is%3Aclosed",
       "releases_source": "https://github.com/ml-explore/mlx/releases",
-      "community": []
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 91,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "mlx-lm": {
       "repo": "ml-explore/mlx-lm",
-      "stars": 7669,
+      "stars": 7801,
       "forks": 1193,
       "pushed": "2026-11-06",
-      "source": "https://api.github.com/repos/ml-explore/mlx-lm",
-      "community": []
+      "source": "https://api.github.com/repositories/946767878",
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 62,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "exllamav3": {
       "repo": "turboderp-org/exllamav3",
-      "stars": 1834,
+      "stars": 1882,
       "forks": 306,
       "pushed": "2026-11-15",
-      "source": "https://api.github.com/repos/turboderp-org/exllamav3",
+      "source": "https://api.github.com/repositories/961394714",
       "commits30_sample": 50,
       "commits30_at_least": true,
       "commit_authors_sample": 11,
@@ -93,22 +108,28 @@
       "activity_source": "https://github.com/turboderp-org/exllamav3/commits",
       "prs_source": "https://github.com/turboderp-org/exllamav3/pulls?q=is%3Apr+is%3Aclosed",
       "releases_source": "https://github.com/turboderp-org/exllamav3/releases",
-      "community": []
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 23,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "fastllm": {
       "repo": "ztxz16/fastllm",
-      "stars": 5128,
+      "stars": 5135,
       "forks": 505,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/ztxz16/fastllm",
-      "community": []
+      "source": "https://api.github.com/repositories/640177564",
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 3,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "ollama": {
       "repo": "ollama/ollama",
-      "stars": 187241,
+      "stars": 188608,
       "forks": 19114,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/ollama/ollama",
+      "source": "https://api.github.com/repositories/658928958",
       "commits30_sample": 50,
       "commits30_at_least": true,
       "commit_authors_sample": 10,
@@ -119,54 +140,72 @@
       "activity_source": "https://github.com/ollama/ollama/commits",
       "prs_source": "https://github.com/ollama/ollama/pulls?q=is%3Apr+is%3Aclosed",
       "releases_source": "https://github.com/ollama/ollama/releases",
-      "community": []
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 711,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "koboldcpp": {
       "repo": "LostRuins/koboldcpp",
-      "stars": 12331,
+      "stars": 12432,
       "forks": 826,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/LostRuins/koboldcpp",
-      "community": []
+      "source": "https://api.github.com/repositories/614637892",
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 65,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "localai": {
       "repo": "mudler/LocalAI",
-      "stars": 50392,
+      "stars": 50627,
       "forks": 4611,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/mudler/LocalAI",
-      "community": []
+      "source": "https://api.github.com/repositories/615869301",
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 122,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "uzu": {
       "repo": "trymirai/uzu",
-      "stars": 3355,
+      "stars": 3397,
       "forks": 241,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/trymirai/uzu",
-      "community": []
+      "source": "https://api.github.com/repositories/1007360921",
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 15,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "mlc-llm": {
       "repo": "mlc-ai/mlc-llm",
-      "stars": 23365,
+      "stars": 23441,
       "forks": 2184,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/mlc-ai/mlc-llm",
-      "community": []
+      "source": "https://api.github.com/repositories/634081686",
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": -64,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "vllm-metal": {
       "repo": "vllm-project/vllm-metal",
-      "stars": 1998,
+      "stars": 2030,
       "forks": 359,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/vllm-project/vllm-metal",
-      "community": []
+      "source": "https://api.github.com/repositories/1115414968",
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 15,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "vllm": {
       "repo": "vllm-project/vllm",
-      "stars": 97044,
+      "stars": 97900,
       "forks": 24902,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/vllm-project/vllm",
+      "source": "https://api.github.com/repositories/599547518",
       "commits30_sample": 50,
       "commits30_at_least": true,
       "commit_authors_sample": 35,
@@ -177,14 +216,17 @@
       "activity_source": "https://github.com/vllm-project/vllm/commits",
       "prs_source": "https://github.com/vllm-project/vllm/pulls?q=is%3Apr+is%3Aclosed",
       "releases_source": "https://github.com/vllm-project/vllm/releases",
-      "community": []
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 529,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "sglang": {
       "repo": "sgl-project/sglang",
-      "stars": 38945,
+      "stars": 39214,
       "forks": 10538,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/sgl-project/sglang",
+      "source": "https://api.github.com/repositories/740303686",
       "commits30_sample": 50,
       "commits30_at_least": true,
       "commit_authors_sample": 34,
@@ -195,30 +237,39 @@
       "activity_source": "https://github.com/sgl-project/sglang/commits",
       "prs_source": "https://github.com/sgl-project/sglang/pulls?q=is%3Apr+is%3Aclosed",
       "releases_source": "https://github.com/sgl-project/sglang/releases",
-      "community": []
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 265,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "tensorrt-llm": {
       "repo": "NVIDIA/TensorRT-LLM",
-      "stars": 15084,
+      "stars": 15162,
       "forks": 2938,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/NVIDIA/TensorRT-LLM",
-      "community": []
+      "source": "https://api.github.com/repositories/679366051",
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 45,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "nvidia-dynamo": {
       "repo": "ai-dynamo/dynamo",
-      "stars": 8503,
+      "stars": 8594,
       "forks": 1867,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/ai-dynamo/dynamo",
-      "community": []
+      "source": "https://api.github.com/repositories/942206898",
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 47,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "deepinfer": {
       "repo": "deepseek-ai/DeepInfer",
-      "stars": 26110,
+      "stars": 26457,
       "forks": 3211,
       "pushed": "2026-11-03",
-      "source": "https://api.github.com/repos/deepseek-ai/DeepInfer",
+      "source": "https://api.github.com/repositories/1421825221",
       "commits30_sample": 6,
       "commits30_at_least": false,
       "commit_authors_sample": 5,
@@ -229,14 +280,17 @@
       "activity_source": "https://github.com/deepseek-ai/DeepInfer/commits",
       "prs_source": "https://github.com/deepseek-ai/DeepInfer/pulls?q=is%3Apr+is%3Aclosed",
       "releases_source": "https://github.com/deepseek-ai/DeepInfer/releases",
-      "community": []
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 133,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "strata": {
       "repo": "Niko1221/Strata",
-      "stars": 44884,
+      "stars": 49392,
       "forks": 4960,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/Niko1221/Strata",
+      "source": "https://api.github.com/repositories/1385946301",
       "commits30_sample": 50,
       "commits30_at_least": true,
       "commit_authors_sample": 1,
@@ -247,10 +301,7 @@
       "activity_source": "https://github.com/Niko1221/Strata/commits",
       "prs_source": "https://github.com/Niko1221/Strata/pulls?q=is%3Apr+is%3Aclosed",
       "releases_source": "https://github.com/Niko1221/Strata/releases",
-      "stars7": 2162,
-      "stars30": 18000,
       "velocity_as_of": "2026-11-16",
-      "velocity_source": "https://gittrend.io/repo/Niko1221/Strata",
       "community": [
         {
           "kind": "hn",
@@ -276,14 +327,17 @@
           "date": "2026-11-16",
           "url": "https://www.reddit.com/r/LocalLLM/comments/1xxnvrl/"
         }
-      ]
+      ],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 2325,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "edge0": {
       "repo": "Edge0-AI/Edge0",
-      "stars": 11940,
+      "stars": 11043,
       "forks": 1861,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/Edge0-AI/Edge0",
+      "source": "https://api.github.com/repositories/1361439328",
       "commits30_sample": 50,
       "commits30_at_least": true,
       "commit_authors_sample": 10,
@@ -294,10 +348,7 @@
       "activity_source": "https://github.com/Edge0-AI/Edge0/commits",
       "prs_source": "https://github.com/Edge0-AI/Edge0/pulls?q=is%3Apr+is%3Aclosed",
       "releases_source": "https://github.com/Edge0-AI/Edge0/releases",
-      "stars7": 2500,
-      "stars30": 6200,
       "velocity_as_of": "2026-11-16",
-      "velocity_source": "https://gittrend.io/repo/Edge0-AI/Edge0",
       "community": [
         {
           "kind": "discussion",
@@ -311,14 +362,17 @@
           "date": "2026-11-13",
           "url": "https://www.reddit.com/r/LocalLLM/comments/1xuuqh7/"
         }
-      ]
+      ],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": -1172,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "splash": {
       "repo": "incoai/splash",
-      "stars": 2323,
+      "stars": 3075,
       "forks": 231,
       "pushed": "2026-11-11",
-      "source": "https://api.github.com/repos/incoai/splash",
+      "source": "https://api.github.com/repositories/1376380844",
       "commits30_sample": 50,
       "commits30_at_least": true,
       "commit_authors_sample": 4,
@@ -329,10 +383,7 @@
       "activity_source": "https://github.com/incoai/splash/commits",
       "prs_source": "https://github.com/incoai/splash/pulls?q=is%3Apr+is%3Aclosed",
       "releases_source": "https://github.com/incoai/splash/releases",
-      "stars7": 127,
-      "stars30": 816,
       "velocity_as_of": "2026-11-11",
-      "velocity_source": "https://gittrend.io/repo/incoai/splash",
       "community": [
         {
           "kind": "reproduction",
@@ -340,14 +391,17 @@
           "date": "2026-10-24",
           "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xe3fug/"
         }
-      ]
+      ],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 435,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "kapitsa": {
       "repo": "nace-ai/kapitsa",
-      "stars": 810,
+      "stars": 900,
       "forks": 110,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/nace-ai/kapitsa",
+      "source": "https://api.github.com/repositories/1421473890",
       "commits30_sample": 50,
       "commits30_at_least": true,
       "commit_authors_sample": 7,
@@ -365,14 +419,17 @@
           "date": "2026-10-24",
           "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xe3fug/"
         }
-      ]
+      ],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 39,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "freetoken": {
       "repo": "FlashML-org/FreeToken",
-      "stars": 17247,
+      "stars": 17849,
       "forks": 1710,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/FlashML-org/FreeToken",
+      "source": "https://api.github.com/repositories/1307001698",
       "commits30_sample": 50,
       "commits30_at_least": true,
       "commit_authors_sample": 12,
@@ -383,22 +440,28 @@
       "activity_source": "https://github.com/FlashML-org/FreeToken/commits",
       "prs_source": "https://github.com/FlashML-org/FreeToken/pulls?q=is%3Apr+is%3Aclosed",
       "releases_source": "https://github.com/FlashML-org/FreeToken/releases",
-      "community": []
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 184,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "tandem-cpp": {
       "repo": "ewhacc/tandem.cpp",
-      "stars": 78,
+      "stars": 173,
       "forks": 14,
       "pushed": "2026-11-15",
-      "source": "https://api.github.com/repos/ewhacc/tandem.cpp",
-      "community": []
+      "source": "https://api.github.com/repositories/1441687330",
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 57,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "inferssd": {
       "repo": "wici-ai/inferssd",
-      "stars": 1199,
+      "stars": 1232,
       "forks": 103,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/wici-ai/inferssd",
+      "source": "https://api.github.com/repositories/1429601047",
       "commits30_sample": 50,
       "commits30_at_least": true,
       "commit_authors_sample": 4,
@@ -409,22 +472,28 @@
       "activity_source": "https://github.com/wici-ai/inferssd/commits",
       "prs_source": "https://github.com/wici-ai/inferssd/pulls?q=is%3Apr+is%3Aclosed",
       "releases_source": "https://github.com/wici-ai/inferssd/releases",
-      "community": []
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": -58,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "dwarfstar-ds4": {
       "repo": "antirez/ds4",
-      "stars": 24378,
+      "stars": 24486,
       "forks": 2376,
       "pushed": "2026-11-08",
-      "source": "https://api.github.com/repos/antirez/ds4",
-      "community": []
+      "source": "https://api.github.com/repositories/1231148626",
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 62,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "ktransformers": {
       "repo": "kvcache-ai/ktransformers",
-      "stars": 19678,
+      "stars": 19712,
       "forks": 1603,
       "pushed": "2026-11-13",
-      "source": "https://api.github.com/repos/kvcache-ai/ktransformers",
+      "source": "https://api.github.com/repositories/833984877",
       "commits30_sample": 7,
       "commits30_at_least": false,
       "commit_authors_sample": 5,
@@ -435,14 +504,17 @@
       "activity_source": "https://github.com/kvcache-ai/ktransformers/commits",
       "prs_source": "https://github.com/kvcache-ai/ktransformers/pulls?q=is%3Apr+is%3Aclosed",
       "releases_source": "https://github.com/kvcache-ai/ktransformers/releases",
-      "community": []
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 19,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "colibri": {
       "repo": "JustVugg/colibri",
-      "stars": 51549,
+      "stars": 54089,
       "forks": 6235,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/JustVugg/colibri",
+      "source": "https://api.github.com/repositories/1286080397",
       "commits30_sample": 50,
       "commits30_at_least": true,
       "commit_authors_sample": 3,
@@ -466,14 +538,17 @@
           "date": "2026-11-04",
           "url": "https://www.reddit.com/r/LocalLLaMA/comments/1xnanyh/"
         }
-      ]
+      ],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 1144,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "fastflowlm": {
       "repo": "ROCm/FastFlowLM",
-      "stars": 2053,
+      "stars": 2106,
       "forks": 179,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/ROCm/FastFlowLM",
+      "source": "https://api.github.com/repositories/1003248064",
       "commits30_sample": 50,
       "commits30_at_least": true,
       "commit_authors_sample": 11,
@@ -497,31 +572,43 @@
           "date": "2026-03-25",
           "url": "https://www.reddit.com/r/LocalLLaMA/comments/1s3eb4v/"
         }
-      ]
+      ],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 26,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "openvino-genai": {
       "repo": "openvinotoolkit/openvino.genai",
-      "stars": 619,
+      "stars": 632,
       "forks": 517,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/openvinotoolkit/openvino.genai",
-      "community": []
+      "source": "https://api.github.com/repositories/705678696",
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 8,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "anemll": {
-      "repo": "Anemll/anemll",
-      "stars": 1709,
+      "repo": "Anemll/Anemll",
+      "stars": 1712,
       "forks": 90,
       "pushed": "2026-10-31",
-      "source": "https://api.github.com/repos/Anemll/anemll",
-      "community": []
+      "source": "https://api.github.com/repositories/912587006",
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 1,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "tt-metalium": {
       "repo": "tenstorrent/tt-metal",
-      "stars": 127,
+      "stars": 153,
       "forks": 51,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/tenstorrent/tt-metal",
-      "community": []
+      "source": "https://api.github.com/repositories/601205363",
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 16,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "onnx-runtime": {
       "repo": "microsoft/onnxruntime",
@@ -541,34 +628,43 @@
     },
     "flashinfer": {
       "repo": "flashinfer-ai/flashinfer",
-      "stars": 6940,
+      "stars": 7040,
       "forks": 1762,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/flashinfer-ai/flashinfer",
-      "community": []
+      "source": "https://api.github.com/repositories/669331976",
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 50,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "flashattention": {
       "repo": "Dao-AILab/flash-attention",
-      "stars": 25306,
+      "stars": 25361,
       "forks": 3233,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/Dao-AILab/flash-attention",
-      "community": []
+      "source": "https://api.github.com/repositories/494232964",
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 27,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "mooncake": {
       "repo": "kvcache-ai/Mooncake",
-      "stars": 7053,
+      "stars": 7161,
       "forks": 1489,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/kvcache-ai/Mooncake",
-      "community": []
+      "source": "https://api.github.com/repositories/819733173",
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 53,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "llama-cpp-rpc": {
       "repo": "ggml-org/llama.cpp",
-      "stars": 135314,
+      "stars": 136732,
       "forks": 25648,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/ggml-org/llama.cpp",
+      "source": "https://api.github.com/repositories/612354784",
       "commits30_sample": 50,
       "commits30_at_least": true,
       "commit_authors_sample": 28,
@@ -579,22 +675,28 @@
       "activity_source": "https://github.com/ggml-org/llama.cpp/commits",
       "prs_source": "https://github.com/ggml-org/llama.cpp/pulls?q=is%3Apr+is%3Aclosed",
       "releases_source": "https://github.com/ggml-org/llama.cpp/releases",
-      "community": []
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 588,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "executorch": {
       "repo": "pytorch/executorch",
-      "stars": 5180,
+      "stars": 5202,
       "forks": 1250,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/pytorch/executorch",
-      "community": []
+      "source": "https://api.github.com/repositories/463628495",
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 13,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
     },
     "sglang-diffusion": {
       "repo": "sgl-project/sglang",
-      "stars": 38945,
+      "stars": 39214,
       "forks": 10538,
       "pushed": "2026-11-16",
-      "source": "https://api.github.com/repos/sgl-project/sglang",
+      "source": "https://api.github.com/repositories/740303686",
       "commits30_sample": 50,
       "commits30_at_least": true,
       "commit_authors_sample": 34,
@@ -605,7 +707,688 @@
       "activity_source": "https://github.com/sgl-project/sglang/commits",
       "prs_source": "https://github.com/sgl-project/sglang/pulls?q=is%3Apr+is%3Aclosed",
       "releases_source": "https://github.com/sgl-project/sglang/releases",
-      "community": []
+      "community": [],
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "stars7": 265,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "powerinfer": {
+      "repo": "Tiiny-AI/PowerInfer",
+      "stars": 9901,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/731842419",
+      "stars7": 3,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "llamafile": {
+      "repo": "mozilla-ai/llamafile",
+      "stars": 26754,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/689773665",
+      "stars7": 55,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "omlx": {
+      "repo": "jundot/omlx",
+      "stars": 24100,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1157171418",
+      "stars7": 252,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "nano-vllm": {
+      "repo": "GeeeekExplorer/nano-vllm",
+      "stars": 16638,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/999030842",
+      "stars7": 101,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "lmdeploy": {
+      "repo": "InternLM/lmdeploy",
+      "stars": 8163,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/654122609",
+      "stars7": 9,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "aphrodite-engine": {
+      "repo": "dphnAI/sonar",
+      "stars": 1917,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/657414607",
+      "stars7": 4,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "hugging-face-tgi": {
+      "repo": "huggingface/text-generation-inference",
+      "stars": 10874,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/547806116",
+      "stars7": -2,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "deepspeed-inference": {
+      "repo": "deepspeedai/DeepSpeed",
+      "stars": 43378,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/235860204",
+      "stars7": 26,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "triton-inference-server": {
+      "repo": "triton-inference-server/server",
+      "stars": 11170,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/151636194",
+      "stars7": 11,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "modular-max": {
+      "repo": "modular/modular",
+      "stars": 30226,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/634043200",
+      "stars7": 44,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "lightllm": {
+      "repo": "ModelTC/LightLLM",
+      "stars": 4379,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/669420857",
+      "stars7": 8,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "rtp-llm": {
+      "repo": "alibaba/rtp-llm",
+      "stars": 1404,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/736191625",
+      "stars7": 2,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "atom-amd": {
+      "repo": "ROCm/ATOM",
+      "stars": 212,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1091454865",
+      "stars7": 3,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "fastdeploy": {
+      "repo": "PaddlePaddle/FastDeploy",
+      "stars": 3726,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/507861208",
+      "stars7": 3,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "chitu": {
+      "repo": "thu-pacman/chitu",
+      "stars": 3008,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/935868283",
+      "stars7": 2,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "arcint": {
+      "repo": "marfrit/arcint",
+      "stars": 32,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1350413310",
+      "stars7": 2,
+      "stars7_from": "2026-11-22T21:00:05+00:00"
+    },
+    "legion": {
+      "repo": "eelgaev/Legion",
+      "stars": 29,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1445582959",
+      "stars7": 5,
+      "stars7_from": "2026-11-22T21:00:05+00:00"
+    },
+    "moe-infinity": {
+      "repo": "EfficientMoE/MoE-Infinity",
+      "stars": 386,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/746708555",
+      "stars7": 1,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "airllm": {
+      "repo": "lyogavin/airllm",
+      "stars": 43693,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/652712035",
+      "stars7": 703,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "mollm": {
+      "repo": "TencentYoutuResearch/Palm-Infra",
+      "stars": 82,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1299283409",
+      "stars7": 0,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "pulsar": {
+      "repo": "giannisanni/pulsar",
+      "stars": 239,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1298849251",
+      "stars7": 0,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "amd-iron": {
+      "repo": "amd/IRON",
+      "stars": 159,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1060261081",
+      "stars7": 1,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "ryzen-ai-software": {
+      "repo": "amd/RyzenAI-SW",
+      "stars": 900,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/639659909"
+    },
+    "intel-openvino": {
+      "repo": "openvinotoolkit/openvino",
+      "stars": 13249,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/153097643",
+      "stars7": 1141,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "qualcomm-geniex": {
+      "repo": "qualcomm/GenieX",
+      "stars": 8564,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/843570824"
+    },
+    "anemll-forge": {
+      "repo": "Anemll/anemll-forge",
+      "stars": 69,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1396309746",
+      "stars7": 6,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "hailort-genai": {
+      "repo": "hailo-ai/hailort",
+      "stars": 235,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/465229210",
+      "stars7": 0,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "rkllm-rknn": {
+      "repo": "airockchip/rknn-llm",
+      "stars": 1790,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/771891349",
+      "stars7": 10,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "iree": {
+      "repo": "iree-org/iree",
+      "stars": 4035,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/208145128",
+      "stars7": 9,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "tvm": {
+      "repo": "apache/tvm",
+      "stars": 13932,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/70746484",
+      "stars7": 10,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "mlir": {
+      "repo": "llvm/llvm-project",
+      "stars": 41657,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/75821432",
+      "stars7": 93,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "xla-openxla": {
+      "repo": "openxla/xla",
+      "stars": 4696,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/523007292",
+      "stars7": 14,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "migraphx": {
+      "repo": "ROCm/AMDMIGraphX",
+      "stars": 342,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/130718031",
+      "stars7": 1,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "nvidia-tensorrt": {
+      "repo": "NVIDIA/TensorRT",
+      "stars": 13495,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/184657328",
+      "stars7": 16,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "modular-mojo": {
+      "repo": "modular/modular",
+      "stars": 30226,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/634043200",
+      "stars7": 44,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "zml": {
+      "repo": "zml/zml",
+      "stars": 4359,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/858639154",
+      "stars7": 47,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "onednn": {
+      "repo": "uxlfoundation/oneDNN",
+      "stars": 4098,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/58414589",
+      "stars7": 3,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "triton-language": {
+      "repo": "triton-lang/triton",
+      "stars": 20669,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/23496542",
+      "stars7": 48,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "cutlass": {
+      "repo": "NVIDIA/cutlass",
+      "stars": 10790,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/112542515",
+      "stars7": 34,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "deepgemm": {
+      "repo": "deepseek-ai/DeepGEMM",
+      "stars": 9250,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/932038801",
+      "stars7": 32,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "deepep": {
+      "repo": "deepseek-ai/DeepEP",
+      "stars": 10487,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/933928679",
+      "stars7": 21,
+      "stars7_from": "2026-11-22T21:00:05+00:00"
+    },
+    "bitblas": {
+      "repo": "microsoft/BitBLAS",
+      "stars": 771,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/762181983",
+      "stars7": 0,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "xformers": {
+      "repo": "facebookresearch/xformers",
+      "stars": 10583,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/416849738",
+      "stars7": 3,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "marlin": {
+      "repo": "IST-DASLab/marlin",
+      "stars": 1185,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/744514418",
+      "stars7": 4,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "gptqmodel": {
+      "repo": "ModelCloud/GPTQModel",
+      "stars": 1298,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/816158613",
+      "stars7": 2,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "awq": {
+      "repo": "mit-han-lab/llm-awq",
+      "stars": 3669,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/647984858",
+      "stars7": 2,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "hqq": {
+      "repo": "dropbox/hqq",
+      "stars": 964,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/715778092",
+      "stars7": 1,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "bitsandbytes": {
+      "repo": "bitsandbytes-foundation/bitsandbytes",
+      "stars": 8560,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/373674258",
+      "stars7": 12,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "torchao": {
+      "repo": "pytorch/ao",
+      "stars": 3040,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/714073518",
+      "stars7": 8,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "bitnet-cpp": {
+      "repo": "microsoft/BitNet",
+      "stars": 42555,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/838253246",
+      "stars7": 130,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "nixl": {
+      "repo": "ai-dynamo/nixl",
+      "stars": 1392,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/943421085",
+      "stars7": 17,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "lmcache": {
+      "repo": "LMCache/LMCache",
+      "stars": 12526,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/807305060",
+      "stars7": 90,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "cacheblend": {
+      "repo": "YaoJiayi/CacheBlend",
+      "stars": 207,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/806004497"
+    },
+    "exo": {
+      "repo": "exo-explore/exo",
+      "stars": 48653,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/819554665",
+      "stars7": 99,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "petals": {
+      "repo": "bigscience-workshop/petals",
+      "stars": 10737,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/502482803",
+      "stars7": 11,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "distributed-llama": {
+      "repo": "b4rtaz/distributed-llama",
+      "stars": 3141,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/727470807",
+      "stars7": 0,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "swarmllm": {
+      "repo": "Pendia/SwarmLLM-P2P-AI",
+      "stars": 2,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1369753401",
+      "stars7": 0,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "webllm": {
+      "repo": "mlc-ai/web-llm",
+      "stars": 19419,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/627561173",
+      "stars7": 22,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "transformers-js": {
+      "repo": "huggingface/transformers.js",
+      "stars": 16459,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/601161044",
+      "stars7": 13,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "wllama": {
+      "repo": "ngxson/wllama",
+      "stars": 1429,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/771771112",
+      "stars7": 22,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "mnn": {
+      "repo": "alibaba/MNN",
+      "stars": 16664,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/181436799",
+      "stars7": 67,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "ncnn": {
+      "repo": "Tencent/ncnn",
+      "stars": 24122,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/95879426",
+      "stars7": 32,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "litert": {
+      "repo": "google-ai-edge/LiteRT",
+      "stars": 3631,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/851997597",
+      "stars7": 18,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "gemma-cpp": {
+      "repo": "google/gemma.cpp",
+      "stars": 7090,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/756673810",
+      "stars7": 1,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "comfyui": {
+      "repo": "Comfy-Org/ComfyUI",
+      "stars": 149333,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/589831718",
+      "stars7": 1167,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "diffusers": {
+      "repo": "huggingface/diffusers",
+      "stars": 34990,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/498011141",
+      "stars7": 23,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "nunchaku": {
+      "repo": "nunchux-ai/nunchaku",
+      "stars": 3968,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/884123664",
+      "stars7": -1,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "stable-diffusion-cpp": {
+      "repo": "leejet/stable-diffusion.cpp",
+      "stars": 8163,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/677953180",
+      "stars7": 52,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "whisper-cpp": {
+      "repo": "ggml-org/whisper.cpp",
+      "stars": 55691,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/541269386",
+      "stars7": 256,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "faster-whisper": {
+      "repo": "SYSTRAN/faster-whisper",
+      "stars": 27125,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/600368121",
+      "stars7": 172,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "vllm-omni": {
+      "repo": "vllm-project/vllm-omni",
+      "stars": 8032,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1054512829",
+      "stars7": 123,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "kiln": {
+      "repo": "anshitsinha/kiln",
+      "stars": 0,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1459849124",
+      "stars7": 0,
+      "stars7_from": "2026-11-23T03:00:00+00:00"
+    },
+    "basalt": {
+      "repo": "jesdga95/basalt",
+      "stars": 2486,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1407972121"
+    },
+    "adamant": {
+      "repo": "nixcat-dev/adamant",
+      "stars": 143,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1442610998"
+    },
+    "basalt-ampere": {
+      "repo": "penchopenchov/basalt-ampere",
+      "stars": 9,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1438908011"
+    },
+    "project-maya": {
+      "repo": "mw00/project-maya",
+      "stars": 3560,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1407997858"
+    },
+    "xolotl": {
+      "repo": "Indras-Mirror/Xolotl",
+      "stars": 582,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1407738188"
+    },
+    "polystrata": {
+      "repo": "simplexai-labs/PolyStrata",
+      "stars": 1757,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1407921380"
+    },
+    "faststrata": {
+      "repo": "Jarson1408/FastStrata",
+      "stars": 37,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1427205041"
+    },
+    "strata-rdna3": {
+      "repo": "nicejunjie/Strata-rdna3",
+      "stars": 161,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1408268005"
+    },
+    "strata-mac": {
+      "repo": "dennis-akimov/Strata",
+      "stars": 3,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1409398620"
+    },
+    "talus": {
+      "repo": "nsbradley88/talus-public",
+      "stars": 49,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1437571273"
+    },
+    "pancake-strata": {
+      "repo": "rocktboy1982/pancake-strata",
+      "stars": 7,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1451610614"
+    },
+    "ninfer": {
+      "repo": "Neroued/ninfer",
+      "stars": 3464,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1281510950"
+    },
+    "infernix": {
+      "repo": "Wallawalla47/Infernix",
+      "stars": 333,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1411051572"
+    },
+    "gufo": {
+      "repo": "gufo-org/gufo",
+      "stars": 1319,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1331203700"
+    },
+    "gufo-xdna2": {
+      "repo": "mikealanni/gufo",
+      "stars": 109,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1405995072"
+    },
+    "tubo": {
+      "repo": "Cold-Serve-Labs/tubo",
+      "stars": 3,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1435237753"
+    },
+    "avalon": {
+      "repo": "freriadoc/Avalon",
+      "stars": 530,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1412420752"
+    },
+    "locals": {
+      "repo": "Generated-Computers/Locals",
+      "stars": 828,
+      "stars_as_of": "2026-11-30T15:19:16Z",
+      "source": "https://api.github.com/repositories/1415935623"
     }
   }
 }

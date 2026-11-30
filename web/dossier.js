@@ -1,6 +1,24 @@
 (() => {
   const {$,tr,loc,element,link,projects} = Guide;
   const pid = $('project-dossier').dataset.project;
+  async function refreshStars() {
+    const counter = $('repository-stars');
+    if (!counter || !['http:', 'https:'].includes(location.protocol)) return;
+    try {
+      const response = await fetch('../live-signals.json', {cache: 'no-cache'});
+      if (!response.ok) return;
+      const snapshot = await response.json();
+      const observation = snapshot.by_project?.[pid];
+      if (snapshot.schema_version !== 1 || !hasNewerGitHubStars(observation, counter.dataset.observed)) return;
+      counter.textContent = '★ ' + observation.stars.toLocaleString(document.documentElement.lang);
+      counter.title = observation.stars_as_of.slice(0, 10);
+      counter.dataset.observed = observation.stars_as_of;
+      counter.hidden = false;
+    } catch {
+      // The build includes the last verified observation for offline use.
+    }
+  }
+  refreshStars();
   const relevant = ATLAS_LEARNING.mechanisms.filter(m=>m.implementations.some(e=>e.project_id===pid));
   function render() {
     const profile=$('engineering-profile');
