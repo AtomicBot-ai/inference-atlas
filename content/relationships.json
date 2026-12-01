@@ -62,7 +62,11 @@
         "avalon",
         "project-maya",
         "xolotl",
-        "whisper-cpp"
+        "whisper-cpp",
+        "magnitude",
+        "diskllm",
+        "prima-cpp",
+        "mistral-rs"
       ]
     },
     {
@@ -84,7 +88,11 @@
         "mlx-lm",
         "omlx",
         "vllm",
-        "vllm-metal"
+        "vllm-metal",
+        "mlx-vlm",
+        "mlx-audio",
+        "vllm-mlx",
+        "tensorfold"
       ]
     },
     {
@@ -107,7 +115,9 @@
         "vllm-omni",
         "nano-vllm",
         "aphrodite-engine",
-        "mlx-lm"
+        "mlx-lm",
+        "vllm-cpp",
+        "vllm-mlx"
       ]
     },
     {
@@ -211,6 +221,26 @@
         "vllm",
         "fastserve",
         "sarathi-serve"
+      ]
+    },
+    {
+      "id": "turbo-fieldfare",
+      "title": {
+        "en": "TurboFieldfare and Slipstream",
+        "ru": "TurboFieldfare и Slipstream"
+      },
+      "description": {
+        "en": "Trace the Swift and Metal streaming runtime into its Qwen fork. The separate link from oMLX credits the prompt-cache and memory-guard ideas.",
+        "ru": "Проследите, как Swift/Metal-движок подгрузки экспертов перешёл в форк для Qwen. Отдельная связь с oMLX показывает происхождение идей кеша промпта и контроля памяти."
+      },
+      "roots": [
+        "turbo-fieldfare",
+        "omlx"
+      ],
+      "projects": [
+        "turbo-fieldfare",
+        "omlx",
+        "slipstream"
       ]
     }
   ],
@@ -918,6 +948,262 @@
       "The optional vLLM path patches attention and imports paged-attention and parallel-state APIs.",
       "Дополнительный путь расширяет внимание vLLM и использует API страничного внимания и распределённого состояния.",
       "https://github.com/microsoft/MInference/blob/eaa226e211caf3ae2d523e5abc3805b354b2770f/minference/modules/minference_forward.py"
+    ],
+    [
+      "ggml",
+      "magnitude",
+      "borrows",
+      "The GGUF reader and kernels share quantization lookup tables transcribed from ggml at a cited revision.",
+      "Для чтения GGUF и исполнения ядер перенесены таблицы квантования из конкретной ревизии ggml.",
+      "https://github.com/magnitudedev/magnitude/blob/bae1aefd13578e1754858f93400c58b907fd1a0b/inference/ggml/src/tables.rs#L1-L5"
+    ],
+    [
+      "turbo-fieldfare",
+      "slipstream",
+      "fork",
+      "Retains the streaming layout, repacker and Mac runtime from TurboFieldfare and extends the Qwen path.",
+      "Унаследованы схема стриминга, упаковщик и Mac-runtime TurboFieldfare; в форке расширен путь Qwen.",
+      "https://github.com/dwijenpatel/slipstream/blob/3a892465729406944778a24064664d817617f558/README.md#L412-L419"
+    ],
+    [
+      "omlx",
+      "slipstream",
+      "inspired",
+      "The author credits oMLX for disk prompt caching and physical-footprint admission. Slipstream implements whole-state snapshots.",
+      "Автор указывает oMLX как источник идей дискового кеша промпта и контроля занятой памяти. Slipstream сохраняет состояние целиком.",
+      "https://github.com/dwijenpatel/slipstream/blob/3a892465729406944778a24064664d817617f558/README.md#L421-L428"
+    ],
+    [
+      "llama-cpp",
+      "diskllm",
+      "uses",
+      "The CLI launches a patched llama-server with file-backed KV storage.",
+      "CLI запускает модифицированный llama-server с файловым хранилищем KV.",
+      "https://github.com/shivnathtathe/diskllm/blob/6942cab647f868c581bddce5fe73ff23def5e036/README.md#L72-L80"
+    ],
+    [
+      "mlx-lm",
+      "tensorfold",
+      "borrows",
+      "Native Metal GDN kernels carry an adaptation of mlx-lm's Qwen recurrence from TensorFold's earlier Python engine.",
+      "Нативные Metal-ядра GDN сохраняют адаптацию рекуррентного вычисления Qwen из mlx-lm через ранний Python-движок TensorFold.",
+      "https://github.com/ashhart/TensorFold/blob/6dbc31b5cb18553d421abab6304d340be2a26170/THIRD_PARTY_NOTICES.md#L64-L73"
+    ],
+    [
+      "vllm",
+      "vllm-cpp",
+      "derived",
+      "The independent C++ port follows the V1 serving core and uses vLLM as a token-level reference.",
+      "Независимый порт переносит логику V1 serving в C++ и сверяет токены с vLLM.",
+      "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/README.md#L537-L547"
+    ],
+    [
+      "sglang",
+      "vllm-cpp",
+      "inspired",
+      "Optional scheduling modes follow SGLang's radix cache and longest-prefix-match admission.",
+      "Опциональные режимы воспроизводят идеи radix-кеша и очереди по наиболее длинному общему префиксу SGLang.",
+      "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/README.md#L547-L549"
+    ],
+    [
+      "mlx",
+      "vllm-cpp",
+      "uses",
+      "The Apple path can use MLX as an optional GEMM provider.",
+      "На Apple MLX можно выбрать для матричного умножения GEMM.",
+      "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/README.md#L553-L555"
+    ],
+    [
+      "flashinfer",
+      "vllm-cpp",
+      "borrows",
+      "The maintainers attribute individual kernel ports to FlashInfer.",
+      "Разработчики указывают FlashInfer как источник отдельных перенесённых ядер.",
+      "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/README.md#L553-L557"
+    ],
+    [
+      "cutlass",
+      "vllm-cpp",
+      "borrows",
+      "The project's kernel-port inventory credits CUTLASS.",
+      "Разработчики перечисляют CUTLASS среди источников перенесённых ядер.",
+      "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/README.md#L553-L557"
+    ],
+    [
+      "marlin",
+      "vllm-cpp",
+      "borrows",
+      "The project credits Marlin as a source of kernel implementations.",
+      "В описании происхождения ядер указан Marlin.",
+      "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/README.md#L553-L557"
+    ],
+    [
+      "tensorrt-llm",
+      "vllm-cpp",
+      "borrows",
+      "TRT-LLM is credited for selected kernel ports in the serving runtime.",
+      "TRT-LLM указан как источник отдельных ядер runtime.",
+      "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/README.md#L553-L557"
+    ],
+    [
+      "flashinfer",
+      "mistral-rs",
+      "borrows",
+      "CUDA GDN decode kernels adapt FlashInfer's K-major state tiling and cooperative reduction.",
+      "CUDA-ядра GDN для decode адаптируют из FlashInfer разбиение состояния и параллельную редукцию.",
+      "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-core/third_party/flashinfer_gdn/README.md#L1-L15"
+    ],
+    [
+      "ggml",
+      "mistral-rs",
+      "borrows",
+      "CUDA GDN prefill adapts ggml's gated delta-net MMA kernel from the llama.cpp tree.",
+      "Для prefill GDN адаптировано CUDA-ядро ggml из дерева llama.cpp.",
+      "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-core/third_party/ggml_gdn/README.md#L1-L14"
+    ],
+    [
+      "flashattention",
+      "mistral-rs",
+      "borrows",
+      "The SM90 FP8 paged decode provider vendors a forward subset through vLLM's FlashAttention fork.",
+      "Для страничного FP8 decode на SM90 взята часть forward-ядер из форка FlashAttention, который ведёт vLLM.",
+      "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-paged-attn/third_party/flash-attention/README.md#L1-L10"
+    ],
+    [
+      "nvidia-tensorrt",
+      "tensorrt-edge-llm",
+      "uses",
+      "The native build converts exported components into TensorRT engines and runs them on the target.",
+      "Нативная сборка превращает экспортированные компоненты в TensorRT-движки для целевой платформы.",
+      "https://github.com/NVIDIA/TensorRT-Edge-LLM/blob/513dcd18291e587c80928911a480761352f3c2d8/docs/source/user_guide/getting_started/quick-start-guide.md"
+    ],
+    [
+      "litert",
+      "litert-lm",
+      "uses",
+      "Prefill and decode execute compiled model signatures through LiteRT.",
+      "Обработка промпта и генерация вызывают соответствующие сигнатуры скомпилированной модели LiteRT.",
+      "https://github.com/google-ai-edge/LiteRT-LM/blob/e292e4431aa8e04a0878628b75484ac69544302f/runtime/executor/llm_litert_compiled_model_executor.cc"
+    ],
+    [
+      "llama-cpp",
+      "lemonade",
+      "uses",
+      "The llama.cpp recipe selects a worker for a compatible model and device backend.",
+      "Рецепт llama.cpp выбирает процесс исполнения для модели и доступного backend.",
+      "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/docs/dev/backends-reference.md"
+    ],
+    [
+      "fastflowlm",
+      "lemonade",
+      "uses",
+      "The FLM recipe delegates supported NPU models to FastFlowLM.",
+      "Рецепт FLM передаёт поддерживаемые NPU-модели в FastFlowLM.",
+      "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/docs/dev/backends-reference.md"
+    ],
+    [
+      "gufo",
+      "lemonade",
+      "uses",
+      "The Gufo recipe exposes a ROCm backend.",
+      "Рецепт Gufo предоставляет backend ROCm.",
+      "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/docs/dev/backends-reference.md"
+    ],
+    [
+      "vllm",
+      "lemonade",
+      "uses",
+      "A vLLM recipe serves models on ROCm.",
+      "Отдельный рецепт vLLM обслуживает модели на ROCm.",
+      "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/docs/dev/backends-reference.md"
+    ],
+    [
+      "whisper-cpp",
+      "lemonade",
+      "uses",
+      "The whispercpp recipe runs speech inference with the selected Whisper.cpp backend.",
+      "Рецепт whispercpp запускает обработку речи через выбранный backend Whisper.cpp.",
+      "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/docs/dev/backends-reference.md"
+    ],
+    [
+      "stable-diffusion-cpp",
+      "lemonade",
+      "uses",
+      "The sd-cpp recipe selects a StableDiffusion.cpp backend for image generation.",
+      "Рецепт sd-cpp выбирает backend StableDiffusion.cpp для генерации изображений.",
+      "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/docs/dev/backends-reference.md"
+    ],
+    [
+      "onnx-runtime",
+      "lemonade",
+      "uses",
+      "The ONNX Runtime recipe exposes an experimental CPU worker.",
+      "Рецепт ONNX Runtime предоставляет экспериментальный CPU-процесс.",
+      "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/docs/dev/backends-reference.md"
+    ],
+    [
+      "mlx",
+      "mlx-vlm",
+      "uses",
+      "Vision features are cached as MLX arrays after the encoder and projector.",
+      "Кешированные признаки после визуального энкодера и проектора хранятся в массивах MLX.",
+      "https://github.com/Neywa-Labs/mlx-vlm/blob/7150870c0ebfd8e3b07f8bb41d0c7f939998b4f6/mlx_vlm/vision_cache.py"
+    ],
+    [
+      "mlx",
+      "mlx-audio",
+      "uses",
+      "The audio pipelines use MLX for local model execution on Apple Silicon.",
+      "Аудиомодели исполняются на Apple Silicon с помощью MLX.",
+      "https://github.com/Neywa-Labs/mlx-audio/blob/03b461e13f5569d18df085974dd1ac067b2897ff/README.md"
+    ],
+    [
+      "mlx-lm",
+      "mlx-audio",
+      "borrows",
+      "The package documents vendored mlx-lm code in mlx_audio/lm and an optional dependency for the speech-to-speech responder.",
+      "Пакет указывает перенесённый код mlx-lm в mlx_audio/lm и опциональную зависимость для текстовой модели речевого диалога.",
+      "https://github.com/Neywa-Labs/mlx-audio/blob/03b461e13f5569d18df085974dd1ac067b2897ff/pyproject.toml#L65-L97"
+    ],
+    [
+      "llama-cpp",
+      "prima-cpp",
+      "derived",
+      "The distributed implementation extends llama.cpp with profiling and per-rank layer windows.",
+      "Распределённая реализация расширяет llama.cpp профилированием и назначением диапазонов слоёв узлам.",
+      "https://github.com/OpenCPIL/prima.cpp/blob/288df6a2cc2120387e12d6f40798f30cc525c9ea/README.md"
+    ],
+    [
+      "mlx-lm",
+      "vllm-mlx",
+      "uses",
+      "Text execution uses a pinned-compatible range of mlx-lm versions.",
+      "Для текста используется mlx-lm с ограничением совместимых версий.",
+      "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/pyproject.toml#L40-L46"
+    ],
+    [
+      "mlx-vlm",
+      "vllm-mlx",
+      "uses",
+      "The multimodal serving path depends on mlx-vlm.",
+      "Мультимодальный путь сервера использует mlx-vlm.",
+      "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/pyproject.toml#L40-L46"
+    ],
+    [
+      "mlx-audio",
+      "vllm-mlx",
+      "uses",
+      "An optional audio extra supplies MLX Audio for speech workloads.",
+      "Дополнение audio подключает MLX Audio для работы с речью.",
+      "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/pyproject.toml#L104-L110"
+    ],
+    [
+      "vllm",
+      "vllm-mlx",
+      "extension",
+      "The optional vLLM integration registers an MLX platform plugin.",
+      "Опциональная интеграция регистрирует плагин платформы MLX для vLLM.",
+      "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/pyproject.toml#L128-L135"
     ]
   ],
   "source_review": {
@@ -1451,6 +1737,230 @@
         "to": "minference",
         "kind": "extension",
         "source": "https://github.com/microsoft/MInference/blob/eaa226e211caf3ae2d523e5abc3805b354b2770f/minference/modules/minference_forward.py"
+      },
+      {
+        "from": "ggml",
+        "to": "magnitude",
+        "kind": "borrows",
+        "source": "https://github.com/magnitudedev/magnitude/blob/bae1aefd13578e1754858f93400c58b907fd1a0b/inference/ggml/src/tables.rs#L1-L5",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "turbo-fieldfare",
+        "to": "slipstream",
+        "kind": "fork",
+        "source": "https://github.com/dwijenpatel/slipstream/blob/3a892465729406944778a24064664d817617f558/README.md#L412-L419",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "omlx",
+        "to": "slipstream",
+        "kind": "inspired",
+        "source": "https://github.com/dwijenpatel/slipstream/blob/3a892465729406944778a24064664d817617f558/README.md#L421-L428",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "diskllm",
+        "kind": "uses",
+        "source": "https://github.com/shivnathtathe/diskllm/blob/6942cab647f868c581bddce5fe73ff23def5e036/README.md#L72-L80",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "mlx-lm",
+        "to": "tensorfold",
+        "kind": "borrows",
+        "source": "https://github.com/ashhart/TensorFold/blob/6dbc31b5cb18553d421abab6304d340be2a26170/THIRD_PARTY_NOTICES.md#L64-L73",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "vllm",
+        "to": "vllm-cpp",
+        "kind": "derived",
+        "source": "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/README.md#L537-L547",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "sglang",
+        "to": "vllm-cpp",
+        "kind": "inspired",
+        "source": "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/README.md#L547-L549",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "mlx",
+        "to": "vllm-cpp",
+        "kind": "uses",
+        "source": "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/README.md#L553-L555",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "flashinfer",
+        "to": "vllm-cpp",
+        "kind": "borrows",
+        "source": "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/README.md#L553-L557",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "cutlass",
+        "to": "vllm-cpp",
+        "kind": "borrows",
+        "source": "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/README.md#L553-L557",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "marlin",
+        "to": "vllm-cpp",
+        "kind": "borrows",
+        "source": "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/README.md#L553-L557",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "tensorrt-llm",
+        "to": "vllm-cpp",
+        "kind": "borrows",
+        "source": "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/README.md#L553-L557",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "flashinfer",
+        "to": "mistral-rs",
+        "kind": "borrows",
+        "source": "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-core/third_party/flashinfer_gdn/README.md#L1-L15",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "ggml",
+        "to": "mistral-rs",
+        "kind": "borrows",
+        "source": "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-core/third_party/ggml_gdn/README.md#L1-L14",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "flashattention",
+        "to": "mistral-rs",
+        "kind": "borrows",
+        "source": "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-paged-attn/third_party/flash-attention/README.md#L1-L10",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "nvidia-tensorrt",
+        "to": "tensorrt-edge-llm",
+        "kind": "uses",
+        "source": "https://github.com/NVIDIA/TensorRT-Edge-LLM/blob/513dcd18291e587c80928911a480761352f3c2d8/docs/source/user_guide/getting_started/quick-start-guide.md",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "litert",
+        "to": "litert-lm",
+        "kind": "uses",
+        "source": "https://github.com/google-ai-edge/LiteRT-LM/blob/e292e4431aa8e04a0878628b75484ac69544302f/runtime/executor/llm_litert_compiled_model_executor.cc",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "lemonade",
+        "kind": "uses",
+        "source": "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/docs/dev/backends-reference.md",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "fastflowlm",
+        "to": "lemonade",
+        "kind": "uses",
+        "source": "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/docs/dev/backends-reference.md",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "gufo",
+        "to": "lemonade",
+        "kind": "uses",
+        "source": "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/docs/dev/backends-reference.md",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "vllm",
+        "to": "lemonade",
+        "kind": "uses",
+        "source": "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/docs/dev/backends-reference.md",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "whisper-cpp",
+        "to": "lemonade",
+        "kind": "uses",
+        "source": "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/docs/dev/backends-reference.md",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "stable-diffusion-cpp",
+        "to": "lemonade",
+        "kind": "uses",
+        "source": "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/docs/dev/backends-reference.md",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "onnx-runtime",
+        "to": "lemonade",
+        "kind": "uses",
+        "source": "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/docs/dev/backends-reference.md",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "mlx",
+        "to": "mlx-vlm",
+        "kind": "uses",
+        "source": "https://github.com/Neywa-Labs/mlx-vlm/blob/7150870c0ebfd8e3b07f8bb41d0c7f939998b4f6/mlx_vlm/vision_cache.py",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "mlx",
+        "to": "mlx-audio",
+        "kind": "uses",
+        "source": "https://github.com/Neywa-Labs/mlx-audio/blob/03b461e13f5569d18df085974dd1ac067b2897ff/README.md",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "mlx-lm",
+        "to": "mlx-audio",
+        "kind": "borrows",
+        "source": "https://github.com/Neywa-Labs/mlx-audio/blob/03b461e13f5569d18df085974dd1ac067b2897ff/pyproject.toml#L65-L97",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "llama-cpp",
+        "to": "prima-cpp",
+        "kind": "derived",
+        "source": "https://github.com/OpenCPIL/prima.cpp/blob/288df6a2cc2120387e12d6f40798f30cc525c9ea/README.md",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "mlx-lm",
+        "to": "vllm-mlx",
+        "kind": "uses",
+        "source": "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/pyproject.toml#L40-L46",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "mlx-vlm",
+        "to": "vllm-mlx",
+        "kind": "uses",
+        "source": "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/pyproject.toml#L40-L46",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "mlx-audio",
+        "to": "vllm-mlx",
+        "kind": "uses",
+        "source": "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/pyproject.toml#L104-L110",
+        "checked_at": "2026-12-01"
+      },
+      {
+        "from": "vllm",
+        "to": "vllm-mlx",
+        "kind": "extension",
+        "source": "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/pyproject.toml#L128-L135",
+        "checked_at": "2026-12-01"
       }
     ]
   }

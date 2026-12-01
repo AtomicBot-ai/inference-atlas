@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-11-30",
+  "snapshot": "2026-12-01",
   "source_reports": [
     {
       "name": "Full landscape / master research",
@@ -6083,6 +6083,630 @@
         "ru": "Авторы статьи публикуют скрипты генерации, бенчмарка и проверки корректности.",
         "url": "https://github.com/facebookresearch/LayerSkip/blob/494752e5fbb0a82989f6cb384841684b1c2ef5c3/README.md"
       }
+    },
+    {
+      "id": "magnitude",
+      "name": "Magnitude",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 1,
+      "signal": "niche",
+      "platforms": [
+        "CPU",
+        "Metal",
+        "CUDA",
+        "Vulkan",
+        "NVMe"
+      ],
+      "tags": [
+        "Expert prefetch",
+        "Prefix reuse",
+        "Kernel tuning"
+      ],
+      "url": "https://github.com/magnitudedev/magnitude",
+      "description": "Распределяет экспертов MoE между видеопамятью, RAM и SSD. Планировщик учитывает срочность чтения и освобождает память от редко используемых состояний диалога.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "moe"
+        ],
+        "directions": [
+          "expert-offload",
+          "memory-virtualization"
+        ],
+        "maturity": "unknown"
+      },
+      "description_en": "Magnitude runs supported GGUF families across device memory, RAM and storage. Its Rust engine schedules generation, while Seismic compiles and executes numerical work on CPU, Metal, CUDA and Vulkan."
+    },
+    {
+      "id": "rustingstrata",
+      "name": "RustingStrata",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 1,
+      "signal": "niche",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "Vulkan"
+      ],
+      "tags": [
+        "Expert cache",
+        "Hybrid execution",
+        "GGUF"
+      ],
+      "url": "https://github.com/RustingStudio/RustingStrata",
+      "description": "Запускает GGUF-модели, у которых все эксперты не помещаются в VRAM. Частые эксперты остаются на GPU, остальные может считать CPU.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "moe"
+        ],
+        "directions": [
+          "expert-offload",
+          "placement"
+        ],
+        "maturity": "unknown"
+      },
+      "description_en": "RustingStrata runs quantized MoE models from GGUF with Rust host code. Its hybrid path executes nonresident experts on the CPU alongside accelerator work. The upstream hardware matrix distinguishes tested cards from compilation targets."
+    },
+    {
+      "id": "turbo-fieldfare",
+      "name": "TurboFieldfare",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 3,
+      "signal": "niche",
+      "platforms": [
+        "Apple Silicon",
+        "Metal",
+        "NVMe"
+      ],
+      "tags": [
+        "Expert streaming",
+        "Context admission",
+        "Gemma"
+      ],
+      "url": "https://github.com/drumih/turbo-fieldfare",
+      "description": "Swift/Metal-движок для Gemma 4 26B-A4B. Держит общее ядро и KV в памяти, а выбранных экспертов читает из подготовленного файла на SSD.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "moe"
+        ],
+        "directions": [
+          "expert-offload",
+          "kv-management"
+        ],
+        "maturity": "unknown"
+      },
+      "description_en": "TurboFieldfare serves Gemma 4 26B-A4B on Apple Silicon using a model-specific weight layout. The application, CLI and local API share the native Swift and Metal runtime."
+    },
+    {
+      "id": "slipstream",
+      "name": "Slipstream",
+      "category": "moe",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 3,
+      "signal": "niche",
+      "platforms": [
+        "Apple Silicon",
+        "Metal",
+        "NVMe"
+      ],
+      "tags": [
+        "Expert streaming",
+        "Decaying LFU",
+        "KV snapshots"
+      ],
+      "url": "https://github.com/dwijenpatel/slipstream",
+      "description": "Форк TurboFieldfare для Qwen3.6 на Mac. Кеширует выбранных экспертов, снижает вес старых обращений и сохраняет состояние обработанного промпта на диск.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "moe"
+        ],
+        "directions": [
+          "expert-offload",
+          "kv-management"
+        ],
+        "maturity": "unknown"
+      },
+      "description_en": "Slipstream adapts TurboFieldfare's SSD expert streaming to a Qwen MoE model on Apple Silicon. Its evaluation follows the trade-off between expert slots, process footprint and generation speed."
+    },
+    {
+      "id": "diskllm",
+      "name": "DiskLLM",
+      "category": "kv",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 1,
+      "signal": "niche",
+      "platforms": [
+        "CPU",
+        "Windows",
+        "Linux",
+        "NVMe"
+      ],
+      "tags": [
+        "File-backed KV",
+        "Session persistence",
+        "GGUF"
+      ],
+      "url": "https://github.com/shivnathtathe/diskllm",
+      "description": "Запускает модифицированный llama-server с KV-кешем в отображаемом файле. Именованные сессии сохраняют состояние слота для повторного запуска.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "memory-virtualization",
+          "kv-management"
+        ],
+        "maturity": "unknown"
+      },
+      "description_en": "DiskLLM wraps a patched llama.cpp server with model management and persistent sessions. Its SSD path addresses attention state, a separate memory cost from loading model weights."
+    },
+    {
+      "id": "tensorfold",
+      "name": "TensorFold",
+      "category": "local",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 1,
+      "signal": "niche",
+      "platforms": [
+        "Metal",
+        "CUDA",
+        "Vulkan"
+      ],
+      "tags": [
+        "Zig",
+        "Paged KV",
+        "Native kernels"
+      ],
+      "url": "https://github.com/ashhart/TensorFold",
+      "description": "Движок на Zig с нативными путями исполнения. Поддержку определяет пара «чекпойнт и устройство»; для Vulkan реализован собственный пул страниц KV.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "kernel-execution",
+          "kv-management"
+        ],
+        "maturity": "unknown"
+      },
+      "description_en": "TensorFold loads checkpoints and tokenizes and serves requests from a Zig binary. The supported-model matrix ties concrete checkpoint variants to particular accelerator configurations and checked runs."
+    },
+    {
+      "id": "vllm-cpp",
+      "name": "vllm.cpp",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 2,
+      "specialization": 1,
+      "signal": "niche",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "Metal",
+        "Vulkan",
+        "ROCm"
+      ],
+      "tags": [
+        "Continuous batching",
+        "Paged KV",
+        "Radix prefix cache"
+      ],
+      "url": "https://github.com/localai-org/vllm.cpp",
+      "description": "Независимый C++-порт идей и кода vLLM с версионированным C ABI. Обслуживает GGUF и планирует несколько последовательностей поверх собственного тензорного runtime.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "scheduling",
+          "kv-management"
+        ],
+        "maturity": "unknown"
+      },
+      "description_en": "vllm.cpp ports the vLLM serving core into a native C++ library with a versioned C API. Text execution uses its own tensor and device layer. The project documents provenance for serving logic and selected kernels."
+    },
+    {
+      "id": "mistral-rs",
+      "name": "mistral.rs",
+      "category": "local",
+      "layer": 3,
+      "deployment": 2,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "Metal"
+      ],
+      "tags": [
+        "Paged attention",
+        "In-situ quantization",
+        "Device mapping"
+      ],
+      "url": "https://github.com/EricLBuehler/mistral.rs",
+      "description": "Rust-runtime для текстовых и мультимодальных моделей. Умеет квантовать поддерживаемые веса при загрузке, распределять слои по устройствам и управлять страницами KV.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "placement",
+          "quantization",
+          "kv-management"
+        ],
+        "maturity": "unknown"
+      },
+      "description_en": "mistral.rs exposes a native inference engine through CLI, server and SDK interfaces. Model families select their loaders and operators; the engine can place layers across devices and use paged attention where supported."
+    },
+    {
+      "id": "tensorrt-edge-llm",
+      "name": "TensorRT Edge-LLM",
+      "category": "edge",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 2,
+      "signal": "niche",
+      "platforms": [
+        "CUDA",
+        "Jetson",
+        "NVIDIA GPU"
+      ],
+      "tags": [
+        "TensorRT engines",
+        "Model export",
+        "Speculative decoding"
+      ],
+      "url": "https://github.com/NVIDIA/TensorRT-Edge-LLM",
+      "description": "C++-runtime NVIDIA для языковых и мультимодальных моделей на edge-устройствах. Экспорт чекпойнта и сборка TensorRT-движка вынесены из цикла генерации.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "compilation",
+          "speculation"
+        ],
+        "maturity": "unknown"
+      },
+      "description_en": "TensorRT Edge-LLM packages language and vision-language inference for NVIDIA edge hardware. The documented native route exports a checkpoint to ONNX and builds TensorRT engines for execution on the target."
+    },
+    {
+      "id": "litert-lm",
+      "name": "LiteRT-LM",
+      "category": "edge",
+      "layer": 3,
+      "deployment": 0,
+      "specialization": 1,
+      "signal": "established",
+      "platforms": [
+        "CPU",
+        "GPU",
+        "NPU",
+        "Android",
+        "iOS",
+        "Web"
+      ],
+      "tags": [
+        "LiteRT",
+        "Model packaging",
+        "Backend selection"
+      ],
+      "url": "https://github.com/google-ai-edge/LiteRT-LM",
+      "description": "Оркестрация LLM поверх LiteRT. Исполняет отдельно обработку промпта и шаг генерации; для языка, зрения, аудио и семплера можно выбрать разные backend.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "placement",
+          "deployment"
+        ],
+        "maturity": "unknown"
+      },
+      "description_en": "LiteRT-LM adds model packaging and a generation loop to Google's LiteRT runtime. Its executor prepares input buffers and invokes compiled model signatures for prompt processing and incremental decode."
+    },
+    {
+      "id": "lemonade",
+      "name": "Lemonade",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 1,
+      "specialization": 1,
+      "signal": "niche",
+      "platforms": [
+        "CPU",
+        "ROCm",
+        "Vulkan",
+        "Metal",
+        "AMD NPU"
+      ],
+      "tags": [
+        "Backend orchestration",
+        "Model registry",
+        "Context budget"
+      ],
+      "url": "https://github.com/lemonade-sdk/lemonade",
+      "description": "Локальный сервер, который сопоставляет модель с рецептом запуска и установленным backend. Через общий API обслуживает, среди прочего, llama.cpp и FastFlowLM.",
+      "facets": {
+        "type": "orchestrator",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "deployment",
+          "placement"
+        ],
+        "maturity": "unknown"
+      },
+      "description_en": "Lemonade serves local models through a common API. A model registry and backend descriptors determine which external engine and device combination will handle a request. Recipes cover text, audio and image workloads."
+    },
+    {
+      "id": "mlx-vlm",
+      "name": "MLX-VLM",
+      "category": "multimodal",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "established",
+      "platforms": [
+        "Apple Silicon",
+        "Metal",
+        "CUDA"
+      ],
+      "tags": [
+        "Vision feature cache",
+        "Prefix reuse",
+        "Continuous batching"
+      ],
+      "url": "https://github.com/Neywa-Labs/mlx-vlm",
+      "description": "Исполняет языково-зрительные модели на MLX. Отдельно кеширует признаки изображения и состояние языкового декодера, чтобы повторный вопрос о том же кадре обходился дешевле.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "scheduling",
+          "kv-management"
+        ],
+        "maturity": "unknown"
+      },
+      "description_en": "MLX-VLM couples a visual encoder and a language model on MLX, with CLI and server entry points. The reviewed project also documents an MLX CUDA installation for Linux and WSL2. Model-specific instructions define image and video preprocessing."
+    },
+    {
+      "id": "mlx-audio",
+      "name": "MLX Audio",
+      "category": "multimodal",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "established",
+      "platforms": [
+        "Apple Silicon",
+        "Metal",
+        "MLX"
+      ],
+      "tags": [
+        "Speech synthesis",
+        "Speech recognition",
+        "Voice activity detection"
+      ],
+      "url": "https://github.com/Neywa-Labs/mlx-audio",
+      "description": "Локальная библиотека MLX для синтеза, распознавания и обработки речи. В реализации Silero VAD вероятность речи превращается в интервалы с отдельными порогами начала и окончания.",
+      "facets": {
+        "type": "library",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "deployment"
+        ],
+        "maturity": "unknown"
+      },
+      "description_en": "MLX Audio provides model-specific speech generation, transcription, speech-to-speech and voice activity pipelines. Separate entry points load the model for the task. Optional dependencies differ between model families."
+    },
+    {
+      "id": "prima-cpp",
+      "name": "prima.cpp",
+      "category": "kv",
+      "layer": 3,
+      "deployment": 1,
+      "specialization": 1,
+      "signal": "niche",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "Metal",
+        "LAN"
+      ],
+      "tags": [
+        "Pipeline placement",
+        "Layer streaming",
+        "Device profiling"
+      ],
+      "url": "https://github.com/OpenCPIL/prima.cpp",
+      "description": "Распределённая производная llama.cpp. Профилирует домашние устройства и назначает каждому диапазон слоёв и долю вычислений на GPU.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer"
+        ],
+        "directions": [
+          "placement",
+          "parallelism"
+        ],
+        "maturity": "unknown"
+      },
+      "description_en": "prima.cpp extends llama.cpp with distributed execution across heterogeneous devices. The coordinator assigns a layer window per rank, and each rank can run a different number of its layers on an accelerator."
+    },
+    {
+      "id": "cake",
+      "name": "Cake",
+      "category": "kv",
+      "layer": 4,
+      "deployment": 1,
+      "specialization": 1,
+      "signal": "niche",
+      "platforms": [
+        "CPU",
+        "CUDA",
+        "Metal",
+        "Vulkan",
+        "LAN"
+      ],
+      "tags": [
+        "Distributed inference",
+        "Weight sharding",
+        "Worker discovery"
+      ],
+      "url": "https://github.com/evilsocket/cake",
+      "description": "Rust-сервер распределяет блоки модели между компьютерами и телефонами. Координатор отправляет рабочему узлу только назначенные веса; узел может сохранить их для следующего запуска.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "caller-defined"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "placement",
+          "parallelism"
+        ],
+        "maturity": "unknown"
+      },
+      "description_en": "Cake runs text, image and voice models on one machine or across a heterogeneous cluster. The master coordinates the inference path while workers execute assigned pieces of the model."
+    },
+    {
+      "id": "shimmy",
+      "name": "Shimmy",
+      "category": "local",
+      "layer": 4,
+      "deployment": 1,
+      "specialization": 1,
+      "signal": "niche",
+      "platforms": [
+        "WebGPU",
+        "Metal"
+      ],
+      "tags": [
+        "Airframe",
+        "GGUF",
+        "Model residency"
+      ],
+      "url": "https://github.com/Michael-A-Kuykendall/shimmy",
+      "description": "Rust-сервер GGUF на базе Airframe. Привязывает резидентную модель к пути файла и публикует результаты проверок для конкретных сочетаний оборудования и моделей.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "deployment"
+        ],
+        "maturity": "unknown"
+      },
+      "description_en": "Shimmy exposes a local CLI and HTTP service around the Airframe inference runtime. The reviewed 2.6.7 release documents exact model fixtures and hardware qualification for its native binaries."
+    },
+    {
+      "id": "vllm-mlx",
+      "name": "vllm-mlx",
+      "category": "serving",
+      "layer": 4,
+      "deployment": 1,
+      "specialization": 2,
+      "signal": "niche",
+      "platforms": [
+        "Apple Silicon",
+        "Metal",
+        "MLX",
+        "NVMe"
+      ],
+      "tags": [
+        "Continuous batching",
+        "Prefix cache",
+        "SSD KV tier"
+      ],
+      "url": "https://github.com/waybarrios/vllm-mlx",
+      "description": "MLX-сервер для Apple Silicon с общим API для текста и мультимодальных запросов. Может выгружать вытесненное состояние префиксов на SSD и возвращать его при повторном обращении.",
+      "facets": {
+        "type": "serving",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "model-defined"
+        ],
+        "directions": [
+          "scheduling",
+          "kv-management"
+        ],
+        "maturity": "unknown"
+      },
+      "description_en": "vllm-mlx serves MLX language and vision models through OpenAI- and Anthropic-compatible interfaces. It has simple and batched execution paths and an optional vLLM platform plugin. This project has its own repository and scheduler."
     }
   ]
 }

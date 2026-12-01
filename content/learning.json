@@ -105,6 +105,58 @@
           "evidence_kind": "code",
           "source_url": "https://github.com/LLMServe/FastServe/blob/187a2742bd3eb8514d8609d80ad98e105621feed/fastserve/scheduler.py",
           "locator": "projects/fastserve.html#decision-d01"
+        },
+        {
+          "project_id": "rustingstrata",
+          "decision_id": "d02",
+          "decision_title": "Share expert reads across concurrent sequences",
+          "relation": "documents",
+          "evidence_kind": "official_docs",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/rustingstrata.html#decision-d02",
+          "source_url": "https://github.com/RustingStudio/RustingStrata/blob/62e90895547a1c3992e4a4c3055d78ebbd215e95/README.md",
+          "checked_at": "2026-12-01",
+          "scope": "Share expert reads across concurrent sequences"
+        },
+        {
+          "project_id": "vllm-cpp",
+          "decision_id": "d01",
+          "decision_title": "Admit work at a generation-step boundary",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/vllm-cpp.html#decision-d01",
+          "source_url": "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/src/vllm/v1/core/sched/scheduler.cpp",
+          "checked_at": "2026-12-01",
+          "scope": "Admit work at a generation-step boundary"
+        },
+        {
+          "project_id": "mistral-rs",
+          "decision_id": "d02",
+          "decision_title": "Allocate KV slots as sequences advance",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/mistral-rs.html#decision-d02",
+          "source_url": "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-core/src/paged_attention/scheduler.rs",
+          "checked_at": "2026-12-01",
+          "scope": "Allocate KV slots as sequences advance"
+        },
+        {
+          "project_id": "vllm-mlx",
+          "decision_id": "d01",
+          "decision_title": "Route requests through the appropriate MLX engine",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/vllm-mlx.html#decision-d01",
+          "source_url": "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/docs/development/architecture.md",
+          "checked_at": "2026-12-01",
+          "scope": "Route requests through the appropriate MLX engine"
         }
       ],
       "kind": "runtime policy",
@@ -234,6 +286,58 @@
           "evidence_kind": "code",
           "source_url": "https://github.com/UT-InfraAI/sangam/blob/bf5f000511ba69557b83ed4fc44e8df670eda025/src/sangam/kv_cache/paged_kv_cache.py",
           "locator": "projects/sangam.html#decision-d02"
+        },
+        {
+          "project_id": "tensorfold",
+          "decision_id": "d01",
+          "decision_title": "Share physical pages behind virtual KV storage",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/tensorfold.html#decision-d01",
+          "source_url": "https://github.com/ashhart/TensorFold/blob/6dbc31b5cb18553d421abab6304d340be2a26170/engines/vulkan_tf/src/paged_kv.zig",
+          "checked_at": "2026-12-01",
+          "scope": "Share physical pages behind virtual KV storage"
+        },
+        {
+          "project_id": "vllm-cpp",
+          "decision_id": "d01",
+          "decision_title": "Admit work at a generation-step boundary",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/vllm-cpp.html#decision-d01",
+          "source_url": "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/src/vllm/v1/core/sched/scheduler.cpp",
+          "checked_at": "2026-12-01",
+          "scope": "Admit work at a generation-step boundary"
+        },
+        {
+          "project_id": "mistral-rs",
+          "decision_id": "d02",
+          "decision_title": "Allocate KV slots as sequences advance",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/mistral-rs.html#decision-d02",
+          "source_url": "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-core/src/paged_attention/scheduler.rs",
+          "checked_at": "2026-12-01",
+          "scope": "Allocate KV slots as sequences advance"
+        },
+        {
+          "project_id": "mlx-vlm",
+          "decision_id": "d02",
+          "decision_title": "Make prefix identity include multimodal input",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/mlx-vlm.html#decision-d02",
+          "source_url": "https://github.com/Neywa-Labs/mlx-vlm/blob/7150870c0ebfd8e3b07f8bb41d0c7f939998b4f6/mlx_vlm/apc.py",
+          "checked_at": "2026-12-01",
+          "scope": "Make prefix identity include multimodal input"
         }
       ],
       "kind": "runtime policy",
@@ -455,6 +559,84 @@
           "locator": "projects/talus.html#decision-d02",
           "source_url": "https://github.com/nsbradley88/talus-public/blob/e5edb0e9eb2b505e3f936702706a344b6abb81b6/rust/crates/talus-state/src/prefix_cache.rs#L1-L12",
           "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "magnitude",
+          "decision_id": "d02",
+          "decision_title": "Keep the prompt state that will save the most work",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/magnitude.html#decision-d02",
+          "source_url": "https://github.com/magnitudedev/magnitude/blob/bae1aefd13578e1754858f93400c58b907fd1a0b/inference/engine/scheduler/src/prefix_cache.rs",
+          "checked_at": "2026-12-01",
+          "scope": "Keep the prompt state that will save the most work"
+        },
+        {
+          "project_id": "slipstream",
+          "decision_id": "d02",
+          "decision_title": "Restore a prompt at an exact state boundary",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/slipstream.html#decision-d02",
+          "source_url": "https://github.com/dwijenpatel/slipstream/blob/3a892465729406944778a24064664d817617f558/Sources/TurboFieldfare/Runtime/KVCache/KVSnapshot.swift",
+          "checked_at": "2026-12-01",
+          "scope": "Restore a prompt at an exact state boundary"
+        },
+        {
+          "project_id": "diskllm",
+          "decision_id": "d02",
+          "decision_title": "Publish a session after the server saves its slot",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/diskllm.html#decision-d02",
+          "source_url": "https://github.com/shivnathtathe/diskllm/blob/6942cab647f868c581bddce5fe73ff23def5e036/diskllm/sessions.py",
+          "checked_at": "2026-12-01",
+          "scope": "Publish a session after the server saves its slot"
+        },
+        {
+          "project_id": "vllm-cpp",
+          "decision_id": "d02",
+          "decision_title": "Schedule around reusable prompt prefixes",
+          "relation": "documents",
+          "evidence_kind": "official_docs",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/vllm-cpp.html#decision-d02",
+          "source_url": "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/docs/SGLANG-COMPAT.md",
+          "checked_at": "2026-12-01",
+          "scope": "Schedule around reusable prompt prefixes"
+        },
+        {
+          "project_id": "mlx-vlm",
+          "decision_id": "d02",
+          "decision_title": "Make prefix identity include multimodal input",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/mlx-vlm.html#decision-d02",
+          "source_url": "https://github.com/Neywa-Labs/mlx-vlm/blob/7150870c0ebfd8e3b07f8bb41d0c7f939998b4f6/mlx_vlm/apc.py",
+          "checked_at": "2026-12-01",
+          "scope": "Make prefix identity include multimodal input"
+        },
+        {
+          "project_id": "vllm-mlx",
+          "decision_id": "d02",
+          "decision_title": "Restore spilled prefix state with memory reserved",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/vllm-mlx.html#decision-d02",
+          "source_url": "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/vllm_mlx/ssd_cache.py",
+          "checked_at": "2026-12-01",
+          "scope": "Restore spilled prefix state with memory reserved"
         }
       ],
       "kind": "runtime policy",
@@ -589,6 +771,32 @@
           "evidence_kind": "code",
           "source_url": "https://github.com/NVlabs/SparDA/blob/c8e235bacc3ead8dd19b4ff7a37dce8f09f05e9d/NOSA/nosi/nosi/cache_engine.py",
           "locator": "projects/sparda.html#decision-d02"
+        },
+        {
+          "project_id": "diskllm",
+          "decision_id": "d01",
+          "decision_title": "Back KV storage with a mapped file",
+          "relation": "documents",
+          "evidence_kind": "official_docs",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/diskllm.html#decision-d01",
+          "source_url": "https://github.com/shivnathtathe/diskllm/blob/6942cab647f868c581bddce5fe73ff23def5e036/README.md",
+          "checked_at": "2026-12-01",
+          "scope": "Back KV storage with a mapped file"
+        },
+        {
+          "project_id": "vllm-mlx",
+          "decision_id": "d02",
+          "decision_title": "Restore spilled prefix state with memory reserved",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/vllm-mlx.html#decision-d02",
+          "source_url": "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/vllm_mlx/ssd_cache.py",
+          "checked_at": "2026-12-01",
+          "scope": "Restore spilled prefix state with memory reserved"
         }
       ],
       "kind": "runtime policy",
@@ -838,6 +1046,32 @@
           "locator": "projects/ssd-llama.html#decision-d02",
           "source_url": "https://arxiv.org/html/2609.18110v1",
           "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "turbo-fieldfare",
+          "decision_id": "d01",
+          "decision_title": "Read routed experts from packed storage",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/turbo-fieldfare.html#decision-d01",
+          "source_url": "https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/README.md",
+          "checked_at": "2026-12-01",
+          "scope": "Read routed experts from packed storage"
+        },
+        {
+          "project_id": "slipstream",
+          "decision_id": "d01",
+          "decision_title": "Give recent routes more weight",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/slipstream.html#decision-d01",
+          "source_url": "https://github.com/dwijenpatel/slipstream/blob/3a892465729406944778a24064664d817617f558/README.md",
+          "checked_at": "2026-12-01",
+          "scope": "Give recent routes more weight"
         }
       ],
       "kind": "runtime policy",
@@ -1045,6 +1279,45 @@
           "locator": "projects/infernix.html#decision-d02",
           "source_url": "https://github.com/Wallawalla47/Infernix/blob/b36614cac8c55d36e5d0a32a11c39681faf980da/src/runtime/expert_offload/placement.cpp#L55-L66",
           "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "rustingstrata",
+          "decision_id": "d01",
+          "decision_title": "Adapt expert placement to the observed routes",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/rustingstrata.html#decision-d01",
+          "source_url": "https://github.com/RustingStudio/RustingStrata/blob/62e90895547a1c3992e4a4c3055d78ebbd215e95/src/expert_cache.rs",
+          "checked_at": "2026-12-01",
+          "scope": "Adapt expert placement to the observed routes"
+        },
+        {
+          "project_id": "mistral-rs",
+          "decision_id": "d03",
+          "decision_title": "Choose how many layers each device can hold",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/mistral-rs.html#decision-d03",
+          "source_url": "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-core/src/pipeline/loaders/auto_device_map.rs",
+          "checked_at": "2026-12-01",
+          "scope": "Choose how many layers each device can hold"
+        },
+        {
+          "project_id": "prima-cpp",
+          "decision_id": "d01",
+          "decision_title": "Profile each participant before assigning layers",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/prima-cpp.html#decision-d01",
+          "source_url": "https://github.com/OpenCPIL/prima.cpp/blob/288df6a2cc2120387e12d6f40798f30cc525c9ea/README.md",
+          "checked_at": "2026-12-01",
+          "scope": "Profile each participant before assigning layers"
         }
       ],
       "kind": "runtime policy",
@@ -1259,6 +1532,19 @@
           "locator": "projects/torchao.html#decision-d03",
           "source_url": "https://github.com/pytorch/ao/blob/0a49cd7b6d287379c2d9da89c433fefd69366fe0/torchao/quantization/quant_api.py#L292-L303",
           "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "mistral-rs",
+          "decision_id": "d01",
+          "decision_title": "Quantize eligible weights during load",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/mistral-rs.html#decision-d01",
+          "source_url": "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-core/src/pipeline/isq.rs",
+          "checked_at": "2026-12-01",
+          "scope": "Quantize eligible weights during load"
         }
       ],
       "kind": "algorithm",
@@ -1955,6 +2241,19 @@
           "status": "documented",
           "evidence_kind": "code",
           "source_url": "https://github.com/facebookresearch/LayerSkip/blob/494752e5fbb0a82989f6cb384841684b1c2ef5c3/self_speculation/self_speculation_generator.py"
+        },
+        {
+          "project_id": "tensorrt-edge-llm",
+          "decision_id": "d02",
+          "decision_title": "Verify draft candidates with a matched target",
+          "relation": "documents",
+          "evidence_kind": "official_docs",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/tensorrt-edge-llm.html#decision-d02",
+          "source_url": "https://github.com/NVIDIA/TensorRT-Edge-LLM/blob/513dcd18291e587c80928911a480761352f3c2d8/docs/source/user_guide/examples/speculative-decoding.md",
+          "checked_at": "2026-12-01",
+          "scope": "Verify draft candidates with a matched target"
         }
       ],
       "kind": "algorithm",
@@ -2169,6 +2468,19 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/nano-vllm.html#decision-d02"
+        },
+        {
+          "project_id": "tensorfold",
+          "decision_id": "d02",
+          "decision_title": "Keep upload buffers alive through CUDA replay",
+          "relation": "documents",
+          "evidence_kind": "official_docs",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/tensorfold.html#decision-d02",
+          "source_url": "https://github.com/ashhart/TensorFold/blob/6dbc31b5cb18553d421abab6304d340be2a26170/docs/runtime/cuda-copy-sources.md",
+          "checked_at": "2026-12-01",
+          "scope": "Keep upload buffers alive through CUDA replay"
         }
       ],
       "kind": "runtime policy",
@@ -2436,6 +2748,45 @@
           "locator": "projects/avalon.html#decision-d02",
           "source_url": "https://github.com/freriadoc/Avalon/blob/dd02d7d97cee24cca4c263b2823eb6cd6a6d7836/scripts/pack-experts.py#L22-L33",
           "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "magnitude",
+          "decision_id": "d01",
+          "decision_title": "Read the expert needed by the next step",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/magnitude.html#decision-d01",
+          "source_url": "https://github.com/magnitudedev/magnitude/blob/bae1aefd13578e1754858f93400c58b907fd1a0b/inference/engine/executor/src/experts/watcher/prefetch.rs",
+          "checked_at": "2026-12-01",
+          "scope": "Read the expert needed by the next step"
+        },
+        {
+          "project_id": "rustingstrata",
+          "decision_id": "d01",
+          "decision_title": "Adapt expert placement to the observed routes",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/rustingstrata.html#decision-d01",
+          "source_url": "https://github.com/RustingStudio/RustingStrata/blob/62e90895547a1c3992e4a4c3055d78ebbd215e95/src/expert_cache.rs",
+          "checked_at": "2026-12-01",
+          "scope": "Adapt expert placement to the observed routes"
+        },
+        {
+          "project_id": "slipstream",
+          "decision_id": "d01",
+          "decision_title": "Give recent routes more weight",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/slipstream.html#decision-d01",
+          "source_url": "https://github.com/dwijenpatel/slipstream/blob/3a892465729406944778a24064664d817617f558/README.md",
+          "checked_at": "2026-12-01",
+          "scope": "Give recent routes more weight"
         }
       ],
       "kind": "runtime policy",
@@ -3205,6 +3556,45 @@
           "locator": "projects/strata-mac.html#decision-d02",
           "source_url": "https://github.com/dennis-akimov/Strata/blob/53822ec10fc917f1fb77916426696d189444dccf/metal/strata_metal.cpp#L1-L12",
           "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "litert-lm",
+          "decision_id": "d02",
+          "decision_title": "Choose accelerators per component",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/litert-lm.html#decision-d02",
+          "source_url": "https://github.com/google-ai-edge/LiteRT-LM/blob/e292e4431aa8e04a0878628b75484ac69544302f/runtime/engine/engine_settings.h",
+          "checked_at": "2026-12-01",
+          "scope": "Choose accelerators per component"
+        },
+        {
+          "project_id": "lemonade",
+          "decision_id": "d01",
+          "decision_title": "Resolve a model to a backend recipe",
+          "relation": "documents",
+          "evidence_kind": "official_docs",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/lemonade.html#decision-d01",
+          "source_url": "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/docs/dev/backends-reference.md",
+          "checked_at": "2026-12-01",
+          "scope": "Resolve a model to a backend recipe"
+        },
+        {
+          "project_id": "vllm-mlx",
+          "decision_id": "d01",
+          "decision_title": "Route requests through the appropriate MLX engine",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/vllm-mlx.html#decision-d01",
+          "source_url": "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/docs/development/architecture.md",
+          "checked_at": "2026-12-01",
+          "scope": "Route requests through the appropriate MLX engine"
         }
       ],
       "prerequisite": {
@@ -3321,6 +3711,32 @@
           "locator": "projects/wllama.html#decision-d02",
           "source_url": "https://github.com/ngxson/wllama/blob/eab61b0383f6d1995d4948e4f66e9059bc184af7/src/wllama.ts#L164-L175",
           "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "litert-lm",
+          "decision_id": "d01",
+          "decision_title": "Run prefill and decode through separate signatures",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/litert-lm.html#decision-d01",
+          "source_url": "https://github.com/google-ai-edge/LiteRT-LM/blob/e292e4431aa8e04a0878628b75484ac69544302f/runtime/executor/llm_litert_compiled_model_executor.cc",
+          "checked_at": "2026-12-01",
+          "scope": "Run prefill and decode through separate signatures"
+        },
+        {
+          "project_id": "cake",
+          "decision_id": "d02",
+          "decision_title": "Transfer weights before the worker serves requests",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/cake.html#decision-d02",
+          "source_url": "https://github.com/evilsocket/cake/blob/be522af17a4a4da3e1113682ba39689c634d513f/README.md",
+          "checked_at": "2026-12-01",
+          "scope": "Transfer weights before the worker serves requests"
         }
       ],
       "prerequisite": {
@@ -3464,6 +3880,19 @@
           "locator": "projects/executorch.html#decision-d03",
           "source_url": "https://github.com/pytorch/executorch/blob/0e7e80ea30719299e53db49b095e6d6157a8f5ef/runtime/executor/program.cpp#L172-L183",
           "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "tensorrt-edge-llm",
+          "decision_id": "d01",
+          "decision_title": "Build an engine for the deployed configuration",
+          "relation": "documents",
+          "evidence_kind": "official_docs",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/tensorrt-edge-llm.html#decision-d01",
+          "source_url": "https://github.com/NVIDIA/TensorRT-Edge-LLM/blob/513dcd18291e587c80928911a480761352f3c2d8/docs/source/user_guide/getting_started/quick-start-guide.md",
+          "checked_at": "2026-12-01",
+          "scope": "Build an engine for the deployed configuration"
         }
       ],
       "prerequisite": {
@@ -3562,6 +3991,19 @@
           "locator": "projects/mira.html#decision-d02",
           "source_url": "https://arxiv.org/html/2609.38090v1",
           "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "magnitude",
+          "decision_id": "d01",
+          "decision_title": "Read the expert needed by the next step",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/magnitude.html#decision-d01",
+          "source_url": "https://github.com/magnitudedev/magnitude/blob/bae1aefd13578e1754858f93400c58b907fd1a0b/inference/engine/executor/src/experts/watcher/prefetch.rs",
+          "checked_at": "2026-12-01",
+          "scope": "Read the expert needed by the next step"
         }
       ],
       "prerequisite": {
@@ -3747,6 +4189,32 @@
           "evidence_kind": "code",
           "source_url": "https://github.com/microsoft/vattention/blob/71a0e91aa46ff8fa985bcca3327efe0ab9929a39/vattention/vattention.cu",
           "locator": "projects/vattention.html#decision-d01"
+        },
+        {
+          "project_id": "turbo-fieldfare",
+          "decision_id": "d02",
+          "decision_title": "Budget the requested context before admitting it",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/turbo-fieldfare.html#decision-d02",
+          "source_url": "https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Runtime/Configuration/ContextAdmission.swift",
+          "checked_at": "2026-12-01",
+          "scope": "Budget the requested context before admitting it"
+        },
+        {
+          "project_id": "lemonade",
+          "decision_id": "d02",
+          "decision_title": "Include auxiliary weights in the context budget",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/lemonade.html#decision-d02",
+          "source_url": "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/src/cpp/include/lemon/auto_context_budget.h",
+          "checked_at": "2026-12-01",
+          "scope": "Include auxiliary weights in the context budget"
         }
       ],
       "prerequisite": {
@@ -3898,6 +4366,19 @@
           "locator": "projects/onnx-runtime.html#decision-d03",
           "source_url": "https://cdn.jsdelivr.net/gh/microsoft/onnxruntime@v1.23.2/onnxruntime/core/framework/graph_partitioner.cc",
           "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "cake",
+          "decision_id": "d01",
+          "decision_title": "Assign blocks to workers by topology",
+          "relation": "documents",
+          "evidence_kind": "official_docs",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/cake.html#decision-d01",
+          "source_url": "https://github.com/evilsocket/cake/blob/be522af17a4a4da3e1113682ba39689c634d513f/docs/clustering.md",
+          "checked_at": "2026-12-01",
+          "scope": "Assign blocks to workers by topology"
         }
       ],
       "prerequisite": {
@@ -4076,6 +4557,32 @@
           "locator": "projects/vllm-omni.html#decision-d03",
           "source_url": "https://github.com/vllm-project/vllm-omni/blob/8656334235dcd1c034dc61443fbcf6e3c4550ce3/vllm_omni/engine/stage_engine_core_proc.py#L94-L105",
           "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "prima-cpp",
+          "decision_id": "d01",
+          "decision_title": "Profile each participant before assigning layers",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/prima-cpp.html#decision-d01",
+          "source_url": "https://github.com/OpenCPIL/prima.cpp/blob/288df6a2cc2120387e12d6f40798f30cc525c9ea/README.md",
+          "checked_at": "2026-12-01",
+          "scope": "Profile each participant before assigning layers"
+        },
+        {
+          "project_id": "cake",
+          "decision_id": "d01",
+          "decision_title": "Assign blocks to workers by topology",
+          "relation": "documents",
+          "evidence_kind": "official_docs",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/cake.html#decision-d01",
+          "source_url": "https://github.com/evilsocket/cake/blob/be522af17a4a4da3e1113682ba39689c634d513f/docs/clustering.md",
+          "checked_at": "2026-12-01",
+          "scope": "Assign blocks to workers by topology"
         }
       ],
       "prerequisite": {
@@ -4212,6 +4719,19 @@
           "locator": "projects/nvidia-dynamo.html#decision-d03",
           "source_url": "https://github.com/ai-dynamo/dynamo/blob/0ef99274abd4cdb4521c77638b9f3c56e8b6d17f/lib/llm/src/kv_router/indexer/mod.rs#L13-L24",
           "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "vllm-cpp",
+          "decision_id": "d02",
+          "decision_title": "Schedule around reusable prompt prefixes",
+          "relation": "documents",
+          "evidence_kind": "official_docs",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/vllm-cpp.html#decision-d02",
+          "source_url": "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/docs/SGLANG-COMPAT.md",
+          "checked_at": "2026-12-01",
+          "scope": "Schedule around reusable prompt prefixes"
         }
       ],
       "prerequisite": {
@@ -4465,6 +4985,32 @@
           "locator": "projects/fastdeploy.html#decision-d03",
           "source_url": "https://github.com/PaddlePaddle/FastDeploy/blob/d923caf15e1eb0da8e2efd75b0152e65cefeeddd/fastdeploy/scheduler/dp_scheduler.py#L77-L88",
           "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "turbo-fieldfare",
+          "decision_id": "d02",
+          "decision_title": "Budget the requested context before admitting it",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/turbo-fieldfare.html#decision-d02",
+          "source_url": "https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Runtime/Configuration/ContextAdmission.swift",
+          "checked_at": "2026-12-01",
+          "scope": "Budget the requested context before admitting it"
+        },
+        {
+          "project_id": "shimmy",
+          "decision_id": "d01",
+          "decision_title": "Serialize the first load for a resident model",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/shimmy.html#decision-d01",
+          "source_url": "https://github.com/Michael-A-Kuykendall/shimmy/blob/9f6d996ec038a9cc1a41b70e79feee4d7c7e349e/src/engine/resident.rs",
+          "checked_at": "2026-12-01",
+          "scope": "Serialize the first load for a resident model"
         }
       ],
       "prerequisite": {
@@ -4509,6 +5055,19 @@
           "locator": "projects/airllm.html#decision-d02",
           "source_url": "https://github.com/lyogavin/airllm/blob/b9a0e5b36e4057095894064aad408b4ffa407e3d/air_llm/airllm/airllm_base.py#L58-L69",
           "checked_at": "2026-11-30"
+        },
+        {
+          "project_id": "prima-cpp",
+          "decision_id": "d02",
+          "decision_title": "Overlap layer access with computation",
+          "relation": "documents",
+          "evidence_kind": "official_docs",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/prima-cpp.html#decision-d02",
+          "source_url": "https://github.com/OpenCPIL/prima.cpp/blob/288df6a2cc2120387e12d6f40798f30cc525c9ea/README.md",
+          "checked_at": "2026-12-01",
+          "scope": "Overlap layer access with computation"
         }
       ],
       "prerequisite": {
@@ -4784,6 +5343,19 @@
           "status": "documented",
           "provenance": "dossier-only",
           "locator": "projects/faster-whisper.html#decision-d02"
+        },
+        {
+          "project_id": "mlx-audio",
+          "decision_id": "d01",
+          "decision_title": "Turn frame probabilities into speech intervals",
+          "relation": "documents",
+          "evidence_kind": "code",
+          "status": "documented",
+          "provenance": "upstream-review",
+          "locator": "projects/mlx-audio.html#decision-d01",
+          "source_url": "https://github.com/Neywa-Labs/mlx-audio/blob/03b461e13f5569d18df085974dd1ac067b2897ff/mlx_audio/vad/models/silero_vad/silero_vad.py",
+          "checked_at": "2026-12-01",
+          "scope": "Turn frame probabilities into speech intervals"
         }
       ],
       "prerequisite": {
@@ -6284,7 +6856,24 @@
     "web-rwkv": "mapped",
     "vattention": "mapped",
     "sarathi-serve": "mapped",
-    "layerskip": "mapped"
+    "layerskip": "mapped",
+    "magnitude": "mapped",
+    "rustingstrata": "mapped",
+    "turbo-fieldfare": "mapped",
+    "slipstream": "mapped",
+    "diskllm": "mapped",
+    "tensorfold": "mapped",
+    "vllm-cpp": "mapped",
+    "mistral-rs": "mapped",
+    "tensorrt-edge-llm": "mapped",
+    "litert-lm": "mapped",
+    "lemonade": "mapped",
+    "mlx-vlm": "mapped",
+    "mlx-audio": "mapped",
+    "prima-cpp": "mapped",
+    "cake": "mapped",
+    "shimmy": "mapped",
+    "vllm-mlx": "mapped"
   },
   "problem_groups": [
     {

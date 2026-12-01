@@ -11495,5 +11495,1038 @@
       ],
       "implementation_history": []
     }
+  },
+  "magnitude": {
+    "summary": "Magnitude runs supported GGUF families across device memory, RAM and storage. Its Rust engine schedules generation, while Seismic compiles and executes numerical work on CPU, Metal, CUDA and Vulkan.",
+    "decisions": [
+      {
+        "title": "Read the expert needed by the next step",
+        "body": "Router hints create speculative read requests. A confirmed miss can raise an outstanding read to demand priority. The ledger orders work by expected time of use and likelihood, and the cache admits a speculative read only when a slot is available or the expected reuse justifies displacement.",
+        "id": "d01",
+        "legacy_anchor": "decision-read-the-expert-needed-by-the-next-step",
+        "source_urls": [
+          "https://github.com/magnitudedev/magnitude/blob/bae1aefd13578e1754858f93400c58b907fd1a0b/inference/engine/executor/src/experts/watcher/prefetch.rs"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "title": "Keep the prompt state that will save the most work",
+        "body": "Each loaded model tracks resumable prefixes including media identity. Entries share physical prefix rows. Under pressure the cache considers the extra prefill a hit would save over a shorter prefix and the observed chance of reuse.",
+        "id": "d02",
+        "legacy_anchor": "decision-keep-the-prompt-state-that-will-save-the-most-work",
+        "source_urls": [
+          "https://github.com/magnitudedev/magnitude/blob/bae1aefd13578e1754858f93400c58b907fd1a0b/inference/engine/scheduler/src/prefix_cache.rs"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "title": "Tune native kernels within a first-load budget",
+        "body": "The tuner measures legal configurations for the actual kernel and workload. Numerical checks constrain the search before results can be retained. Time spent tuning on one device can pay off over repeated requests on that device.",
+        "id": "d03",
+        "legacy_anchor": "decision-tune-native-kernels-within-a-first-load-budget",
+        "source_urls": [
+          "https://github.com/magnitudedev/magnitude/blob/bae1aefd13578e1754858f93400c58b907fd1a0b/inference/docs/tuning.md"
+        ],
+        "evidence_kind": "official_docs"
+      },
+      {
+        "title": "Measure decode with the model larger than host memory",
+        "body": "The authors list Qwen 3.8 Flash Next Q2_0 at 66 GB on disk with speculative decoding enabled and a 64k context setting. They report 13 decode tokens/s on Mac mini M2 Pro with 32 GB and 56 on M5 Pro with 48 GB, both with internal SSDs. The machines differ in compute and memory capacity as well as storage.",
+        "id": "d04",
+        "legacy_anchor": "decision-measure-decode-with-the-model-larger-than-host-memory",
+        "source_urls": [
+          "https://magnitude.dev/benchmarks"
+        ],
+        "evidence_kind": "author_benchmark"
+      }
+    ],
+    "fit": "A reference for interactions between expert placement, prompt reuse and kernel tuning. Drive latency matters when the routed experts miss memory. Model-family and encoding support determine whether a given GGUF can execute.",
+    "sources": [
+      [
+        "README.md",
+        "https://github.com/magnitudedev/magnitude/blob/bae1aefd13578e1754858f93400c58b907fd1a0b/README.md"
+      ],
+      [
+        "inference/README.md",
+        "https://github.com/magnitudedev/magnitude/blob/bae1aefd13578e1754858f93400c58b907fd1a0b/inference/README.md"
+      ],
+      [
+        "inference/engine/executor/src/experts/watcher/prefetch.rs",
+        "https://github.com/magnitudedev/magnitude/blob/bae1aefd13578e1754858f93400c58b907fd1a0b/inference/engine/executor/src/experts/watcher/prefetch.rs"
+      ],
+      [
+        "inference/engine/scheduler/src/prefix_cache.rs",
+        "https://github.com/magnitudedev/magnitude/blob/bae1aefd13578e1754858f93400c58b907fd1a0b/inference/engine/scheduler/src/prefix_cache.rs"
+      ],
+      [
+        "inference/ggml/src/tables.rs",
+        "https://github.com/magnitudedev/magnitude/blob/bae1aefd13578e1754858f93400c58b907fd1a0b/inference/ggml/src/tables.rs"
+      ],
+      [
+        "inference/docs/tuning.md",
+        "https://github.com/magnitudedev/magnitude/blob/bae1aefd13578e1754858f93400c58b907fd1a0b/inference/docs/tuning.md"
+      ],
+      [
+        "Project license · Apache-2.0",
+        "https://github.com/magnitudedev/magnitude/blob/bae1aefd13578e1754858f93400c58b907fd1a0b/LICENSE"
+      ],
+      [
+        "Author benchmarks and measurement conditions",
+        "https://magnitude.dev/benchmarks"
+      ]
+    ],
+    "source_review": {
+      "checked_at": "2026-12-01",
+      "repository": "https://github.com/magnitudedev/magnitude",
+      "revision": "bae1aefd13578e1754858f93400c58b907fd1a0b",
+      "summary_sources": [
+        "https://github.com/magnitudedev/magnitude/blob/bae1aefd13578e1754858f93400c58b907fd1a0b/README.md"
+      ]
+    }
+  },
+  "rustingstrata": {
+    "summary": "RustingStrata runs quantized MoE models from GGUF with Rust host code. Its hybrid path executes nonresident experts on the CPU alongside accelerator work. The upstream hardware matrix distinguishes tested cards from compilation targets.",
+    "decisions": [
+      {
+        "title": "Adapt expert placement to the observed routes",
+        "body": "Equal-sized experts share a pool of GPU slots. A table maps each layer's experts to slot numbers or CPU execution. Decaying access counts let the policy exchange cold residents for frequently missed experts as the topic changes.",
+        "id": "d01",
+        "legacy_anchor": "decision-adapt-expert-placement-to-the-observed-routes",
+        "source_urls": [
+          "https://github.com/RustingStudio/RustingStrata/blob/62e90895547a1c3992e4a4c3055d78ebbd215e95/src/expert_cache.rs"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "title": "Share expert reads across concurrent sequences",
+        "body": "CUDA serving combines ready sequences into one forward pass. Requests routed to the same expert share its read at that step. This makes aggregate throughput depend on overlap between requests as well as the number of clients.",
+        "id": "d02",
+        "legacy_anchor": "decision-share-expert-reads-across-concurrent-sequences",
+        "source_urls": [
+          "https://github.com/RustingStudio/RustingStrata/blob/62e90895547a1c3992e4a4c3055d78ebbd215e95/README.md"
+        ],
+        "evidence_kind": "official_docs"
+      },
+      {
+        "title": "Read prefill and decode measurements separately",
+        "body": "The authors report 80.5 decode tokens/s after a 4K prompt for Qwen3.6-35B-A3B UD-Q5_K_M on RTX 3060 12 GB with Ryzen 5 7600X and 32 GB RAM. Their tuned llama.cpp run on the same GGUF reports 64.4. This is a maintainer comparison with greedy decoding.",
+        "id": "d03",
+        "legacy_anchor": "decision-read-prefill-and-decode-measurements-separately",
+        "source_urls": [
+          "https://github.com/RustingStudio/RustingStrata/blob/62e90895547a1c3992e4a4c3055d78ebbd215e95/README.md",
+          "https://github.com/RustingStudio/RustingStrata/blob/62e90895547a1c3992e4a4c3055d78ebbd215e95/docs/BENCHMARKS.md"
+        ],
+        "evidence_kind": "author_benchmark"
+      }
+    ],
+    "fit": "Useful for a consumer GPU paired with adequate host RAM and CPU bandwidth. Routing locality, prompt length, quantization and draft acceptance affect results. The project publishes its own RustingStrata License 1.0.",
+    "sources": [
+      [
+        "README.md",
+        "https://github.com/RustingStudio/RustingStrata/blob/62e90895547a1c3992e4a4c3055d78ebbd215e95/README.md"
+      ],
+      [
+        "src/expert_cache.rs",
+        "https://github.com/RustingStudio/RustingStrata/blob/62e90895547a1c3992e4a4c3055d78ebbd215e95/src/expert_cache.rs"
+      ],
+      [
+        "docs/BENCHMARKS.md",
+        "https://github.com/RustingStudio/RustingStrata/blob/62e90895547a1c3992e4a4c3055d78ebbd215e95/docs/BENCHMARKS.md"
+      ],
+      [
+        "docs/SUPPORTED_GPUS.md",
+        "https://github.com/RustingStudio/RustingStrata/blob/62e90895547a1c3992e4a4c3055d78ebbd215e95/docs/SUPPORTED_GPUS.md"
+      ],
+      [
+        "Project license · RustingStrata License 1.0",
+        "https://github.com/RustingStudio/RustingStrata/blob/62e90895547a1c3992e4a4c3055d78ebbd215e95/LICENSE.md"
+      ]
+    ],
+    "source_review": {
+      "checked_at": "2026-12-01",
+      "repository": "https://github.com/RustingStudio/RustingStrata",
+      "revision": "62e90895547a1c3992e4a4c3055d78ebbd215e95",
+      "summary_sources": [
+        "https://github.com/RustingStudio/RustingStrata/blob/62e90895547a1c3992e4a4c3055d78ebbd215e95/README.md"
+      ]
+    }
+  },
+  "turbo-fieldfare": {
+    "summary": "TurboFieldfare serves Gemma 4 26B-A4B on Apple Silicon using a model-specific weight layout. The application, CLI and local API share the native Swift and Metal runtime.",
+    "decisions": [
+      {
+        "title": "Read routed experts from packed storage",
+        "body": "Shared model weights stay resident. Routed expert weights are laid out for positional reads into reusable slots. A miss trades storage latency for a smaller resident expert set, and kernel execution consumes the packed weights on Metal.",
+        "id": "d01",
+        "legacy_anchor": "decision-read-routed-experts-from-packed-storage",
+        "source_urls": [
+          "https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/README.md",
+          "https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Infrastructure/Streaming/PreadExpertStreamer.swift"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "title": "Budget the requested context before admitting it",
+        "body": "The admission policy adds KV geometry, runtime working space and page-aligned extra expert slots. It reserves host memory for the OS and file cache. The CLI, app and server consult the same estimate, so a larger expert cache can reduce admissible context.",
+        "id": "d02",
+        "legacy_anchor": "decision-budget-the-requested-context-before-admitting-it",
+        "source_urls": [
+          "https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Runtime/Configuration/ContextAdmission.swift"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "fit": "Useful for studying bounded-memory MoE inference on Macs. The reported small footprint depends on the packed model, expert slots and context length. Other architectures need their own layout and kernels.",
+    "sources": [
+      [
+        "README.md",
+        "https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/README.md"
+      ],
+      [
+        "Sources/TurboFieldfare/Infrastructure/Streaming/PreadExpertStreamer.swift",
+        "https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Infrastructure/Streaming/PreadExpertStreamer.swift"
+      ],
+      [
+        "Sources/TurboFieldfare/Runtime/Configuration/ContextAdmission.swift",
+        "https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Runtime/Configuration/ContextAdmission.swift"
+      ],
+      [
+        "Project license · Apache-2.0",
+        "https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/LICENSE"
+      ]
+    ],
+    "source_review": {
+      "checked_at": "2026-12-01",
+      "repository": "https://github.com/drumih/turbo-fieldfare",
+      "revision": "f24e598528b19331eca79d79e7c5150832362bb7",
+      "summary_sources": [
+        "https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/README.md"
+      ]
+    }
+  },
+  "slipstream": {
+    "summary": "Slipstream adapts TurboFieldfare's SSD expert streaming to a Qwen MoE model on Apple Silicon. Its evaluation follows the trade-off between expert slots, process footprint and generation speed.",
+    "decisions": [
+      {
+        "title": "Give recent routes more weight",
+        "body": "Each layer has a bounded set of expert slots. The cache uses frequency counts that decay so an old topic eventually loses its hold on memory. The author evaluated predictive prefetch and left it disabled in the reported configuration.",
+        "id": "d01",
+        "legacy_anchor": "decision-give-recent-routes-more-weight",
+        "source_urls": [
+          "https://github.com/dwijenpatel/slipstream/blob/3a892465729406944778a24064664d817617f558/README.md",
+          "https://github.com/dwijenpatel/slipstream/blob/3a892465729406944778a24064664d817617f558/Sources/TurboFieldfare/Runtime/Inference/ModelExpertIO.swift"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "title": "Restore a prompt at an exact state boundary",
+        "body": "A snapshot stores the processed token position and prompt hash together with attention K/V and recurrent or convolution state. Restore checks section sizes against the current configuration. This preserves states that cannot be sliced into arbitrary token blocks.",
+        "id": "d02",
+        "legacy_anchor": "decision-restore-a-prompt-at-an-exact-state-boundary",
+        "source_urls": [
+          "https://github.com/dwijenpatel/slipstream/blob/3a892465729406944778a24064664d817617f558/Sources/TurboFieldfare/Runtime/KVCache/KVSnapshot.swift"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "title": "Measure the cost of smaller caches",
+        "body": "On the author's 24 GB M5 MacBook Pro and 2,940-token prompt, the Qwen3.6 run reports 27.1 decode tokens/s at 2.5 GB footprint and 31.1 at 5.6 GB. These points describe the same measured workload at different memory budgets.",
+        "id": "d03",
+        "legacy_anchor": "decision-measure-the-cost-of-smaller-caches",
+        "source_urls": [
+          "https://github.com/dwijenpatel/slipstream/blob/3a892465729406944778a24064664d817617f558/README.md"
+        ],
+        "evidence_kind": "author_benchmark"
+      }
+    ],
+    "fit": "A compact case study in model-specific streaming and resumable sessions. The author benchmarks a particular model pack and Mac with controlled file-cache preparation. Cold storage and different input routes can change both latency and throughput.",
+    "sources": [
+      [
+        "README.md",
+        "https://github.com/dwijenpatel/slipstream/blob/3a892465729406944778a24064664d817617f558/README.md"
+      ],
+      [
+        "Sources/TurboFieldfare/Runtime/KVCache/KVSnapshot.swift",
+        "https://github.com/dwijenpatel/slipstream/blob/3a892465729406944778a24064664d817617f558/Sources/TurboFieldfare/Runtime/KVCache/KVSnapshot.swift"
+      ],
+      [
+        "Sources/TurboFieldfare/Runtime/Inference/ModelExpertIO.swift",
+        "https://github.com/dwijenpatel/slipstream/blob/3a892465729406944778a24064664d817617f558/Sources/TurboFieldfare/Runtime/Inference/ModelExpertIO.swift"
+      ],
+      [
+        "Project license · Apache-2.0",
+        "https://github.com/dwijenpatel/slipstream/blob/3a892465729406944778a24064664d817617f558/LICENSE"
+      ]
+    ],
+    "source_review": {
+      "checked_at": "2026-12-01",
+      "repository": "https://github.com/dwijenpatel/slipstream",
+      "revision": "3a892465729406944778a24064664d817617f558",
+      "summary_sources": [
+        "https://github.com/dwijenpatel/slipstream/blob/3a892465729406944778a24064664d817617f558/README.md"
+      ]
+    }
+  },
+  "diskllm": {
+    "summary": "DiskLLM wraps a patched llama.cpp server with model management and persistent sessions. Its SSD path addresses attention state, a separate memory cost from loading model weights.",
+    "decisions": [
+      {
+        "title": "Back KV storage with a mapped file",
+        "body": "The patched backend opens an SSD-backed mapping and keeps an active attention window. The OS can retain mapped pages in physical memory. The published Qwen2.5 7B memory comparison also bounds KV allocation to 2,048 positions, which limits conclusions about full-history attention.",
+        "id": "d01",
+        "legacy_anchor": "decision-back-kv-storage-with-a-mapped-file",
+        "source_urls": [
+          "https://github.com/shivnathtathe/diskllm/blob/6942cab647f868c581bddce5fe73ff23def5e036/README.md",
+          "https://github.com/shivnathtathe/diskllm/blob/6942cab647f868c581bddce5fe73ff23def5e036/docs/how-it-works.md"
+        ],
+        "evidence_kind": "official_docs"
+      },
+      {
+        "title": "Publish a session after the server saves its slot",
+        "body": "The CLI names a saved slot and writes through a temporary session file before replacing the destination. A later invocation restores server state rather than replaying the entire conversation. Reuse depends on a compatible backend and model.",
+        "id": "d02",
+        "legacy_anchor": "decision-publish-a-session-after-the-server-saves-its-slot",
+        "source_urls": [
+          "https://github.com/shivnathtathe/diskllm/blob/6942cab647f868c581bddce5fe73ff23def5e036/diskllm/sessions.py"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "fit": "Useful for measuring private memory, file-backed residency and resume latency separately. The published CPU throughput figures span different workloads and do not establish an engine-wide speedup.",
+    "sources": [
+      [
+        "README.md",
+        "https://github.com/shivnathtathe/diskllm/blob/6942cab647f868c581bddce5fe73ff23def5e036/README.md"
+      ],
+      [
+        "docs/how-it-works.md",
+        "https://github.com/shivnathtathe/diskllm/blob/6942cab647f868c581bddce5fe73ff23def5e036/docs/how-it-works.md"
+      ],
+      [
+        "diskllm/sessions.py",
+        "https://github.com/shivnathtathe/diskllm/blob/6942cab647f868c581bddce5fe73ff23def5e036/diskllm/sessions.py"
+      ],
+      [
+        "scripts/build_llama.sh",
+        "https://github.com/shivnathtathe/diskllm/blob/6942cab647f868c581bddce5fe73ff23def5e036/scripts/build_llama.sh"
+      ],
+      [
+        "Project license · MIT",
+        "https://github.com/shivnathtathe/diskllm/blob/6942cab647f868c581bddce5fe73ff23def5e036/LICENSE"
+      ]
+    ],
+    "source_review": {
+      "checked_at": "2026-12-01",
+      "repository": "https://github.com/shivnathtathe/diskllm",
+      "revision": "6942cab647f868c581bddce5fe73ff23def5e036",
+      "summary_sources": [
+        "https://github.com/shivnathtathe/diskllm/blob/6942cab647f868c581bddce5fe73ff23def5e036/README.md"
+      ]
+    }
+  },
+  "tensorfold": {
+    "summary": "TensorFold loads checkpoints and tokenizes and serves requests from a Zig binary. The supported-model matrix ties concrete checkpoint variants to particular accelerator configurations and checked runs.",
+    "decisions": [
+      {
+        "title": "Share physical pages behind virtual KV storage",
+        "body": "The Vulkan backend manages sparse K/V buffers with reference-counted physical pages. The reviewed implementation uses 256-token pages and groups allocations into slabs. A snapshot can retain references while the pool tracks which pages can be reused.",
+        "id": "d01",
+        "legacy_anchor": "decision-share-physical-pages-behind-virtual-kv-storage",
+        "source_urls": [
+          "https://github.com/ashhart/TensorFold/blob/6dbc31b5cb18553d421abab6304d340be2a26170/engines/vulkan_tf/src/paged_kv.zig"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "title": "Keep upload buffers alive through CUDA replay",
+        "body": "CUDA graph replay requires stable addresses. The project's copy-source contract ties host storage to the relevant driver, context and stream. Completion must be observed before reuse so a later request cannot overwrite memory still consumed by a graph.",
+        "id": "d02",
+        "legacy_anchor": "decision-keep-upload-buffers-alive-through-cuda-replay",
+        "source_urls": [
+          "https://github.com/ashhart/TensorFold/blob/6dbc31b5cb18553d421abab6304d340be2a26170/docs/runtime/cuda-copy-sources.md"
+        ],
+        "evidence_kind": "official_docs"
+      }
+    ],
+    "fit": "Consult the model matrix before choosing hardware. For example, the reviewed Qwen3.8 Flash Next MLX six-bit entry records a Metal run on an M5 Ultra. The Vulkan cache implementation documents a narrower subsystem than qualification of that model.",
+    "sources": [
+      [
+        "README.md",
+        "https://github.com/ashhart/TensorFold/blob/6dbc31b5cb18553d421abab6304d340be2a26170/README.md"
+      ],
+      [
+        "docs/supported-models.md",
+        "https://github.com/ashhart/TensorFold/blob/6dbc31b5cb18553d421abab6304d340be2a26170/docs/supported-models.md"
+      ],
+      [
+        "engines/vulkan_tf/src/paged_kv.zig",
+        "https://github.com/ashhart/TensorFold/blob/6dbc31b5cb18553d421abab6304d340be2a26170/engines/vulkan_tf/src/paged_kv.zig"
+      ],
+      [
+        "zig/src/core/safetensors.zig",
+        "https://github.com/ashhart/TensorFold/blob/6dbc31b5cb18553d421abab6304d340be2a26170/zig/src/core/safetensors.zig"
+      ],
+      [
+        "docs/runtime/cuda-copy-sources.md",
+        "https://github.com/ashhart/TensorFold/blob/6dbc31b5cb18553d421abab6304d340be2a26170/docs/runtime/cuda-copy-sources.md"
+      ],
+      [
+        "THIRD_PARTY_NOTICES.md",
+        "https://github.com/ashhart/TensorFold/blob/6dbc31b5cb18553d421abab6304d340be2a26170/THIRD_PARTY_NOTICES.md"
+      ],
+      [
+        "docs/credits.md",
+        "https://github.com/ashhart/TensorFold/blob/6dbc31b5cb18553d421abab6304d340be2a26170/docs/credits.md"
+      ],
+      [
+        "Project license · Apache-2.0",
+        "https://github.com/ashhart/TensorFold/blob/6dbc31b5cb18553d421abab6304d340be2a26170/LICENSE"
+      ]
+    ],
+    "source_review": {
+      "checked_at": "2026-12-01",
+      "repository": "https://github.com/ashhart/TensorFold",
+      "revision": "6dbc31b5cb18553d421abab6304d340be2a26170",
+      "summary_sources": [
+        "https://github.com/ashhart/TensorFold/blob/6dbc31b5cb18553d421abab6304d340be2a26170/README.md"
+      ]
+    }
+  },
+  "vllm-cpp": {
+    "summary": "vllm.cpp ports the vLLM serving core into a native C++ library with a versioned C API. Text execution uses its own tensor and device layer. The project documents provenance for serving logic and selected kernels.",
+    "decisions": [
+      {
+        "title": "Admit work at a generation-step boundary",
+        "body": "The V1-style scheduler accounts for available token budget and KV blocks as it assembles a step. Mixing requests this way lets newly ready work enter without waiting for every sequence in an earlier batch to finish.",
+        "id": "d01",
+        "legacy_anchor": "decision-admit-work-at-a-generation-step-boundary",
+        "source_urls": [
+          "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/src/vllm/v1/core/sched/scheduler.cpp"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "title": "Schedule around reusable prompt prefixes",
+        "body": "The SGLang compatibility options include radix prefix caching and longest-prefix-match scheduling. Reusing an existing prompt prefix can save prefill, while favoring cache hits changes which waiting request runs next.",
+        "id": "d02",
+        "legacy_anchor": "decision-schedule-around-reusable-prompt-prefixes",
+        "source_urls": [
+          "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/docs/SGLANG-COMPAT.md"
+        ],
+        "evidence_kind": "official_docs"
+      },
+      {
+        "title": "Keep native integration separate from kernel provenance",
+        "body": "Applications call a flat C ABI. MLX can provide GEMM on the Apple path, and the authors credit several upstream projects for individual kernels. The optional diarization component brings a separate ggml dependency.",
+        "id": "d03",
+        "legacy_anchor": "decision-keep-native-integration-separate-from-kernel-provenance",
+        "source_urls": [
+          "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/README.md"
+        ],
+        "evidence_kind": "official_docs"
+      }
+    ],
+    "fit": "A candidate for embedding a scheduler and GGUF inference in a native application. Backend coverage varies by model and operation. Compare generated tokens, quantization and the baseline revision before interpreting the project's throughput reports.",
+    "sources": [
+      [
+        "README.md",
+        "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/README.md"
+      ],
+      [
+        "src/vllm/v1/core/sched/scheduler.cpp",
+        "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/src/vllm/v1/core/sched/scheduler.cpp"
+      ],
+      [
+        "docs/SGLANG-COMPAT.md",
+        "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/docs/SGLANG-COMPAT.md"
+      ],
+      [
+        "Project license · Apache-2.0",
+        "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/LICENSE"
+      ]
+    ],
+    "source_review": {
+      "checked_at": "2026-12-01",
+      "repository": "https://github.com/localai-org/vllm.cpp",
+      "revision": "64e9a39ecb3d593b15fb360055b8963f5ad6b123",
+      "summary_sources": [
+        "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/README.md"
+      ]
+    }
+  },
+  "mistral-rs": {
+    "summary": "mistral.rs exposes a native inference engine through CLI, server and SDK interfaces. Model families select their loaders and operators; the engine can place layers across devices and use paged attention where supported.",
+    "decisions": [
+      {
+        "title": "Quantize eligible weights during load",
+        "body": "The pipeline can replace supported linear modules with quantized implementations. Loading and conversion consume time and temporary memory. The chosen representation and device have to support subsequent execution.",
+        "id": "d01",
+        "legacy_anchor": "decision-quantize-eligible-weights-during-load",
+        "source_urls": [
+          "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-core/src/pipeline/isq.rs"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "title": "Allocate KV slots as sequences advance",
+        "body": "The paged scheduler keeps waiting and running sequence groups and requests slots according to the positions to be executed. KV capacity therefore affects when the next prompt can enter alongside decode work.",
+        "id": "d02",
+        "legacy_anchor": "decision-allocate-kv-slots-as-sequences-advance",
+        "source_urls": [
+          "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-core/src/paged_attention/scheduler.rs"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "title": "Choose how many layers each device can hold",
+        "body": "The automatic mapper estimates device capacity and accounts for model and context costs. Layer placement depends on the requested workload and available devices, so a mapping for short prompts can be unsuitable for long-context serving.",
+        "id": "d03",
+        "legacy_anchor": "decision-choose-how-many-layers-each-device-can-hold",
+        "source_urls": [
+          "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-core/src/pipeline/loaders/auto_device_map.rs"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "fit": "Useful when deployment starts from a supported Hugging Face checkpoint and the final quantization or device layout depends on the host. Model notes specify which combinations support GGUF, in-situ quantization and accelerated attention.",
+    "sources": [
+      [
+        "README.md",
+        "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/README.md"
+      ],
+      [
+        "mistralrs-core/src/paged_attention/scheduler.rs",
+        "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-core/src/paged_attention/scheduler.rs"
+      ],
+      [
+        "mistralrs-core/src/pipeline/isq.rs",
+        "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-core/src/pipeline/isq.rs"
+      ],
+      [
+        "mistralrs-core/src/pipeline/loaders/auto_device_map.rs",
+        "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-core/src/pipeline/loaders/auto_device_map.rs"
+      ],
+      [
+        "mistralrs-core/third_party/flashinfer_gdn/README.md",
+        "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-core/third_party/flashinfer_gdn/README.md"
+      ],
+      [
+        "mistralrs-core/third_party/ggml_gdn/README.md",
+        "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-core/third_party/ggml_gdn/README.md"
+      ],
+      [
+        "mistralrs-paged-attn/third_party/flash-attention/README.md",
+        "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-paged-attn/third_party/flash-attention/README.md"
+      ],
+      [
+        "Project license · MIT",
+        "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/LICENSE"
+      ]
+    ],
+    "source_review": {
+      "checked_at": "2026-12-01",
+      "repository": "https://github.com/EricLBuehler/mistral.rs",
+      "revision": "21da642fdd2210c30ca4028e1eabdd28e9c602fd",
+      "summary_sources": [
+        "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/README.md"
+      ]
+    }
+  },
+  "tensorrt-edge-llm": {
+    "summary": "TensorRT Edge-LLM packages language and vision-language inference for NVIDIA edge hardware. The documented native route exports a checkpoint to ONNX and builds TensorRT engines for execution on the target.",
+    "decisions": [
+      {
+        "title": "Build an engine for the deployed configuration",
+        "body": "The native workflow exports model components, builds TensorRT engines and passes their directory to the C++ runtime. A deployment can reuse matching cached engines on later launches. A changed target or build configuration may require another build.",
+        "id": "d01",
+        "legacy_anchor": "decision-build-an-engine-for-the-deployed-configuration",
+        "source_urls": [
+          "https://github.com/NVIDIA/TensorRT-Edge-LLM/blob/513dcd18291e587c80928911a480761352f3c2d8/docs/source/user_guide/getting_started/quick-start-guide.md"
+        ],
+        "evidence_kind": "official_docs"
+      },
+      {
+        "title": "Verify draft candidates with a matched target",
+        "body": "The project documents separate contracts for EAGLE, MTP and block drafters. Base and draft components are exported as a supported pair and built for the target. For Qwen3.5-4B, the documented DFlash example proposes a block of sixteen positions per draft pass.",
+        "id": "d02",
+        "legacy_anchor": "decision-verify-draft-candidates-with-a-matched-target",
+        "source_urls": [
+          "https://github.com/NVIDIA/TensorRT-Edge-LLM/blob/513dcd18291e587c80928911a480761352f3c2d8/docs/source/user_guide/examples/speculative-decoding.md"
+        ],
+        "evidence_kind": "official_docs"
+      }
+    ],
+    "fit": "Suitable for a fixed device and supported checkpoint. Keep the export, engine build settings, runtime version and target hardware together. Extra multimodal or draft engines require additional storage and working memory.",
+    "sources": [
+      [
+        "README.md",
+        "https://github.com/NVIDIA/TensorRT-Edge-LLM/blob/513dcd18291e587c80928911a480761352f3c2d8/README.md"
+      ],
+      [
+        "docs/source/user_guide/getting_started/quick-start-guide.md",
+        "https://github.com/NVIDIA/TensorRT-Edge-LLM/blob/513dcd18291e587c80928911a480761352f3c2d8/docs/source/user_guide/getting_started/quick-start-guide.md"
+      ],
+      [
+        "docs/source/user_guide/examples/speculative-decoding.md",
+        "https://github.com/NVIDIA/TensorRT-Edge-LLM/blob/513dcd18291e587c80928911a480761352f3c2d8/docs/source/user_guide/examples/speculative-decoding.md"
+      ],
+      [
+        "cpp/runtime/llmInferenceRuntime.h",
+        "https://github.com/NVIDIA/TensorRT-Edge-LLM/blob/513dcd18291e587c80928911a480761352f3c2d8/cpp/runtime/llmInferenceRuntime.h"
+      ],
+      [
+        "Project license · Apache-2.0",
+        "https://github.com/NVIDIA/TensorRT-Edge-LLM/blob/513dcd18291e587c80928911a480761352f3c2d8/LICENSE"
+      ]
+    ],
+    "source_review": {
+      "checked_at": "2026-12-01",
+      "repository": "https://github.com/NVIDIA/TensorRT-Edge-LLM",
+      "revision": "513dcd18291e587c80928911a480761352f3c2d8",
+      "summary_sources": [
+        "https://github.com/NVIDIA/TensorRT-Edge-LLM/blob/513dcd18291e587c80928911a480761352f3c2d8/README.md"
+      ]
+    }
+  },
+  "litert-lm": {
+    "summary": "LiteRT-LM adds model packaging and a generation loop to Google's LiteRT runtime. Its executor prepares input buffers and invokes compiled model signatures for prompt processing and incremental decode.",
+    "decisions": [
+      {
+        "title": "Run prefill and decode through separate signatures",
+        "body": "The executor reads model metadata, resolves the compiled model's input shapes and prepares buffers for the relevant signature. Prefill operates on a prompt span; decode consumes the next position while carrying attention state forward.",
+        "id": "d01",
+        "legacy_anchor": "decision-run-prefill-and-decode-through-separate-signatures",
+        "source_urls": [
+          "https://github.com/google-ai-edge/LiteRT-LM/blob/e292e4431aa8e04a0878628b75484ac69544302f/runtime/executor/llm_litert_compiled_model_executor.cc"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "title": "Choose accelerators per component",
+        "body": "Engine settings accept a language backend and separate optional choices for vision, audio and sampling. An application can place the stages differently when a device accelerates only part of the workload.",
+        "id": "d02",
+        "legacy_anchor": "decision-choose-accelerators-per-component",
+        "source_urls": [
+          "https://github.com/google-ai-edge/LiteRT-LM/blob/e292e4431aa8e04a0878628b75484ac69544302f/runtime/engine/engine_settings.h"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "fit": "Useful for shipping an on-device application with a prepared model artifact. Available execution paths depend on the artifact, accelerator and device integration. Verify optional vision, audio and sampling components for the intended target.",
+    "sources": [
+      [
+        "README.md",
+        "https://github.com/google-ai-edge/LiteRT-LM/blob/e292e4431aa8e04a0878628b75484ac69544302f/README.md"
+      ],
+      [
+        "runtime/engine/engine_settings.h",
+        "https://github.com/google-ai-edge/LiteRT-LM/blob/e292e4431aa8e04a0878628b75484ac69544302f/runtime/engine/engine_settings.h"
+      ],
+      [
+        "runtime/executor/llm_litert_compiled_model_executor.cc",
+        "https://github.com/google-ai-edge/LiteRT-LM/blob/e292e4431aa8e04a0878628b75484ac69544302f/runtime/executor/llm_litert_compiled_model_executor.cc"
+      ],
+      [
+        "Project license · Apache-2.0",
+        "https://github.com/google-ai-edge/LiteRT-LM/blob/e292e4431aa8e04a0878628b75484ac69544302f/LICENSE"
+      ]
+    ],
+    "source_review": {
+      "checked_at": "2026-12-01",
+      "repository": "https://github.com/google-ai-edge/LiteRT-LM",
+      "revision": "e292e4431aa8e04a0878628b75484ac69544302f",
+      "summary_sources": [
+        "https://github.com/google-ai-edge/LiteRT-LM/blob/e292e4431aa8e04a0878628b75484ac69544302f/README.md"
+      ]
+    }
+  },
+  "lemonade": {
+    "summary": "Lemonade serves local models through a common API. A model registry and backend descriptors determine which external engine and device combination will handle a request. Recipes cover text, audio and image workloads.",
+    "decisions": [
+      {
+        "title": "Resolve a model to a backend recipe",
+        "body": "Backend descriptors specify parameters and devices per recipe. A llama.cpp model can expose several backend choices, while the FastFlowLM recipe designates the NPU path. Serving and capability checks therefore depend on the registered recipe.",
+        "id": "d01",
+        "legacy_anchor": "decision-resolve-a-model-to-a-backend-recipe",
+        "source_urls": [
+          "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/docs/dev/backends-reference.md"
+        ],
+        "evidence_kind": "official_docs"
+      },
+      {
+        "title": "Include auxiliary weights in the context budget",
+        "body": "The context-budget helper estimates weight occupancy from the registry size or the combined main, vision projector and draft weights. The resulting context limit must also respect model and runtime bounds. Adding a draft or projector can reduce available headroom.",
+        "id": "d02",
+        "legacy_anchor": "decision-include-auxiliary-weights-in-the-context-budget",
+        "source_urls": [
+          "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/src/cpp/include/lemon/auto_context_budget.h"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "fit": "A useful reference for an application that needs one service across CPU, GPU and NPU. Performance and operator support follow the chosen recipe, engine build and model. The official backend matrix gives OS-specific combinations.",
+    "sources": [
+      [
+        "README.md",
+        "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/README.md"
+      ],
+      [
+        "docs/dev/backends-reference.md",
+        "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/docs/dev/backends-reference.md"
+      ],
+      [
+        "src/cpp/server/model_manager.cpp",
+        "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/src/cpp/server/model_manager.cpp"
+      ],
+      [
+        "src/cpp/include/lemon/auto_context_budget.h",
+        "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/src/cpp/include/lemon/auto_context_budget.h"
+      ],
+      [
+        "Project license · Apache-2.0",
+        "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/LICENSE"
+      ]
+    ],
+    "source_review": {
+      "checked_at": "2026-12-01",
+      "repository": "https://github.com/lemonade-sdk/lemonade",
+      "revision": "baf2515c040bc673d43b6becddf99bac13afbfca",
+      "summary_sources": [
+        "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/README.md"
+      ]
+    }
+  },
+  "mlx-vlm": {
+    "summary": "MLX-VLM couples a visual encoder and a language model on MLX, with CLI and server entry points. The reviewed project also documents an MLX CUDA installation for Linux and WSL2. Model-specific instructions define image and video preprocessing.",
+    "decisions": [
+      {
+        "title": "Cache the visual encoder's projected output",
+        "body": "The feature cache records the result of the vision tower and projection. Keys can incorporate processed pixels and image layout metadata. A later question can reuse visual embeddings before the language model consumes its own prompt.",
+        "id": "d01",
+        "legacy_anchor": "decision-cache-the-visual-encoder-s-projected-output",
+        "source_urls": [
+          "https://github.com/Neywa-Labs/mlx-vlm/blob/7150870c0ebfd8e3b07f8bb41d0c7f939998b4f6/mlx_vlm/vision_cache.py"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "title": "Make prefix identity include multimodal input",
+        "body": "The prefix coordinator chains hashes over token blocks and extra context such as image identity. Dense KV layers use blocks; recurrent or windowed layers resume from compatible checkpoints. Reuse starts at a boundary supported by the model's cache groups.",
+        "id": "d02",
+        "legacy_anchor": "decision-make-prefix-identity-include-multimodal-input",
+        "source_urls": [
+          "https://github.com/Neywa-Labs/mlx-vlm/blob/7150870c0ebfd8e3b07f8bb41d0c7f939998b4f6/mlx_vlm/apc.py"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "fit": "Useful for repeated questions about the same media and for concurrent multimodal generation. Identical prompt tokens may refer to different images. Reusable state must include the media identity and the cache structure used by the decoder.",
+    "sources": [
+      [
+        "README.md",
+        "https://github.com/Neywa-Labs/mlx-vlm/blob/7150870c0ebfd8e3b07f8bb41d0c7f939998b4f6/README.md"
+      ],
+      [
+        "mlx_vlm/vision_cache.py",
+        "https://github.com/Neywa-Labs/mlx-vlm/blob/7150870c0ebfd8e3b07f8bb41d0c7f939998b4f6/mlx_vlm/vision_cache.py"
+      ],
+      [
+        "mlx_vlm/apc.py",
+        "https://github.com/Neywa-Labs/mlx-vlm/blob/7150870c0ebfd8e3b07f8bb41d0c7f939998b4f6/mlx_vlm/apc.py"
+      ],
+      [
+        "pyproject.toml",
+        "https://github.com/Neywa-Labs/mlx-vlm/blob/7150870c0ebfd8e3b07f8bb41d0c7f939998b4f6/pyproject.toml"
+      ],
+      [
+        "Project license · MIT",
+        "https://github.com/Neywa-Labs/mlx-vlm/blob/7150870c0ebfd8e3b07f8bb41d0c7f939998b4f6/LICENSE"
+      ]
+    ],
+    "source_review": {
+      "checked_at": "2026-12-01",
+      "repository": "https://github.com/Neywa-Labs/mlx-vlm",
+      "revision": "7150870c0ebfd8e3b07f8bb41d0c7f939998b4f6",
+      "summary_sources": [
+        "https://github.com/Neywa-Labs/mlx-vlm/blob/7150870c0ebfd8e3b07f8bb41d0c7f939998b4f6/README.md"
+      ]
+    }
+  },
+  "mlx-audio": {
+    "summary": "MLX Audio provides model-specific speech generation, transcription, speech-to-speech and voice activity pipelines. Separate entry points load the model for the task. Optional dependencies differ between model families.",
+    "decisions": [
+      {
+        "title": "Turn frame probabilities into speech intervals",
+        "body": "The Silero implementation processes 512-sample frames at 16 kHz or 256 at 8 kHz. A lower release threshold and minimum silence duration stabilize segment boundaries. Added padding retains context around detected speech.",
+        "id": "d01",
+        "legacy_anchor": "decision-turn-frame-probabilities-into-speech-intervals",
+        "source_urls": [
+          "https://github.com/Neywa-Labs/mlx-audio/blob/03b461e13f5569d18df085974dd1ac067b2897ff/mlx_audio/vad/models/silero_vad/silero_vad.py"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "title": "Stream or assemble generated audio",
+        "body": "The TTS generator iterates model output and uses sample-rate information to play, write or join chunks. Output latency depends on when the chosen model yields audio and whether the caller buffers it for a file.",
+        "id": "d02",
+        "legacy_anchor": "decision-stream-or-assemble-generated-audio",
+        "source_urls": [
+          "https://github.com/Neywa-Labs/mlx-audio/blob/03b461e13f5569d18df085974dd1ac067b2897ff/mlx_audio/tts/generate.py"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "fit": "Useful for local speech pipelines on Apple Silicon. Select the model, sample rate, generation mode and output format for the application. Measure time to first audio separately from total time to generate an utterance.",
+    "sources": [
+      [
+        "README.md",
+        "https://github.com/Neywa-Labs/mlx-audio/blob/03b461e13f5569d18df085974dd1ac067b2897ff/README.md"
+      ],
+      [
+        "mlx_audio/vad/models/silero_vad/silero_vad.py",
+        "https://github.com/Neywa-Labs/mlx-audio/blob/03b461e13f5569d18df085974dd1ac067b2897ff/mlx_audio/vad/models/silero_vad/silero_vad.py"
+      ],
+      [
+        "mlx_audio/tts/generate.py",
+        "https://github.com/Neywa-Labs/mlx-audio/blob/03b461e13f5569d18df085974dd1ac067b2897ff/mlx_audio/tts/generate.py"
+      ],
+      [
+        "pyproject.toml",
+        "https://github.com/Neywa-Labs/mlx-audio/blob/03b461e13f5569d18df085974dd1ac067b2897ff/pyproject.toml"
+      ],
+      [
+        "Project license · MIT",
+        "https://github.com/Neywa-Labs/mlx-audio/blob/03b461e13f5569d18df085974dd1ac067b2897ff/LICENSE"
+      ]
+    ],
+    "source_review": {
+      "checked_at": "2026-12-01",
+      "repository": "https://github.com/Neywa-Labs/mlx-audio",
+      "revision": "03b461e13f5569d18df085974dd1ac067b2897ff",
+      "summary_sources": [
+        "https://github.com/Neywa-Labs/mlx-audio/blob/03b461e13f5569d18df085974dd1ac067b2897ff/README.md"
+      ]
+    }
+  },
+  "prima-cpp": {
+    "summary": "prima.cpp extends llama.cpp with distributed execution across heterogeneous devices. The coordinator assigns a layer window per rank, and each rank can run a different number of its layers on an accelerator.",
+    "decisions": [
+      {
+        "title": "Profile each participant before assigning layers",
+        "body": "The default scheduler uses device characteristics to choose layer windows and GPU placement. The profiler measures backend compute on model-relevant operations. Manual layer windows bypass automatic assignment and allow controlled experiments on an imbalanced cluster.",
+        "id": "d01",
+        "legacy_anchor": "decision-profile-each-participant-before-assigning-layers",
+        "source_urls": [
+          "https://github.com/OpenCPIL/prima.cpp/blob/288df6a2cc2120387e12d6f40798f30cc525c9ea/README.md",
+          "https://github.com/OpenCPIL/prima.cpp/blob/288df6a2cc2120387e12d6f40798f30cc525c9ea/common/profiler.cpp"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "title": "Overlap layer access with computation",
+        "body": "Memory-mapped weights let the operating system reclaim file-backed pages. The default path advises prefetch of upcoming weights; an explicit mode can force reads after computation. Extra overlap trades against memory pressure and storage contention.",
+        "id": "d02",
+        "legacy_anchor": "decision-overlap-layer-access-with-computation",
+        "source_urls": [
+          "https://github.com/OpenCPIL/prima.cpp/blob/288df6a2cc2120387e12d6f40798f30cc525c9ea/README.md"
+        ],
+        "evidence_kind": "official_docs"
+      }
+    ],
+    "fit": "A capacity-oriented option for a home cluster whose aggregate memory exceeds any single device. Storage speed, free memory, compute balance and network handoffs all enter the latency budget.",
+    "sources": [
+      [
+        "README.md",
+        "https://github.com/OpenCPIL/prima.cpp/blob/288df6a2cc2120387e12d6f40798f30cc525c9ea/README.md"
+      ],
+      [
+        "common/profiler.cpp",
+        "https://github.com/OpenCPIL/prima.cpp/blob/288df6a2cc2120387e12d6f40798f30cc525c9ea/common/profiler.cpp"
+      ],
+      [
+        "src/network-utils.cpp",
+        "https://github.com/OpenCPIL/prima.cpp/blob/288df6a2cc2120387e12d6f40798f30cc525c9ea/src/network-utils.cpp"
+      ],
+      [
+        "Project license · MIT",
+        "https://github.com/OpenCPIL/prima.cpp/blob/288df6a2cc2120387e12d6f40798f30cc525c9ea/LICENSE"
+      ]
+    ],
+    "source_review": {
+      "checked_at": "2026-12-01",
+      "repository": "https://github.com/OpenCPIL/prima.cpp",
+      "revision": "288df6a2cc2120387e12d6f40798f30cc525c9ea",
+      "summary_sources": [
+        "https://github.com/OpenCPIL/prima.cpp/blob/288df6a2cc2120387e12d6f40798f30cc525c9ea/README.md"
+      ]
+    }
+  },
+  "cake": {
+    "summary": "Cake runs text, image and voice models on one machine or across a heterogeneous cluster. The master coordinates the inference path while workers execute assigned pieces of the model.",
+    "decisions": [
+      {
+        "title": "Assign blocks to workers by topology",
+        "body": "Automatic discovery can use mDNS and device reports. The master assigns work across participants, or an operator can provide an explicit mapping from model layer names to worker endpoints. Placement determines which intermediate tensors must travel over the network.",
+        "id": "d01",
+        "legacy_anchor": "decision-assign-blocks-to-workers-by-topology",
+        "source_urls": [
+          "https://github.com/evilsocket/cake/blob/be522af17a4a4da3e1113682ba39689c634d513f/docs/clustering.md"
+        ],
+        "evidence_kind": "official_docs"
+      },
+      {
+        "title": "Transfer weights before the worker serves requests",
+        "body": "Automatic provisioning streams the assigned weights to workers, which can retain them locally. Manual deployment can instead prepare per-worker bundles. Startup traffic and steady-state activation traffic are different costs.",
+        "id": "d02",
+        "legacy_anchor": "decision-transfer-weights-before-the-worker-serves-requests",
+        "source_urls": [
+          "https://github.com/evilsocket/cake/blob/be522af17a4a4da3e1113682ba39689c634d513f/README.md",
+          "https://github.com/evilsocket/cake/blob/be522af17a4a4da3e1113682ba39689c634d513f/docs/clustering.md",
+          "https://github.com/evilsocket/cake/blob/be522af17a4a4da3e1113682ba39689c634d513f/cake-core/src/cake/sharding/worker.rs"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "fit": "Useful for pooling consumer devices or deploying a manually partitioned model. The slowest assigned compute stage and network transfers can dominate latency even when the cluster has enough total memory.",
+    "sources": [
+      [
+        "README.md",
+        "https://github.com/evilsocket/cake/blob/be522af17a4a4da3e1113682ba39689c634d513f/README.md"
+      ],
+      [
+        "docs/clustering.md",
+        "https://github.com/evilsocket/cake/blob/be522af17a4a4da3e1113682ba39689c634d513f/docs/clustering.md"
+      ],
+      [
+        "cake-core/src/cake/sharding/worker.rs",
+        "https://github.com/evilsocket/cake/blob/be522af17a4a4da3e1113682ba39689c634d513f/cake-core/src/cake/sharding/worker.rs"
+      ],
+      [
+        "Project license · FAIR License v1.0.0",
+        "https://github.com/evilsocket/cake/blob/be522af17a4a4da3e1113682ba39689c634d513f/LICENSE"
+      ]
+    ],
+    "source_review": {
+      "checked_at": "2026-12-01",
+      "repository": "https://github.com/evilsocket/cake",
+      "revision": "be522af17a4a4da3e1113682ba39689c634d513f",
+      "summary_sources": [
+        "https://github.com/evilsocket/cake/blob/be522af17a4a4da3e1113682ba39689c634d513f/README.md"
+      ]
+    }
+  },
+  "shimmy": {
+    "summary": "Shimmy exposes a local CLI and HTTP service around the Airframe inference runtime. The reviewed 2.6.7 release documents exact model fixtures and hardware qualification for its native binaries.",
+    "decisions": [
+      {
+        "title": "Serialize the first load for a resident model",
+        "body": "A mutex protects a single optional resident entry. Requests for the same path reuse its value, a conflicting path returns an error, and a failed first load leaves the slot empty. This makes concurrent startup and retries predictable.",
+        "id": "d01",
+        "legacy_anchor": "decision-serialize-the-first-load-for-a-resident-model",
+        "source_urls": [
+          "https://github.com/Michael-A-Kuykendall/shimmy/blob/9f6d996ec038a9cc1a41b70e79feee4d7c7e349e/src/engine/resident.rs"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "title": "Move the cold load to a chosen readiness boundary",
+        "body": "The server normally loads lazily. Optional warm-up loads the selected model before readiness. This moves the cold-start cost and makes a load error visible earlier. Chat streaming and ordinary JSON responses have separately documented API contracts.",
+        "id": "d02",
+        "legacy_anchor": "decision-move-the-cold-load-to-a-chosen-readiness-boundary",
+        "source_urls": [
+          "https://github.com/Michael-A-Kuykendall/shimmy/blob/9f6d996ec038a9cc1a41b70e79feee4d7c7e349e/README.md",
+          "https://github.com/Michael-A-Kuykendall/shimmy/blob/9f6d996ec038a9cc1a41b70e79feee4d7c7e349e/docs/CERTIFICATION.md"
+        ],
+        "evidence_kind": "official_docs"
+      }
+    ],
+    "fit": "Useful for embedding a small local server where the intended GGUF and backend are in the qualification matrix. The maintainers report 198 of 198 logit comparisons on a virtual Apple M1 Metal setup. That result covers the specified fixtures and tolerances.",
+    "sources": [
+      [
+        "README.md",
+        "https://github.com/Michael-A-Kuykendall/shimmy/blob/9f6d996ec038a9cc1a41b70e79feee4d7c7e349e/README.md"
+      ],
+      [
+        "docs/CERTIFICATION.md",
+        "https://github.com/Michael-A-Kuykendall/shimmy/blob/9f6d996ec038a9cc1a41b70e79feee4d7c7e349e/docs/CERTIFICATION.md"
+      ],
+      [
+        "src/engine/resident.rs",
+        "https://github.com/Michael-A-Kuykendall/shimmy/blob/9f6d996ec038a9cc1a41b70e79feee4d7c7e349e/src/engine/resident.rs"
+      ],
+      [
+        "src/engine/airframe.rs",
+        "https://github.com/Michael-A-Kuykendall/shimmy/blob/9f6d996ec038a9cc1a41b70e79feee4d7c7e349e/src/engine/airframe.rs"
+      ],
+      [
+        "Project license · Apache-2.0",
+        "https://github.com/Michael-A-Kuykendall/shimmy/blob/9f6d996ec038a9cc1a41b70e79feee4d7c7e349e/LICENSE"
+      ]
+    ],
+    "source_review": {
+      "checked_at": "2026-12-01",
+      "repository": "https://github.com/Michael-A-Kuykendall/shimmy",
+      "revision": "9f6d996ec038a9cc1a41b70e79feee4d7c7e349e",
+      "summary_sources": [
+        "https://github.com/Michael-A-Kuykendall/shimmy/blob/9f6d996ec038a9cc1a41b70e79feee4d7c7e349e/README.md"
+      ]
+    }
+  },
+  "vllm-mlx": {
+    "summary": "vllm-mlx serves MLX language and vision models through OpenAI- and Anthropic-compatible interfaces. It has simple and batched execution paths and an optional vLLM platform plugin. This project has its own repository and scheduler.",
+    "decisions": [
+      {
+        "title": "Route requests through the appropriate MLX engine",
+        "body": "The service offers a simple path and a continuous-batching path. Language, multimodal and optional audio tasks delegate to different packages, so checkpoint support and dependencies depend on the selected modality.",
+        "id": "d01",
+        "legacy_anchor": "decision-route-requests-through-the-appropriate-mlx-engine",
+        "source_urls": [
+          "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/docs/development/architecture.md",
+          "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/pyproject.toml"
+        ],
+        "evidence_kind": "code"
+      },
+      {
+        "title": "Restore spilled prefix state with memory reserved",
+        "body": "An asynchronous writer spills evicted prefix-cache entries to disk. SQLite indexes the files, and the cold-read path reserves RAM before the data returns. Per-layer serialization accommodates hybrid caches, while temporary files and rename protect completed entries.",
+        "id": "d02",
+        "legacy_anchor": "decision-restore-spilled-prefix-state-with-memory-reserved",
+        "source_urls": [
+          "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/vllm_mlx/ssd_cache.py"
+        ],
+        "evidence_kind": "code"
+      }
+    ],
+    "fit": "Useful for concurrent requests or repeated prompts on a Mac. Choose the serving path and cache policy for the workload. Cold-tier hits spend storage bandwidth and require RAM for restored state.",
+    "sources": [
+      [
+        "README.md",
+        "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/README.md"
+      ],
+      [
+        "docs/development/architecture.md",
+        "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/docs/development/architecture.md"
+      ],
+      [
+        "vllm_mlx/ssd_cache.py",
+        "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/vllm_mlx/ssd_cache.py"
+      ],
+      [
+        "pyproject.toml",
+        "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/pyproject.toml"
+      ],
+      [
+        "Project license · Apache-2.0",
+        "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/LICENSE"
+      ]
+    ],
+    "source_review": {
+      "checked_at": "2026-12-01",
+      "repository": "https://github.com/waybarrios/vllm-mlx",
+      "revision": "214eeb3e0ea5174eec28bc2abe82fa822e676a9e",
+      "summary_sources": [
+        "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/README.md"
+      ]
+    }
   }
 }

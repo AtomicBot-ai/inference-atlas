@@ -5662,5 +5662,636 @@
     ],
     "decision_id": "d01",
     "source": "https://github.com/facebookresearch/LayerSkip/blob/494752e5fbb0a82989f6cb384841684b1c2ef5c3/self_speculation/llama_model_utils.py"
+  },
+  "magnitude": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "input",
+        "label": "Router hint"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "Expert read"
+      },
+      {
+        "id": "n3",
+        "kind": "output",
+        "label": "Landing slot"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "prioritizes"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "fills"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/magnitudedev/magnitude/blob/bae1aefd13578e1754858f93400c58b907fd1a0b/inference/engine/executor/src/experts/watcher/prefetch.rs",
+    "evidence_urls": [
+      "https://github.com/magnitudedev/magnitude/blob/bae1aefd13578e1754858f93400c58b907fd1a0b/inference/engine/executor/src/experts/watcher/prefetch.rs"
+    ],
+    "scope": "Read the expert needed by the next step"
+  },
+  "rustingstrata": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "input",
+        "label": "Routing counts"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "Expert slots"
+      },
+      {
+        "id": "n3",
+        "kind": "output",
+        "label": "GPU or CPU"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "rank"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "assign"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/RustingStudio/RustingStrata/blob/62e90895547a1c3992e4a4c3055d78ebbd215e95/src/expert_cache.rs",
+    "evidence_urls": [
+      "https://github.com/RustingStudio/RustingStrata/blob/62e90895547a1c3992e4a4c3055d78ebbd215e95/src/expert_cache.rs"
+    ],
+    "scope": "Adapt expert placement to the observed routes"
+  },
+  "turbo-fieldfare": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "input",
+        "label": "Requested context"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "KV and expert slots"
+      },
+      {
+        "id": "n3",
+        "kind": "output",
+        "label": "Host memory budget"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "sizes"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "checked against"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Runtime/Configuration/ContextAdmission.swift",
+    "evidence_urls": [
+      "https://github.com/drumih/turbo-fieldfare/blob/f24e598528b19331eca79d79e7c5150832362bb7/Sources/TurboFieldfare/Runtime/Configuration/ContextAdmission.swift"
+    ],
+    "scope": "Budget the requested context before admitting it"
+  },
+  "slipstream": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "input",
+        "label": "Prompt tokens"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "Saved KV and recurrent state"
+      },
+      {
+        "id": "n3",
+        "kind": "output",
+        "label": "Saved token position"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "identify"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "restore at"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/dwijenpatel/slipstream/blob/3a892465729406944778a24064664d817617f558/Sources/TurboFieldfare/Runtime/KVCache/KVSnapshot.swift",
+    "evidence_urls": [
+      "https://github.com/dwijenpatel/slipstream/blob/3a892465729406944778a24064664d817617f558/Sources/TurboFieldfare/Runtime/KVCache/KVSnapshot.swift"
+    ],
+    "scope": "Restore a prompt at an exact state boundary"
+  },
+  "diskllm": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "input",
+        "label": "Attention state"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "File-backed mapping"
+      },
+      {
+        "id": "n3",
+        "kind": "output",
+        "label": "Host memory"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "writes into"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "pages through"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/shivnathtathe/diskllm/blob/6942cab647f868c581bddce5fe73ff23def5e036/README.md",
+    "evidence_urls": [
+      "https://github.com/shivnathtathe/diskllm/blob/6942cab647f868c581bddce5fe73ff23def5e036/README.md",
+      "https://github.com/shivnathtathe/diskllm/blob/6942cab647f868c581bddce5fe73ff23def5e036/docs/how-it-works.md"
+    ],
+    "scope": "Back KV storage with a mapped file"
+  },
+  "tensorfold": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "input",
+        "label": "Sequence positions"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "Virtual KV pages"
+      },
+      {
+        "id": "n3",
+        "kind": "output",
+        "label": "Physical device pages"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "map to"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "reference"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/ashhart/TensorFold/blob/6dbc31b5cb18553d421abab6304d340be2a26170/engines/vulkan_tf/src/paged_kv.zig",
+    "evidence_urls": [
+      "https://github.com/ashhart/TensorFold/blob/6dbc31b5cb18553d421abab6304d340be2a26170/engines/vulkan_tf/src/paged_kv.zig"
+    ],
+    "scope": "Share physical pages behind virtual KV storage"
+  },
+  "vllm-cpp": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "input",
+        "label": "Ready requests"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "Token and KV budget"
+      },
+      {
+        "id": "n3",
+        "kind": "output",
+        "label": "Next execution batch"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "compete for"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "form"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/src/vllm/v1/core/sched/scheduler.cpp",
+    "evidence_urls": [
+      "https://github.com/localai-org/vllm.cpp/blob/64e9a39ecb3d593b15fb360055b8963f5ad6b123/src/vllm/v1/core/sched/scheduler.cpp"
+    ],
+    "scope": "Admit work at a generation-step boundary"
+  },
+  "mistral-rs": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "input",
+        "label": "Ready sequence"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "KV block slots"
+      },
+      {
+        "id": "n3",
+        "kind": "output",
+        "label": "Scheduled token step"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "requests"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "admits"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-core/src/paged_attention/scheduler.rs",
+    "evidence_urls": [
+      "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-core/src/paged_attention/scheduler.rs"
+    ],
+    "scope": "Allocate KV slots as sequences advance"
+  },
+  "tensorrt-edge-llm": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "input",
+        "label": "Exported model"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "Target TensorRT engines"
+      },
+      {
+        "id": "n3",
+        "kind": "output",
+        "label": "C++ runtime"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "builds"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "load into"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/NVIDIA/TensorRT-Edge-LLM/blob/513dcd18291e587c80928911a480761352f3c2d8/docs/source/user_guide/getting_started/quick-start-guide.md",
+    "evidence_urls": [
+      "https://github.com/NVIDIA/TensorRT-Edge-LLM/blob/513dcd18291e587c80928911a480761352f3c2d8/docs/source/user_guide/getting_started/quick-start-guide.md"
+    ],
+    "scope": "Build an engine for the deployed configuration"
+  },
+  "litert-lm": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "input",
+        "label": "Model assets"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "Component settings"
+      },
+      {
+        "id": "n3",
+        "kind": "output",
+        "label": "Execution backend"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "configure"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "select"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/google-ai-edge/LiteRT-LM/blob/e292e4431aa8e04a0878628b75484ac69544302f/runtime/engine/engine_settings.h",
+    "evidence_urls": [
+      "https://github.com/google-ai-edge/LiteRT-LM/blob/e292e4431aa8e04a0878628b75484ac69544302f/runtime/engine/engine_settings.h"
+    ],
+    "scope": "Choose accelerators per component"
+  },
+  "lemonade": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "input",
+        "label": "Registered model"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "Backend recipe"
+      },
+      {
+        "id": "n3",
+        "kind": "output",
+        "label": "Model worker"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "selects"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "launches"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/docs/dev/backends-reference.md",
+    "evidence_urls": [
+      "https://github.com/lemonade-sdk/lemonade/blob/baf2515c040bc673d43b6becddf99bac13afbfca/docs/dev/backends-reference.md"
+    ],
+    "scope": "Resolve a model to a backend recipe"
+  },
+  "mlx-vlm": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "input",
+        "label": "Tokens and media identity"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "Cache groups"
+      },
+      {
+        "id": "n3",
+        "kind": "output",
+        "label": "Compatible prefix"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "hash into"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "restore at"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/Neywa-Labs/mlx-vlm/blob/7150870c0ebfd8e3b07f8bb41d0c7f939998b4f6/mlx_vlm/apc.py",
+    "evidence_urls": [
+      "https://github.com/Neywa-Labs/mlx-vlm/blob/7150870c0ebfd8e3b07f8bb41d0c7f939998b4f6/mlx_vlm/apc.py"
+    ],
+    "scope": "Make prefix identity include multimodal input"
+  },
+  "mlx-audio": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "input",
+        "label": "Waveform windows"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "Speech probability"
+      },
+      {
+        "id": "n3",
+        "kind": "output",
+        "label": "Speech intervals"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "score"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "threshold into"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/Neywa-Labs/mlx-audio/blob/03b461e13f5569d18df085974dd1ac067b2897ff/mlx_audio/vad/models/silero_vad/silero_vad.py",
+    "evidence_urls": [
+      "https://github.com/Neywa-Labs/mlx-audio/blob/03b461e13f5569d18df085974dd1ac067b2897ff/mlx_audio/vad/models/silero_vad/silero_vad.py"
+    ],
+    "scope": "Turn frame probabilities into speech intervals"
+  },
+  "prima-cpp": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "input",
+        "label": "Device profiles"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "Per-rank layer windows"
+      },
+      {
+        "id": "n3",
+        "kind": "output",
+        "label": "CPU and GPU layers"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "size"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "place"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/OpenCPIL/prima.cpp/blob/288df6a2cc2120387e12d6f40798f30cc525c9ea/README.md",
+    "evidence_urls": [
+      "https://github.com/OpenCPIL/prima.cpp/blob/288df6a2cc2120387e12d6f40798f30cc525c9ea/README.md",
+      "https://github.com/OpenCPIL/prima.cpp/blob/288df6a2cc2120387e12d6f40798f30cc525c9ea/common/profiler.cpp"
+    ],
+    "scope": "Profile each participant before assigning layers"
+  },
+  "cake": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "input",
+        "label": "Device reports"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "Layer topology"
+      },
+      {
+        "id": "n3",
+        "kind": "output",
+        "label": "Worker endpoints"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "inform"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "assigns"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/evilsocket/cake/blob/be522af17a4a4da3e1113682ba39689c634d513f/docs/clustering.md",
+    "evidence_urls": [
+      "https://github.com/evilsocket/cake/blob/be522af17a4a4da3e1113682ba39689c634d513f/docs/clustering.md"
+    ],
+    "scope": "Assign blocks to workers by topology"
+  },
+  "shimmy": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "input",
+        "label": "Requested GGUF path"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "Resident slot"
+      },
+      {
+        "id": "n3",
+        "kind": "output",
+        "label": "Matching model"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "checks"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "returns"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/Michael-A-Kuykendall/shimmy/blob/9f6d996ec038a9cc1a41b70e79feee4d7c7e349e/src/engine/resident.rs",
+    "evidence_urls": [
+      "https://github.com/Michael-A-Kuykendall/shimmy/blob/9f6d996ec038a9cc1a41b70e79feee4d7c7e349e/src/engine/resident.rs"
+    ],
+    "scope": "Serialize the first load for a resident model"
+  },
+  "vllm-mlx": {
+    "components": [
+      {
+        "id": "n1",
+        "kind": "input",
+        "label": "Evicted prefix state"
+      },
+      {
+        "id": "n2",
+        "kind": "state",
+        "label": "SSD cache"
+      },
+      {
+        "id": "n3",
+        "kind": "output",
+        "label": "Reserved RAM"
+      }
+    ],
+    "flows": [
+      {
+        "start": "n1",
+        "end": "n2",
+        "action": "serializes to"
+      },
+      {
+        "start": "n2",
+        "end": "n3",
+        "action": "restores into"
+      }
+    ],
+    "decision_id": "d02",
+    "source": "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/vllm_mlx/ssd_cache.py",
+    "evidence_urls": [
+      "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/vllm_mlx/ssd_cache.py"
+    ],
+    "scope": "Restore spilled prefix state with memory reserved"
   }
 }
