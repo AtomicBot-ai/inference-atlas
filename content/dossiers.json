@@ -12528,5 +12528,43 @@
         "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/README.md"
       ]
     }
+  },
+  "llm-asm": {
+    "summary": "llm.asm loads GGUF models and generates tokens on NVIDIA Ampere. The host runs x86-64 NASM code and the GPU runs hand-assembled SM86 SASS kernels.",
+    "summary_ru": "llm.asm загружает модели GGUF и выполняет генерацию на NVIDIA Ampere. Код для x86-64 написан на NASM, а вычислительные ядра для GPU собраны вручную в инструкциях SM86 SASS.",
+    "fit": "Useful for studying how much of the GPU stack a single inference engine can implement on an RTX 3090. Porting the kernels requires work for each GPU architecture.",
+    "fit_ru": "На примере RTX 3090 можно изучить, какие задачи драйвера и библиотек берёт на себя движок. Для переноса на другую архитектуру GPU придётся адаптировать ядра.",
+    "sources": [
+      [
+        "00-engine",
+        "https://github.com/alesha-pro/llm.asm/tree/main/00-engine"
+      ],
+      [
+        "Engine design and author benchmarks",
+        "https://github.com/alesha-pro/llm.asm/blob/cb3d23cc96f0e5e1274bc9c92691125b34b912f4/00-engine/README.md"
+      ]
+    ],
+    "decisions": [
+      {
+        "id": "d01",
+        "title": "Two ways to launch the GPU kernels",
+        "title_ru": "Два способа запустить ядра GPU",
+        "body": "The Linux executable submits work through the NVIDIA kernel driver without the CUDA runtime. The UEFI image boots directly, initializes the GPU and loads weights from disk without Linux.",
+        "body_ru": "В Linux движок передаёт работу драйверу NVIDIA без среды CUDA. При загрузке через UEFI движок сам инициализирует GPU и читает веса с диска без Linux.",
+        "source_urls": [
+          "https://github.com/alesha-pro/llm.asm/blob/cb3d23cc96f0e5e1274bc9c92691125b34b912f4/00-engine/README.md"
+        ]
+      },
+      {
+        "id": "d02",
+        "title": "Decode on one RTX 3090",
+        "title_ru": "Генерация на одной RTX 3090",
+        "body": "For Qwen3.5-35B-A3B in Q4_K_M, the author reports 194–226 tokens/s under UEFI on a 24 GB RTX 3090 with a 65,536-token FP16 KV cache. This is the configured capacity. The result has no independent verification here.",
+        "body_ru": "Для Qwen3.5-35B-A3B в Q4_K_M автор сообщает о 194–226 токенах/с при запуске через UEFI на RTX 3090 с 24 ГБ памяти. KV-кэш FP16 рассчитан на 65 536 токенов. Фактическая длина запроса из этой цифры неизвестна. Мы замер не повторяли.",
+        "source_urls": [
+          "https://github.com/alesha-pro/llm.asm/blob/cb3d23cc96f0e5e1274bc9c92691125b34b912f4/00-engine/README.md"
+        ]
+      }
+    ]
   }
 }

@@ -1,5 +1,5 @@
 {
-  "snapshot": "2026-12-01",
+  "snapshot": "2026-12-03",
   "source_reports": [
     {
       "name": "Full landscape / master research",
@@ -6707,6 +6707,58 @@
         "maturity": "unknown"
       },
       "description_en": "vllm-mlx serves MLX language and vision models through OpenAI- and Anthropic-compatible interfaces. It has simple and batched execution paths and an optional vLLM platform plugin. This project has its own repository and scheduler."
+    },
+    {
+      "id": "llm-asm",
+      "name": "llm.asm",
+      "category": "local",
+      "layer": 3,
+      "deployment": 2,
+      "specialization": 2,
+      "signal": "emerging",
+      "platforms": [
+        "NVIDIA Ampere",
+        "RTX 3090",
+        "x86-64",
+        "UEFI",
+        "Linux"
+      ],
+      "tags": [
+        "00-engine",
+        "GGUF",
+        "NASM",
+        "SM86 SASS",
+        "Bare metal",
+        "MoE"
+      ],
+      "url": "https://github.com/alesha-pro/llm.asm",
+      "description": "llm.asm загружает модели GGUF и выполняет генерацию на NVIDIA Ampere. Код для x86-64 написан на NASM, а вычислительные ядра для GPU собраны вручную в инструкциях SM86 SASS.",
+      "facets": {
+        "type": "runtime",
+        "generation": [
+          "autoregressive"
+        ],
+        "architecture": [
+          "transformer",
+          "moe",
+          "hybrid",
+          "linear-attention"
+        ],
+        "directions": [
+          "kernel-execution",
+          "quantization",
+          "deployment"
+        ],
+        "maturity": "experimental"
+      },
+      "maturity_evidence": {
+        "en": "The author documents runs on an RTX 3090. The kernels target SM86.",
+        "ru": "Автор описывает запуски на RTX 3090. Ядра привязаны к SM86.",
+        "url": "https://github.com/alesha-pro/llm.asm/blob/cb3d23cc96f0e5e1274bc9c92691125b34b912f4/00-engine/README.md"
+      },
+      "architecture_sources": [
+        "https://github.com/alesha-pro/llm.asm/blob/cb3d23cc96f0e5e1274bc9c92691125b34b912f4/00-engine/README.md"
+      ]
     }
   ]
 }

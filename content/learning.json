@@ -1545,6 +1545,19 @@
           "source_url": "https://github.com/EricLBuehler/mistral.rs/blob/21da642fdd2210c30ca4028e1eabdd28e9c602fd/mistralrs-core/src/pipeline/isq.rs",
           "checked_at": "2026-12-01",
           "scope": "Quantize eligible weights during load"
+        },
+        {
+          "project_id": "llm-asm",
+          "decision_id": "d02",
+          "locator": "projects/llm-asm.html#decision-d02",
+          "relation": "supports",
+          "status": "documented",
+          "evidence_kind": "author_benchmark",
+          "source_url": "https://github.com/alesha-pro/llm.asm/blob/cb3d23cc96f0e5e1274bc9c92691125b34b912f4/00-engine/README.md",
+          "decision_title": "Decode on one RTX 3090",
+          "provenance": "upstream-review",
+          "checked_at": "2026-12-03",
+          "scope": "Q4_K_M weights on RTX 3090 under UEFI"
         }
       ],
       "kind": "algorithm",
@@ -6873,7 +6886,8 @@
     "prima-cpp": "mapped",
     "cake": "mapped",
     "shimmy": "mapped",
-    "vllm-mlx": "mapped"
+    "vllm-mlx": "mapped",
+    "llm-asm": "mapped"
   },
   "problem_groups": [
     {

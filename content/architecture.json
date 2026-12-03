@@ -6293,5 +6293,44 @@
       "https://github.com/waybarrios/vllm-mlx/blob/214eeb3e0ea5174eec28bc2abe82fa822e676a9e/vllm_mlx/ssd_cache.py"
     ],
     "scope": "Restore spilled prefix state with memory reserved"
+  },
+  "llm-asm": {
+    "components": [
+      {
+        "id": "weights",
+        "kind": "state",
+        "label": "GGUF weights",
+        "label_ru": "Веса GGUF"
+      },
+      {
+        "id": "host",
+        "kind": "work",
+        "label": "x86-64 NASM"
+      },
+      {
+        "id": "gpu",
+        "kind": "work",
+        "label": "SM86 SASS"
+      }
+    ],
+    "flows": [
+      {
+        "start": "weights",
+        "end": "host",
+        "action": "loaded by",
+        "action_ru": "загружает код"
+      },
+      {
+        "start": "host",
+        "end": "gpu",
+        "action": "launches GPU kernels",
+        "action_ru": "запускает ядра GPU"
+      }
+    ],
+    "decision_id": "d01",
+    "source": "https://github.com/alesha-pro/llm.asm/blob/cb3d23cc96f0e5e1274bc9c92691125b34b912f4/00-engine/README.md",
+    "evidence_urls": [
+      "https://github.com/alesha-pro/llm.asm/blob/cb3d23cc96f0e5e1274bc9c92691125b34b912f4/00-engine/README.md"
+    ]
   }
 }
